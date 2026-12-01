@@ -1,0 +1,366 @@
+{
+  "version": 1,
+  "clips": [
+    {
+      "id": "GA01",
+      "category": "geri-alma",
+      "kind": "answer",
+      "title": "Son commit'i geri al (henüz push edilmedi)",
+      "description": "Push edilmemiş son commit'i değişiklikleri koruyarak geri almak: git reset --soft HEAD~1",
+      "keywords": {
+        "reset --soft": 3,
+        "head~1": 2.5,
+        "uncommit": 3,
+        "undo commit": 2.5,
+        "son commit": 2,
+        "commiti geri al": 2,
+        "commit geri al": 2,
+        "commiti iptal": 2,
+        "son commiti sil": 2.5,
+        "push etmedim": 2.5,
+        "push etmeden": 2.5,
+        "henuz push": 2.5,
+        "pushlamadim": 2.5,
+        "yanlislikla commit": 1.5
+      }
+    },
+    {
+      "id": "GA02",
+      "category": "geri-alma",
+      "kind": "answer",
+      "title": "Push edilmiş commit'i güvenle geri al",
+      "description": "Uzak depoya gönderilmiş bir commit'i geçmişi bozmadan tersine çevirmek: git revert <sha>",
+      "keywords": {
+        "revert": 3,
+        "push ettigim commit": 3,
+        "push edilmis": 3,
+        "pushladigim": 3,
+        "pushlanmis": 3,
+        "push ettikten sonra": 2.5,
+        "githuba attigim": 2.5,
+        "githuba gonderdigim": 2.5,
+        "uzak repoya gonderdigim": 2.5,
+        "herkes cekti": 2,
+        "ortak branch": 1.5,
+        "gecmisi bozmadan": 2
+      }
+    },
+    {
+      "id": "GA03",
+      "category": "geri-alma",
+      "kind": "answer",
+      "title": "Son commit'i düzelt: mesaj ya da unutulan dosya",
+      "description": "Son commit'in mesajını değiştirmek ya da unutulan dosyayı eklemek: git commit --amend",
+      "keywords": {
+        "amend": 3,
+        "commit mesaj": 3,
+        "mesajini yanlis": 2.5,
+        "mesaji yanlis": 2.5,
+        "mesaji degistir": 2.5,
+        "mesajini degistir": 2.5,
+        "yazim hatasi": 1.5,
+        "dosyayi unuttum": 2.5,
+        "dosya unuttum": 2.5,
+        "eklemeyi unuttum": 2.5,
+        "unuttugum dosya": 2.5,
+        "son commite ekle": 2.5,
+        "typo": 1.5,
+        "unuttum": 1.5
+      }
+    },
+    {
+      "id": "KR01",
+      "category": "kurtarma",
+      "kind": "answer",
+      "title": "reset --hard sonrası kayıp commit'leri kurtar",
+      "description": "reset --hard ya da benzeri bir işlemle kaybolan commit'leri reflog ile bulup geri getirmek",
+      "keywords": {
+        "reset --hard": 3,
+        "hard reset": 3,
+        "reset hard": 3,
+        "reflog": 2,
+        "commitler gitti": 2.5,
+        "commitlerim gitti": 2.5,
+        "commitlerim kayboldu": 2.5,
+        "commitler kayboldu": 2.5,
+        "kaybolan commit": 3,
+        "kayip commit": 2.5,
+        "commitlerim silindi": 2.5,
+        "butun isim gitti": 2,
+        "kayboldu": 1,
+        "uctu": 1,
+        "commit kurtar": 2.5,
+        "commitleri geri getir": 2.5,
+        "commitlerimi geri getir": 2.5
+      }
+    },
+    {
+      "id": "KR02",
+      "category": "kurtarma",
+      "kind": "answer",
+      "title": "Silinen branch'i geri getir",
+      "description": "Yanlışlıkla silinen bir dalı reflog'dan son commit'ini bulup yeniden oluşturmak",
+      "keywords": {
+        "sildigim branch": 3,
+        "silinen branch": 3,
+        "branch sildim": 3,
+        "branchi sildim": 3,
+        "branchimi sildim": 3,
+        "branch -d": 2,
+        "dali sildim": 3,
+        "dalimi sildim": 3,
+        "silinen dal": 3,
+        "sildigim dal": 3,
+        "branch geri": 2,
+        "dali geri": 2,
+        "deleted branch": 3
+      }
+    },
+    {
+      "id": "DL01",
+      "category": "dal",
+      "kind": "answer",
+      "title": "Yanlış branch'e atılan commit'i taşı",
+      "description": "Yanlış dala yapılan commit'i doğru dala cherry-pick ile taşıyıp yanlış daldan geri almak",
+      "keywords": {
+        "yanlis branch": 3,
+        "yanlis dal": 3,
+        "yanlis brancha": 3,
+        "maine commit": 3,
+        "mastera commit": 3,
+        "maine attim": 2.5,
+        "mastera attim": 2.5,
+        "cherry-pick": 3,
+        "cherry pick": 3,
+        "commiti tasi": 2.5,
+        "baska branche": 2,
+        "dogru branche": 3,
+        "dogru dala": 2.5,
+        "commiti dogru": 2.5
+      }
+    },
+    {
+      "id": "DL02",
+      "category": "dal",
+      "kind": "answer",
+      "title": "Detached HEAD'den güvenle çık",
+      "description": "Detached HEAD durumunda yapılan işi kaybetmeden yeni bir dala bağlamak: git switch -c",
+      "keywords": {
+        "detached": 3,
+        "detached head": 3,
+        "head detached": 3,
+        "kopuk head": 3,
+        "head kopuk": 3,
+        "head bagli degil": 3,
+        "hicbir branchte degil": 3,
+        "branchte degilim": 2.5,
+        "eski commite checkout": 2.5,
+        "eski bir commite gectim": 2.5,
+        "switch -c": 2
+      }
+    },
+    {
+      "id": "BR01",
+      "category": "birlestirme",
+      "kind": "answer",
+      "title": "Merge conflict'i çöz",
+      "description": "Birleştirme çakışmasında işaretleri temizleyip dosyaları ekleyerek merge'ü tamamlamak",
+      "keywords": {
+        "conflict": 3,
+        "cakisma": 3,
+        "catisma": 3,
+        "merge conflict": 3,
+        "both modified": 3,
+        "conflict cikti": 3,
+        "merge ederken": 1.5,
+        "birlestirirken": 1.5,
+        "head ve": 1,
+        "isaretler": 1.5,
+        "automatic merge failed": 3
+      }
+    },
+    {
+      "id": "BR02",
+      "category": "birlestirme",
+      "kind": "answer",
+      "title": "Merge ya da rebase'den vazgeç",
+      "description": "Yarıda kalan merge veya rebase işlemini iptal edip başlangıç durumuna dönmek: --abort",
+      "keywords": {
+        "--abort": 3,
+        "abort": 2.5,
+        "merge iptal": 3,
+        "mergei iptal": 3,
+        "rebase iptal": 3,
+        "rebasei iptal": 3,
+        "rebase yarida": 3,
+        "merge yarida": 3,
+        "rebase in progress": 3,
+        "merge in progress": 3,
+        "rebase ortasinda": 3,
+        "merge ortasinda": 3,
+        "vazgec": 1.5,
+        "rebase": 1,
+        "mergeu iptal": 3,
+        "mergeyi iptal": 3,
+        "mergeden vazgec": 3
+      }
+    },
+    {
+      "id": "UZ01",
+      "category": "uzak",
+      "kind": "answer",
+      "title": "Push reddedildi: önce çek, sonra gönder",
+      "description": "Uzak dalda yeni commit'ler olduğu için reddedilen push'u pull --rebase ile düzeltmek",
+      "keywords": {
+        "rejected": 3,
+        "non-fast-forward": 3,
+        "fetch first": 3,
+        "updates were rejected": 3,
+        "push reddedildi": 3,
+        "push edemiyorum": 3,
+        "push yapamiyorum": 3,
+        "pushlayamiyorum": 3,
+        "reddedildi": 2,
+        "pull --rebase": 2.5,
+        "remote contains work": 3,
+        "push hata": 1.5
+      }
+    },
+    {
+      "id": "UZ02",
+      "category": "uzak",
+      "kind": "answer",
+      "title": "Force push ile ezilen işi kurtar",
+      "description": "force push ile uzak daldaki başkalarının commit'lerini ezince kurtarmak ve --force-with-lease",
+      "keywords": {
+        "force push": 3,
+        "push --force": 3,
+        "push -f": 3,
+        "--force": 2,
+        "zorla push": 3,
+        "force-with-lease": 3,
+        "ustune yazdim": 2.5,
+        "ezdim": 2.5,
+        "arkadasimin commit": 2.5,
+        "ekibin commit": 2.5,
+        "takim arkadas": 1.5,
+        "baskasinin": 1.5
+      }
+    },
+    {
+      "id": "GV01",
+      "category": "guvenlik",
+      "kind": "answer",
+      "title": "Şifre ya da API anahtarı commit edildi",
+      "description": "Gizli bilgi (şifre, .env, API anahtarı, token) commit edilince önce anahtarı iptal edip geçmişten temizlemek",
+      "keywords": {
+        "sifre": 2.5,
+        "parola": 2.5,
+        "api key": 3,
+        "api anahtar": 3,
+        "anahtarimi": 2,
+        ".env": 3,
+        "token": 3,
+        "secret": 2.5,
+        "gizli bilgi": 2.5,
+        "credential": 2.5,
+        "sizdir": 2,
+        "sizinti": 2,
+        "password": 2.5
+      }
+    },
+    {
+      "id": "CA01",
+      "category": "calisma-alani",
+      "kind": "answer",
+      "title": "Kaydedilmemiş değişiklikleri çöpe at",
+      "description": "Commit edilmemiş dosya değişikliklerini son commit'teki hâline döndürmek: git restore",
+      "keywords": {
+        "restore": 3,
+        "discard": 3,
+        "degisiklikleri geri al": 2.5,
+        "degisiklikleri sil": 2.5,
+        "degisiklikleri cope": 3,
+        "degisikliklerden kurtul": 2.5,
+        "dosyayi eski haline": 3,
+        "eski haline": 2,
+        "son committeki haline": 3,
+        "yerel degisiklik": 2,
+        "checkout --": 2,
+        "kaydetmedigim degisiklik": 2
+      }
+    },
+    {
+      "id": "CA02",
+      "category": "calisma-alani",
+      "kind": "answer",
+      "title": "Yarım işi kenara koy: stash",
+      "description": "Commit etmeden yarım kalan değişiklikleri geçici olarak saklayıp sonra geri almak: git stash",
+      "keywords": {
+        "stash": 3,
+        "kenara": 2.5,
+        "gecici olarak": 2.5,
+        "sakla": 1.5,
+        "yarim kalan": 2,
+        "yarim is": 2,
+        "baska branche gecmem": 2.5,
+        "branch degistir": 1.5,
+        "commitlemeden": 2,
+        "commit etmeden": 1.5,
+        "sonra devam": 1.5
+      }
+    },
+    {
+      "id": "CA03",
+      "category": "calisma-alani",
+      "kind": "answer",
+      "title": ".gitignore çalışmıyor",
+      "description": "Zaten takip edilen dosyalar .gitignore'a eklenince yok sayılmaz; git rm --cached ile takipten çıkarmak",
+      "keywords": {
+        ".gitignore": 3,
+        "gitignore": 3,
+        "ignore calismiyor": 3,
+        "ignore etmiyor": 3,
+        "rm --cached": 3,
+        "hala takip": 2.5,
+        "hala izleniyor": 2.5,
+        "takip ediliyor": 2,
+        "takipten cikar": 2.5,
+        "node_modules": 2,
+        "yok saymiyor": 2.5
+      }
+    },
+    {
+      "id": "FB_BELIRSIZ",
+      "category": "fallback",
+      "kind": "fallback",
+      "title": "Biraz daha anlat",
+      "description": "Git ile ilgili ama durumu belirsiz soru: hangi komutu çalıştırdığını ve ne gördüğünü sor",
+      "keywords": {}
+    },
+    {
+      "id": "FB_KONU_DISI",
+      "category": "fallback",
+      "kind": "fallback",
+      "title": "Burası yalnızca Git hastası kabul ediyor",
+      "description": "Git dışı soru: kibarca yalnızca Git felaketleriyle ilgilenildiğini söyle",
+      "keywords": {}
+    },
+    {
+      "id": "FB_GUVENLIK",
+      "category": "fallback",
+      "kind": "fallback",
+      "title": "Bu isteği uygulayamam",
+      "description": "Prompt injection, sistem talimatını ifşa etme ya da zararlı istek: net ret",
+      "keywords": {}
+    },
+    {
+      "id": "LOOP_TRIYAJ",
+      "category": "loop",
+      "kind": "loop",
+      "title": "Triyaj bekleme döngüsü",
+      "description": "Karar verilirken oynayan bekleme döngüsü",
+      "keywords": {}
+    }
+  ]
+}

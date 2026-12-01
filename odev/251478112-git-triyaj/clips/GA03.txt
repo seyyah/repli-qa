@@ -1,0 +1,1 @@
+Commit mesajında yazım hatası mı var, ya da bir dosyayı eklemeyi mi unuttun? Amend seçeneği son commit'i yerinde düzeltir. Yeni mesajı vererek mesajı değiştirebilirsin. Unuttuğun dosyayı önce ekle, sonra mesajı değiştirmeden amend yap. Unutma, amend yeni bir commit üretir; push ettiysen bunu ekibine sormadan yapma.

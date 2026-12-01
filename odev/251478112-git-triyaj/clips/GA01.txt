@@ -1,0 +1,1 @@
+Sakin ol, commit henüz push edilmediyse iş kolay. Reset komutunu soft seçeneğiyle bir önceki commit'e çalıştır: commit geri alınır ama değişikliklerin kaybolmaz, hepsi sahnede bekler. İstemediğin dosyayı sahneden çıkar ve doğru dosyalarla yeniden commit at. Dikkat: commit'i zaten push ettiysen bunu değil, revert'i kullan.

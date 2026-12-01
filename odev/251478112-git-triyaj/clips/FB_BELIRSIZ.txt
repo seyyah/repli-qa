@@ -1,0 +1,1 @@
+Sana doğru tedaviyi verebilmem için biraz daha bilgi lazım. Hangi komutu çalıştırdın, ekranda tam olarak ne yazıyor, ve değişikliklerini push ettin mi? Bunları yazarsan seni doğru kurtarma klibine yönlendiririm. Bu arada panik yapıp yeni komutlar deneme; çoğu Git felaketi sakin kalınca kurtarılır.

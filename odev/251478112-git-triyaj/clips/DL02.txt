@@ -1,0 +1,1 @@
+Detached HEAD korkutucu görünür ama bir hata değildir. Sadece HEAD bir dalı değil, doğrudan bir commit'i gösteriyor. Burada commit atarsan ve başka yere geçersen o commit'ler sahipsiz kalır. Çözüm basit: bulunduğun yerden yeni bir dal oluşturup ona geç. Artık yaptığın her şey o dala bağlı ve güvende.

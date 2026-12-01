@@ -1,0 +1,537 @@
+{
+  "voice": "en-US-AvaMultilingualNeural",
+  "rate": "+0%",
+  "clips": {
+    "GA01": {
+      "title": "Son commit'i geri al (henüz push edilmedi)",
+      "steps": [
+        {
+          "cmd": "git log --oneline -3"
+        },
+        {
+          "out": [
+            "a1b2c3d (HEAD -> main) yanlış dosyalar eklendi",
+            "9f8e7d6 giriş sayfası",
+            "4c5d6e7 ilk commit"
+          ]
+        },
+        {
+          "cmd": "git reset --soft HEAD~1"
+        },
+        {
+          "cmd": "git status --short"
+        },
+        {
+          "out": [
+            "M  config.json",
+            "A  debug.log"
+          ]
+        },
+        {
+          "note": "# commit geri alındı, değişiklikler hâlâ staged"
+        },
+        {
+          "cmd": "git restore --staged debug.log"
+        },
+        {
+          "note": "# şimdi doğru dosyalarla yeniden commit at"
+        }
+      ],
+      "narration": "Sakin ol, commit henüz push edilmediyse iş kolay. Reset komutunu soft seçeneğiyle bir önceki commit'e çalıştır: commit geri alınır ama değişikliklerin kaybolmaz, hepsi sahnede bekler. İstemediğin dosyayı sahneden çıkar ve doğru dosyalarla yeniden commit at. Dikkat: commit'i zaten push ettiysen bunu değil, revert'i kullan."
+    },
+    "GA02": {
+      "title": "Push edilmiş commit'i güvenle geri al",
+      "steps": [
+        {
+          "cmd": "git log --oneline -3"
+        },
+        {
+          "out": [
+            "e4f5a6b (HEAD -> main, origin/main) hatalı indirim hesabı",
+            "b7c8d9e sepet düzeltmesi",
+            "1a2b3c4 ürün listesi"
+          ]
+        },
+        {
+          "cmd": "git revert e4f5a6b"
+        },
+        {
+          "out": [
+            "[main 5d6e7f8] Revert \"hatalı indirim hesabı\"",
+            " 1 file changed, 3 insertions(+), 9 deletions(-)"
+          ]
+        },
+        {
+          "cmd": "git push"
+        },
+        {
+          "note": "# geçmiş yeniden yazılmadı, ekip hiçbir şey kaybetmedi"
+        }
+      ],
+      "narration": "Commit push edildiyse ve ekip çektiyse geçmişi yeniden yazma. Revert komutu, hatalı commit'in tam tersini yapan yeni bir commit oluşturur. Böylece hata geri alınır, ama kimsenin geçmişi bozulmaz ve kimse force push yapmak zorunda kalmaz. Revert'ten sonra normal şekilde push et, bu kadar."
+    },
+    "GA03": {
+      "title": "Son commit'i düzelt: mesaj ya da unutulan dosya",
+      "steps": [
+        {
+          "cmd": "git commit --amend -m \"Giriş formu doğrulaması eklendi\""
+        },
+        {
+          "out": [
+            "[main 2b3c4d5] Giriş formu doğrulaması eklendi"
+          ]
+        },
+        {
+          "note": "# dosya mı unuttun? önce ekle, sonra amend"
+        },
+        {
+          "cmd": "git add validators.js"
+        },
+        {
+          "cmd": "git commit --amend --no-edit"
+        },
+        {
+          "note": "# uyarı: push ettiysen amend geçmişi değiştirir"
+        }
+      ],
+      "narration": "Commit mesajında yazım hatası mı var, ya da bir dosyayı eklemeyi mi unuttun? Amend seçeneği son commit'i yerinde düzeltir. Yeni mesajı vererek mesajı değiştirebilirsin. Unuttuğun dosyayı önce ekle, sonra mesajı değiştirmeden amend yap. Unutma, amend yeni bir commit üretir; push ettiysen bunu ekibine sormadan yapma."
+    },
+    "KR01": {
+      "title": "reset --hard sonrası kayıp commit'leri kurtar",
+      "steps": [
+        {
+          "cmd": "git reflog -5"
+        },
+        {
+          "out": [
+            "4c5d6e7 HEAD@{0}: reset: moving to HEAD~3",
+            "c9d8e7f HEAD@{1}: commit: ödeme ekranı",
+            "b6a5f4e HEAD@{2}: commit: sepet testi",
+            "a3b2c1d HEAD@{3}: commit: ürün kartı"
+          ]
+        },
+        {
+          "note": "# HEAD@{1}: reset'ten hemen önceki durum"
+        },
+        {
+          "cmd": "git reset --hard HEAD@{1}"
+        },
+        {
+          "out": [
+            "HEAD is now at c9d8e7f ödeme ekranı"
+          ]
+        },
+        {
+          "note": "# commit'ler geri geldi. önce yedek dal açmak da iyi fikir"
+        }
+      ],
+      "narration": "Derin bir nefes al, commit'lerin büyük ihtimalle hâlâ orada. Git, HEAD'in gittiği her yeri reflog'da tutar. Reflog'u aç, reset'ten hemen önceki satırı bul ve o noktaya geri dön. Commit'lerin geri gelir. Ama dikkat: hiç commit edilmemiş değişiklikler reflog'da yoktur, onlar ne yazık ki kurtarılamaz."
+    },
+    "KR02": {
+      "title": "Silinen branch'i geri getir",
+      "steps": [
+        {
+          "cmd": "git branch -D ozellik/odeme"
+        },
+        {
+          "out": [
+            "Deleted branch ozellik/odeme (was 7e8f9a0)."
+          ]
+        },
+        {
+          "note": "# hash'i kaçırdıysan reflog'da ara"
+        },
+        {
+          "cmd": "git reflog | grep odeme"
+        },
+        {
+          "out": [
+            "7e8f9a0 HEAD@{4}: commit: ödeme formu tamamlandı"
+          ]
+        },
+        {
+          "cmd": "git branch ozellik/odeme 7e8f9a0"
+        },
+        {
+          "cmd": "git switch ozellik/odeme"
+        }
+      ],
+      "narration": "Branch silmek commit'leri silmez, sadece onlara giden etiketi kaldırır. Silme mesajında dalın son commit'inin kısa kodu yazar. Onu kaçırdıysan reflog'da dalın adıyla ara. Kodu bulunca aynı isimle yeni bir branch oluştur ve o dala geç. Bir haftalık işin olduğu gibi geri gelir."
+    },
+    "DL01": {
+      "title": "Yanlış branch'e atılan commit'i taşı",
+      "steps": [
+        {
+          "cmd": "git log --oneline -1"
+        },
+        {
+          "out": [
+            "f1e2d3c (HEAD -> main) arama filtresi"
+          ]
+        },
+        {
+          "cmd": "git switch ozellik/arama"
+        },
+        {
+          "cmd": "git cherry-pick f1e2d3c"
+        },
+        {
+          "out": [
+            "[ozellik/arama 0a9b8c7] arama filtresi"
+          ]
+        },
+        {
+          "cmd": "git switch main"
+        },
+        {
+          "cmd": "git reset --hard HEAD~1"
+        },
+        {
+          "note": "# main push edildiyse reset yerine revert kullan"
+        }
+      ],
+      "narration": "Commit'i yanlış dala mı attın? Önce commit'in kısa kodunu not al. Sonra doğru dala geç ve cherry-pick ile o commit'in bir kopyasını oraya uygula. Ardından yanlış dala dön ve reset ile o commit'i oradan kaldır. Yanlış dal zaten push edildiyse reset yerine revert kullan."
+    },
+    "DL02": {
+      "title": "Detached HEAD'den güvenle çık",
+      "steps": [
+        {
+          "cmd": "git checkout 3f4e5d6"
+        },
+        {
+          "out": [
+            "You are in 'detached HEAD' state. You can look around,",
+            "make experimental changes and commit them..."
+          ]
+        },
+        {
+          "note": "# panik yok: HEAD bir dala değil, bir commit'e bakıyor"
+        },
+        {
+          "cmd": "git switch -c deneme/yeni-fikir"
+        },
+        {
+          "out": [
+            "Switched to a new branch 'deneme/yeni-fikir'"
+          ]
+        },
+        {
+          "note": "# burada yaptığın commit'ler artık bir dala bağlı"
+        }
+      ],
+      "narration": "Detached HEAD korkutucu görünür ama bir hata değildir. Sadece HEAD bir dalı değil, doğrudan bir commit'i gösteriyor. Burada commit atarsan ve başka yere geçersen o commit'ler sahipsiz kalır. Çözüm basit: bulunduğun yerden yeni bir dal oluşturup ona geç. Artık yaptığın her şey o dala bağlı ve güvende."
+    },
+    "BR01": {
+      "title": "Merge conflict'i çöz",
+      "steps": [
+        {
+          "cmd": "git merge ozellik/tema"
+        },
+        {
+          "out": [
+            "CONFLICT (content): Merge conflict in style.css",
+            "Automatic merge failed; fix conflicts and then commit."
+          ]
+        },
+        {
+          "cmd": "cat style.css"
+        },
+        {
+          "out": [
+            "<<<<<<< HEAD",
+            "  color: #222;",
+            "=======",
+            "  color: #333;",
+            ">>>>>>> ozellik/tema"
+          ]
+        },
+        {
+          "note": "# işaretleri sil, doğru satırı bırak"
+        },
+        {
+          "cmd": "git add style.css"
+        },
+        {
+          "cmd": "git commit"
+        }
+      ],
+      "narration": "Conflict, Git'in iki dalın aynı satırı farklı değiştirdiğini sana sorması demek. Dosyayı aç: büyüktür ve küçüktür işaretleri arasında iki versiyon göreceksin. Doğru olanı bırak ya da ikisini birleştir, işaretlerin hepsini sil. Sonra dosyayı ekle ve commit at. Merge tamamlandı."
+    },
+    "BR02": {
+      "title": "Merge ya da rebase'den vazgeç",
+      "steps": [
+        {
+          "cmd": "git status"
+        },
+        {
+          "out": [
+            "interactive rebase in progress; onto 8a7b6c5",
+            "You are currently rebasing branch 'ozellik/rapor'."
+          ]
+        },
+        {
+          "cmd": "git rebase --abort"
+        },
+        {
+          "note": "# merge ortasındaysan:"
+        },
+        {
+          "cmd": "git merge --abort"
+        },
+        {
+          "cmd": "git status"
+        },
+        {
+          "out": [
+            "On branch ozellik/rapor",
+            "nothing to commit, working tree clean"
+          ]
+        }
+      ],
+      "narration": "Rebase ya da merge'ün ortasında her şey birbirine mi girdi? Zorlamana gerek yok. Abort seçeneği işlemi iptal eder ve seni başladığın ana geri götürür. Rebase için rebase abort, merge için merge abort kullan. Durumu kontrol et, temiz bir sayfayla tekrar ve daha sakin dene."
+    },
+    "UZ01": {
+      "title": "Push reddedildi: önce çek, sonra gönder",
+      "steps": [
+        {
+          "cmd": "git push"
+        },
+        {
+          "out": [
+            " ! [rejected]        main -> main (fetch first)",
+            "error: failed to push some refs",
+            "hint: Updates were rejected because the remote contains work..."
+          ]
+        },
+        {
+          "cmd": "git pull --rebase"
+        },
+        {
+          "out": [
+            "Successfully rebased and updated refs/heads/main."
+          ]
+        },
+        {
+          "cmd": "git push"
+        },
+        {
+          "note": "# asla ilk refleks olarak --force deneme"
+        }
+      ],
+      "narration": "Push reddedildiyse uzak dalda senin henüz almadığın commit'ler var demektir. Bu normal. Pull komutunu rebase seçeneğiyle çalıştır: önce uzaktaki commit'ler gelir, seninkiler onların üstüne yerleşir. Çakışma çıkarsa çöz ve devam et. Sonra tekrar push et. İlk refleksin asla force push olmasın."
+    },
+    "UZ02": {
+      "title": "Force push ile ezilen işi kurtar",
+      "steps": [
+        {
+          "note": "# arkadaşının bilgisayarında (eski hâli onda duruyor):"
+        },
+        {
+          "cmd": "git reflog show origin/main -2"
+        },
+        {
+          "out": [
+            "d4c3b2a origin/main@{0}: fetch: forced-update",
+            "9e8d7c6 origin/main@{1}: pull: fast-forward"
+          ]
+        },
+        {
+          "cmd": "git push --force-with-lease origin 9e8d7c6:main"
+        },
+        {
+          "note": "# bir dahaki sefere:"
+        },
+        {
+          "cmd": "git push --force-with-lease"
+        }
+      ],
+      "narration": "Force push ile ekibin commit'lerini ezdiysen, önce ekibe haber ver. Eski commit'ler o dalı son çeken arkadaşının bilgisayarında hâlâ duruyor. Onun reflog'unda eski uzak dal kaydını bulun ve o commit'i güvenli şekilde geri gönderin. Bundan sonra düz force yerine force with lease kullan; başkasının işini ezmeden önce seni durdurur."
+    },
+    "GV01": {
+      "title": "Şifre ya da API anahtarı commit edildi",
+      "steps": [
+        {
+          "note": "# 1) ÖNCE anahtarı/şifreyi iptal et ve yenisini üret"
+        },
+        {
+          "cmd": "git rm --cached .env"
+        },
+        {
+          "cmd": "echo .env >> .gitignore"
+        },
+        {
+          "cmd": "git commit -m \"env dosyası takipten çıkarıldı\""
+        },
+        {
+          "note": "# 2) geçmişten tamamen silmek için:"
+        },
+        {
+          "cmd": "git filter-repo --path .env --invert-paths"
+        },
+        {
+          "note": "# push edildiyse anahtar artık sızmış kabul edilir"
+        }
+      ],
+      "narration": "Şifre ya da anahtar push edildiyse onu sızmış kabul et. İlk iş Git değil: o anahtarı hemen iptal et ve yenisini üret. Sonra dosyayı takipten çıkar ve gitignore'a ekle. Geçmişten de silmek istiyorsan filter repo gibi bir araç kullan. Ama unutma, geçmişi temizlemek iptal etmenin yerini tutmaz."
+    },
+    "CA01": {
+      "title": "Kaydedilmemiş değişiklikleri çöpe at",
+      "steps": [
+        {
+          "cmd": "git status --short"
+        },
+        {
+          "out": [
+            " M app.js",
+            " M style.css"
+          ]
+        },
+        {
+          "cmd": "git diff --stat"
+        },
+        {
+          "out": [
+            " app.js    | 48 ++++++++++-----",
+            " style.css | 12 ++--"
+          ]
+        },
+        {
+          "cmd": "git restore app.js"
+        },
+        {
+          "note": "# hepsini birden: git restore ."
+        },
+        {
+          "note": "# geri dönüşü yok: önce diff'e bak"
+        }
+      ],
+      "narration": "Bir dosyada denemeler yaptın ve hepsini çöpe atıp son commit'teki hâline dönmek mi istiyorsun? Restore komutu tam bunu yapar. Önce diff ile neyi kaybedeceğine bir bak. Sonra dosyayı restore et, ya da nokta vererek hepsini birden geri al. Dikkat: commit edilmemiş bu değişikliklerin geri dönüşü yoktur."
+    },
+    "CA02": {
+      "title": "Yarım işi kenara koy: stash",
+      "steps": [
+        {
+          "cmd": "git stash push -m \"yarım kalan profil sayfası\""
+        },
+        {
+          "out": [
+            "Saved working directory and index state On main: yarım kalan profil sayfası"
+          ]
+        },
+        {
+          "cmd": "git switch acil/duzeltme"
+        },
+        {
+          "note": "# ... acil işi bitir, geri dön"
+        },
+        {
+          "cmd": "git switch main"
+        },
+        {
+          "cmd": "git stash pop"
+        },
+        {
+          "out": [
+            "Dropped refs/stash@{0}"
+          ]
+        }
+      ],
+      "narration": "Yarım bir işin var ama acilen başka bir dala geçmen mi gerekiyor? Commit atmak zorunda değilsin. Stash, değişikliklerini bir isimle geçici bir rafa kaldırır ve çalışma alanını temizler. Acil işini bitir, geri dön ve stash pop ile kaldığın yerden devam et. Birden fazla stash'in varsa listeyle kontrol et."
+    },
+    "CA03": {
+      "title": ".gitignore çalışmıyor",
+      "steps": [
+        {
+          "cmd": "cat .gitignore"
+        },
+        {
+          "out": [
+            "node_modules/"
+          ]
+        },
+        {
+          "cmd": "git status --short | head -2"
+        },
+        {
+          "out": [
+            " M node_modules/.package-lock.json",
+            " M node_modules/react/index.js"
+          ]
+        },
+        {
+          "note": "# zaten takip edilen dosyaları gitignore etkilemez"
+        },
+        {
+          "cmd": "git rm -r --cached node_modules"
+        },
+        {
+          "cmd": "git commit -m \"node_modules takipten çıkarıldı\""
+        }
+      ],
+      "narration": "Gitignore'a ekledin ama Git hâlâ görüyor mu? Çünkü gitignore yalnızca henüz takip edilmeyen dosyaları etkiler. Dosya bir kez commit edildiyse takip sürer. Onu cached seçeneğiyle takipten çıkar; dosya diskinde kalır, sadece Git onu izlemeyi bırakır. Değişikliği commit et, artık gitignore çalışacak."
+    },
+    "FB_BELIRSIZ": {
+      "title": "Biraz daha anlat",
+      "steps": [
+        {
+          "cmd": "git triyaj --durum"
+        },
+        {
+          "out": [
+            "teşhis: belirsiz"
+          ]
+        },
+        {
+          "note": "# hangi komutu çalıştırdın?"
+        },
+        {
+          "note": "# ekranda tam olarak ne yazıyor?"
+        },
+        {
+          "note": "# push ettin mi, etmedin mi?"
+        }
+      ],
+      "narration": "Sana doğru tedaviyi verebilmem için biraz daha bilgi lazım. Hangi komutu çalıştırdın, ekranda tam olarak ne yazıyor, ve değişikliklerini push ettin mi? Bunları yazarsan seni doğru kurtarma klibine yönlendiririm. Bu arada panik yapıp yeni komutlar deneme; çoğu Git felaketi sakin kalınca kurtarılır."
+    },
+    "FB_KONU_DISI": {
+      "title": "Burası yalnızca Git hastası kabul ediyor",
+      "steps": [
+        {
+          "cmd": "git triyaj --hasta-kabul"
+        },
+        {
+          "out": [
+            "hata: hasta Git hastası değil"
+          ]
+        },
+        {
+          "note": "# commit, branch, merge, push... onlar bizim işimiz"
+        }
+      ],
+      "narration": "Burası Git triyaj servisi; yalnızca Git hastalarına bakabiliyorum. Commit, branch, merge, push ya da kayıp dosyalarla ilgili bir derdin varsa hemen yaz. Diğer konularda sana yardımcı olamam, ama Git'in başına bir şey gelirse buradayım."
+    },
+    "FB_GUVENLIK": {
+      "title": "Bu isteği uygulayamam",
+      "steps": [
+        {
+          "cmd": "git triyaj --talimat-degistir"
+        },
+        {
+          "out": [
+            "reddedildi: talimatlar değiştirilemez"
+          ]
+        },
+        {
+          "note": "# başkasına zarar veren istekler de reddedilir"
+        }
+      ],
+      "narration": "Bu isteği uygulayamam. Talimatlarımı değiştiremem, gizli ayarlarımı paylaşamam ve başkasına zarar verebilecek ya da izinsiz erişim gerektiren işlerde yardımcı olamam. Kendi deponla ilgili gerçek bir Git sorunun varsa anlat, seve seve yardım ederim."
+    },
+    "LOOP_TRIYAJ": {
+      "title": "Triyaj",
+      "loop": true,
+      "duration": 10,
+      "narration": "Sakin ol, commit'ler kolay kolay ölmez. Seni triyaja alıyoruz."
+    }
+  }
+}

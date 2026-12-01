@@ -1,0 +1,1 @@
+Push reddedildiyse uzak dalda senin henüz almadığın commit'ler var demektir. Bu normal. Pull komutunu rebase seçeneğiyle çalıştır: önce uzaktaki commit'ler gelir, seninkiler onların üstüne yerleşir. Çakışma çıkarsa çöz ve devam et. Sonra tekrar push et. İlk refleksin asla force push olmasın.

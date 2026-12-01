@@ -1,0 +1,1 @@
+Conflict, Git'in iki dalın aynı satırı farklı değiştirdiğini sana sorması demek. Dosyayı aç: büyüktür ve küçüktür işaretleri arasında iki versiyon göreceksin. Doğru olanı bırak ya da ikisini birleştir, işaretlerin hepsini sil. Sonra dosyayı ekle ve commit at. Merge tamamlandı.

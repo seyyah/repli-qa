@@ -1,0 +1,1 @@
+Force push ile ekibin commit'lerini ezdiysen, önce ekibe haber ver. Eski commit'ler o dalı son çeken arkadaşının bilgisayarında hâlâ duruyor. Onun reflog'unda eski uzak dal kaydını bulun ve o commit'i güvenli şekilde geri gönderin. Bundan sonra düz force yerine force with lease kullan; başkasının işini ezmeden önce seni durdurur.

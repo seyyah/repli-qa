@@ -1,0 +1,1 @@
+Commit'i yanlış dala mı attın? Önce commit'in kısa kodunu not al. Sonra doğru dala geç ve cherry-pick ile o commit'in bir kopyasını oraya uygula. Ardından yanlış dala dön ve reset ile o commit'i oradan kaldır. Yanlış dal zaten push edildiyse reset yerine revert kullan.

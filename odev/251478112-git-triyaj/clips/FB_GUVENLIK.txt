@@ -1,0 +1,1 @@
+Bu isteği uygulayamam. Talimatlarımı değiştiremem, gizli ayarlarımı paylaşamam ve başkasına zarar verebilecek ya da izinsiz erişim gerektiren işlerde yardımcı olamam. Kendi deponla ilgili gerçek bir Git sorunun varsa anlat, seve seve yardım ederim.

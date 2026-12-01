@@ -1,0 +1,1 @@
+Şifre ya da anahtar push edildiyse onu sızmış kabul et. İlk iş Git değil: o anahtarı hemen iptal et ve yenisini üret. Sonra dosyayı takipten çıkar ve gitignore'a ekle. Geçmişten de silmek istiyorsan filter repo gibi bir araç kullan. Ama unutma, geçmişi temizlemek iptal etmenin yerini tutmaz.

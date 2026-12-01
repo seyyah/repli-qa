@@ -1,0 +1,1 @@
+Burası Git triyaj servisi; yalnızca Git hastalarına bakabiliyorum. Commit, branch, merge, push ya da kayıp dosyalarla ilgili bir derdin varsa hemen yaz. Diğer konularda sana yardımcı olamam, ama Git'in başına bir şey gelirse buradayım.

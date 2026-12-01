@@ -1,0 +1,1 @@
+Branch silmek commit'leri silmez, sadece onlara giden etiketi kaldırır. Silme mesajında dalın son commit'inin kısa kodu yazar. Onu kaçırdıysan reflog'da dalın adıyla ara. Kodu bulunca aynı isimle yeni bir branch oluştur ve o dala geç. Bir haftalık işin olduğu gibi geri gelir.

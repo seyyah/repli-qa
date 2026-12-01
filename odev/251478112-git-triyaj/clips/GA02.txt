@@ -1,0 +1,1 @@
+Commit push edildiyse ve ekip çektiyse geçmişi yeniden yazma. Revert komutu, hatalı commit'in tam tersini yapan yeni bir commit oluşturur. Böylece hata geri alınır, ama kimsenin geçmişi bozulmaz ve kimse force push yapmak zorunda kalmaz. Revert'ten sonra normal şekilde push et, bu kadar.

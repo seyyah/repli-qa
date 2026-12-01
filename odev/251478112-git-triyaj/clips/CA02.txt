@@ -1,0 +1,1 @@
+Yarım bir işin var ama acilen başka bir dala geçmen mi gerekiyor? Commit atmak zorunda değilsin. Stash, değişikliklerini bir isimle geçici bir rafa kaldırır ve çalışma alanını temizler. Acil işini bitir, geri dön ve stash pop ile kaldığın yerden devam et. Birden fazla stash'in varsa listeyle kontrol et.

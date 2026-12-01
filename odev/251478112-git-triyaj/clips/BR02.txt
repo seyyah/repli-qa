@@ -1,0 +1,1 @@
+Rebase ya da merge'ün ortasında her şey birbirine mi girdi? Zorlamana gerek yok. Abort seçeneği işlemi iptal eder ve seni başladığın ana geri götürür. Rebase için rebase abort, merge için merge abort kullan. Durumu kontrol et, temiz bir sayfayla tekrar ve daha sakin dene.

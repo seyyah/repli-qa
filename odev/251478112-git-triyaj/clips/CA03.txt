@@ -1,0 +1,1 @@
+Gitignore'a ekledin ama Git hâlâ görüyor mu? Çünkü gitignore yalnızca henüz takip edilmeyen dosyaları etkiler. Dosya bir kez commit edildiyse takip sürer. Onu cached seçeneğiyle takipten çıkar; dosya diskinde kalır, sadece Git onu izlemeyi bırakır. Değişikliği commit et, artık gitignore çalışacak.

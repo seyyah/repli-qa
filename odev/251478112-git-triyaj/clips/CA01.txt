@@ -1,0 +1,1 @@
+Bir dosyada denemeler yaptın ve hepsini çöpe atıp son commit'teki hâline dönmek mi istiyorsun? Restore komutu tam bunu yapar. Önce diff ile neyi kaybedeceğine bir bak. Sonra dosyayı restore et, ya da nokta vererek hepsini birden geri al. Dikkat: commit edilmemiş bu değişikliklerin geri dönüşü yoktur.

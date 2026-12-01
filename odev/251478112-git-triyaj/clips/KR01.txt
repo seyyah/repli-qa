@@ -1,0 +1,1 @@
+Derin bir nefes al, commit'lerin büyük ihtimalle hâlâ orada. Git, HEAD'in gittiği her yeri reflog'da tutar. Reflog'u aç, reset'ten hemen önceki satırı bul ve o noktaya geri dön. Commit'lerin geri gelir. Ama dikkat: hiç commit edilmemiş değişiklikler reflog'da yoktur, onlar ne yazık ki kurtarılamaz.
