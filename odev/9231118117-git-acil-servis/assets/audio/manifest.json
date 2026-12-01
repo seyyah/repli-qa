@@ -1,0 +1,58 @@
+{
+  "GIT_REFLOG_01": {
+    "file": "assets/audio/GIT_REFLOG_01.mp3",
+    "transcript": "Kaybolan commit için önce git reflog komutuyla referans geçmişini inceleyin. Doğru noktayı bulduktan sonra yeni bir dal oluşturarak güvenle geri dönün."
+  },
+  "GIT_RESET_01": {
+    "file": "assets/audio/GIT_RESET_01.mp3",
+    "transcript": "Yanlış reset hard yaptıysanız yeni komut yazmadan önce reflog ile eski HEAD değerini bulun. Kurtarmayı kendi dalınızda doğrulayın."
+  },
+  "GIT_REVERT_01": {
+    "file": "assets/audio/GIT_REVERT_01.mp3",
+    "transcript": "Paylaşılan bir commit için geçmişi yeniden yazmak yerine git revert kullanın. Bu işlem ters değişikliği yeni ve izlenebilir bir commit olarak ekler."
+  },
+  "GIT_CONFLICT_01": {
+    "file": "assets/audio/GIT_CONFLICT_01.mp3",
+    "transcript": "Merge conflict durumunda çatışma işaretlerini okuyun, doğru içeriği seçin, dosyayı kaydedin ve çözümü test ederek commit edin."
+  },
+  "GIT_STASH_01": {
+    "file": "assets/audio/GIT_STASH_01.mp3",
+    "transcript": "Yarım kalan değişiklikleri branch değiştirmeden önce git stash ile saklayın. Döndüğünüzde stash pop ile geri alıp sonucu kontrol edin."
+  },
+  "GIT_BRANCH_01": {
+    "file": "assets/audio/GIT_BRANCH_01.mp3",
+    "transcript": "Yanlış branch üzerinde çalıştıysanız panik yapmayın. Değişiklikleri güvenli bir branch'e taşıyın ve hedef branch'i doğrulayın."
+  },
+  "GIT_CHERRY_01": {
+    "file": "assets/audio/GIT_CHERRY_01.mp3",
+    "transcript": "Başka branch'ten yalnızca bir commit gerekiyorsa commit kimliğini doğrulayın ve git cherry-pick ile taşıyın. Ardından testleri çalıştırın."
+  },
+  "GIT_FORCE_01": {
+    "file": "assets/audio/GIT_FORCE_01.mp3",
+    "transcript": "Force push paylaşılan geçmişi bozabilir. Önce remote durumu inceleyin, ekip arkadaşlarınızla iletişim kurun ve mümkünse force-with-lease kullanın."
+  },
+  "GIT_REMOTE_01": {
+    "file": "assets/audio/GIT_REMOTE_01.mp3",
+    "transcript": "Push sorunu için git remote -v ile origin adresini kontrol edin. Doğru depo ve yetkiyle çalıştığınızı doğrulamadan URL değiştirmeyin."
+  },
+  "GIT_COMMIT_01": {
+    "file": "assets/audio/GIT_COMMIT_01.mp3",
+    "transcript": "Son commit mesajını düzeltmek için git commit amend kullanabilirsiniz. Commit çoktan paylaşılmışsa geçmişi değiştirmeden önce ekibinizle anlaşın."
+  },
+  "GIT_IGNORE_01": {
+    "file": "assets/audio/GIT_IGNORE_01.mp3",
+    "transcript": "Gizli dosyaları gitignore'a ekleyin. Daha önce izlenmiş bir dosyayı yalnızca ignore etmek yetmez; izleme listesinden güvenle çıkarmalısınız."
+  },
+  "GIT_LOG_01": {
+    "file": "assets/audio/GIT_LOG_01.mp3",
+    "transcript": "Geçmişi anlamak için git log ile commit sırasını inceleyin. Kısa kimlik, yazar ve mesaj bilgisi doğru kurtarma adımını seçmenize yardım eder."
+  },
+  "GIT_SAFE_01": {
+    "file": "assets/audio/GIT_SAFE_01.mp3",
+    "transcript": "Bu istek için güvenli bir yönlendirme yok. Komut çalıştırmadan önce depo durumunu, branch'i ve yedeğinizi kontrol edin."
+  },
+  "WAITING_LOOP": {
+    "file": "assets/audio/WAITING_LOOP.mp3",
+    "transcript": "Seçiliyor."
+  }
+}
