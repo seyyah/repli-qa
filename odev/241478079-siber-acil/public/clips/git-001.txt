@@ -1,0 +1,4 @@
+[00:00] Yanlışlıkla 'git reset --hard' yaptın ve commitlerin kayboldu mu? Commitler henüz silinmedi.
+[00:02] 'git reflog' komutunu çalıştırarak HEAD geçmişindeki son sağlam commit hash'ini bul.
+[00:04] Mevcut durumu bozmadan yeni kurtarma dalı aç: 'git checkout -b kurtarma <commit-hash>'.
+[00:06] Paylaşılmış dallarda geçmişi ezmek yerine her zaman güvenli geri alma için 'git revert' tercih et.

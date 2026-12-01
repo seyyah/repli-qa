@@ -1,0 +1,4 @@
+[00:00] Güvenli kodlama, zafiyeti üretim ortamına çıkmadan kaynağında önlemektir.
+[00:02] Tüm dış girdileri sınır değer ve tip şemasıyla (ör. uzunluk, izin verilen karakterler) beyaz liste mantığıyla doğrula.
+[00:04] Parolaları düz metin veya MD5/SHA1 ile değil, tuzlanmış Argon2id veya bcrypt ile sakla.
+[00:06] API anahtarlarını kaynak koda asla gömme; ortam değişkeni (.env) kullan, istemciye yalnızca güvenli hata mesajları döndür.

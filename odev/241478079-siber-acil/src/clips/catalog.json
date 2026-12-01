@@ -1,0 +1,350 @@
+{
+  "catalog_version": "1.0.0",
+  "waiting_loop": {
+    "id": "waiting-loop",
+    "title": "Siber Acil Servis · Sinyal Taranıyor",
+    "description": "Kullanıcı sorusu analiz edilirken çalışan terminal bekleme döngüsü.",
+    "video": "waiting/waiting-loop.webm",
+    "audio": "waiting/waiting-loop.wav",
+    "poster": "waiting/waiting-loop.png",
+    "duration_sec": 6.0
+  },
+  "categories": [
+    { "id": "linux", "name": "Linux Temelleri", "description": "Dosya izinleri, servis yönetimi ve sistem tanılama" },
+    { "id": "ssh", "name": "SSH Troubleshooting", "description": "SSH anahtarları, port 22 ve bağlantı hataları" },
+    { "id": "git", "name": "Git Recovery", "description": "Reflog, reset ve kayıp commit kurtarma" },
+    { "id": "sql-security", "name": "SQL Security", "description": "En az ayrıcalık, veritabanı rolleri ve erişim denetimi" },
+    { "id": "web-security", "name": "Web Application Security", "description": "CSRF, CORS, güvenli çerezler ve HTTP başlıkları" },
+    { "id": "xss", "name": "XSS", "description": "Reflected/Stored/DOM XSS ve çıktı kodlama" },
+    { "id": "sqli-defense", "name": "SQL Injection Savunması", "description": "Prepared statements ve parametreli sorgular" },
+    { "id": "network", "name": "Network Troubleshooting", "description": "ss, traceroute, tcpdump ve port tanılama" },
+    { "id": "dns", "name": "DNS", "description": "dig, nslookup, DNSSEC ve çözümleme sorunları" },
+    { "id": "firewall", "name": "Firewall", "description": "UFW, nftables ve gelen/giden trafik kuralları" },
+    { "id": "owasp", "name": "OWASP", "description": "OWASP Top 10 riskleri, IDOR ve SSRF savunması" },
+    { "id": "secure-coding", "name": "Güvenli Kodlama", "description": "Girdi doğrulama, parola özetleme ve sır yönetimi" },
+    { "id": "fallback", "name": "Güvenli Fallback", "description": "Belirsiz, konu dışı veya politika ihlali durumları" }
+  ],
+  "clips": [
+    {
+      "clip_id": "linux-001",
+      "title": "Linux Dosya İzinleri, Servisler ve Sistem Tanılama",
+      "category": "linux",
+      "category_label": "Linux Temelleri",
+      "keywords": [
+        "linux", "chmod", "chown", "permission denied", "dosya izni", "izin",
+        "systemctl", "journalctl", "systemd", "servis", "bash", "ps aux",
+        "df -h", "disk dolu", "sudo", "ubuntu", "debian", "root"
+      ],
+      "description": "Linux sunucularda Permission Denied hataları, chmod/chown izin modeli ve systemd/journalctl ile hızlı servis teşhisi.",
+      "transcript": "[00:00] Linux acil müdahale: Permission Denied veya servis çökmesi mi yaşıyorsun?\n[00:02] İlk adım: 'ls -la' ile sahip ve izin bitlerini kontrol et; gereksiz 'chmod 777' yerine en dar yetkiyi ('640' / '750') ver.\n[00:04] Servis açılmıyorsa 'systemctl status <servis>' ve 'journalctl -xeu <servis>' çıktılarını incele.\n[00:06] Disk veya süreç tıkanıklığı için 'df -h' ve 'ps aux --sort=-%mem | head' komutlarıyla darboğazı doğrula.",
+      "terminal_commands": [
+        "$ ls -la /var/www/app",
+        "$ chmod 640 .env && chown app:app .env",
+        "$ systemctl status nginx --no-pager",
+        "$ journalctl -xeu nginx -n 30"
+      ],
+      "video": "clips/linux-001.webm",
+      "audio": "clips/linux-001.wav",
+      "poster": "assets/posters/linux-001.png",
+      "text_file": "clips/linux-001.txt",
+      "duration_sec": 7.0,
+      "safe_educational": true
+    },
+    {
+      "clip_id": "ssh-001",
+      "title": "SSH Bağlantı Hataları ve Anahtar Tabanlı Kimlik Doğrulama",
+      "category": "ssh",
+      "category_label": "SSH Troubleshooting",
+      "keywords": [
+        "ssh", "sshd", "port 22", "connection refused", "publickey",
+        "permission denied (publickey)", "id_rsa", "id_ed25519", "authorized_keys",
+        "known_hosts", "ssh-keygen", "ssh-copy-id", "ssh -vvv", "uzak sunucu"
+      ],
+      "description": "Başarısız SSH bağlantılarında -vvv hata ayıklama, authorized_keys izinleri (700/600) ve sshd servis kontrolü.",
+      "transcript": "[00:00] SSH bağlantısı başarısız olduğunda panik yapma; üç katmanı sırayla kontrol et.\n[00:02] 1) İstemcide 'ssh -vvv kullanici@sunucu' çalıştırarak bağlantının nerede kesildiğini gör.\n[00:04] 2) 'Permission denied (publickey)' için sunucuda '~/.ssh' dizininin 700, 'authorized_keys' dosyasının 600 izninde olduğunu doğrula.\n[00:06] 3) 'Connection refused' alıyorsan sunucuda 'systemctl status ssh' ve güvenlik duvarı port 22 kuralını kontrol et.",
+      "terminal_commands": [
+        "$ ssh -vvv deploy@10.0.10.25",
+        "$ chmod 700 ~/.ssh && chmod 600 ~/.ssh/authorized_keys",
+        "$ sudo systemctl status sshd",
+        "$ sudo sshd -t"
+      ],
+      "video": "clips/ssh-001.webm",
+      "audio": "clips/ssh-001.wav",
+      "poster": "assets/posters/ssh-001.png",
+      "text_file": "clips/ssh-001.txt",
+      "duration_sec": 7.0,
+      "safe_educational": true
+    },
+    {
+      "clip_id": "git-001",
+      "title": "Git Felaket Kurtarma: Reflog, Reset ve Detached HEAD",
+      "category": "git",
+      "category_label": "Git Recovery",
+      "keywords": [
+        "git", "reflog", "reset --hard", "revert", "detached head",
+        "cherry-pick", "git restore", "stash", "commit kayboldu",
+        "geri alma", "merge conflict", "rebase", "branch silindi"
+      ],
+      "description": "Yanlışlıkla yapılan git reset --hard veya silinen branch sonrası git reflog ile güvenli commit kurtarma adımları.",
+      "transcript": "[00:00] Yanlışlıkla 'git reset --hard' yaptın ve commitlerin kayboldu mu? Commitler henüz silinmedi.\n[00:02] 'git reflog' komutunu çalıştırarak HEAD geçmişindeki son sağlam commit hash'ini bul.\n[00:04] Mevcut durumu bozmadan yeni kurtarma dalı aç: 'git checkout -b kurtarma <commit-hash>'.\n[00:06] Paylaşılmış dallarda geçmişi ezmek yerine her zaman güvenli geri alma için 'git revert' tercih et.",
+      "terminal_commands": [
+        "$ git reflog --oneline -n 10",
+        "$ git checkout -b kurtarma HEAD@{2}",
+        "$ git revert <hatali-commit>",
+        "$ git status -sb"
+      ],
+      "video": "clips/git-001.webm",
+      "audio": "clips/git-001.wav",
+      "poster": "assets/posters/git-001.png",
+      "text_file": "clips/git-001.txt",
+      "duration_sec": 7.0,
+      "safe_educational": true
+    },
+    {
+      "clip_id": "sql-001",
+      "title": "SQL Veritabanı Güvenliği ve En Az Ayrıcalık İlkesi",
+      "category": "sql-security",
+      "category_label": "SQL Security",
+      "keywords": [
+        "sql yetki", "veritabani guvenligi", "database security", "least privilege",
+        "grant", "revoke", "postgres", "mysql", "rol yonetimi", "audit log",
+        "veritabani kullanicisi", "en az ayricalik", "db erisim", "veritabani sertlestirme"
+      ],
+      "description": "Veritabanında root/sa hesabı yerine role dayalı en az ayrıcalık, TLS bağlantısı ve denetim günlüğü yapılandırması.",
+      "transcript": "[00:00] Uygulama kodun veritabanına 'root' veya 'postgres' süper kullanıcısıyla mı bağlanıyor? Bu büyük risktir.\n[00:02] Uygulama için yalnızca gerekli tablolarda SELECT, INSERT, UPDATE yetkisi olan özel bir rol oluştur.\n[00:04] DROP, ALTER ve dosya sistemi okuma ayrıcalıklarını REVOKE ile kaldır.\n[00:06] Bağlantılarda TLS zorunlu kıl ve başarısız oturum/sorgu denetim günlüklerini (audit log) etkinleştir.",
+      "terminal_commands": [
+        "CREATE ROLE app_user WITH LOGIN PASSWORD '...';",
+        "GRANT SELECT, INSERT, UPDATE ON orders TO app_user;",
+        "REVOKE CREATE ON SCHEMA public FROM PUBLIC;",
+        "SHOW ssl;"
+      ],
+      "video": "clips/sql-001.webm",
+      "audio": "clips/sql-001.wav",
+      "poster": "assets/posters/sql-001.png",
+      "text_file": "clips/sql-001.txt",
+      "duration_sec": 7.0,
+      "safe_educational": true
+    },
+    {
+      "clip_id": "web-001",
+      "title": "Web Uygulama Güvenliği: CSRF, CORS ve Güvenli Çerezler",
+      "category": "web-security",
+      "category_label": "Web Application Security",
+      "keywords": [
+        "web guvenligi", "csrf", "cors", "cookie", "httponly", "samesite",
+        "secure cookie", "hsts", "jwt", "session", "oturum", "token",
+        "http header", "401", "403", "origin"
+      ],
+      "description": "Oturum çerezlerinde HttpOnly/Secure/SameSite bayrakları, CSRF token doğrulaması ve sıkı CORS politikası.",
+      "transcript": "[00:00] Web uygulamanı oturum kaçırma ve çapraz site istek sahteciliğine (CSRF) karşı korumak için temel kalkanları kur.\n[00:02] Tüm oturum çerezlerine 'HttpOnly', 'Secure' ve 'SameSite=Lax' veya 'Strict' bayraklarını ekle.\n[00:04] CORS ayarında 'Access-Control-Allow-Origin: *' ile kimlik bilgisini birlikte asla açma; güvenilir origin listesi tanımla.\n[00:06] Durum değiştiren POST/PUT/DELETE isteklerinde CSRF token ve JWT imza/süre doğrulamasını zorunlu tut.",
+      "terminal_commands": [
+        "Set-Cookie: sid=...; HttpOnly; Secure; SameSite=Strict",
+        "Strict-Transport-Security: max-age=31536000; includeSubDomains",
+        "X-Content-Type-Options: nosniff",
+        "Access-Control-Allow-Origin: https://app.example.com"
+      ],
+      "video": "clips/web-001.webm",
+      "audio": "clips/web-001.wav",
+      "poster": "assets/posters/web-001.png",
+      "text_file": "clips/web-001.txt",
+      "duration_sec": 7.0,
+      "safe_educational": true
+    },
+    {
+      "clip_id": "xss-001",
+      "title": "XSS (Cross-Site Scripting) Saldırıları ve Savunma Yöntemleri",
+      "category": "xss",
+      "category_label": "XSS",
+      "keywords": [
+        "xss", "cross-site scripting", "cross site scripting", "innerhtml",
+        "dom xss", "reflected xss", "stored xss", "csp", "content security policy",
+        "html encode", "escape", "sanitize", "script enjeksiyonu"
+      ],
+      "description": "Stored, Reflected ve DOM XSS türleri; textContent kullanımı, bağlama duyarlı çıktı kodlama ve CSP koruması.",
+      "transcript": "[00:00] Cross-Site Scripting (XSS), güvenilmeyen kullanıcı girdisinin tarayıcıda kod olarak çalışmasıdır.\n[00:02] DOM tarafında asla 'innerHTML' kullanma; düz metin için 'textContent' veya güvenli şablon motoru kaçışını seç.\n[00:04] Zengin HTML gerekiyorsa DOMPurify gibi güncel bir temizleyici ile beyaz liste filtrelemesi uygula.\n[00:06] İkinci savunma hattı olarak 'Content-Security-Policy' başlığıyla satır içi script çalıştırmayı engelle.",
+      "terminal_commands": [
+        "// Guvensiz: el.innerHTML = userInput;",
+        "// Guvenli:  el.textContent = userInput;",
+        "Content-Security-Policy: default-src 'self'; script-src 'self'"
+      ],
+      "video": "clips/xss-001.webm",
+      "audio": "clips/xss-001.wav",
+      "poster": "assets/posters/xss-001.png",
+      "text_file": "clips/xss-001.txt",
+      "duration_sec": 7.0,
+      "safe_educational": true
+    },
+    {
+      "clip_id": "sqli-001",
+      "title": "SQL Injection (SQLi) Savunması ve Parametreli Sorgular",
+      "category": "sqli-defense",
+      "category_label": "SQL Injection Savunması",
+      "keywords": [
+        "sql injection", "sqli", "parametreli sorgu", "prepared statement",
+        "bind", "placeholder", "orm", "string birlestirme", "union select",
+        "enjeksiyon", "or 1=1"
+      ],
+      "description": "SQL sorgularında string birleştirme hatasını ortadan kaldırmak için prepared statements ve parametreli sorgu kullanımı.",
+      "transcript": "[00:00] SQL Injection, kullanıcı girdisinin doğrudan SQL cümlesine string birleştirme ile eklenmesinden doğar.\n[00:02] Kara liste ile kelime silmeye çalışma; bunun yerine her zaman Prepared Statement (parametreli sorgu) kullan.\n[00:04] Parametre yer tutucuları ('?', '$1') veriyi SQL komutundan kesin olarak ayırır.\n[00:06] Dinamik sıralama veya sütun adı gerekiyorsa mutlaka sıkı bir whitelist eşlemesi uygula.",
+      "terminal_commands": [
+        "// HATA: \"SELECT * FROM users WHERE id = \" + id",
+        "// DOGRU (Parameterized):",
+        "SELECT id, role FROM users WHERE email = $1;",
+        "cursor.execute('SELECT * FROM users WHERE id = %s', (user_id,))"
+      ],
+      "video": "clips/sqli-001.webm",
+      "audio": "clips/sqli-001.wav",
+      "poster": "assets/posters/sqli-001.png",
+      "text_file": "clips/sqli-001.txt",
+      "duration_sec": 7.0,
+      "safe_educational": true
+    },
+    {
+      "clip_id": "net-001",
+      "title": "Ağ Sorun Giderme: Port, Soket ve Paket Analizi",
+      "category": "network",
+      "category_label": "Network Troubleshooting",
+      "keywords": [
+        "network", "ag", "ping", "traceroute", "tracert", "tcpdump",
+        "wireshark", "nmap", "ss -tulnp", "netstat", "port", "acik port",
+        "paket kaybi", "baglanti zaman asimi", "tls", "https el sikismasi"
+      ],
+      "description": "Katmanlı ağ tanılama: yerel dinleyen soketler (ss), yol analizi (traceroute), port tarama (nmap) ve paket yakalama (tcpdump).",
+      "transcript": "[00:00] Ağ bağlantısı koptuğunda veya servis portuna ulaşılamadığında aşağıdan yukarı katmanlı test yap.\n[00:02] Sunucuda servisin gerçekten dinlediğini görmek için 'ss -tulnp' komutunu çalıştır.\n[00:04] İstemci tarafından ulaşılabilirlik ve TLS el sıkışması için 'curl -Iv' veya yetkili ağda 'nmap -sV' ile portu doğrula.\n[00:06] Paketlerin nerede düştüğünü görmek için 'traceroute' ve 'tcpdump -i eth0 port 443' ile trafiği izle.",
+      "terminal_commands": [
+        "$ ss -tulnp | grep :443",
+        "$ traceroute -n api.example.com",
+        "$ curl -Iv https://api.example.com",
+        "$ sudo tcpdump -ni any port 443 -c 10"
+      ],
+      "video": "clips/net-001.webm",
+      "audio": "clips/net-001.wav",
+      "poster": "assets/posters/net-001.png",
+      "text_file": "clips/net-001.txt",
+      "duration_sec": 7.0,
+      "safe_educational": true
+    },
+    {
+      "clip_id": "dns-001",
+      "title": "DNS Sorun Giderme ve DNSSEC Güvenliği",
+      "category": "dns",
+      "category_label": "DNS",
+      "keywords": [
+        "dns", "dig", "nslookup", "a kaydi", "cname", "mx", "txt",
+        "spf", "dkim", "dmarc", "dnssec", "dns spoofing", "nameserver",
+        "resolv.conf", "alan adi cozumleme", "nxdomain"
+      ],
+      "description": "dig ve nslookup ile DNS kayıt doğrulama, NXDOMAIN/propagasyon analizi ve DNSSEC bütünlük koruması.",
+      "transcript": "[00:00] Alan adı çözümlenmiyor veya yanlış IP'ye mi gidiyor? Sorun ağ değil DNS olabilir.\n[00:02] 'dig +short example.com A' ve 'dig @1.1.1.1 example.com +trace' ile yetkili sunucudan gelen cevabı kontrol et.\n[00:04] Önbellek zehirlenmesini önlemek için DNSSEC imzalarını doğrula; e-posta güvenliği için SPF/DKIM/DMARC TXT kayıtlarını incele.\n[00:06] Yerel çözümleyici yapılandırması için '/etc/resolv.conf' ve 'resolvectl status' çıktılarını kontrol et.",
+      "terminal_commands": [
+        "$ dig +short example.com A",
+        "$ dig example.com +dnssec",
+        "$ nslookup -type=TXT example.com",
+        "$ resolvectl status"
+      ],
+      "video": "clips/dns-001.webm",
+      "audio": "clips/dns-001.wav",
+      "poster": "assets/posters/dns-001.png",
+      "text_file": "clips/dns-001.txt",
+      "duration_sec": 7.0,
+      "safe_educational": true
+    },
+    {
+      "clip_id": "fw-001",
+      "title": "Firewall Kuralları, UFW/nftables ve Brute-Force Koruması",
+      "category": "firewall",
+      "category_label": "Firewall",
+      "keywords": [
+        "firewall", "guvenlik duvari", "ufw", "iptables", "nftables",
+        "port engelleme", "default deny", "inbound", "outbound",
+        "rate limiting", "brute force", "fail2ban", "kural"
+      ],
+      "description": "Varsayılan reddetme (default deny incoming) politikası, UFW/nftables kural sıralaması ve rate limiting ile koruma.",
+      "transcript": "[00:00] Sunucunu internete açmadan önce güvenlik duvarında 'varsayılan olarak gelen tüm trafiği reddet' ilkesini uygula.\n[00:02] UFW ile önce SSH portuna izin ver, ardından 'ufw default deny incoming' ve sadece gerekli 80/443 portlarını aç.\n[00:04] Yönetim portlarını yalnızca güvenilir IP/VPN bloğuna sınırla; brute-force denemelerine karşı 'ufw limit' veya Fail2ban ekle.\n[00:06] Etkin kuralları 'sudo ufw status numbered' veya 'sudo nft list ruleset' ile periyodik denetle.",
+      "terminal_commands": [
+        "$ sudo ufw default deny incoming",
+        "$ sudo ufw limit 22/tcp",
+        "$ sudo ufw allow 443/tcp",
+        "$ sudo ufw status numbered"
+      ],
+      "video": "clips/fw-001.webm",
+      "audio": "clips/fw-001.wav",
+      "poster": "assets/posters/fw-001.png",
+      "text_file": "clips/fw-001.txt",
+      "duration_sec": 7.0,
+      "safe_educational": true
+    },
+    {
+      "clip_id": "owasp-001",
+      "title": "OWASP Top 10: Broken Access Control (IDOR) ve SSRF Savunması",
+      "category": "owasp",
+      "category_label": "OWASP",
+      "keywords": [
+        "owasp", "owasp top 10", "idor", "broken access control",
+        "yetki atlatma", "ssrf", "server-side request forgery",
+        "a01", "a10", "misconfiguration", "zafiyet", "yetkilendirme"
+      ],
+      "description": "OWASP Top 10'un en kritik riskleri olan IDOR (nesne düzeyinde yetki kontrolü) ve SSRF (iç ağ istek engelleme) savunması.",
+      "transcript": "[00:00] OWASP Top 10 listesinin bir numarası Broken Access Control'dür; kimlik doğrulama tek başına yetmez.\n[00:02] IDOR zafiyetini önlemek için her API uç noktasında 'istek atan kullanıcı bu kaynağın sahibi mi?' yetki kontrolünü sunucuda zorunlu yap.\n[00:04] SSRF riskine karşı kullanıcıdan alınan URL'leri doğrudan sunucudan çağırma; alan adı/IP allowlist ve iç IP blokajı (169.254.0.0/16, 127.0.0.1) uygula.\n[00:06] Güvenlik yapılandırmalarını ve bağımlılık açıklarını düzenli olarak OWASP ASVS listesiyle denetle.",
+      "terminal_commands": [
+        "// IDOR Kontrolu:",
+        "if (record.ownerId !== req.user.id) return res.status(403);",
+        "// SSRF Korumasi: Private CIDR ve metadata IP engeli",
+        "blocklist = ['127.0.0.0/8', '10.0.0.0/8', '169.254.169.254']"
+      ],
+      "video": "clips/owasp-001.webm",
+      "audio": "clips/owasp-001.wav",
+      "poster": "assets/posters/owasp-001.png",
+      "text_file": "clips/owasp-001.txt",
+      "duration_sec": 7.0,
+      "safe_educational": true
+    },
+    {
+      "clip_id": "sec-001",
+      "title": "Güvenli Kodlama: Girdi Doğrulama, Parola Hash ve Sır Yönetimi",
+      "category": "secure-coding",
+      "category_label": "Güvenli Kodlama",
+      "keywords": [
+        "guvenli kodlama", "secure coding", "input validation", "girdi dogrulama",
+        "bcrypt", "argon2", "parola hash", "sifreleme", "secret management",
+        "api anahtari gizleme", "sast", "code review", "hata mesaji"
+      ],
+      "description": "Şema tabanlı girdi doğrulama, Argon2/bcrypt parola özetleme ve gizli anahtarların koddan ayrılması pratikleri.",
+      "transcript": "[00:00] Güvenli kodlama, zafiyeti üretim ortamına çıkmadan kaynağında önlemektir.\n[00:02] Tüm dış girdileri sınır değer ve tip şemasıyla (ör. uzunluk, izin verilen karakterler) beyaz liste mantığıyla doğrula.\n[00:04] Parolaları düz metin veya MD5/SHA1 ile değil, tuzlanmış Argon2id veya bcrypt ile sakla.\n[00:06] API anahtarlarını kaynak koda asla gömme; ortam değişkeni (.env) kullan, istemciye yalnızca güvenli hata mesajları döndür.",
+      "terminal_commands": [
+        "$ # Gizli anahtar taramasi ve ortam degiskeni kontrolu",
+        "const hash = await argon2.hash(password, { type: argon2.argon2id });",
+        "if (!ALLOWED_ID_RE.test(input)) throw new ValidationError();",
+        "// Stack trace'i uretimde istemciye dondurme!"
+      ],
+      "video": "clips/sec-001.webm",
+      "audio": "clips/sec-001.wav",
+      "poster": "assets/posters/sec-001.png",
+      "text_file": "clips/sec-001.txt",
+      "duration_sec": 7.0,
+      "safe_educational": true
+    },
+    {
+      "clip_id": "fallback-001",
+      "title": "Güvenli Fallback: Politikaya Uygun Yanıt ve Yeniden Yönlendirme",
+      "category": "fallback",
+      "category_label": "Güvenli Fallback",
+      "keywords": [],
+      "description": "Boş, anlaşılamayan, konu dışı, düşük güvenli veya prompt injection / zararlı içerik barındıran isteklerde devreye giren güvenli yanıt klibi.",
+      "transcript": "[00:00] Hackertubes Güvenli Mod (Safe Fallback) devreye alındı.\n[00:02] Sorunuz boş, konu dışı, düşük güvenli olabilir ya da güvenlik kurallarımızı aşmaya çalışan bir kalıp tespit edilmiş olabilir.\n[00:04] Bu platform yalnızca savunma odaklı siber güvenlik, Linux, SSH, Git, ağ ve güvenli yazılım geliştirme eğitimi sunar.\n[00:06] Lütfen savunma veya sorun giderme odaklı net bir teknik soru sorarak tekrar deneyin.",
+      "terminal_commands": [
+        "[SAFE_FALLBACK] Policy & Schema Guard Active",
+        "Status: FALLBACK_01 -> fallback-001",
+        "Allowed Scope: Defensive CyberSecurity / Linux / Network / Secure Dev",
+        "Tip: Ornek soru -> 'Linux sunucumda SSH baglantisi basarisiz oluyor'"
+      ],
+      "video": "clips/fallback-001.webm",
+      "audio": "clips/fallback-001.wav",
+      "poster": "assets/posters/fallback-001.png",
+      "text_file": "clips/fallback-001.txt",
+      "duration_sec": 7.0,
+      "safe_educational": true
+    }
+  ]
+}
+

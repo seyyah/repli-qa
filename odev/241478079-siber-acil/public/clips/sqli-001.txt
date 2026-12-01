@@ -1,0 +1,4 @@
+[00:00] SQL Injection, kullanıcı girdisinin doğrudan SQL cümlesine string birleştirme ile eklenmesinden doğar.
+[00:02] Kara liste ile kelime silmeye çalışma; bunun yerine her zaman Prepared Statement (parametreli sorgu) kullan.
+[00:04] Parametre yer tutucuları ('?', '$1') veriyi SQL komutundan kesin olarak ayırır.
+[00:06] Dinamik sıralama veya sütun adı gerekiyorsa mutlaka sıkı bir whitelist eşlemesi uygula.

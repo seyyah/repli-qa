@@ -1,0 +1,4 @@
+[00:00] Ağ bağlantısı koptuğunda veya servis portuna ulaşılamadığında aşağıdan yukarı katmanlı test yap.
+[00:02] Sunucuda servisin gerçekten dinlediğini görmek için 'ss -tulnp' komutunu çalıştır.
+[00:04] İstemci tarafından ulaşılabilirlik ve TLS el sıkışması için 'curl -Iv' veya yetkili ağda 'nmap -sV' ile portu doğrula.
+[00:06] Paketlerin nerede düştüğünü görmek için 'traceroute' ve 'tcpdump -i eth0 port 443' ile trafiği izle.

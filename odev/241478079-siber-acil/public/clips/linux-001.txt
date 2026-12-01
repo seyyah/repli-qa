@@ -1,0 +1,4 @@
+[00:00] Linux acil müdahale: Permission Denied veya servis çökmesi mi yaşıyorsun?
+[00:02] İlk adım: 'ls -la' ile sahip ve izin bitlerini kontrol et; gereksiz 'chmod 777' yerine en dar yetkiyi ('640' / '750') ver.
+[00:04] Servis açılmıyorsa 'systemctl status <servis>' ve 'journalctl -xeu <servis>' çıktılarını incele.
+[00:06] Disk veya süreç tıkanıklığı için 'df -h' ve 'ps aux --sort=-%mem | head' komutlarıyla darboğazı doğrula.

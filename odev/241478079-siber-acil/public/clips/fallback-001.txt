@@ -1,0 +1,4 @@
+[00:00] Hackertubes Güvenli Mod (Safe Fallback) devreye alındı.
+[00:02] Sorunuz boş, konu dışı, düşük güvenli olabilir ya da güvenlik kurallarımızı aşmaya çalışan bir kalıp tespit edilmiş olabilir.
+[00:04] Bu platform yalnızca savunma odaklı siber güvenlik, Linux, SSH, Git, ağ ve güvenli yazılım geliştirme eğitimi sunar.
+[00:06] Lütfen savunma veya sorun giderme odaklı net bir teknik soru sorarak tekrar deneyin.

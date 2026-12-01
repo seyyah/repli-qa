@@ -1,0 +1,4 @@
+[00:00] Alan adı çözümlenmiyor veya yanlış IP'ye mi gidiyor? Sorun ağ değil DNS olabilir.
+[00:02] 'dig +short example.com A' ve 'dig @1.1.1.1 example.com +trace' ile yetkili sunucudan gelen cevabı kontrol et.
+[00:04] Önbellek zehirlenmesini önlemek için DNSSEC imzalarını doğrula; e-posta güvenliği için SPF/DKIM/DMARC TXT kayıtlarını incele.
+[00:06] Yerel çözümleyici yapılandırması için '/etc/resolv.conf' ve 'resolvectl status' çıktılarını kontrol et.

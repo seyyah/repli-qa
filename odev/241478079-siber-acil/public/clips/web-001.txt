@@ -1,0 +1,4 @@
+[00:00] Web uygulamanı oturum kaçırma ve çapraz site istek sahteciliğine (CSRF) karşı korumak için temel kalkanları kur.
+[00:02] Tüm oturum çerezlerine 'HttpOnly', 'Secure' ve 'SameSite=Lax' veya 'Strict' bayraklarını ekle.
+[00:04] CORS ayarında 'Access-Control-Allow-Origin: *' ile kimlik bilgisini birlikte asla açma; güvenilir origin listesi tanımla.
+[00:06] Durum değiştiren POST/PUT/DELETE isteklerinde CSRF token ve JWT imza/süre doğrulamasını zorunlu tut.

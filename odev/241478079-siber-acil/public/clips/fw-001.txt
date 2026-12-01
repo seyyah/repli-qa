@@ -1,0 +1,4 @@
+[00:00] Sunucunu internete açmadan önce güvenlik duvarında 'varsayılan olarak gelen tüm trafiği reddet' ilkesini uygula.
+[00:02] UFW ile önce SSH portuna izin ver, ardından 'ufw default deny incoming' ve sadece gerekli 80/443 portlarını aç.
+[00:04] Yönetim portlarını yalnızca güvenilir IP/VPN bloğuna sınırla; brute-force denemelerine karşı 'ufw limit' veya Fail2ban ekle.
+[00:06] Etkin kuralları 'sudo ufw status numbered' veya 'sudo nft list ruleset' ile periyodik denetle.

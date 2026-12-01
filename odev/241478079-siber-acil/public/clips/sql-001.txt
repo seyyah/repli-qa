@@ -1,0 +1,4 @@
+[00:00] Uygulama kodun veritabanına 'root' veya 'postgres' süper kullanıcısıyla mı bağlanıyor? Bu büyük risktir.
+[00:02] Uygulama için yalnızca gerekli tablolarda SELECT, INSERT, UPDATE yetkisi olan özel bir rol oluştur.
+[00:04] DROP, ALTER ve dosya sistemi okuma ayrıcalıklarını REVOKE ile kaldır.
+[00:06] Bağlantılarda TLS zorunlu kıl ve başarısız oturum/sorgu denetim günlüklerini (audit log) etkinleştir.

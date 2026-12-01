@@ -1,0 +1,4 @@
+[00:00] Cross-Site Scripting (XSS), güvenilmeyen kullanıcı girdisinin tarayıcıda kod olarak çalışmasıdır.
+[00:02] DOM tarafında asla 'innerHTML' kullanma; düz metin için 'textContent' veya güvenli şablon motoru kaçışını seç.
+[00:04] Zengin HTML gerekiyorsa DOMPurify gibi güncel bir temizleyici ile beyaz liste filtrelemesi uygula.
+[00:06] İkinci savunma hattı olarak 'Content-Security-Policy' başlığıyla satır içi script çalıştırmayı engelle.

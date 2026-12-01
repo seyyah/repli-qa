@@ -1,0 +1,4 @@
+[00:00] SSH bağlantısı başarısız olduğunda panik yapma; üç katmanı sırayla kontrol et.
+[00:02] 1) İstemcide 'ssh -vvv kullanici@sunucu' çalıştırarak bağlantının nerede kesildiğini gör.
+[00:04] 2) 'Permission denied (publickey)' için sunucuda '~/.ssh' dizininin 700, 'authorized_keys' dosyasının 600 izninde olduğunu doğrula.
+[00:06] 3) 'Connection refused' alıyorsan sunucuda 'systemctl status ssh' ve güvenlik duvarı port 22 kuralını kontrol et.

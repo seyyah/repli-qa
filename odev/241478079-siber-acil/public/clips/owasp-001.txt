@@ -1,0 +1,4 @@
+[00:00] OWASP Top 10 listesinin bir numarası Broken Access Control'dür; kimlik doğrulama tek başına yetmez.
+[00:02] IDOR zafiyetini önlemek için her API uç noktasında 'istek atan kullanıcı bu kaynağın sahibi mi?' yetki kontrolünü sunucuda zorunlu yap.
+[00:04] SSRF riskine karşı kullanıcıdan alınan URL'leri doğrudan sunucudan çağırma; alan adı/IP allowlist ve iç IP blokajı (169.254.0.0/16, 127.0.0.1) uygula.
+[00:06] Güvenlik yapılandırmalarını ve bağımlılık açıklarını düzenli olarak OWASP ASVS listesiyle denetle.
