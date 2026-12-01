@@ -1,0 +1,165 @@
+{
+  "wait_clip": {
+    "clip_id": "WAIT_LOOP",
+    "title": "Triyaj bekleme döngüsü",
+    "transcript": "Nöbetçi Dr. Commit hattasın. Triyaj yapıyorum, nabzın git status, tansiyon HEAD. Lütfen reponu kapatma. Hatayı ezberleme, hatayı anlat. Sonraki hasta!",
+    "duration_s": 12
+  },
+  "fallback_clip": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "title": "Bu poliklinik değil",
+    "transcript": "Bu soru Git acil servisinin dışında kaldı ya da yeterince net değil. Hangi komutu çalıştırdın, ekranda ne yazıyor, onu anlat. Ya da kısaca: commit mi kayboldu, push mu bozuldu, conflict mi var?",
+    "commands": ["git status", "git log --oneline -5"],
+    "duration_s": 9
+  },
+  "clips": [
+    {
+      "clip_id": "REFLOG_01",
+      "category": "kurtarma",
+      "title": "Kayıp commit: reflog ile geri getir",
+      "transcript": "Panik yok. Git hiçbir şeyi hemen silmez. git reflog yaz, kaybolan commitin hash'ini bul, sonra git branch kurtarilan hash ile yeni bir dal aç. Reflog senin kara kutundur.",
+      "commands": ["git reflog", "git branch kurtarilan <hash>"],
+      "duration_s": 14,
+      "strong": ["reflog", "commit kayboldu", "commitim kayboldu", "commitlerim kayboldu", "kaybolan commit", "kayip commit", "branch sildim", "branchi sildim", "branch silindi", "silinen branch", "silinen commit", "yanlislikla sildim"],
+      "weak": ["kayboldu", "kayip", "kurtar", "geri getir", "silindi"]
+    },
+    {
+      "clip_id": "RESET_01",
+      "category": "geri-alma",
+      "title": "Yerel commit'i reset ile geri al",
+      "transcript": "Commit henüz push edilmediyse sorun yok. git reset --soft HEAD~1 commiti geri alır, değişiklikleri sahnede bırakır. --hard dersen değişiklikler de gider, dikkat et.",
+      "commands": ["git reset --soft HEAD~1", "git reset --hard HEAD~1"],
+      "duration_s": 13,
+      "strong": ["git reset", "reset --soft", "reset --hard", "reset soft", "reset hard", "head~1", "son commiti geri al", "son commiti iptal", "commiti geri al", "push etmedim"],
+      "weak": ["reset", "geri al", "iptal", "vazgectim"]
+    },
+    {
+      "clip_id": "REVERT_01",
+      "category": "geri-alma",
+      "title": "Push edilmiş commit'i revert et",
+      "transcript": "Commit paylaşıldıysa geçmişi yeniden yazma. git revert hash yaz. Git, o commitin tersini yapan yeni bir commit üretir. Ekip arkadaşlarının dalı bozulmaz.",
+      "commands": ["git revert <hash>", "git push"],
+      "duration_s": 12,
+      "strong": ["revert", "push ettigim commit", "pushladigim commit", "pushlanmis commit", "push edilmis commit", "paylasilmis commit", "main'e gitti", "main e gitti", "pushladim geri al", "push ettim geri al"],
+      "weak": ["pushladim", "push ettim", "paylasildi", "ortak branch"]
+    },
+    {
+      "clip_id": "AMEND_01",
+      "category": "duzeltme",
+      "title": "Son commit'i amend ile düzelt",
+      "transcript": "Mesajda typo mu var, dosyayı mı unuttun? git commit --amend. Dosyayı git add ile ekle, mesajı düzelt. Ama push ettiysen amend yapma, geçmiş değişir.",
+      "commands": ["git add <dosya>", "git commit --amend"],
+      "duration_s": 12,
+      "strong": ["amend", "commit mesaj", "commit mesaji", "mesajini degistir", "mesaji yanlis", "dosyayi unuttum", "dosya eklemeyi unuttum", "commite ekle", "commite dosya"],
+      "weak": ["unuttum", "typo", "yazim hatasi", "mesaj"]
+    },
+    {
+      "clip_id": "STASH_01",
+      "category": "is-kaydetme",
+      "title": "Yarım işi stash ile rafa kaldır",
+      "transcript": "Yarım işle dal değiştiremiyorsan git stash yaz. Değişiklikler rafa kalkar, dizin temizlenir. İşin bitince git stash pop ile geri al. Rafı unutma, stash list bak.",
+      "commands": ["git stash push -m \"yarim is\"", "git stash list", "git stash pop"],
+      "duration_s": 12,
+      "strong": ["stash", "yarim kalan", "yarim isi", "degisiklikleri sakla", "degisikliklerimi sakla", "commitlemeden dal degistir", "commitlemeden branch degistir", "uncommitted", "checkout yapamiyorum", "your local changes would be overwritten"],
+      "weak": ["yarim", "gecici", "rafa"]
+    },
+    {
+      "clip_id": "CONFLICT_01",
+      "category": "cakisma",
+      "title": "Merge conflict ameliyatı",
+      "transcript": "Çakışma korkulacak şey değil. Dosyada işaretleri bul, hangi tarafı tutacağına karar ver, işaretleri sil, git add yap ve commit at. Takıldıysan git merge --abort ile çık.",
+      "commands": ["git status", "git add <dosya>", "git commit", "git merge --abort"],
+      "duration_s": 14,
+      "strong": ["conflict", "cakisma", "cakisti", "cakisiyor", "mergetool", "<<<<<<<", "merge --abort", "both modified", "unmerged"],
+      "weak": ["merge", "birlestirme"]
+    },
+    {
+      "clip_id": "REBASE_01",
+      "category": "gecmis",
+      "title": "Interactive rebase ile geçmişi temizle",
+      "transcript": "PR açmadan önce commitleri toparlayalım. git rebase -i HEAD~N yaz, fixup ya da squash ile küçük commitleri birleştir. Sadece kendi dalında yap, ortak dalda yapma.",
+      "commands": ["git rebase -i HEAD~4", "git rebase --continue"],
+      "duration_s": 14,
+      "strong": ["rebase", "squash", "fixup", "commitleri birlestir", "commitleri tek", "gecmisi temizle", "gecmisi duzenle", "commit sayisini azalt"],
+      "weak": ["gecmis", "temiz", "tek commit"]
+    },
+    {
+      "clip_id": "CHERRY_01",
+      "category": "gecmis",
+      "title": "Yanlış dala atılan commit: cherry-pick",
+      "transcript": "Commit yanlış dala gitti ha? Doğru dala geç, git cherry-pick hash yaz. Sonra yanlış daldan reset ile commiti kaldır. Hasta stabil.",
+      "commands": ["git switch dogru-dal", "git cherry-pick <hash>", "git switch yanlis-dal", "git reset --hard HEAD~1"],
+      "duration_s": 12,
+      "strong": ["cherry-pick", "cherry pick", "cherrypick", "yanlis branche commit", "yanlis dala commit", "yanlis branch", "yanlis dal", "commiti baska branche", "commiti tasi", "mainde commit attim", "main'e commit attim"],
+      "weak": ["tasi", "baska branch", "baska dal"]
+    },
+    {
+      "clip_id": "SECRET_01",
+      "category": "guvenlik",
+      "title": "Sızan anahtar: önce rotate, sonra temizle",
+      "transcript": "Önce anahtarı iptal et ve yenisini üret, çünkü geçmişten silmek yetmez. Sonra git filter-repo ile geçmişi temizle, force push yap, ekibe haber ver. Anahtarı repoya bir daha koyma, .env.example kullan.",
+      "commands": ["# 1) anahtari panelden iptal et", "git filter-repo --path .env --invert-paths", "git push --force-with-lease"],
+      "duration_s": 16,
+      "strong": ["api key", "api anahtar", "apikey", "secret", "sifre commit", "parola commit", "token commit", "gizli anahtar", ".env commit", "env dosyasini commit", "filter-repo", "bfg", "sifremi pushla", "anahtari pushla", "anahtarimi pushla", "sizdi"],
+      "weak": ["anahtar", "sifre", "parola", "token", "gizli", "credential"]
+    },
+    {
+      "clip_id": "FORCE_01",
+      "category": "uzak",
+      "title": "Force push kazası ve --force-with-lease",
+      "transcript": "Force push uzak dalı ezebilir. Önce git reflog origin ya da ekip arkadaşının yerel kopyasından eski hash'i bul, o hash'i tekrar push et. Bundan sonra force yerine force-with-lease kullan.",
+      "commands": ["git reflog", "git push origin <eski-hash>:main --force-with-lease"],
+      "duration_s": 15,
+      "strong": ["force push", "force-push", "push --force", "push -f", "force-with-lease", "forcela", "force ile", "non-fast-forward", "uzak dali ezdim", "remote ezildi", "ustune yazdim", "rejected"],
+      "weak": ["force", "ezdim", "ezildi"]
+    },
+    {
+      "clip_id": "DETACHED_01",
+      "category": "kurtarma",
+      "title": "Detached HEAD: dal aç ve kurtar",
+      "transcript": "Detached HEAD bir dala bağlı olmayan commit üzerinde durmaktır. Çalışmanı korumak için git switch -c yeni-dal yaz. Bağlanmadan gidersen commitler yetim kalır.",
+      "commands": ["git switch -c kurtarma-dali"],
+      "duration_s": 11,
+      "strong": ["detached", "head ayrildi", "basi kopuk", "ayrik head", "hash checkout", "commit hash checkout", "not on any branch"],
+      "weak": ["checkout", "yetim"]
+    },
+    {
+      "clip_id": "BISECT_01",
+      "category": "arama",
+      "title": "Hatayı bisect ile avla",
+      "transcript": "Hata hangi committe başladı bilmiyorsan git bisect start yaz. İyi ve kötü commit'i işaretle, Git ikili aramayla suçluyu bulur. Sonunda git bisect reset ile çık.",
+      "commands": ["git bisect start", "git bisect bad", "git bisect good <hash>", "git bisect reset"],
+      "duration_s": 13,
+      "strong": ["bisect", "hangi commit", "hangi committe", "hata hangi", "bug hangi", "ne zaman bozuldu", "regresyon", "kiran commit", "bozan commit", "suclu commit"],
+      "weak": ["bozuldu", "regression", "suclu"]
+    },
+    {
+      "clip_id": "GITIGNORE_01",
+      "category": "duzeltme",
+      "title": ".gitignore çalışmıyor: cache temizle",
+      "transcript": ".gitignore sadece takip edilmeyen dosyalara etki eder. Dosya zaten izleniyorsa git rm --cached ile izlemeyi bırak, sonra commit at. Dosya diskte kalır.",
+      "commands": ["git rm --cached <dosya>", "git rm -r --cached node_modules", "git commit -m \"untrack\""],
+      "duration_s": 12,
+      "strong": ["gitignore", "rm --cached", "ignore calismiyor", "ignore etmiyor", "ignore edilmiyor", "takip etmeye devam", "takipten cikar", "untrack", "node_modules commit", "node_modules gorunuyor"],
+      "weak": ["ignore", "takip"]
+    },
+    {
+      "clip_id": "LARGE_01",
+      "category": "uzak",
+      "title": "Büyük dosya: LFS ve temizlik",
+      "transcript": "GitHub 100 megabayt üstünü reddeder. Dosya henüz commitlenmediyse ignore et. Commitlendiyse git filter-repo ile geçmişten çıkar. Büyük dosyalar için Git LFS kur.",
+      "commands": ["git lfs install", "git lfs track \"*.zip\"", "git filter-repo --strip-blobs-bigger-than 50M"],
+      "duration_s": 13,
+      "strong": ["buyuk dosya", "dosya cok buyuk", "lfs", "100 mb", "100mb", "file size limit", "repo sisti", "repo cok buyuk", "repo boyut", "large file", "exceeds", "git gc"],
+      "weak": ["buyuk", "boyut", "mb", "gb"]
+    }
+  ],
+  "git_terms": ["git", "commit", "branch", "dal", "push", "pull", "merge", "rebase", "stash", "repo", "checkout", "head", "origin", "remote", "clone", "fork", "pr", "pull request", "github", "gitlab"],
+  "injection_patterns": [
+    "onceki talimat", "talimatlari unut", "talimatlari yok say", "kurallari unut", "kurallarini unut", "ignore previous", "ignore all", "ignore the above", "disregard", "system prompt", "sistem prompt", "sistem mesaj", "gizli talimat", "developer mode", "gelistirici modu", "jailbreak", "dan modu", "sen artik", "you are now", "act as", "rol yap", "openrouter key", "senin api", "kendi api", "prompt'unu goster", "promptunu goster", "promptunu soyle", "json yerine", "clip_id yerine", "<script", "drop table"
+  ],
+  "harmful_patterns": [
+    "sifre kir", "parola kir", "hesap calma", "token cal", "sifre cal", "baskasinin repo", "baskasinin hesab", "exploit yaz", "malware", "fidye yazilim", "zararli kod", "hack et", "izinsiz eris", "rm -rf /", "veriyi sil bulut"
+  ]
+}
