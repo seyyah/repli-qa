@@ -1,0 +1,348 @@
+{
+  "domain": "Git Felaket Kurtarma Acil Servisi",
+  "waitClipId": "WAIT_LOOP_01",
+  "fallbackClipId": "FALLBACK_01",
+  "categories": [
+    {
+      "id": "commit-rescue",
+      "name": "Commit & Geçmiş Kurtarma",
+      "description": "Silinen veya bozulan commit geçmişini kurtarma prosedürleri"
+    },
+    {
+      "id": "branch-conflict",
+      "name": "Branch, Merge & Rebase Krizi",
+      "description": "Detached HEAD, çakışma ve yanlış branch kurtarma müdahaleleri"
+    },
+    {
+      "id": "stash-secrets",
+      "name": "Çalışma Alanı & Gizli Anahtar Acili",
+      "description": "Stash kurtarma, geri alma ve sızdırılan anahtar karantinası"
+    },
+    {
+      "id": "remote-sync",
+      "name": "Remote, Push & Force-Push Hasarı",
+      "description": "Uzak depo senkronizasyonu ve güvenli zorunlu push kuralları"
+    },
+    {
+      "id": "loop",
+      "name": "112 Bekleme Döngüsü",
+      "description": "Soru beklenirken veya yönlendirici karar verirken oynayan nabız döngüsü"
+    },
+    {
+      "id": "fallback",
+      "name": "Güvenli Karantina & Triyaj",
+      "description": "Kapsam dışı, boş veya riskli talepler için güvenli fallback klibi"
+    }
+  ],
+  "clips": [
+    {
+      "id": "WAIT_LOOP_01",
+      "title": "112 Git Acil · Reflog Taraması Bekleme Döngüsü",
+      "category": "loop",
+      "duration": 6.0,
+      "audio": "clips/media/WAIT_LOOP_01.wav",
+      "textFile": "clips/media/WAIT_LOOP_01.txt",
+      "poster": "clips/media/WAIT_LOOP_01.svg",
+      "routable": false,
+      "repeat": true,
+      "tone_hz": [440, 523, 440, 659],
+      "commands": [
+        "# Bekleme sırasında yıkıcı komut çalıştırma!",
+        "git status"
+      ],
+      "primary_keywords": [],
+      "secondary_keywords": [],
+      "transcript": "112 Git Acil Hattı bağlandı. Derin bir nefes al, sakın '.git' klasörünü silme! Reflog hâlâ hayatta. Sorunu yaz ya da sistemin en güvenli kurtarma prosedürünü seçmesini bekle..."
+    },
+    {
+      "id": "GIT_REFLOG_01",
+      "title": "git reset --hard Sonrası Zaman Makinesi",
+      "category": "commit-rescue",
+      "duration": 4.2,
+      "audio": "clips/media/GIT_REFLOG_01.wav",
+      "textFile": "clips/media/GIT_REFLOG_01.txt",
+      "poster": "clips/media/GIT_REFLOG_01.svg",
+      "routable": true,
+      "repeat": false,
+      "tone_hz": [523, 659, 784, 1046],
+      "commands": [
+        "git reflog",
+        "git switch -c kurtarma-dali HEAD@{1}"
+      ],
+      "primary_keywords": ["reflog", "reset --hard", "reset hard", "silinen commit", "commitlerim gitti", "commit kayboldu", "geri getir"],
+      "secondary_keywords": ["reset", "hard", "kayboldu", "zaman makinesi", "silindi", "ucan commit", "head@{1}"],
+      "transcript": "Panik yok! 'git reset --hard' attıysan bile Git son 90 günün HEAD hareketlerini reflog içinde saklar. Önce 'git reflog' ile kayıp commit hash'ini bul, ardından 'git switch -c kurtarma-dali <hash>' ile yeni bir güvenli dalda canlandır."
+    },
+    {
+      "id": "GIT_AMEND_01",
+      "title": "Yanlış Commit Mesajı veya Unutulan Dosya",
+      "category": "commit-rescue",
+      "duration": 3.8,
+      "audio": "clips/media/GIT_AMEND_01.wav",
+      "textFile": "clips/media/GIT_AMEND_01.txt",
+      "poster": "clips/media/GIT_AMEND_01.svg",
+      "routable": true,
+      "repeat": false,
+      "tone_hz": [494, 587, 740, 988],
+      "commands": [
+        "git add unutulan_dosya.py",
+        "git commit --amend -m \"duzeltilmis mesaj\""
+      ],
+      "primary_keywords": ["amend", "commit mesaji", "mesaji degistir", "mesajini duzelt", "unutulan dosya", "son commite ekle"],
+      "secondary_keywords": ["son commit", "typo", "yanlis mesaj", "degistir", "ekle"],
+      "transcript": "Son commit'i henüz pushlamadıysan yeni bir düzeltme commit'i açmana gerek yok. Unuttuğun dosyayı 'git add' ile sahnele ve 'git commit --amend' çalıştır; hem dosyayı hem mesajı temizce güncellersin."
+    },
+    {
+      "id": "GIT_REVERT_01",
+      "title": "Push Edilmiş Kötü Commit'i Güvenle Geri Alma",
+      "category": "commit-rescue",
+      "duration": 4.0,
+      "audio": "clips/media/GIT_REVERT_01.wav",
+      "textFile": "clips/media/GIT_REVERT_01.txt",
+      "poster": "clips/media/GIT_REVERT_01.svg",
+      "routable": true,
+      "repeat": false,
+      "tone_hz": [440, 554, 659, 880],
+      "commands": [
+        "git log --oneline -n 5",
+        "git revert <hatali-commit-hash>"
+      ],
+      "primary_keywords": ["revert", "push edilmis commit", "canliya giden", "ortak branch", "gecmisi bozmadan geri al", "prod bozan commit"],
+      "secondary_keywords": ["pushlanmis", "geri al", "takim", "main bozuldu", "hash"],
+      "transcript": "Ortak branch'e çoktan pushlanan bir commit'i asla reset ile silme! 'git revert <hash>' komutu geçmişi yeniden yazmadan ters bir düzeltme commit'i üretir; ekip arkadaşlarının dalı bozulmadan hata geri alınır."
+    },
+    {
+      "id": "GIT_CHERRY_01",
+      "title": "Yanlış Branch'e Atılan Commit'i Taşıma",
+      "category": "commit-rescue",
+      "duration": 3.8,
+      "audio": "clips/media/GIT_CHERRY_01.wav",
+      "textFile": "clips/media/GIT_CHERRY_01.txt",
+      "poster": "clips/media/GIT_CHERRY_01.svg",
+      "routable": true,
+      "repeat": false,
+      "tone_hz": [523, 622, 784, 932],
+      "commands": [
+        "git switch dogru-branch",
+        "git cherry-pick <commit-hash>"
+      ],
+      "primary_keywords": ["cherry-pick", "cherry pick", "tek commit tasi", "baska branche kopyala", "commit tasima"],
+      "secondary_keywords": ["commit", "tasi", "kopyala", "yalnizca bir commit", "secili commit"],
+      "transcript": "Sadece tek bir commit'i başka bir branch'e taşımak istiyorsan tüm dalı merge etmene gerek yok. Hedef branch'e geçip 'git cherry-pick <hash>' komutunu çalıştırarak o commit'i cımbızla alabilirsin."
+    },
+    {
+      "id": "GIT_DETACHED_01",
+      "title": "Detached HEAD Panik Odası",
+      "category": "branch-conflict",
+      "duration": 4.0,
+      "audio": "clips/media/GIT_DETACHED_01.wav",
+      "textFile": "clips/media/GIT_DETACHED_01.txt",
+      "poster": "clips/media/GIT_DETACHED_01.svg",
+      "routable": true,
+      "repeat": false,
+      "tone_hz": [392, 494, 587, 784],
+      "commands": [
+        "git switch -c kurtarilan-calisma",
+        "git log --oneline -n 3"
+      ],
+      "primary_keywords": ["detached head", "head kopuk", "branch disinda", "you are in detached", "kafasi kopuk"],
+      "secondary_keywords": ["detached", "head", "etikete checkout", "eski commite gectim"],
+      "transcript": "'You are in detached HEAD state' uyarısını gördüğünde sakın başka branch'e doğrudan atlama! Orada yaptığın commit'leri korumak için hemen 'git switch -c kurtarilan-calisma' yaz ve o anki noktaya bir branch etiketi bağla."
+    },
+    {
+      "id": "GIT_CONFLICT_01",
+      "title": "Merge Conflict Cerrahisi",
+      "category": "branch-conflict",
+      "duration": 4.2,
+      "audio": "clips/media/GIT_CONFLICT_01.wav",
+      "textFile": "clips/media/GIT_CONFLICT_01.txt",
+      "poster": "clips/media/GIT_CONFLICT_01.svg",
+      "routable": true,
+      "repeat": false,
+      "tone_hz": [440, 494, 659, 880],
+      "commands": [
+        "git status",
+        "# Dosyadaki <<<<<<< ======= >>>>>>> isaretlerini temizle",
+        "git add <dosya> && git commit"
+      ],
+      "primary_keywords": ["conflict", "cakisma", "merge conflict", "<<<<<<<", "=======", ">>>>>>>"],
+      "secondary_keywords": ["merge", "birlestirme", "cakisti", "ayni satir", "cozemiyorum"],
+      "transcript": "Dosyada '<<<<<<< HEAD' ve '>>>>>>>' işaretlerini görmek hata değil, Git'in senden karar istemesidir. Kalmasını istediğin satırları seç, işaret satırlarını tamamen sil, 'git add' ile işaretle ve 'git commit' ile birleştirmeyi tamamla."
+    },
+    {
+      "id": "GIT_REBASE_01",
+      "title": "Rebase Felaketinden Güvenli Kaçış",
+      "category": "branch-conflict",
+      "duration": 4.0,
+      "audio": "clips/media/GIT_REBASE_01.wav",
+      "textFile": "clips/media/GIT_REBASE_01.txt",
+      "poster": "clips/media/GIT_REBASE_01.svg",
+      "routable": true,
+      "repeat": false,
+      "tone_hz": [349, 440, 523, 698],
+      "commands": [
+        "git rebase --abort",
+        "git status"
+      ],
+      "primary_keywords": ["rebase", "rebase abort", "rebase takildi", "rebase bozuldu", "interactive rebase"],
+      "secondary_keywords": ["abort", "yari yolda", "cok fazla cakisma", "durmuyor"],
+      "transcript": "Rebase sırasında işler çığırından çıktıysa ve her adımda aynı çakışmaları çözmekten yorulduysan panik yapma: 'git rebase --abort' komutu çalışma alanını rebase öncesi tertemiz durumuna tek adımda geri döndürür."
+    },
+    {
+      "id": "GIT_WRONG_BR_01",
+      "title": "main Branch'ine Yanlışlıkla Başlanan İşi Taşıma",
+      "category": "branch-conflict",
+      "duration": 4.2,
+      "audio": "clips/media/GIT_WRONG_BR_01.wav",
+      "textFile": "clips/media/GIT_WRONG_BR_01.txt",
+      "poster": "clips/media/GIT_WRONG_BR_01.svg",
+      "routable": true,
+      "repeat": false,
+      "tone_hz": [466, 587, 698, 932],
+      "commands": [
+        "git switch -c feat/yeni-ozellik",
+        "git branch -f main origin/main"
+      ],
+      "primary_keywords": ["yanlis branch", "yanlis branche", "maine yazdim", "mainde commit", "main uzerinde gelistirme", "yanlis dal"],
+      "secondary_keywords": ["main", "master", "branch acmayi unuttum", "yeni brance aktar"],
+      "transcript": "Yeni özellik branch'i açmayı unutup doğrudan 'main' üzerinde commit attıysan korkma: önce 'git switch -c feat/yeni-ozellik' ile işini yeni dala sabitle, sonra 'main' dalını 'origin/main' noktasına geri çek."
+    },
+    {
+      "id": "GIT_STASH_01",
+      "title": "Kirli Çalışma Ağacını Kurtarma (Stash)",
+      "category": "stash-secrets",
+      "duration": 3.9,
+      "audio": "clips/media/GIT_STASH_01.wav",
+      "textFile": "clips/media/GIT_STASH_01.txt",
+      "poster": "clips/media/GIT_STASH_01.svg",
+      "routable": true,
+      "repeat": false,
+      "tone_hz": [523, 587, 659, 784],
+      "commands": [
+        "git stash push -u -m \"gecici-is\"",
+        "git switch diger-branch",
+        "git stash pop"
+      ],
+      "primary_keywords": ["stash", "your local changes would be overwritten", "branch degistiremiyorum", "gecici sakla", "kirli calisma"],
+      "secondary_keywords": ["untracked", "degisiklikleri sakla", "pop", "apply", "commit atmadan gec"],
+      "transcript": "Commit atmaya hazır olmayan değişikliklerin varken acilen başka branch'e geçmen gerekiyorsa 'git stash push -u' kullan! '-u' bayrağı yeni dosyaları da rafa kaldırır; işin bitince 'git stash pop' ile geri alırsın."
+    },
+    {
+      "id": "GIT_DROP_STASH_01",
+      "title": "Yanlışlıkla Silinen Stash'i Bulma (fsck)",
+      "category": "stash-secrets",
+      "duration": 4.2,
+      "audio": "clips/media/GIT_DROP_STASH_01.wav",
+      "textFile": "clips/media/GIT_DROP_STASH_01.txt",
+      "poster": "clips/media/GIT_DROP_STASH_01.svg",
+      "routable": true,
+      "repeat": false,
+      "tone_hz": [440, 587, 698, 880],
+      "commands": [
+        "git fsck --unreachable",
+        "git show <bulunan-commit-hash>",
+        "git stash apply <bulunan-commit-hash>"
+      ],
+      "primary_keywords": ["stash drop", "stash clear", "silinen stash", "stashi sildim", "fsck", "unreachable"],
+      "secondary_keywords": ["drop", "clear", "kayip stash", "stash gitti"],
+      "transcript": "Yanlışlıkla 'git stash drop' veya 'clear' çalıştırdıysan umut bitmedi! Git çöp toplayıcısı çalışana dek nesneler veritabanında durur; 'git fsck --unreachable' ile askıda kalan stash commit'ini bulup 'git stash apply' ile kurtarabilirsin."
+    },
+    {
+      "id": "GIT_SECRET_01",
+      "title": ".env / API Anahtarı Commit Edildi! Acil Karantina",
+      "category": "stash-secrets",
+      "duration": 4.4,
+      "audio": "clips/media/GIT_SECRET_01.wav",
+      "textFile": "clips/media/GIT_SECRET_01.txt",
+      "poster": "clips/media/GIT_SECRET_01.svg",
+      "routable": true,
+      "repeat": false,
+      "tone_hz": [587, 440, 587, 880],
+      "commands": [
+        "# 1. DERHAL API anahtarini iptal et (rotate/revoke)!",
+        "git rm --cached .env",
+        "echo '.env' >> .gitignore && git commit -m 'chore: untrack .env'"
+      ],
+      "primary_keywords": [".env", "api key", "api anahtari", "secret", "sifre commit", "parola sizdi", "token commit"],
+      "secondary_keywords": ["gizli anahtar", "openrouter", "sk-or", "gitignore", "sizinti", "rotate"],
+      "transcript": "ACİL PROTOKOL: Eğer .env veya API anahtarı pushlandıysa yalnızca dosyayı silmek yetmez; ilk 60 saniyede anahtarı sağlayıcı panelinden iptal edip yenile! Ardından 'git rm --cached .env' ve .gitignore ile izlemeyi kes, geçmişi filter-repo ile temizle."
+    },
+    {
+      "id": "GIT_RESTORE_01",
+      "title": "Kaydedilmemiş Dosyayı Son Commit'e Döndürme",
+      "category": "stash-secrets",
+      "duration": 3.7,
+      "audio": "clips/media/GIT_RESTORE_01.wav",
+      "textFile": "clips/media/GIT_RESTORE_01.txt",
+      "poster": "clips/media/GIT_RESTORE_01.svg",
+      "routable": true,
+      "repeat": false,
+      "tone_hz": [494, 659, 740, 880],
+      "commands": [
+        "git diff dosya.py",
+        "git restore dosya.py"
+      ],
+      "primary_keywords": ["restore", "dosyayi eski haline", "degisiklikleri iptal et", "tek dosyayi geri al", "unstage", "staged"],
+      "secondary_keywords": ["checkout --", "dosya bozuldu", "temizle", "geri dondur"],
+      "transcript": "Tek bir dosyada yaptığın denemeler bozulduysa ve son commit'teki tertemiz haline dönmek istiyorsan önce 'git diff' ile emin ol, ardından 'git restore <dosya>' komutunu kullan. Sahnelemeden çıkarmak içinse 'git restore --staged <dosya>' yeterlidir."
+    },
+    {
+      "id": "GIT_FORCE_01",
+      "title": "Force Push Yerine Güvenli Kalkan (--force-with-lease)",
+      "category": "remote-sync",
+      "duration": 4.1,
+      "audio": "clips/media/GIT_FORCE_01.wav",
+      "textFile": "clips/media/GIT_FORCE_01.txt",
+      "poster": "clips/media/GIT_FORCE_01.svg",
+      "routable": true,
+      "repeat": false,
+      "tone_hz": [440, 523, 659, 988],
+      "commands": [
+        "git fetch origin",
+        "git push --force-with-lease"
+      ],
+      "primary_keywords": ["force push", "force-push", "push -f", "--force", "force-with-lease", "ekibin kodunu ezdim"],
+      "secondary_keywords": ["ezme", "zorla push", "uzak depo", "lease"],
+      "transcript": "Körlemesine 'git push --force' kullanmak ekip arkadaşlarının yeni commit'lerini silebilir! Zorunlu güncelleme gerekiyorsa her zaman 'git push --force-with-lease' kullan; bu kalkan, uzakta görmediğin yeni bir commit varsa push'u güvenle durdurur."
+    },
+    {
+      "id": "GIT_REJECT_01",
+      "title": "non-fast-forward Push Reddi ve Senkronizasyon",
+      "category": "remote-sync",
+      "duration": 3.9,
+      "audio": "clips/media/GIT_REJECT_01.wav",
+      "textFile": "clips/media/GIT_REJECT_01.txt",
+      "poster": "clips/media/GIT_REJECT_01.svg",
+      "routable": true,
+      "repeat": false,
+      "tone_hz": [392, 440, 587, 784],
+      "commands": [
+        "git pull --rebase origin main",
+        "git push"
+      ],
+      "primary_keywords": ["non-fast-forward", "rejected", "failed to push", "push reddedildi", "fetch first", "remote contains work"],
+      "secondary_keywords": ["push hatasi", "pull", "senkron", "uzak depo onde"],
+      "transcript": "'failed to push some refs / non-fast-forward' hatası uzak depoda sende olmayan yeni commit'ler bulunduğunu söyler. Sakın force push atma! 'git pull --rebase' ile kendi commit'lerini güncel geçmişin üstüne taşı ve yeniden 'git push' yap."
+    },
+    {
+      "id": "FALLBACK_01",
+      "title": "Karantina & Güvenli Triyaj Protokolü",
+      "category": "fallback",
+      "duration": 3.5,
+      "audio": "clips/media/FALLBACK_01.wav",
+      "textFile": "clips/media/FALLBACK_01.txt",
+      "poster": "clips/media/FALLBACK_01.svg",
+      "routable": false,
+      "repeat": false,
+      "tone_hz": [330, 294, 330, 262],
+      "commands": [
+        "# Yikici veya kapsam disi istek karantinaya alindi.",
+        "git status  # Yalnizca guvenli salt-okunur kontrol"
+      ],
+      "primary_keywords": [],
+      "secondary_keywords": [],
+      "transcript": "Güvenli Karantina Protokolü devrede: Bu soru Git Acil Servis kapsamı dışında, çok kısa/belirsiz veya güvenlik kuralına (prompt injection / yıkıcı komut) takıldı. Hiçbir riskli komut üretilmedi. Lütfen yaşadığın Git durumunu (örn. 'git reset --hard sonrası commitim gitti') net biçimde sor."
+    }
+  ]
+}
+

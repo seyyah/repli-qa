@@ -1,0 +1,9 @@
+[GIT_STASH_01] Kirli Çalışma Ağacını Kurtarma (Stash)
+Kategori: Çalışma Alanı & Gizli Anahtar Acili
+
+Commit atmaya hazır olmayan değişikliklerin varken acilen başka branch'e geçmen gerekiyorsa 'git stash push -u' kullan! '-u' bayrağı yeni dosyaları da rafa kaldırır; işin bitince 'git stash pop' ile geri alırsın.
+
+Kurtarma Komutları:
+$ git stash push -u -m "gecici-is"
+$ git switch diger-branch
+$ git stash pop

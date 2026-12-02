@@ -1,0 +1,9 @@
+[GIT_CONFLICT_01] Merge Conflict Cerrahisi
+Kategori: Branch, Merge & Rebase Krizi
+
+Dosyada '<<<<<<< HEAD' ve '>>>>>>>' işaretlerini görmek hata değil, Git'in senden karar istemesidir. Kalmasını istediğin satırları seç, işaret satırlarını tamamen sil, 'git add' ile işaretle ve 'git commit' ile birleştirmeyi tamamla.
+
+Kurtarma Komutları:
+$ git status
+$ # Dosyadaki <<<<<<< ======= >>>>>>> isaretlerini temizle
+$ git add <dosya> && git commit

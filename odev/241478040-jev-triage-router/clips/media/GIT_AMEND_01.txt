@@ -1,0 +1,8 @@
+[GIT_AMEND_01] Yanlış Commit Mesajı veya Unutulan Dosya
+Kategori: Commit & Geçmiş Kurtarma
+
+Son commit'i henüz pushlamadıysan yeni bir düzeltme commit'i açmana gerek yok. Unuttuğun dosyayı 'git add' ile sahnele ve 'git commit --amend' çalıştır; hem dosyayı hem mesajı temizce güncellersin.
+
+Kurtarma Komutları:
+$ git add unutulan_dosya.py
+$ git commit --amend -m "duzeltilmis mesaj"

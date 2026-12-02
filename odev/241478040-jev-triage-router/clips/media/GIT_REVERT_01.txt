@@ -1,0 +1,8 @@
+[GIT_REVERT_01] Push Edilmiş Kötü Commit'i Güvenle Geri Alma
+Kategori: Commit & Geçmiş Kurtarma
+
+Ortak branch'e çoktan pushlanan bir commit'i asla reset ile silme! 'git revert <hash>' komutu geçmişi yeniden yazmadan ters bir düzeltme commit'i üretir; ekip arkadaşlarının dalı bozulmadan hata geri alınır.
+
+Kurtarma Komutları:
+$ git log --oneline -n 5
+$ git revert <hatali-commit-hash>

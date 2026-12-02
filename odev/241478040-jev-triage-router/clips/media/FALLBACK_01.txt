@@ -1,0 +1,8 @@
+[FALLBACK_01] Karantina & Güvenli Triyaj Protokolü
+Kategori: Güvenli Karantina & Triyaj
+
+Güvenli Karantina Protokolü devrede: Bu soru Git Acil Servis kapsamı dışında, çok kısa/belirsiz veya güvenlik kuralına (prompt injection / yıkıcı komut) takıldı. Hiçbir riskli komut üretilmedi. Lütfen yaşadığın Git durumunu (örn. 'git reset --hard sonrası commitim gitti') net biçimde sor.
+
+Kurtarma Komutları:
+$ # Yikici veya kapsam disi istek karantinaya alindi.
+$ git status  # Yalnizca guvenli salt-okunur kontrol

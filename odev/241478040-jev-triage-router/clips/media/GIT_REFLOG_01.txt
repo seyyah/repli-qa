@@ -1,0 +1,8 @@
+[GIT_REFLOG_01] git reset --hard Sonrası Zaman Makinesi
+Kategori: Commit & Geçmiş Kurtarma
+
+Panik yok! 'git reset --hard' attıysan bile Git son 90 günün HEAD hareketlerini reflog içinde saklar. Önce 'git reflog' ile kayıp commit hash'ini bul, ardından 'git switch -c kurtarma-dali <hash>' ile yeni bir güvenli dalda canlandır.
+
+Kurtarma Komutları:
+$ git reflog
+$ git switch -c kurtarma-dali HEAD@{1}

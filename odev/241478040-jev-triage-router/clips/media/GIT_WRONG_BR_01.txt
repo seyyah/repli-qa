@@ -1,0 +1,8 @@
+[GIT_WRONG_BR_01] main Branch'ine Yanlışlıkla Başlanan İşi Taşıma
+Kategori: Branch, Merge & Rebase Krizi
+
+Yeni özellik branch'i açmayı unutup doğrudan 'main' üzerinde commit attıysan korkma: önce 'git switch -c feat/yeni-ozellik' ile işini yeni dala sabitle, sonra 'main' dalını 'origin/main' noktasına geri çek.
+
+Kurtarma Komutları:
+$ git switch -c feat/yeni-ozellik
+$ git branch -f main origin/main

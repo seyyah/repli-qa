@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111e2e"/>
+      <stop offset="100%" stop-color="#0b0d10"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#g)" rx="12"/>
+  <rect x="20" y="20" width="600" height="320" fill="none" stroke="#60a5fa" stroke-opacity="0.35" stroke-width="2" rx="10"/>
+  <circle cx="48" cy="48" r="7" fill="#ef4444"/>
+  <circle cx="70" cy="48" r="7" fill="#f59e0b"/>
+  <circle cx="92" cy="48" r="7" fill="#10b981"/>
+  <text x="596" y="54" text-anchor="end" fill="#60a5fa" font-family="monospace" font-size="16" font-weight="bold">GIT_REJECT_01</text>
+  <text x="42" y="108" fill="#60a5fa" font-family="sans-serif" font-size="16" font-weight="600">Remote, Push &amp; Force-Push Hasarı</text>
+  <text x="42" y="152" fill="#f8fafc" font-family="sans-serif" font-size="24" font-weight="700">non-fast-forward Push Reddi ve Senkron</text>
+  <rect x="42" y="210" width="556" height="58" rx="8" fill="#090b0f" stroke="#60a5fa" stroke-opacity="0.4"/>
+  <text x="60" y="246" fill="#60a5fa" font-family="monospace" font-size="18">$ git pull --rebase origin main</text>
+  <text x="42" y="312" fill="#94a3b8" font-family="monospace" font-size="14">112 GIT ACIL SERVIS · 3.9s</text>
+</svg>

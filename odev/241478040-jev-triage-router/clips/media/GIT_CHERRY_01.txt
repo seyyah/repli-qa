@@ -1,0 +1,8 @@
+[GIT_CHERRY_01] Yanlış Branch'e Atılan Commit'i Taşıma
+Kategori: Commit & Geçmiş Kurtarma
+
+Sadece tek bir commit'i başka bir branch'e taşımak istiyorsan tüm dalı merge etmene gerek yok. Hedef branch'e geçip 'git cherry-pick <hash>' komutunu çalıştırarak o commit'i cımbızla alabilirsin.
+
+Kurtarma Komutları:
+$ git switch dogru-branch
+$ git cherry-pick <commit-hash>

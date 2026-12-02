@@ -1,0 +1,8 @@
+[GIT_FORCE_01] Force Push Yerine Güvenli Kalkan (--force-with-lease)
+Kategori: Remote, Push & Force-Push Hasarı
+
+Körlemesine 'git push --force' kullanmak ekip arkadaşlarının yeni commit'lerini silebilir! Zorunlu güncelleme gerekiyorsa her zaman 'git push --force-with-lease' kullan; bu kalkan, uzakta görmediğin yeni bir commit varsa push'u güvenle durdurur.
+
+Kurtarma Komutları:
+$ git fetch origin
+$ git push --force-with-lease

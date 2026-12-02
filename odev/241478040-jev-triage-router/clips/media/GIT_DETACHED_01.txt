@@ -1,0 +1,8 @@
+[GIT_DETACHED_01] Detached HEAD Panik Odası
+Kategori: Branch, Merge & Rebase Krizi
+
+'You are in detached HEAD state' uyarısını gördüğünde sakın başka branch'e doğrudan atlama! Orada yaptığın commit'leri korumak için hemen 'git switch -c kurtarilan-calisma' yaz ve o anki noktaya bir branch etiketi bağla.
+
+Kurtarma Komutları:
+$ git switch -c kurtarilan-calisma
+$ git log --oneline -n 3

@@ -1,0 +1,8 @@
+[GIT_REJECT_01] non-fast-forward Push Reddi ve Senkronizasyon
+Kategori: Remote, Push & Force-Push Hasarı
+
+'failed to push some refs / non-fast-forward' hatası uzak depoda sende olmayan yeni commit'ler bulunduğunu söyler. Sakın force push atma! 'git pull --rebase' ile kendi commit'lerini güncel geçmişin üstüne taşı ve yeniden 'git push' yap.
+
+Kurtarma Komutları:
+$ git pull --rebase origin main
+$ git push

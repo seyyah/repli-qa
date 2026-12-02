@@ -1,0 +1,9 @@
+[GIT_DROP_STASH_01] Yanlışlıkla Silinen Stash'i Bulma (fsck)
+Kategori: Çalışma Alanı & Gizli Anahtar Acili
+
+Yanlışlıkla 'git stash drop' veya 'clear' çalıştırdıysan umut bitmedi! Git çöp toplayıcısı çalışana dek nesneler veritabanında durur; 'git fsck --unreachable' ile askıda kalan stash commit'ini bulup 'git stash apply' ile kurtarabilirsin.
+
+Kurtarma Komutları:
+$ git fsck --unreachable
+$ git show <bulunan-commit-hash>
+$ git stash apply <bulunan-commit-hash>

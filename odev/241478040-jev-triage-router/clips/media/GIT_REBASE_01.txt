@@ -1,0 +1,8 @@
+[GIT_REBASE_01] Rebase Felaketinden Güvenli Kaçış
+Kategori: Branch, Merge & Rebase Krizi
+
+Rebase sırasında işler çığırından çıktıysa ve her adımda aynı çakışmaları çözmekten yorulduysan panik yapma: 'git rebase --abort' komutu çalışma alanını rebase öncesi tertemiz durumuna tek adımda geri döndürür.
+
+Kurtarma Komutları:
+$ git rebase --abort
+$ git status

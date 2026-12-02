@@ -1,0 +1,8 @@
+[GIT_RESTORE_01] Kaydedilmemiş Dosyayı Son Commit'e Döndürme
+Kategori: Çalışma Alanı & Gizli Anahtar Acili
+
+Tek bir dosyada yaptığın denemeler bozulduysa ve son commit'teki tertemiz haline dönmek istiyorsan önce 'git diff' ile emin ol, ardından 'git restore <dosya>' komutunu kullan. Sahnelemeden çıkarmak içinse 'git restore --staged <dosya>' yeterlidir.
+
+Kurtarma Komutları:
+$ git diff dosya.py
+$ git restore dosya.py

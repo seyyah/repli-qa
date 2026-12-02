@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#241c10"/>
+      <stop offset="100%" stop-color="#0b0d10"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#g)" rx="12"/>
+  <rect x="20" y="20" width="600" height="320" fill="none" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="2" rx="10"/>
+  <circle cx="48" cy="48" r="7" fill="#ef4444"/>
+  <circle cx="70" cy="48" r="7" fill="#f59e0b"/>
+  <circle cx="92" cy="48" r="7" fill="#10b981"/>
+  <text x="596" y="54" text-anchor="end" fill="#fbbf24" font-family="monospace" font-size="16" font-weight="bold">GIT_DETACHED_01</text>
+  <text x="42" y="108" fill="#fbbf24" font-family="sans-serif" font-size="16" font-weight="600">Branch, Merge &amp; Rebase Krizi</text>
+  <text x="42" y="152" fill="#f8fafc" font-family="sans-serif" font-size="24" font-weight="700">Detached HEAD Panik Odası</text>
+  <rect x="42" y="210" width="556" height="58" rx="8" fill="#090b0f" stroke="#fbbf24" stroke-opacity="0.4"/>
+  <text x="60" y="246" fill="#fbbf24" font-family="monospace" font-size="18">$ git switch -c kurtarilan-calisma</text>
+  <text x="42" y="312" fill="#94a3b8" font-family="monospace" font-size="14">112 GIT ACIL SERVIS · 4.0s</text>
+</svg>

@@ -1,0 +1,8 @@
+[WAIT_LOOP_01] 112 Git Acil · Reflog Taraması Bekleme Döngüsü
+Kategori: 112 Bekleme Döngüsü
+
+112 Git Acil Hattı bağlandı. Derin bir nefes al, sakın '.git' klasörünü silme! Reflog hâlâ hayatta. Sorunu yaz ya da sistemin en güvenli kurtarma prosedürünü seçmesini bekle...
+
+Kurtarma Komutları:
+$ # Bekleme sırasında yıkıcı komut çalıştırma!
+$ git status
