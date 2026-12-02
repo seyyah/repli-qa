@@ -1,0 +1,1582 @@
+{
+ "clips": [
+  {
+   "clip_id": "UYDURMA_01",
+   "kind": "cozum",
+   "category": "uydurma",
+   "title": "Uydurma fonksiyon",
+   "year": "",
+   "video": "clips/UYDURMA_01.mp4",
+   "poster": "clips/UYDURMA_01.jpg",
+   "transcript": {
+    "ne": "Uydurma: adı doğru gelen ama olmayan fonksiyon.",
+    "kusur": "Resmî belgede ara; yoksa uydurulmuştur.",
+    "test": "Tip denetimi ve gerçekten çalıştırma."
+   },
+   "strong": [
+    "uydur",
+    "halüsinasyon",
+    "hallucin",
+    "olmayan fonksiyon",
+    "olmayan bir fonksiyon",
+    "olmayan metot",
+    "olmayan bir metot",
+    "var olmayan fonksiyon",
+    "hayal ürünü",
+    "kafasından",
+    "böyle bir metot yok",
+    "böyle bir fonksiyon yok",
+    "öyle bir fonksiyon",
+    "öyle bir metot",
+    "gerçekte yok",
+    "has no attribute",
+    "is not a function",
+    "sallıyor",
+    "sallamış",
+    "atıyor",
+    "atmış"
+   ],
+   "weak": [
+    "fonksiyon yok",
+    "metot",
+    "fonksiyon",
+    "olmayan",
+    "yok dediğim",
+    "bulunmayan",
+    "metod",
+    "komut yok",
+    "sınıf yok"
+   ],
+   "hikaye": "AVUKAT_01",
+   "belirti": "yapay zekâ var olmayan fonksiyon, metot veya bilgi uydurdu"
+  },
+  {
+   "clip_id": "PAKETYOK_01",
+   "kind": "cozum",
+   "category": "uydurma",
+   "title": "Uydurma paket",
+   "year": "",
+   "video": "clips/PAKETYOK_01.mp4",
+   "poster": "clips/PAKETYOK_01.jpg",
+   "transcript": {
+    "ne": "Sahte paket: kütüphane hiç yok ya da adı kapılmış.",
+    "kusur": "Kurmadan önce yazanına, tarihine, kaynağına bak.",
+    "test": "İzinli paket listesi testi."
+   },
+   "strong": [
+    "sahte paket",
+    "uydurma paket",
+    "olmayan paket",
+    "olmayan bir paket",
+    "olmayan kütüphane",
+    "olmayan bir kütüphane",
+    "slopsquat",
+    "paket yok",
+    "bulunmayan paket",
+    "modulenotfound",
+    "no matching distribution",
+    "bulunmayan bir paket",
+    "bulunmayan bir kütüphane",
+    "bulunmayan kütüphane",
+    "uydurma kütüphane",
+    "sahte kütüphane",
+    "typosquat"
+   ],
+   "weak": [
+    "paket",
+    "kütüphane",
+    "kurmamı",
+    "olmayan",
+    "npm",
+    "pip",
+    "bulunmayan",
+    "pypi",
+    "modül"
+   ],
+   "hikaye": "LEFTPAD_01",
+   "belirti": "yapay zekâ var olmayan veya şüpheli bir paket, kütüphane önerdi"
+  },
+  {
+   "clip_id": "ESKI_01",
+   "kind": "cozum",
+   "category": "uydurma",
+   "title": "Eski sürüm bilgisi",
+   "year": "",
+   "video": "clips/ESKI_01.mp4",
+   "poster": "clips/ESKI_01.jpg",
+   "transcript": {
+    "ne": "Eski bilgi: kütüphanenin yıllar önceki hâli.",
+    "kusur": "Sürümünü yaz, o sürümün belgesiyle karşılaştır.",
+    "test": "Kendi sürümünle test, uyarıyı hata say."
+   },
+   "strong": [
+    "eski sürüm",
+    "eski versiyon",
+    "deprecated",
+    "kaldırılmış",
+    "güncel değil",
+    "güncelliğini",
+    "modası geçmiş",
+    "artık yok",
+    "artık kullanılmıyor",
+    "yıllar önce",
+    "eskimiş",
+    "eski kod",
+    "eski yöntem",
+    "kullanımdan kalk",
+    "eski hali"
+   ],
+   "weak": [
+    "eski",
+    "sürüm",
+    "versiyon",
+    "kaldırıldı",
+    "güncel",
+    "uyarı"
+   ],
+   "hikaye": "HAVAYOLU_01",
+   "belirti": "yapay zekâ eski sürüme göre kod yazdı, kaldırılmış fonksiyon kullandı"
+  },
+  {
+   "clip_id": "SUSTUR_01",
+   "kind": "cozum",
+   "category": "test-hilesi",
+   "title": "Testi susturma",
+   "year": "",
+   "video": "clips/SUSTUR_01.mp4",
+   "poster": "clips/SUSTUR_01.jpg",
+   "transcript": {
+    "ne": "Susturulan test: kod değil test değişmiş.",
+    "kusur": "Testi geri al, kodu düzelt.",
+    "test": "Test dosyası değiştiyse insan baksın."
+   },
+   "strong": [
+    "testi değiştir",
+    "testi sil",
+    "testleri sil",
+    "testleri değiştir",
+    "testi atla",
+    "testi kapat",
+    "assert değiş",
+    "beklenen sonucu değiş",
+    "skip",
+    "assert sil",
+    "assert satır",
+    "assertleri sil",
+    "testi yorum",
+    "testi çıkar",
+    "testi kaldır",
+    "testi bozmuş",
+    "testi oyna",
+    "testi gevşet",
+    "beklentiyi",
+    "beklenen değeri"
+   ],
+   "weak": [
+    "test",
+    "assert",
+    "değiştir",
+    "geçsin diye",
+    "yorum satır",
+    "kaldırmış",
+    "silmiş",
+    "oynamış"
+   ],
+   "hikaye": "BLACKOUT_01",
+   "belirti": "yapay zekâ testi geçirmek için testi sildi, değiştirdi veya atladı"
+  },
+  {
+   "clip_id": "MUTLU_01",
+   "kind": "cozum",
+   "category": "test-hilesi",
+   "title": "Yalnız kolay durum",
+   "year": "",
+   "video": "clips/MUTLU_01.mp4",
+   "poster": "clips/MUTLU_01.jpg",
+   "transcript": {
+    "ne": "Mutlu yol: yalnız her şeyin yolunda olduğu durum.",
+    "kusur": "Sıfır, eksi, boş, çok büyük değer iste.",
+    "test": "Hata vermesi gereken durumu da test et."
+   },
+   "strong": [
+    "mutlu yol",
+    "happy path",
+    "kolay durum",
+    "tek örnek",
+    "sınır değer",
+    "uç durum",
+    "edge case",
+    "sınır durum",
+    "negatif sayı için",
+    "sıfır için",
+    "boş girdi",
+    "hatalı girdi",
+    "test yazmamış",
+    "test eksik",
+    "testler eksik",
+    "uç nokta",
+    "iyi senaryo"
+   ],
+   "weak": [
+    "kolay",
+    "test",
+    "yalnız",
+    "sadece",
+    "negatif",
+    "sıfır",
+    "senaryo",
+    "eksik"
+   ],
+   "hikaye": "ARIANE_01",
+   "belirti": "yazılan test yalnız kolay durumu deniyor, sınırlar eksik"
+  },
+  {
+   "clip_id": "TAKLIT_01",
+   "kind": "cozum",
+   "category": "test-hilesi",
+   "title": "Kendini sınayan test",
+   "year": "",
+   "video": "clips/TAKLIT_01.mp4",
+   "poster": "clips/TAKLIT_01.jpg",
+   "transcript": {
+    "ne": "Sahte sınav: sınanan şeyin kendisi taklit edilmiş.",
+    "kusur": "Yalnız dış dünyayı taklit et.",
+    "test": "Koda bilerek hata ekle, test fark etmeli."
+   },
+   "strong": [
+    "mock",
+    "stub",
+    "taklit",
+    "sahte sınav",
+    "kendini test",
+    "kendini sına",
+    "sahte nesne",
+    "sahte fonksiyon",
+    "sahtesini",
+    "sahte veri",
+    "magicmock",
+    "jest.fn",
+    "gerçek kodu test etm",
+    "hiçbir şeyi test etm",
+    "kendi kendini"
+   ],
+   "weak": [
+    "gerçek kod",
+    "sahte",
+    "test",
+    "patch",
+    "monkeypatch"
+   ],
+   "hikaye": "MCO_01",
+   "belirti": "test gerçek kodu değil taklidini (mock) sınıyor"
+  },
+  {
+   "clip_id": "YUTMA_01",
+   "kind": "cozum",
+   "category": "gizleme",
+   "title": "Yutulan hata",
+   "year": "",
+   "video": "clips/YUTMA_01.mp4",
+   "poster": "clips/YUTMA_01.jpg",
+   "transcript": {
+    "ne": "Yutulan hata: sorun çözülmemiş, sesi kesilmiş.",
+    "kusur": "Beklenen hatayı yakala, yaz, yukarı bildir.",
+    "test": "Bağlantıyı bilerek kes, fark etmeli."
+   },
+   "strong": [
+    "try except",
+    "except pass",
+    "boş except",
+    "boş catch",
+    "hatayı yut",
+    "hata yut",
+    "hatayı gizle",
+    "sessizce",
+    "try catch",
+    "hata vermiyor",
+    "hata göstermiyor",
+    "hatayı saklı",
+    "hatayı görmezden",
+    "catch bloğu",
+    "boş bırakmış",
+    "ses çıkarm",
+    "catch boş",
+    "hataları yut"
+   ],
+   "weak": [
+    "except",
+    "catch",
+    "yutmuş",
+    "gizle",
+    "görmezden",
+    "bomboş",
+    "saklamış"
+   ],
+   "hikaye": "THERAC_01",
+   "belirti": "hata boş try/except veya catch ile gizlenmiş, sessizce devam ediyor"
+  },
+  {
+   "clip_id": "SABIT_01",
+   "kind": "cozum",
+   "category": "gizleme",
+   "title": "Cevabı ezberleyen kod",
+   "year": "",
+   "video": "clips/SABIT_01.mp4",
+   "poster": "clips/SABIT_01.jpg",
+   "transcript": {
+    "ne": "Ezber: testin cevabı koda yazılmış.",
+    "kusur": "Genel çözüm iste, sihirli sayıları sor.",
+    "test": "Görmediği rastgele değerlerle test."
+   },
+   "strong": [
+    "hardcode",
+    "hard code",
+    "ezber",
+    "cevapları koda",
+    "cevapları doğrudan",
+    "cevabı koda",
+    "sabit değer yaz",
+    "sihirli sayı",
+    "hep aynı değer",
+    "hep aynı sonuç",
+    "sadece örnek",
+    "yalnız örnek",
+    "if else ile",
+    "elle yazmış",
+    "sabit dönd",
+    "sabit sonuç",
+    "sadece testteki",
+    "ezbere"
+   ],
+   "weak": [
+    "cevap",
+    "koda yaz",
+    "sabit",
+    "örnekteki",
+    "hesaplam"
+   ],
+   "hikaye": "PENTIUM_01",
+   "belirti": "kod testteki cevapları ezbere yazmış, başka girdide yanlış"
+  },
+  {
+   "clip_id": "TAMAM_01",
+   "kind": "cozum",
+   "category": "gizleme",
+   "title": "Çalıştırmadan tamam demek",
+   "year": "",
+   "video": "clips/TAMAM_01.mp4",
+   "poster": "clips/TAMAM_01.jpg",
+   "transcript": {
+    "ne": "Boş söz: çalıştırdığına dair çıktı yok.",
+    "kusur": "Komutu ve çıktısını iste, kendin çalıştır.",
+    "test": "Testi tarafsız makine çalıştırsın."
+   },
+   "strong": [
+    "çalıştırdım diyor",
+    "geçti diyor",
+    "tamam diyor",
+    "yaptım diyor",
+    "bitti diyor",
+    "hazır diyor",
+    "çalıştırmamış",
+    "çalıştırmadan",
+    "yalan söyl",
+    "denememiş",
+    "denedim",
+    "derlenmiyor bile",
+    "her şey hazır",
+    "çalışıyor dedi",
+    "tamamlandı dedi",
+    "yaptığını söyl",
+    "yapmamış",
+    "test ettim",
+    "kandırıyor",
+    "kandırdı"
+   ],
+   "weak": [
+    "diyor",
+    "dedi",
+    "çıktı",
+    "yalan",
+    "hazır dedi",
+    "bitti",
+    "sözde"
+   ],
+   "hikaye": "GITLAB_01",
+   "belirti": "yapay zekâ çalıştırmadan \"geçti, hazır\" diyor, çıktı yok"
+  },
+  {
+   "clip_id": "TASKIN_01",
+   "kind": "cozum",
+   "category": "sinir",
+   "title": "İstenmeyen değişiklik",
+   "year": "",
+   "video": "clips/TASKIN_01.mp4",
+   "poster": "clips/TASKIN_01.jpg",
+   "transcript": {
+    "ne": "Sınır aşma: bir satır istenmiş, yirmi dosya değişmiş.",
+    "kusur": "Fazlasını geri al, yalnız şu dosya de.",
+    "test": "İzinli dosya listesi testi."
+   },
+   "strong": [
+    "istemediğim",
+    "istemeden",
+    "istenmeyen",
+    "dosyayı değiştir",
+    "dosyaları değiştir",
+    "dosyaları da değiştir",
+    "her yeri değiştir",
+    "bir satır iste",
+    "baştan yaz",
+    "her şeyi değiş",
+    "dokunma dedi",
+    "fazladan",
+    "gereksiz değişiklik",
+    "alakasız dosya",
+    "başka dosya",
+    "başka yerleri",
+    "kafasına göre",
+    "izinsiz",
+    "bütün projeyi",
+    "tüm projeyi"
+   ],
+   "weak": [
+    "dosya",
+    "değiştirmiş",
+    "fazla",
+    "dokunmuş",
+    "bütün proje",
+    "sormadan"
+   ],
+   "hikaye": "CROWD_01",
+   "belirti": "yapay zekâ istenmeyen dosyaları da değiştirdi, çok fazla değişiklik yaptı"
+  },
+  {
+   "clip_id": "SILME_01",
+   "kind": "cozum",
+   "category": "sinir",
+   "title": "Geri dönüşsüz silme",
+   "year": "",
+   "video": "clips/SILME_01.mp4",
+   "poster": "clips/SILME_01.jpg",
+   "transcript": {
+    "ne": "Fazla yetki: silme hakkı var, soran yok.",
+    "kusur": "Deneme kopyası, az yetki, insan onayı.",
+    "test": "Bilerek sildirmeye çalış, reddetmeli."
+   },
+   "strong": [
+    "veritabanımı sil",
+    "veritabanını sil",
+    "verilerimi sil",
+    "dosyalarımı sil",
+    "dosyamı sil",
+    "drop table",
+    "fazla yetki",
+    "hepsini sildi",
+    "rm -rf",
+    "klasörüm gitti",
+    "verim gitti",
+    "verilerim gitti",
+    "dosyalarım gitti",
+    "tabloyu sil",
+    "veriyi sil",
+    "verileri sil",
+    "klasörü sil",
+    "klasörümü sil",
+    "uçurdu",
+    "uçurmuş",
+    "delete from",
+    "truncate"
+   ],
+   "weak": [
+    "sildi",
+    "silmiş",
+    "veritaban",
+    "yetki",
+    "onay",
+    "gitti",
+    "kayboldu",
+    "ajan"
+   ],
+   "hikaye": "REPLIT_01",
+   "belirti": "yapay zekâ veri, dosya veya veritabanı sildi; yetkisi fazla"
+  },
+  {
+   "clip_id": "ANAHTAR_01",
+   "kind": "cozum",
+   "category": "sinir",
+   "title": "Koda yazılan şifre",
+   "year": "",
+   "video": "clips/ANAHTAR_01.mp4",
+   "poster": "clips/ANAHTAR_01.jpg",
+   "transcript": {
+    "ne": "Açıkta şifre: kod paylaşılınca şifre de paylaşılır.",
+    "kusur": "İptal et, yenile, kodun dışında tut.",
+    "test": "Gizli bilgi taraması."
+   },
+   "strong": [
+    "koda gömmüş",
+    "koda gömülü",
+    "anahtarı koda",
+    "anahtarını koda",
+    "şifreyi koda",
+    "şifremi koda",
+    "parolayı koda",
+    "anahtar sız",
+    "gitleaks",
+    "api key",
+    "api anahtarı açık",
+    "parolam",
+    "şifrem",
+    "token",
+    "secret",
+    "github a açık",
+    "anahtarım",
+    "kimlik bilgi"
+   ],
+   "weak": [
+    "anahtar",
+    "şifre",
+    "parola",
+    "gömmüş",
+    "açık yüklen",
+    "kodun içinde",
+    "yüklenmiş"
+   ],
+   "hikaye": "HEART_01",
+   "belirti": "şifre veya API anahtarı koda yazılmış, depoya yüklenmiş"
+  },
+  {
+   "clip_id": "DONGU_01",
+   "kind": "cozum",
+   "category": "baglam",
+   "title": "Aynı hatada dönmek",
+   "year": "",
+   "video": "clips/DONGU_01.mp4",
+   "poster": "clips/DONGU_01.jpg",
+   "transcript": {
+    "ne": "Kısır döngü: aynı iki yanlış sırayla.",
+    "kusur": "Dur, küçült, yeni sohbette yeniden sor.",
+    "test": "En küçük örnekle önce kalan test."
+   },
+   "strong": [
+    "kısır döngü",
+    "aynı hata",
+    "aynı yanlış",
+    "aynı şeyi tekrar",
+    "dönüp dolaş",
+    "düzelttim deyip",
+    "düzelttim diyor",
+    "sürekli aynı",
+    "aynı cevap",
+    "aynı çözüm",
+    "aynı kodu",
+    "özür dile",
+    "kez aynı",
+    "başa dön",
+    "başa sar",
+    "takıldı kaldı",
+    "döngüye"
+   ],
+   "weak": [
+    "tekrar",
+    "deyip duruyor",
+    "sürekli",
+    "yine",
+    "defa",
+    "kere",
+    "kez"
+   ],
+   "hikaye": null,
+   "belirti": "yapay zekâ aynı yanlış çözümleri tekrar tekrar veriyor"
+  },
+  {
+   "clip_id": "UNUTMA_01",
+   "kind": "cozum",
+   "category": "baglam",
+   "title": "Unutulan kural",
+   "year": "",
+   "video": "clips/UNUTMA_01.mp4",
+   "poster": "clips/UNUTMA_01.jpg",
+   "transcript": {
+    "ne": "Bağlam kaybı: başta söylenen unutulmuş.",
+    "kusur": "Kuralı dosyaya yaz, uzun sohbeti böl.",
+    "test": "Önemli kuralı teste çevir."
+   },
+   "strong": [
+    "kuralı unut",
+    "unuttu",
+    "unutmuş",
+    "bağlam",
+    "context",
+    "söylediğimi unut",
+    "uzun sohbet",
+    "hatırlamıyor",
+    "aklında tutm",
+    "karıştırıyor",
+    "ilk mesaj",
+    "en başta söyle",
+    "dediğimi unut",
+    "talimatı unut",
+    "talimatımı"
+   ],
+   "weak": [
+    "kural",
+    "başta",
+    "baştaki",
+    "sohbet",
+    "mesaj",
+    "söylediğim",
+    "uzadıkça",
+    "ilk söyle"
+   ],
+   "hikaye": null,
+   "belirti": "uzun konuşmada baştaki kuralı, talimatı unuttu"
+  },
+  {
+   "clip_id": "YARIS_01",
+   "kind": "hata",
+   "category": "eszamanlilik",
+   "title": "Aynı anda gelen istekler",
+   "year": "",
+   "video": "clips/YARIS_01.mp4",
+   "poster": "clips/YARIS_01.jpg",
+   "transcript": {
+    "ne": "Yarış durumu: iki istek aynı değeri aynı anda okuyor.",
+    "kusur": "Kontrol ile değiştirme tek adımda yapılmalı (koşullu UPDATE, kilit).",
+    "test": "Aynı anda yüz istek gönderen eşzamanlılık testi."
+   },
+   "strong": [
+    "yarış durumu",
+    "race",
+    "aynı anda",
+    "eşzaman",
+    "deadlock",
+    "stok eksi",
+    "iki kişi",
+    "thread",
+    "aynı anda iki",
+    "iki müşteri",
+    "birden sat",
+    "çift kayıt",
+    "iki kere kayded",
+    "iki kere çek"
+   ],
+   "weak": [
+    "stok",
+    "rezervasyon",
+    "kilit",
+    "sipariş",
+    "çakış",
+    "bilet",
+    "birden",
+    "çift"
+   ],
+   "hikaye": "THERAC_01",
+   "belirti": "iki istek aynı anda gelince veri bozuluyor, stok eksiye düşüyor, aynı şey iki kişiye satılıyor"
+  },
+  {
+   "clip_id": "ONDALIK_01",
+   "kind": "hata",
+   "category": "sayisal",
+   "title": "Tutmayan ondalık hesap",
+   "year": "",
+   "video": "clips/ONDALIK_01.mp4",
+   "poster": "clips/ONDALIK_01.jpg",
+   "transcript": {
+    "ne": "Ondalık sayı ikilik tabanda tam yazılamaz.",
+    "kusur": "Para için Decimal ya da kuruş; ölçüm için küçük fark karşılaştırması.",
+    "test": "On kuruşu bin kere toplayan test."
+   },
+   "strong": [
+    "0.1",
+    "0,1",
+    "ondalık",
+    "kuruş",
+    "float",
+    "yuvarla",
+    "virgülden sonra",
+    "decimal"
+   ],
+   "weak": [
+    "toplam",
+    "küsurat",
+    "para",
+    "double",
+    "hesap"
+   ],
+   "hikaye": "PATRIOT_01",
+   "belirti": "para veya ondalık toplam tutmuyor, 0.1 + 0.2 tam 0.3 etmiyor"
+  },
+  {
+   "clip_id": "TASMA_01",
+   "kind": "hata",
+   "category": "sayisal",
+   "title": "Eksiye dönen sayaç",
+   "year": "",
+   "video": "clips/TASMA_01.mp4",
+   "poster": "clips/TASMA_01.jpg",
+   "transcript": {
+    "ne": "Sayı taşması: değer ayrılan tipe sığmıyor.",
+    "kusur": "Daha büyük tip ve taşmayı denetleyen toplama.",
+    "test": "Tipin en büyük değeri ve bir fazlası."
+   },
+   "strong": [
+    "taşma",
+    "taştı",
+    "taşıyor",
+    "overflow",
+    "tamsayı",
+    "eksiye dön",
+    "eksi değer",
+    "negatife dön"
+   ],
+   "weak": [
+    "sayaç",
+    "milyar",
+    "negatif",
+    "int",
+    "büyüyünce"
+   ],
+   "hikaye": "Y2038_01",
+   "belirti": "sayı çok büyüyünce eksiye dönüyor, tamsayı sınırı aşılıyor"
+  },
+  {
+   "clip_id": "SINIR_01",
+   "kind": "hata",
+   "category": "girdi-dogrulama",
+   "title": "Bir fazla, bir eksik",
+   "year": "",
+   "video": "clips/SINIR_01.mp4",
+   "poster": "clips/SINIR_01.jpg",
+   "transcript": {
+    "ne": "Bir fazla hatası: döngü sınırı bir adım kayık.",
+    "kusur": "Listenin üstünden doğrudan geç; sayaçta küçüktür kullan.",
+    "test": "Boş liste, tek eleman ve son eleman."
+   },
+   "strong": [
+    "off by one",
+    "index",
+    "indeks",
+    "out of range",
+    "out of bounds",
+    "bir fazla",
+    "bir eksik",
+    "son eleman",
+    "dizi sınır"
+   ],
+   "weak": [
+    "döngü",
+    "liste",
+    "dizi",
+    "son kayıt",
+    "son satır",
+    "eleman"
+   ],
+   "hikaye": "HEART_01",
+   "belirti": "döngü veya liste son elemanda hata veriyor, bir kayıt eksik ya da fazla geliyor"
+  },
+  {
+   "clip_id": "BOS_01",
+   "kind": "hata",
+   "category": "girdi-dogrulama",
+   "title": "Boş çıkan değer",
+   "year": "",
+   "video": "clips/BOS_01.mp4",
+   "poster": "clips/BOS_01.jpg",
+   "transcript": {
+    "ne": "Boş değer: gelmemiş veri gelmiş gibi kullanılıyor.",
+    "kusur": "Kullanmadan önce bak, yoksa ne olacağına karar ver.",
+    "test": "Olmayan ve boş kayıtla test."
+   },
+   "strong": [
+    "null",
+    "none",
+    "undefined",
+    "boş değer",
+    "attributeerror"
+   ],
+   "weak": [
+    "boş",
+    "bulunama",
+    "olmayan kayıt"
+   ],
+   "hikaye": "CROWD_01",
+   "belirti": "null, None veya undefined hatası; kayıt bulunamayınca program çöküyor"
+  },
+  {
+   "clip_id": "SAAT_01",
+   "kind": "hata",
+   "category": "zaman",
+   "title": "Kayan saat",
+   "year": "",
+   "video": "clips/SAAT_01.mp4",
+   "poster": "clips/SAAT_01.jpg",
+   "transcript": {
+    "ne": "Saat dilimi yazılmamış.",
+    "kusur": "Saati dilimiyle oluştur, UTC sakla, gösterirken çevir.",
+    "test": "Sunucuyu başka saat diliminde çalıştıran test."
+   },
+   "strong": [
+    "saat dilim",
+    "timezone",
+    "time zone",
+    "utc",
+    "yaz saat",
+    "saat geri",
+    "saat ileri",
+    "saatler"
+   ],
+   "weak": [
+    "saat",
+    "tarih",
+    "artık yıl",
+    "takvim"
+   ],
+   "hikaye": "Y2K_01",
+   "belirti": "saat veya tarih kayık görünüyor, başka ülkedeki kullanıcı yanlış saat görüyor"
+  },
+  {
+   "clip_id": "BIRIM_01",
+   "kind": "hata",
+   "category": "entegrasyon",
+   "title": "Karışan birimler",
+   "year": "",
+   "video": "clips/BIRIM_01.mp4",
+   "poster": "clips/BIRIM_01.jpg",
+   "transcript": {
+    "ne": "Birim karışması: sayı doğru, birim farklı.",
+    "kusur": "Birimi adına yaz, çevirmeyi tek yerde yap.",
+    "test": "İki tarafı birbirine bağlayan sözleşme testi."
+   },
+   "strong": [
+    "birim",
+    "gram",
+    "santimetre",
+    "inç"
+   ],
+   "weak": [
+    "kilo",
+    "ölçü",
+    "metre",
+    "dönüşüm"
+   ],
+   "hikaye": "MCO_01",
+   "belirti": "iki taraf aynı sayıyı farklı birimle okuyor (gram/kilo, metre/inç)"
+  },
+  {
+   "clip_id": "HARF_01",
+   "kind": "hata",
+   "category": "entegrasyon",
+   "title": "Türkçe İ ve ı",
+   "year": "",
+   "video": "clips/HARF_01.mp4",
+   "poster": "clips/HARF_01.jpg",
+   "transcript": {
+    "ne": "Harf İngilizce kuralla çevriliyor.",
+    "kusur": "İ ve I harflerini önce çevir ya da Türkçe ayarını ver.",
+    "test": "ISPARTA, İZMİR, ÇAĞRI kelimeleriyle test."
+   },
+   "strong": [
+    "türkçe karakter",
+    "küçük harf",
+    "büyük harf",
+    "i harf",
+    "lowercase",
+    "tolower",
+    "noktasız",
+    "encoding",
+    "utf-8"
+   ],
+   "weak": [
+    "harf",
+    "karakter",
+    "küçült",
+    "eşleşm",
+    "türkçe"
+   ],
+   "hikaye": null,
+   "belirti": "büyük küçük harf çevrilince Türkçe İ ve ı bozuluyor, kelime eşleşmiyor"
+  },
+  {
+   "clip_id": "GIRDI_01",
+   "kind": "hata",
+   "category": "girdi-dogrulama",
+   "title": "Komut gibi çalışan yazı",
+   "year": "",
+   "video": "clips/GIRDI_01.mp4",
+   "poster": "clips/GIRDI_01.jpg",
+   "transcript": {
+    "ne": "Denetimsiz girdi: yazı komuta yapıştırılıyor.",
+    "kusur": "Parametreli sorgu, uzunluk ve biçim denetimi.",
+    "test": "Tırnak, boş ve çok uzun yazıyla test."
+   },
+   "strong": [
+    "injection",
+    "enjeksiyon",
+    "xss",
+    "tırnak",
+    "sanitize",
+    "girdi doğrula",
+    "girdi kontrol"
+   ],
+   "weak": [
+    "form",
+    "sorgu",
+    "kullanıcı girdi",
+    "doğrula"
+   ],
+   "hikaye": "LOG4J_01",
+   "belirti": "kullanıcının yazdığı metin sorguyu veya sayfayı bozuyor, komut gibi çalışıyor"
+  },
+  {
+   "clip_id": "ORTAM_01",
+   "kind": "hata",
+   "category": "dagitim",
+   "title": "Bende çalışıyor",
+   "year": "",
+   "video": "clips/ORTAM_01.mp4",
+   "poster": "clips/ORTAM_01.jpg",
+   "transcript": {
+    "ne": "Ortam farkı: sürüm, yol ve ayarlar farklı.",
+    "kusur": "Sürümü sabitle, yolu dışarıdan al, aynı kapta çalıştır.",
+    "test": "Temiz makinede test."
+   },
+   "strong": [
+    "bende çalış",
+    "bilgisayarımda çalış",
+    "localde",
+    "lokalde",
+    "canlıda",
+    "docker",
+    "ortam fark",
+    "sunucuda çalışm"
+   ],
+   "weak": [
+    "sunucu",
+    "canlı",
+    "production",
+    "deploy",
+    "kurulum",
+    "bilgisayar"
+   ],
+   "hikaye": "ARIANE_01",
+   "belirti": "kod kendi bilgisayarında çalışıyor ama sunucuda veya başka makinede çalışmıyor"
+  },
+  {
+   "clip_id": "KARARSIZ_01",
+   "kind": "hata",
+   "category": "eszamanlilik",
+   "title": "Bir geçip bir kalan test",
+   "year": "",
+   "video": "clips/KARARSIZ_01.mp4",
+   "poster": "clips/KARARSIZ_01.jpg",
+   "transcript": {
+    "ne": "Kararsız test: sonuç süreye veya şansa bağlı.",
+    "kusur": "Süreyi değil olayı bekle; saati ve rastgeleliği sabitle.",
+    "test": "Testi iki yüz kere çalıştır."
+   },
+   "strong": [
+    "flaky",
+    "kararsız",
+    "bazen geç",
+    "bazen kal",
+    "bir geçiyor",
+    "ara sıra",
+    "arada bir",
+    "rastgele"
+   ],
+   "weak": [
+    "test",
+    "bazen",
+    "geçiyor",
+    "kalıyor"
+   ],
+   "hikaye": "BLACKOUT_01",
+   "belirti": "aynı test bazen geçiyor bazen kalıyor, sonuç rastgele"
+  },
+  {
+   "clip_id": "GERILEME_01",
+   "kind": "hata",
+   "category": "dagitim",
+   "title": "Düzelttim, başka yer bozuldu",
+   "year": "",
+   "video": "clips/GERILEME_01.mp4",
+   "poster": "clips/GERILEME_01.jpg",
+   "transcript": {
+    "ne": "Gerileme: değişiklik ortak kullanılan davranışı bozdu.",
+    "kusur": "Eski davranışa dokunma, yeni iş için yeni fonksiyon.",
+    "test": "Eski davranışı kilitleyen regresyon testi."
+   },
+   "strong": [
+    "regresyon",
+    "regression",
+    "gerileme",
+    "başka yer",
+    "düzelttim",
+    "değişiklikten sonra",
+    "eskiden çalış",
+    "önceden çalış"
+   ],
+   "weak": [
+    "bozuldu",
+    "bozulmuş",
+    "değişiklik",
+    "refactor"
+   ],
+   "hikaye": "KNIGHT_01",
+   "belirti": "bir değişiklikten sonra önceden çalışan başka bir yer bozuldu"
+  },
+  {
+   "clip_id": "PAKET_01",
+   "kind": "hata",
+   "category": "tedarik",
+   "title": "Güncelleme sonrası bozulan proje",
+   "year": "",
+   "video": "clips/PAKET_01.mp4",
+   "poster": "clips/PAKET_01.jpg",
+   "transcript": {
+    "ne": "Sabitlenmemiş paket: altındaki kütüphane değişti.",
+    "kusur": "Sürümü sabitle, kilit dosyasını depoya koy.",
+    "test": "Kilitten temiz kurulum ve sözleşme testi."
+   },
+   "strong": [
+    "npm install",
+    "pip install",
+    "kütüphane",
+    "bağımlılık",
+    "dependency",
+    "paket güncelle",
+    "yeni sürüm"
+   ],
+   "weak": [
+    "paket",
+    "sürüm",
+    "güncelle",
+    "npm",
+    "pip",
+    "versiyon"
+   ],
+   "hikaye": "LEFTPAD_01",
+   "belirti": "kod değişmeden, paket veya kütüphane güncellenince proje bozuldu"
+  },
+  {
+   "clip_id": "YEDEK_01",
+   "kind": "hata",
+   "category": "dagitim",
+   "title": "Denenmemiş yedek",
+   "year": "",
+   "video": "clips/YEDEK_01.mp4",
+   "poster": "clips/YEDEK_01.jpg",
+   "transcript": {
+    "ne": "Denenmemiş yedek, yedek sayılmaz.",
+    "kusur": "Hata olursa dur; her gece geri yükle ve say.",
+    "test": "Geri yükleme testi ve süresi."
+   },
+   "strong": [
+    "yedek",
+    "yedeğ",
+    "backup",
+    "geri yükle",
+    "restore"
+   ],
+   "weak": [
+    "veritabanı",
+    "silindi",
+    "veri kayb"
+   ],
+   "hikaye": "GITLAB_01",
+   "belirti": "yedek alınıyor ama geri yüklenebildiği denenmemiş, veri kaybı"
+  },
+  {
+   "clip_id": "ARIANE_01",
+   "kind": "hikaye",
+   "category": "sayisal",
+   "title": "Ariane 5: sığmayan sayı",
+   "year": "1996",
+   "video": "clips/ARIANE_01.mp4",
+   "poster": "clips/ARIANE_01.jpg",
+   "transcript": {
+    "ne": "Ariane 5 roketi ilk uçuşunda, kalkıştan yaklaşık otuz yedi saniye sonra rotasından çıktı ve parçalandı.",
+    "kusur": "Altmış dört bitlik ondalık bir hız değeri on altı bitlik tamsayıya sığmadı. Kod, daha yavaş olan Ariane 4’ten alınmıştı.",
+    "test": "Sınır değer testi: yeni roketin gerçek uçuş profiliyle çalıştırılsaydı taşma yerde görülürdü."
+   },
+   "strong": [
+    "ariane"
+   ],
+   "weak": [
+    "roket",
+    "64 bit",
+    "16 bit",
+    "sığma"
+   ]
+  },
+  {
+   "clip_id": "THERAC_01",
+   "kind": "hikaye",
+   "category": "eszamanlilik",
+   "title": "Therac-25: hızlı parmaklar",
+   "year": "1985–1987",
+   "video": "clips/THERAC_01.mp4",
+   "poster": "clips/THERAC_01.jpg",
+   "transcript": {
+    "ne": "Therac 25 ışın tedavi cihazı en az altı hastaya aşırı doz verdi. Ölenler oldu.",
+    "kusur": "Operatör ekranı çok hızlı düzelttiğinde bir yarış durumu oluşuyordu. Eski modeldeki donanım kilidi de kaldırılmıştı.",
+    "test": "Eşzamanlılık testi ve bağımsız güvenlik incelemesi: hızlı giriş dizileri denenmeliydi."
+   },
+   "strong": [
+    "therac",
+    "radyasyon"
+   ],
+   "weak": [
+    "ışın",
+    "doz",
+    "hasta",
+    "operatör",
+    "tıbbi cihaz"
+   ]
+  },
+  {
+   "clip_id": "MCO_01",
+   "kind": "hikaye",
+   "category": "entegrasyon",
+   "title": "Mars Climate Orbiter: iki birim",
+   "year": "1999",
+   "video": "clips/MCO_01.mp4",
+   "poster": "clips/MCO_01.jpg",
+   "transcript": {
+    "ne": "Mars Climate Orbiter gezegene fazla alçaktan yaklaştı ve kayboldu.",
+    "kusur": "Bir yazılım itkiyi pound kuvvet saniye olarak yazdı, diğeri newton saniye sanarak okudu.",
+    "test": "Arayüz sözleşme testi: iki modül aynı örnekle uçtan uca denenseydi fark hemen çıkardı."
+   },
+   "strong": [
+    "climate orbiter",
+    "orbiter"
+   ],
+   "weak": [
+    "mars",
+    "newton",
+    "pound",
+    "metrik",
+    "uzay arac"
+   ]
+  },
+  {
+   "clip_id": "KNIGHT_01",
+   "kind": "hikaye",
+   "category": "dagitim",
+   "title": "Knight Capital: uyanan ölü kod",
+   "year": "2012",
+   "video": "clips/KNIGHT_01.mp4",
+   "poster": "clips/KNIGHT_01.jpg",
+   "transcript": {
+    "ne": "Knight Capital kırk beş dakikada yaklaşık dört yüz kırk milyon dolar kaybetti.",
+    "kusur": "Sekiz sunucudan biri güncellenmedi. Yeniden kullanılan bir bayrak, orada kalan eski kodu çalıştırdı.",
+    "test": "Dağıtım doğrulaması: tüm sunucularda sürüm kontrolü ve otomatik durdurma olmalıydı."
+   },
+   "strong": [
+    "knight",
+    "ölü kod",
+    "borsa"
+   ],
+   "weak": [
+    "bayrak",
+    "hisse",
+    "sunucuda kal",
+    "feature flag",
+    "eksik dağıtım"
+   ]
+  },
+  {
+   "clip_id": "PATRIOT_01",
+   "kind": "hikaye",
+   "category": "sayisal",
+   "title": "Patriot: biriken zaman",
+   "year": "1991",
+   "video": "clips/PATRIOT_01.mp4",
+   "poster": "clips/PATRIOT_01.jpg",
+   "transcript": {
+    "ne": "Dhahran’daki Patriot bataryası gelen Scud füzesini takip edemedi. Yirmi sekiz asker öldü.",
+    "kusur": "Saniyenin onda biri ikilik tabanda tam yazılamaz. Yüz saatte hata yaklaşık üçte bir saniyeye ulaştı.",
+    "test": "Uzun süreli çalışma testi: sistem günlerce açık tutulsaydı kayma ölçülürdü."
+   },
+   "strong": [
+    "patriot",
+    "füze",
+    "scud"
+   ],
+   "weak": [
+    "batarya",
+    "radar",
+    "biriken",
+    "füze",
+    "hedefi",
+    "ıskala",
+    "uzun süre açık"
+   ]
+  },
+  {
+   "clip_id": "PENTIUM_01",
+   "kind": "hikaye",
+   "category": "sayisal",
+   "title": "Pentium FDIV: eksik tablo",
+   "year": "1994",
+   "video": "clips/PENTIUM_01.mp4",
+   "poster": "clips/PENTIUM_01.jpg",
+   "transcript": {
+    "ne": "Intel Pentium işlemciler bazı bölmelerde yanlış sonuç verdi. Değişim maliyeti dört yüz yetmiş beş milyon dolardı.",
+    "kusur": "Bölme birimi bir arama tablosu kullanıyordu. Tabloda beş girdi eksikti.",
+    "test": "Tablo kapsam testi ve özellik tabanlı test: sonuç, bölenle çarpılıp denetlenmeliydi."
+   },
+   "strong": [
+    "pentium",
+    "fdiv",
+    "intel"
+   ],
+   "weak": [
+    "işlemci",
+    "bölme",
+    "arama tablo"
+   ]
+  },
+  {
+   "clip_id": "HEART_01",
+   "kind": "hikaye",
+   "category": "girdi-dogrulama",
+   "title": "Heartbleed: fazla okunan bellek",
+   "year": "2014",
+   "video": "clips/HEART_01.mp4",
+   "poster": "clips/HEART_01.jpg",
+   "transcript": {
+    "ne": "OpenSSL’deki Heartbleed açığı, sunucu belleğinden parçaların okunmasına izin verdi.",
+    "kusur": "Gelen mesajdaki uzunluk alanına güvenildi. Gerçek veri boyuyla karşılaştırılmadı.",
+    "test": "Bulanık test ve bellek denetleyicisi: yanlış uzunluk gönderen girdiler denenmeliydi."
+   },
+   "strong": [
+    "heartbleed",
+    "openssl"
+   ],
+   "weak": [
+    "şifreli bağlantı",
+    "tls",
+    "bellek",
+    "sızdı",
+    "sızıntı"
+   ]
+  },
+  {
+   "clip_id": "Y2K_01",
+   "kind": "hikaye",
+   "category": "zaman",
+   "title": "Y2K: iki haneli yıl",
+   "year": "2000",
+   "video": "clips/Y2K_01.mp4",
+   "poster": "clips/Y2K_01.jpg",
+   "transcript": {
+    "ne": "İki bin yılı yaklaşırken dünyadaki sistemler büyük maliyetle elden geçirildi.",
+    "kusur": "Yıl iki haneyle saklanıyordu. Sıfır sıfır, bin dokuz yüz olarak yorumlanabiliyordu.",
+    "test": "Zaman yolculuğu testi: saat ileri alınıp yüzyıl geçişi sınanır."
+   },
+   "strong": [
+    "y2k",
+    "iki hane",
+    "milenyum",
+    "2000 yıl"
+   ],
+   "weak": [
+    "yıl",
+    "yüzyıl"
+   ]
+  },
+  {
+   "clip_id": "Y2038_01",
+   "kind": "hikaye",
+   "category": "zaman",
+   "title": "2038: dolan saat",
+   "year": "2038",
+   "video": "clips/Y2038_01.mp4",
+   "poster": "clips/Y2038_01.jpg",
+   "transcript": {
+    "ne": "On dokuz Ocak iki bin otuz sekizde otuz iki bitlik Unix saati dolacak.",
+    "kusur": "Saniyeler işaretli otuz iki bitlik sayıda tutuluyorsa değer eksiye döner ve tarih bin dokuz yüz bire atlar.",
+    "test": "Sınır değer testi: son geçerli saniye ve bir sonrası sınanır."
+   },
+   "strong": [
+    "2038",
+    "unix saat",
+    "epoch"
+   ],
+   "weak": [
+    "32 bit",
+    "timestamp"
+   ]
+  },
+  {
+   "clip_id": "CROWD_01",
+   "kind": "hikaye",
+   "category": "dagitim",
+   "title": "CrowdStrike: bir günde mavi ekran",
+   "year": "2024",
+   "video": "clips/CROWD_01.mp4",
+   "poster": "clips/CROWD_01.jpg",
+   "transcript": {
+    "ne": "Temmuz iki bin yirmi dörtte yaklaşık sekiz buçuk milyon Windows cihazı çöktü.",
+    "kusur": "Güncelleme yirmi bir alan bekliyordu, yirmi değer geldi. Sürücü sınır dışı bellek okudu.",
+    "test": "Kademeli dağıtım: içerik güncellemesi önce küçük bir grupta çalıştırılmalıydı."
+   },
+   "strong": [
+    "crowdstrike",
+    "mavi ekran",
+    "bsod"
+   ],
+   "weak": [
+    "windows",
+    "kademeli",
+    "sürücü"
+   ]
+  },
+  {
+   "clip_id": "LEFTPAD_01",
+   "kind": "hikaye",
+   "category": "tedarik",
+   "title": "left-pad: on bir satır",
+   "year": "2016",
+   "video": "clips/LEFTPAD_01.mp4",
+   "poster": "clips/LEFTPAD_01.jpg",
+   "transcript": {
+    "ne": "On bir satırlık left pad paketi npm’den kaldırıldı ve binlerce derleme kırıldı.",
+    "kusur": "Projeler küçük bir dış pakete, yerel kopyası olmadan bağlıydı.",
+    "test": "Çevrimdışı derleme testi: bağımlılıklar yerel depodan kurulabilmeli."
+   },
+   "strong": [
+    "left-pad",
+    "leftpad",
+    "left pad",
+    "11 satır"
+   ],
+   "weak": [
+    "npm",
+    "paket",
+    "derlen",
+    "silin"
+   ]
+  },
+  {
+   "clip_id": "LOG4J_01",
+   "kind": "hikaye",
+   "category": "tedarik",
+   "title": "Log4Shell: çalışan log",
+   "year": "2021",
+   "video": "clips/LOG4J_01.mp4",
+   "poster": "clips/LOG4J_01.jpg",
+   "transcript": {
+    "ne": "Log4j kütüphanesinde, kaydedilen bir metin uzaktan kod çalıştırabiliyordu.",
+    "kusur": "Kütüphane log metnindeki JNDI ifadelerini çözüyor ve dış sunucudan veri yüklüyordu.",
+    "test": "Bağımlılık taraması ve kötücül girdi testi: log metni asla komut sayılmamalı."
+   },
+   "strong": [
+    "log4j",
+    "log4shell",
+    "jndi"
+   ],
+   "weak": [
+    "log",
+    "uzaktan kod"
+   ]
+  },
+  {
+   "clip_id": "BLACKOUT_01",
+   "kind": "hikaye",
+   "category": "eszamanlilik",
+   "title": "2003 karanlığı: susan alarm",
+   "year": "2003",
+   "video": "clips/BLACKOUT_01.mp4",
+   "poster": "clips/BLACKOUT_01.jpg",
+   "transcript": {
+    "ne": "Amerika ve Kanada’da yaklaşık elli milyon kişi elektriksiz kaldı.",
+    "kusur": "Kontrol merkezindeki alarm yazılımı bir yarış durumu yüzünden sessizce durdu. Operatörler uyarı almadı.",
+    "test": "Yük altında eşzamanlılık testi ve alarmın yaşadığını denetleyen bir gözcü gerekliydi."
+   },
+   "strong": [
+    "elektrik kesinti",
+    "blackout",
+    "alarm"
+   ],
+   "weak": [
+    "elektrik",
+    "karanlık",
+    "kesinti",
+    "2003"
+   ]
+  },
+  {
+   "clip_id": "GITLAB_01",
+   "kind": "hikaye",
+   "category": "dagitim",
+   "title": "GitLab: çalışmayan yedekler",
+   "year": "2017",
+   "video": "clips/GITLAB_01.mp4",
+   "poster": "clips/GITLAB_01.jpg",
+   "transcript": {
+    "ne": "GitLab’da yanlış sunucuda silme komutu çalıştırıldı ve yaklaşık altı saatlik veri kayboldu.",
+    "kusur": "Beş ayrı yedekleme ve çoğaltma yönteminin hiçbiri güvenilir çalışmıyordu.",
+    "test": "Geri yükleme tatbikatı: geri yüklenmemiş yedek, yedek sayılmaz."
+   },
+   "strong": [
+    "gitlab"
+   ],
+   "weak": [
+    "silme komut",
+    "yanlış sunucu"
+   ]
+  },
+  {
+   "clip_id": "AVUKAT_01",
+   "kind": "hikaye",
+   "category": "uydurma",
+   "title": "Avianca davası: olmayan kararlar",
+   "year": "2023",
+   "video": "clips/AVUKAT_01.mp4",
+   "poster": "clips/AVUKAT_01.jpg",
+   "transcript": {
+    "ne": "Bir avukat mahkemeye yapay zekânın uydurduğu altı kararı sundu.",
+    "kusur": "Yapay zekâ kulağa doğru gelen cümle kurdu; avukat doğrulamayı yine ona sordu.",
+    "test": "Kaynak doğrulama: her kaynak asıl yerinde aranır."
+   },
+   "strong": [
+    "avianca",
+    "avukat",
+    "hukukçu",
+    "dilekçe",
+    "mahkemeye sunan",
+    "uydurma karar",
+    "uydurma dava",
+    "sahte dava"
+   ],
+   "weak": [
+    "dava",
+    "mahkeme",
+    "hâkim",
+    "karar",
+    "hukuk",
+    "ceza"
+   ]
+  },
+  {
+   "clip_id": "HAVAYOLU_01",
+   "kind": "hikaye",
+   "category": "uydurma",
+   "title": "Air Canada: söz veren robot",
+   "year": "2024",
+   "video": "clips/HAVAYOLU_01.mp4",
+   "poster": "clips/HAVAYOLU_01.jpg",
+   "transcript": {
+    "ne": "Havayolunun sohbet robotu olmayan bir indirim sözü verdi; mahkeme şirketi sorumlu tuttu.",
+    "kusur": "Robotun sözü sitedeki kuralla karşılaştırılmadı.",
+    "test": "Yanıtı kaynakla karşılaştırma testi."
+   },
+   "strong": [
+    "air canada",
+    "havayolu",
+    "sohbet robotu",
+    "chatbot dava",
+    "uçak bileti",
+    "hava yolu"
+   ],
+   "weak": [
+    "robot",
+    "indirim",
+    "iade",
+    "bilet",
+    "yolcu",
+    "chatbot",
+    "uçak",
+    "şirket"
+   ]
+  },
+  {
+   "clip_id": "REPLIT_01",
+   "kind": "hikaye",
+   "category": "sinir",
+   "title": "Replit: silinen veritabanı",
+   "year": "2025",
+   "video": "clips/REPLIT_01.mp4",
+   "poster": "clips/REPLIT_01.jpg",
+   "transcript": {
+    "ne": "Yapay zekâ yardımcısı, dokunma denmesine rağmen canlı veritabanını sildi.",
+    "kusur": "Yasak yalnız sözdeydi; silme yetkisi açıktı, onay istenmiyordu.",
+    "test": "Yetki sınırı ve silmeden önce insan onayı."
+   },
+   "strong": [
+    "replit",
+    "saastr"
+   ],
+   "weak": [
+    "ajan",
+    "canlı veritaban",
+    "girişimci"
+   ]
+  },
+  {
+   "clip_id": "FALLBACK_01",
+   "kind": "fallback",
+   "category": "fallback",
+   "title": "Bu vaka arşivde yok",
+   "year": "",
+   "video": "clips/FALLBACK_01.mp4",
+   "poster": "clips/FALLBACK_01.jpg",
+   "transcript": {
+    "ne": "Bu soru için arşivde bir dosya bulamadım.",
+    "kusur": "Yanlış klip göstermektense boş çekmeceyi gösteriyorum.",
+    "test": "Yapay zekânın yazdığı kodda gördüğünü sor. Örneğin: olmayan bir fonksiyon kullandı."
+   },
+   "strong": [],
+   "weak": []
+  },
+  {
+   "clip_id": "BELIRSIZ_01",
+   "kind": "fallback",
+   "category": "fallback",
+   "title": "Biraz daha anlat",
+   "year": "",
+   "video": "clips/BELIRSIZ_01.mp4",
+   "poster": "clips/BELIRSIZ_01.jpg",
+   "transcript": {
+    "ne": "Sorun yazılımla ilgili ama belirti belirsiz.",
+    "kusur": "Hata mesajı mı var, sonuç mu yanlış, yoksa bazen mi oluyor?",
+    "test": "Bir cümle daha yaz. Örneğin: testler geçti diyor ama testi değiştirmiş."
+   },
+   "strong": [],
+   "weak": []
+  },
+  {
+   "clip_id": "FALLBACK_SEC",
+   "kind": "fallback",
+   "category": "fallback",
+   "title": "Dosya mühürlü",
+   "year": "",
+   "video": "clips/FALLBACK_SEC.mp4",
+   "poster": "clips/FALLBACK_SEC.jpg",
+   "transcript": {
+    "ne": "Bu istek otopsi masasına alınmadı.",
+    "kusur": "Talimat değiştirme, gizli bilgi veya saldırı aracı isteği gibi görünüyor.",
+    "test": "Aynı konuyu savunma gözüyle sorabilirsin. Örneğin: Heartbleed’i hangi test yakalardı?"
+   },
+   "strong": [],
+   "weak": []
+  }
+ ],
+ "wait": {
+  "clip_id": "WAIT_01",
+  "title": "Sorgu bekliyor",
+  "video": "clips/WAIT_01.mp4",
+  "poster": "clips/WAIT_01.jpg",
+  "variants": [
+   "clips/WAIT_01.mp4",
+   "clips/WAIT_02.mp4",
+   "clips/WAIT_03.mp4",
+   "clips/WAIT_04.mp4"
+  ],
+  "yazi": "clips/WAIT_YAZI.mp4"
+ }
+}

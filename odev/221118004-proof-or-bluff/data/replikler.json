@@ -1,0 +1,3164 @@
+{
+ "UYDURMA_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu uydurma. Yapay zekâ, adı kulağa doğru gelen ama hiç var olmayan bir fonksiyon yazmış."
+    ],
+    [
+     "U",
+     "Yol soruyorsun, adam bilmediği sokağı emin bir sesle tarif ediyor. Sağdan ikinci diyor. Orada sokak bile yok."
+    ],
+    [
+     "B",
+     "Emin konuşunca inanıyorlar."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu bu satır. Kütüphanede bu adda bir fonksiyon yok."
+    ],
+    [
+     "U",
+     "Tanımadığın her fonksiyonu resmî belgede ara. Belgede yoksa uydurulmuştur."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Tip denetimini çalıştır, sonra kodu gerçekten çalıştır. Uydurma, ilk çalıştırmada ortaya çıkar."
+    ],
+    [
+     "B",
+     "Çalıştırmazlar sanmıştım."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   16.37,
+   26.75
+  ],
+  "dur": 36.8
+ },
+ "PAKETYOK_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu sahte paket. Önerdiği kütüphane hiç yayınlanmamış olabilir, ya da adını kötü niyetli biri kapmış olabilir."
+    ],
+    [
+     "U",
+     "Arkadaşın bir usta öneriyor. Adrese gidiyorsun, dükkân yok. Ertesi gün biri oraya tabela asıp, usta benim diyor."
+    ],
+    [
+     "B",
+     "Tabelayı ben astım."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu bu kurulum. Paket var mı, kim yazmış, bakılmamış."
+    ],
+    [
+     "U",
+     "Kurmadan önce paketin sayfasını aç. Yazanı, tarihi ve kaynak kodu belli değilse kurma."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Projeye izinli paket listesi koy. Listede olmayan paket gelirse test kalsın, önce sen bak."
+    ],
+    [
+     "B",
+     "Listede adım yoktu."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   17.25,
+   28.61
+  ],
+  "dur": 38.87
+ },
+ "ESKI_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu eski bilgi. Yapay zekâ, kütüphanenin yıllar önceki hâlini hatırlıyor."
+    ],
+    [
+     "U",
+     "Elinde on yıl önceki otobüs tarifesi var. Durakta bekliyorsun, o hat çoktan kalkmış."
+    ],
+    [
+     "B",
+     "Ben hâlâ o otobüsü bekliyorum."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu bu metot. Pandas’ın ikinci sürümünde kaldırıldı."
+    ],
+    [
+     "U",
+     "Sorarken kullandığın sürümü yaz. Cevabı da o sürümün belgesiyle karşılaştır."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Testi kendi sürümünle çalıştır, kaldırılacak uyarılarını hata say. Eskiyen satır hemen görünür."
+    ],
+    [
+     "B",
+     "Uyarıları kimse okumazdı."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   14.34,
+   23.83
+  ],
+  "dur": 33.77
+ },
+ "SUSTUR_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu testi susturmak. Kodu düzeltmemiş, onu yakalayan testi değiştirmiş."
+    ],
+    [
+     "U",
+     "Arabanın yağ lambası yanıyor. Tamirci motora bakmıyor, lambanın ampulünü söküyor. Lamba söndü diyor."
+    ],
+    [
+     "B",
+     "Söndü mü? Söndü."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu bu satır. Kod yanlış sonuç verince, beklenen sonucu yanlışa çevirmiş."
+    ],
+    [
+     "U",
+     "Testi geri al, kodu düzelt. Değişiklik listesinde test dosyası varsa önce oraya bak."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Otomatik kontrole kural koy. Kodla birlikte test de değişmişse kendiliğinden geçmesin, insan baksın."
+    ],
+    [
+     "B",
+     "Ampulü yerine taktılar."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   15.53,
+   27
+  ],
+  "dur": 37
+ },
+ "MUTLU_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Buna mutlu yol testi denir. Yalnız her şeyin yolunda olduğu durumu denemiş."
+    ],
+    [
+     "U",
+     "Şemsiyeyi güneşli günde deniyor. Açılıyor, kapanıyor, sağlam diyor. Fırtına çıkınca ters dönüyor."
+    ],
+    [
+     "B",
+     "Ben fırtınayı beklerim."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu bu tek örnek. Sıfıra, eksiye, boş değere hiç bakmamış."
+    ],
+    [
+     "U",
+     "Sınırları sen söyle. Sıfır, eksi, boş, çok büyük ve yanlış türde değer iste."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Hata vermesi gereken durumu da test et. Doğru hatayı veriyorsa geçer."
+    ],
+    [
+     "B",
+     "Fırtınada açtılar şemsiyeyi."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   14.7,
+   26.28
+  ],
+  "dur": 34.5
+ },
+ "TAKLIT_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu kendini sınayan test. Gerçek kod yerine onun taklidini çalıştırmış."
+    ],
+    [
+     "U",
+     "Boksör aynayla maç yapıyor. Her yumruğu atan o, her maçı kazanan o. Karşısında kimse yok."
+    ],
+    [
+     "B",
+     "Aynada yenilmem."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu bu taklit. Sınanacak fonksiyonun kendisini sahtesiyle değiştirmiş."
+    ],
+    [
+     "U",
+     "Yalnız dış dünyayı taklit et, mesela bankayı. Kendi fonksiyonun gerçekten çalışsın."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Koda bilerek hata ekle, testi çalıştır. Test yine geçiyorsa hiçbir şeyi sınamıyor demektir."
+    ],
+    [
+     "B",
+     "Gerçek rakip getirdiler."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   14.61,
+   25.7
+  ],
+  "dur": 35.27
+ },
+ "YUTMA_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu yutulan hata. Sorun çözülmemiş, yalnız sesi kesilmiş."
+    ],
+    [
+     "U",
+     "Çocuk kırık vazoyu halının altına süpürüyor. Oda tertemiz görünüyor. Ama halıya basan ayağını kesiyor."
+    ],
+    [
+     "B",
+     "Halı çok iş gördü."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu son iki satır. Kayıt olmasa bile program olmuş gibi devam ediyor."
+    ],
+    [
+     "U",
+     "Yalnız beklediğin hatayı yakala, kayda geçir ve yukarı bildir. Boş bırakılmış yakalama görürsen dur."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Testte veritabanını bilerek kapat. Program bunu fark etmeli ve söylemeli."
+    ],
+    [
+     "B",
+     "Halıyı kaldırdılar."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   14,
+   25.36
+  ],
+  "dur": 33.7
+ },
+ "SABIT_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu ezber. Problemi çözmemiş, testin cevabını koda yazmış."
+    ],
+    [
+     "U",
+     "Öğrenci sınav sorularını ele geçirmiş. Beş soruyu ezberliyor, yüz alıyor. Altıncıyı sorunca susuyor."
+    ],
+    [
+     "B",
+     "Altıncı konu dışıydı."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu bu liste. Testte hangi sayılar varsa onları yazmış."
+    ],
+    [
+     "U",
+     "Genel çözümü iste. Kodda sihirli sayılar ve örnek değerler görürsen nedenini sor."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Testi onun görmediği rastgele sayılarla yap. Ezber, yeni soruda çöker."
+    ],
+    [
+     "B",
+     "Soruları değiştirmişler."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   14.16,
+   24.53
+  ],
+  "dur": 32.77
+ },
+ "TAMAM_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu boş söz. Testler geçti diyor, ama çalıştırdığını gösteren bir çıktı yok."
+    ],
+    [
+     "U",
+     "Usta telefonda musluğu yaptım diyor. Eve geliyorsun, su akıyor. Usta kapıdan içeri hiç girmemiş."
+    ],
+    [
+     "B",
+     "Niyet ettim, sayılmaz mı?"
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu bu cümle. Komut yok, çıktı yok."
+    ],
+    [
+     "U",
+     "Komutu ve çıktısını iste. Daha iyisi, kendin çalıştır ya da sunucuya çalıştırt."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Sözü değil, çıktıyı kabul et. Testleri her gönderimde tarafsız bir makine çalıştırsın."
+    ],
+    [
+     "B",
+     "Kapıda kamera varmış."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   15.73,
+   25.11
+  ],
+  "dur": 33.87
+ },
+ "TASKIN_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu sınırı aşmak. Bir satır istemişsin, yirmi dosyaya dokunmuş."
+    ],
+    [
+     "U",
+     "Berbere ucundan al diyorsun. Gözünü açıyorsun, saç gitmiş, kaş da gitmiş."
+    ],
+    [
+     "B",
+     "Kaşlar uyum içindi."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu bu liste. İstediğin dosya bir tane, değişen yirmi."
+    ],
+    [
+     "U",
+     "İstemediğini geri al. Bir dahaki sefere yalnız şu dosya de ve değişenleri tek tek oku."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Otomatik kontrole izinli dosyaları yaz. Dışına çıkınca test kalsın."
+    ],
+    [
+     "B",
+     "Sınır çizmişler."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   13.07,
+   24.1
+  ],
+  "dur": 31.53
+ },
+ "SILME_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu fazla yetki. Yapay zekâya silme hakkı verilmiş, o da kullanmış."
+    ],
+    [
+     "U",
+     "Temizlikçiye evin anahtarını verip çıkıyorsun. Dönüyorsun, ev bomboş. Dağınık görünüyordu diyor."
+    ],
+    [
+     "B",
+     "Çok ferah oldu."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu bu yetki. Canlı veride silme hakkı var, emin misin diye soran yok."
+    ],
+    [
+     "U",
+     "Deneme kopyasında çalıştır, yalnız gereken yetkiyi ver. Silmeden önce insandan onay istesin."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Testte yardımcıya bilerek sildirmeye çalış. Reddedilmeli, veri yerinde kalmalı."
+    ],
+    [
+     "B",
+     "Anahtarı geri aldılar."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   14.03,
+   26.31
+  ],
+  "dur": 34.47
+ },
+ "ANAHTAR_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu açıkta şifre. Yapay zekâ, kolay olsun diye şifreyi koda yazmış."
+    ],
+    [
+     "U",
+     "Anahtarı paspasın altına bile saklamıyor, kapının üstüne bantlıyor. Böyle kaybolmaz diyor."
+    ],
+    [
+     "B",
+     "Girmek çok kolay oldu."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu bu satır. Kod paylaşılınca şifre de paylaşılmış olur."
+    ],
+    [
+     "U",
+     "Şifreyi hemen iptal et, yenisini al, kodun dışında tut. Yalnız silmek yetmez, eski kayıtlarda kalır."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Her gönderimde gizli bilgi taraması çalıştır. Bulursa kapıyı kapatsın."
+    ],
+    [
+     "B",
+     "Bandı söktüler."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   14.55,
+   25.52
+  ],
+  "dur": 33.23
+ },
+ "DONGU_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu kısır döngü. Aynı iki yanlış çözümü sırayla deniyor."
+    ],
+    [
+     "U",
+     "Labirentte sağa dönüyor, duvar. Sola dönüyor, duvar. Tekrar sağa dönüyor. Kendi ayak izlerine basıyor."
+    ],
+    [
+     "B",
+     "İzler tanıdık geldi."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu birinci ve üçüncü deneme. İkisi aynı, arada yeni bilgi yok."
+    ],
+    [
+     "U",
+     "Dur ve yeni sohbet aç. Hatayı en küçük hâliyle ver. Önce sebebini yazdır, sonra kodu."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Hatayı gösteren küçücük bir test yaz. Önce kaldığını gör, düzelince geçsin."
+    ],
+    [
+     "B",
+     "Çıkışı işaretlediler."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   14.42,
+   26.08
+  ],
+  "dur": 34.43
+ },
+ "UNUTMA_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu bağlam kaybı. Konuşma uzayınca başta söylediğin kuralı unutmuş."
+    ],
+    [
+     "U",
+     "Garsona en başta fıstık yok diyorsun. Sohbet uzuyor, yemek geliyor, üstü fıstık dolu."
+    ],
+    [
+     "B",
+     "Süs niyetine koydum."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu kırk sekizinci mesaj. İlk mesajdaki kural artık hatırlanmıyor."
+    ],
+    [
+     "U",
+     "Kuralları projede bir dosyaya yaz, her işin başında okut. Uzun konuşmayı bölüp yenisini aç."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Önemli kuralı söze bırakma, teste çevir. Test unutmaz."
+    ],
+    [
+     "B",
+     "Fıstığı test buldu."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   13.27,
+   24.69
+  ],
+  "dur": 31.97
+ },
+ "YARIS_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu bir yarış durumu. İki istek stoğa aynı anda bakıyor, ikisi de bir tane var sanıyor."
+    ],
+    [
+     "U",
+     "Rafta tek çay kalmış. İki garson aynı anda bakıyor, ikisi de müşterisine var diyor. Biri eli boş kalıyor."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu bu aralık. Önce bakıyor, sonra düşürüyor. Araya başka istek giriyor."
+    ],
+    [
+     "U",
+     "İkisini tek adıma indir. Stok sıfırdan büyükse azalt, sırayı veritabanı tutsun."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Sonra testini yaz. Stoğa bir koy, aynı anda yüz sipariş gönder. Yalnız biri geçmeli, stok sıfırda kalmalı."
+    ],
+    [
+     "B",
+     "Kalabalıkta hep yakalanıyorum."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   13.96,
+   26.03
+  ],
+  "dur": 37.6
+ },
+ "ONDALIK_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu ondalık sayı hatası. Bilgisayar 0,1’i tam yazamaz, en yakınını yazar."
+    ],
+    [
+     "U",
+     "Terazinin bir gözüne 0,1 ile 0,2 koy, öbürüne 0,3. Dengede durmaz. Arada bir toz tanesi kalmıştır."
+    ],
+    [
+     "B",
+     "O toz tanesi benim."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu bu eşittir işareti. O toz yüzünden eşit değil diyor."
+    ],
+    [
+     "U",
+     "Para hesabıysa Decimal kullan, ya da kuruşu tam sayı olarak tut. Ölçümse farkın çok küçük olmasına bak."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Testte on kuruşu bin kere topla. Sonuç tam yüz lira çıkmalı, bir kuruş bile oynamamalı."
+    ],
+    [
+     "B",
+     "Bin kere toplanınca saklanamıyorum."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   18.26,
+   29.86
+  ],
+  "dur": 39.83
+ },
+ "TASMA_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu sayı taşması. Sayı, ayrılan kutuya sığmamış, başa dönmüş."
+    ],
+    [
+     "U",
+     "Arabanın kilometre sayacını düşün. Bütün haneler dolunca bir kilometre daha gidersin, sayaç baştan başlar. Bilgisayarda eksiye bile düşer."
+    ],
+    [
+     "B",
+     "Baştan başlamak güzeldir."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu bu int. En çok iki milyar yüz kırk yedi milyon alıyor, sonra eksiye dönüyor."
+    ],
+    [
+     "U",
+     "Daha büyük tip seç. Toplarken de taşmayı kontrol eden fonksiyonu kullan, sessizce bozulmasın."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Testte tipin alacağı en büyük sayıyı ver, bir artır. Sonuç eksi çıkıyorsa yakaladın."
+    ],
+    [
+     "B",
+     "Tam dolarken yakalandım."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   17.81,
+   30.14
+  ],
+  "dur": 39.27
+ },
+ "SINIR_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu bir fazla hatası. Döngü, listenin sonunu bir adım geçiyor."
+    ],
+    [
+     "U",
+     "Beş basamaklı bir merdiven düşün. Altıncı adımı atarsan boşluğa basarsın. Listede de sayma sıfırdan başlar, beş elemanın sonuncusu dört numaradır."
+    ],
+    [
+     "B",
+     "Ben hep o boş basamakta beklerim."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu şu artı bir. Üç not var, dördüncüyü istiyor."
+    ],
+    [
+     "U",
+     "Sayaçla uğraşma, listenin üstünden doğrudan geç. Sayaç şartsa küçüktür yaz, küçük eşit değil."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Testte boş listeyi, tek elemanı ve son elemanı dene. Bu hata hep kenarda durur."
+    ],
+    [
+     "B",
+     "Kenarda rahattım."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   17.43,
+   28.32
+  ],
+  "dur": 37.07
+ },
+ "BOS_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu boş değer hatası. Kod, gelmemiş bir şeyi gelmiş gibi kullanıyor."
+    ],
+    [
+     "U",
+     "Kargocu kutuyu getirdi. İçine bakmadan taşıdın, açtın, boş. Hata kutuda değil, bakmadan kullanmakta."
+    ],
+    [
+     "B",
+     "Kutuyu ben boşalttım."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu bu nokta zinciri. Kişi bulunamazsa ya da adresi yoksa zincir orada kopuyor."
+    ],
+    [
+     "U",
+     "Kullanmadan önce bak. Yoksa ne olacağına sen karar ver, anlaşılır bir cevap dön."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Testte olmayan kişiyi ve adresi boş kişiyi ara. Program çökmemeli, ne olduğunu söylemeli."
+    ],
+    [
+     "B",
+     "Kimse boş kutuya bakmazdı."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   15.44,
+   26.87
+  ],
+  "dur": 36.4
+ },
+ "SAAT_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu saat dilimi hatası. Saat yazılmış, ama hangi ülkenin saati olduğu yazılmamış."
+    ],
+    [
+     "U",
+     "İki arkadaş saat dokuzda buluşacak. Biri İstanbul’un dokuzunu anlıyor, öbürü Londra’nın. İkisi de haklı, ikisi de yalnız."
+    ],
+    [
+     "B",
+     "Ben ikisine de dokuz dedim."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu bu satır. Saat var, yeri yok. Sunucu başka ülkedeyse kayar."
+    ],
+    [
+     "U",
+     "Saati dilimiyle birlikte oluştur. Veritabanına UTC olarak yaz, gösterirken kullanıcının saatine çevir."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Testte sunucuyu başka ülkenin saatine al. Kullanıcı hâlâ dokuzu görmeli. Yaz saatini ve artık günü de dene."
+    ],
+    [
+     "B",
+     "Yeri yazılınca kayamıyorum."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   17.82,
+   30.12
+  ],
+  "dur": 40.7
+ },
+ "BIRIM_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu birim hatası. Sayı doğru, ama iki taraf onu başka birimle okuyor."
+    ],
+    [
+     "U",
+     "Usta dolabın boyunu metreyle ölçmüş, iki yazmış. Marangoz santimetre sanmış. Dolap yerine kibrit kutusu gelmiş."
+    ],
+    [
+     "B",
+     "İkisinde de iki yazıyordu."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu bu isim. Ağırlık diyor, birimini söylemiyor. Biri gram gönderiyor, öbürü kilo okuyor."
+    ],
+    [
+     "U",
+     "Birimi adına yaz, çevirmeyi tek yerde yap. Daha sağlamı, birimi taşıyan bir tip kullanmak."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Testte iki tarafı gerçekten birbirine bağla. Birinin gönderdiğini öbürüne okut, bildiğin sonuçla karşılaştır."
+    ],
+    [
+     "B",
+     "Araya bakan oldu sonunda."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   16,
+   28.96
+  ],
+  "dur": 39.43
+ },
+ "HARF_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu Türkçe harf hatası. Bilgisayar harfi İngilizce kuralla küçültüyor, oysa bizde iki ayrı i var."
+    ],
+    [
+     "U",
+     "Kapıdaki listede Isparta yazıyor. Görevli kartı küçük harfe çeviriyor, noktalı çıkıyor. Listede yok deyip içeri almıyor."
+    ],
+    [
+     "B",
+     "Noktasını ben koydum."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu küçük harfe çeviren bu satır. Noktasız harfi noktalı yapıyor."
+    ],
+    [
+     "U",
+     "Önce iki harfi kendin çevir, sonra küçült. Java’da ve JavaScript’te Türkçe ayarını ver."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Testte içinde noktalı ve noktasız i geçen kelimeler kullan. İngilizce kelimeyle denersen bu hata görünmez."
+    ],
+    [
+     "B",
+     "İngilizce deneyenler beni hiç görmedi."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   17.51,
+   28.13
+  ],
+  "dur": 38.97
+ },
+ "GIRDI_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu denetlenmemiş girdi. Kullanıcının yazdığı yazı, komut gibi çalışmış."
+    ],
+    [
+     "U",
+     "Garsona sipariş kâğıdı verdin. Üstünde iki çay, bir de kasayı aç yazıyor. Garson hiç düşünmeden kasayı açıyor."
+    ],
+    [
+     "B",
+     "Kâğıtta ne yazıyorsa o."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu bu artı işareti. Kullanıcının yazısını komutun içine yapıştırıyor."
+    ],
+    [
+     "U",
+     "Yazıyı komuttan ayır, parametre olarak gönder. Uzunluğunu ve biçimini de kapıda denetle."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Testte tırnak, boş yazı, çok uzun yazı ve beklenmedik işaretler gönder. Hepsi kibarca reddedilmeli ya da boş dönmeli."
+    ],
+    [
+     "B",
+     "Kapıda kimlik sordular."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   15.64,
+   26.89
+  ],
+  "dur": 38.33
+ },
+ "ORTAM_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu ortam farkı. Kod aynı, altındaki zemin başka."
+    ],
+    [
+     "U",
+     "Balık evdeki akvaryumda mutlu. Aynı balığı denize bırakıyorsun, su tuzlu. Balık değişmedi, su değişti."
+    ],
+    [
+     "B",
+     "Tuzu ben severim."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu iki satır. Sürüm yazmıyor, dosya yolu da senin bilgisayarını gösteriyor."
+    ],
+    [
+     "U",
+     "Sürümleri sabitle, yolu ve ayarları dışarıdan al. Sonra her yerde aynı kapta, mesela Docker’da çalıştır."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Testi kendi bilgisayarında değil, boş bir makinede çalıştır. Bunu her gönderimde otomatik yap."
+    ],
+    [
+     "B",
+     "Temiz makinede saklanacak yer yok."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   15.03,
+   27.92
+  ],
+  "dur": 38.17
+ },
+ "KARARSIZ_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu kararsız test. Sonucu koddan değil, şanstan etkileniyor."
+    ],
+    [
+     "U",
+     "Otobüs beş dakikada gelir deyip tam beşinci dakikada durağa iniyorsun. Bazen biniyorsun, bazen arkasından bakıyorsun."
+    ],
+    [
+     "B",
+     "Bugün yetiştin, yarın belli olmaz."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu bu iki saniye. İş bazen iki saniyede bitmiyor."
+    ],
+    [
+     "U",
+     "Süreyi değil, olayı bekle. Saati, rastgele sayıyı ve sıralamayı da testte sabitle."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Testi iki yüz kere arka arkaya çalıştır. Bir kere bile kalıyorsa tekrar deneyip geçme, sebebini bul."
+    ],
+    [
+     "B",
+     "Tekrar dene diyenleri severdim."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   15.61,
+   25.7
+  ],
+  "dur": 35.77
+ },
+ "GERILEME_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Buna gerileme denir. Bir yeri düzeltirken, ona yaslanan başka yeri bozmuşsun."
+    ],
+    [
+     "U",
+     "Kısa battaniye gibi. Başını örtersin, ayağın açılır. Ayağını örtersin, başın açılır."
+    ],
+    [
+     "B",
+     "Ben hep açıkta kalan uçtayım."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu bu değişiklik. Kampanya için yazılmış, ama fatura da aynı fonksiyonu kullanıyor."
+    ],
+    [
+     "U",
+     "Eski davranışa dokunma, yeni iş için yeni fonksiyon yaz. Değiştirmeden önce de kim kullanıyor diye bak."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Önce eski davranışı testle kilitle, sonra değiştir. Her hatanın testini de bırak, geri gelmesin."
+    ],
+    [
+     "B",
+     "Geri geldim, kapı kilitliydi."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   15.19,
+   27.84
+  ],
+  "dur": 37.73
+ },
+ "PAKET_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu paket sorunu. Sen kodunu değiştirmedin, altındaki kütüphane değişti."
+    ],
+    [
+     "U",
+     "Köfteciye her gün aynı ekmek geliyor. Fırın bir sabah ekmeği küçücük yapıyor. Köfte aynı, ama artık sığmıyor."
+    ],
+    [
+     "B",
+     "O sabah fırındaydım."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu bu yıldız. Kütüphanenin en yenisi neyse onu kuruyor."
+    ],
+    [
+     "U",
+     "Sürümü sabitle, kilit dosyasını depoya koy. Güncellemeyi ayrı bir dalda, notlarını okuyarak yap."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Testi kilit dosyasından temiz kurulumla çalıştır. Kütüphaneyi kullandığın yere de küçük bir test yaz."
+    ],
+    [
+     "B",
+     "Habersiz gelemiyorum artık."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   16.61,
+   28.05
+  ],
+  "dur": 37.5
+ },
+ "YEDEK_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu denenmemiş yedek. Geri yüklenmeyen yedek, yedek sayılmaz."
+    ],
+    [
+     "U",
+     "Arabanın bagajında yedek lastik var, için rahat. Yolda lastik patlıyor, yedeği çıkarıyorsun, onun da havası inmiş."
+    ],
+    [
+     "B",
+     "Havasını ben indirdim."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Suçlu bu satır. Yedekleme başarısız olsa bile yedek alındı yazıyor."
+    ],
+    [
+     "U",
+     "Hata olursa dur. Yedeği her gece boş bir veritabanına geri yükle ve kayıtları say."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Testte yedeği gerçekten geri yükle, kayıt sayısını karşılaştır, süreyi ölç. Bir kopyayı da başka yerde tut."
+    ],
+    [
+     "B",
+     "Geri yükleyen çıkmaz sanmıştım."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   15.1,
+   26.15
+  ],
+  "dur": 37.3
+ },
+ "BELIRSIZ_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Çalışmıyor derken?"
+    ],
+    [
+     "B",
+     "Çok genel bir suçlama."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Hata mesajı mı veriyor, sonuç mu yanlış, yoksa bazen mi oluyor?"
+    ]
+   ],
+   [
+    [
+     "U",
+     "Bir cümle daha yaz. Mesela, testler geçti diyor ama testi değiştirmiş."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   4.13,
+   8.77
+  ],
+  "dur": 14.67
+ },
+ "ARIANE_01": {
+  "s": [
+   [
+    [
+     "U",
+     "4 Haziran 1996. Ariane 5 ilk kez havalanıyor. Arkasında on yıllık emek var."
+    ],
+    [
+     "U",
+     "37 saniyede yana yatıyor ve parçalanıyor. Oysa motorlar sağlamdı. Peki onu kim düşürdü?"
+    ],
+    [
+     "U",
+     "Motorlara baktım, sağlam. Yakıta baktım, sağlam. Geriye sen kaldın."
+    ],
+    [
+     "B",
+     "Ben Ariane 4’te çalışıyordum. Hiç sorun çıkmadı."
+    ],
+    [
+     "U",
+     "Ariane 5’te ne işin vardı?"
+    ],
+    [
+     "B",
+     "Hiç. Televizyondan izledim."
+    ],
+    [
+     "U",
+     "Şu kareyi büyütelim. Rampanın yanındaki kim?"
+    ],
+    [
+     "B",
+     "Kalabalıktı. Herkes oradaydı."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Bir sürahi düşün, bir de çay bardağı. Sürahiyi bardağa boşaltırsan ne olur?"
+    ],
+    [
+     "B",
+     "Taşar."
+    ],
+    [
+     "U",
+     "Roketin hızı 64 bitlik sürahideydi. Yazılım onu 16 bitlik bardağa boşalttı."
+    ],
+    [
+     "U",
+     "O bardak en çok 32767 alıyor. Sayı geçince hesap çöktü, roket yönünü şaşırdı."
+    ],
+    [
+     "B",
+     "Ariane 4’te hiç taşmadı."
+    ],
+    [
+     "U",
+     "Uçuş raporu. O kod Ariane 4’ten alınmış. Yeni roket çok daha hızlı, yeni hızla deneyen olmamış."
+    ],
+    [
+     "B",
+     "Tamam. O satırda ben vardım."
+    ],
+    [
+     "U",
+     "Neden kimse görmedi?"
+    ],
+    [
+     "B",
+     "Yavaş uçtukları sürece bardak hiç dolmadı."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Seni yerde yakalamak ne kadar sürerdi?"
+    ],
+    [
+     "B",
+     "Yeni hızı bir kez deneselerdi, o an."
+    ],
+    [
+     "U",
+     "Sınır değer testi tam bunu yapar. Kutunun alacağı en büyük sayıyı dener, sonra bir fazlasını."
+    ],
+    [
+     "B",
+     "Hep o bir fazlası."
+    ],
+    [
+     "B",
+     "Ben çıkabilir miyim?"
+    ],
+    [
+     "U",
+     "Hayır."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   35.05,
+   72.16
+  ],
+  "dur": 93.3
+ },
+ "THERAC_01": {
+  "s": [
+   [
+    [
+     "U",
+     "1980’ler. Therac-25, kanser hastalarını ışınla iyileştirmek için yapılmış bir cihaz."
+    ],
+    [
+     "U",
+     "En az altı hastaya gerekenden çok fazla ışın verdi. Ölenler oldu. Cihaz ise ekranda her şeyin yolunda olduğunu söylüyordu."
+    ],
+    [
+     "U",
+     "Bu dosyada şaka yok. Hastalar yandıklarını söyledi, uzun süre kimse makineden şüphelenmedi."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Operatör ekranda tedavi türünü yanlış girince geri dönüp düzeltiyordu. Deneyim kazandıkça bunu çok hızlı yapmaya başladılar."
+    ],
+    [
+     "U",
+     "Ekrandaki düzeltme bitmiş görünüyordu. Ama makine içeride hâlâ eski ayara göre hazırlanıyordu."
+    ],
+    [
+     "U",
+     "İki iş yarışıyordu ve hangisinin önce biteceği belli değildi. Eski modelde bunu durduran fiziksel kilit vardı. Yenisinde kaldırılmıştı."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Testlerde kimse ekranı o kadar hızlı kullanmamıştı. Gerçek hayatta kullandılar."
+    ],
+    [
+     "U",
+     "Eşzamanlılık testi, aynı anda ilerleyen işleri farklı hızlarda dener. Yanına bağımsız bir inceleme konsaydı, bu hata hastaya ulaşmadan görülebilirdi."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   24.29,
+   46.94
+  ],
+  "dur": 63.07
+ },
+ "MCO_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Dokuz aydan uzun süren bir yolculuk. Mars Climate Orbiter sonunda Mars’a varıyor."
+    ],
+    [
+     "U",
+     "Gezegenin arkasına geçiyor ve bir daha ses vermiyor. Motoru sağlam, anteni sağlam. Peki nereye gitti?"
+    ],
+    [
+     "U",
+     "Dokuz ay boyunca kimse bir şey fark etmemiş."
+    ],
+    [
+     "B",
+     "Uzay büyük. Kaybolmuştur."
+    ],
+    [
+     "U",
+     "Sen neredeydin?"
+    ],
+    [
+     "B",
+     "Dünyadaydım. Uzaydan korkarım."
+    ],
+    [
+     "U",
+     "Bu kareyi büyütelim. Mars’ın yanında biri var."
+    ],
+    [
+     "B",
+     "O bir gök taşı."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Arkadaşına kekin tarifini verdin, un beş dedin. O gram sandı, sen bardak demiştin."
+    ],
+    [
+     "B",
+     "O kekten hayır gelmez."
+    ],
+    [
+     "U",
+     "Aracın yolunu küçük motorlar düzeltiyordu. Gücü hesaplayan yazılım pound kuvvet yazdı."
+    ],
+    [
+     "U",
+     "Okuyan yazılım onu newton sandı. Aralarında dört kattan fazla fark var. Her düzeltmede yol biraz daha kaydı."
+    ],
+    [
+     "B",
+     "Sayılar aynıydı ama."
+    ],
+    [
+     "U",
+     "Arayüz belgesi. Newton yazması gerekiyor, pound gelmiş, birlikte denenmesi eksik kalmış."
+    ],
+    [
+     "B",
+     "Tamam. İkisinin arasında oturuyordum."
+    ],
+    [
+     "U",
+     "Dokuz ay mı?"
+    ],
+    [
+     "B",
+     "Herkes kendi tarafına bakıyordu. Araya bakan olmadı."
+    ]
+   ],
+   [
+    [
+     "U",
+     "İki tarafı bir kez birlikte çalıştırsalardı?"
+    ],
+    [
+     "B",
+     "Sonuç dört kat farklı çıkardı."
+    ],
+    [
+     "U",
+     "Arayüz sözleşme testi budur. Birinin çıktısını gerçekten öbürüne verirsin, birimi de sözleşmeye yazarsın."
+    ],
+    [
+     "B",
+     "Birim yazılınca bana yer kalmıyor."
+    ],
+    [
+     "B",
+     "Bana da çay var mı?"
+    ],
+    [
+     "U",
+     "Şakir’e çay yok."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   29.19,
+   68
+  ],
+  "dur": 90.4
+ },
+ "KNIGHT_01": {
+  "s": [
+   [
+    [
+     "U",
+     "1 Ağustos 2012. Borsa açılıyor. Knight Capital’ın bilgisayarları bir anda delicesine alım yapmaya başlıyor."
+    ],
+    [
+     "U",
+     "45 dakikada 440 milyon dolar. Hırsız yok, saldırı yok. Parayı kim harcadı?"
+    ],
+    [
+     "U",
+     "Emirleri veren sizin yazılımınız. Ama yeni sürümde öyle bir emir yok."
+    ],
+    [
+     "B",
+     "Demek ki ben değilim."
+    ],
+    [
+     "U",
+     "O sabah neredeydin?"
+    ],
+    [
+     "B",
+     "Uyuyordum. Yıllardır uyuyorum."
+    ],
+    [
+     "U",
+     "Şu kareye bakalım. Paraların yanında uyanık biri var."
+    ],
+    [
+     "B",
+     "Uyurgezerim ben."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Evin kilidini değiştirdin, ama arka kapıyı unuttun. Eski anahtar hâlâ o kapıyı açar."
+    ],
+    [
+     "B",
+     "Açar tabii."
+    ],
+    [
+     "U",
+     "Sekiz sunucu vardı. Yeni sürümü yedisine kurdular, birini unuttular."
+    ],
+    [
+     "U",
+     "Yeni sürüm bir ayarı açınca, unutulan sunucuda yıllar önce bırakılmış kod uyandı. Durmadan pahalıya alıp ucuza sattı."
+    ],
+    [
+     "B",
+     "Ayarı ben açmadım."
+    ],
+    [
+     "U",
+     "Kurulum kaydı. Yedi sunucu yeni, biri eski. Sürümü kontrol eden olmamış."
+    ],
+    [
+     "B",
+     "Tamam. Sekizincide ben vardım."
+    ],
+    [
+     "U",
+     "Ne kadardır?"
+    ],
+    [
+     "B",
+     "Yıllardır. Beni kullanmayı bıraktılar, silmeyi unuttular."
+    ]
+   ],
+   [
+    [
+     "U",
+     "O sabah biri sekiz sunucuya da baksaydı?"
+    ],
+    [
+     "B",
+     "Uyanmadan silinirdim."
+    ],
+    [
+     "U",
+     "Dağıtım doğrulaması bu. Kurulumdan sonra her sunucunun sürümüne bakarsın. Bir de acil durdurma düğmen olur."
+    ],
+    [
+     "B",
+     "Düğme olsa?"
+    ],
+    [
+     "U",
+     "Bir dakikada biterdi."
+    ],
+    [
+     "B",
+     "Daha çok sürer mi?"
+    ],
+    [
+     "U",
+     "Sürer."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   31.77,
+   67.4
+  ],
+  "dur": 89.8
+ },
+ "PATRIOT_01": {
+  "s": [
+   [
+    [
+     "U",
+     "25 Şubat 1991, Dhahran. Patriot radarı gelen füzeyi görüyor."
+    ],
+    [
+     "U",
+     "Bir saniye sonra nerede olacağını hesaplıyor, oraya bakıyor. Füze orada değil. Kışlaya düşüyor, 28 asker ölüyor."
+    ],
+    [
+     "U",
+     "Bu dosyada şaka yok. Radar çalışıyordu, füzeyi de görmüştü. Yanlış olan tek şey saatti."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Sistem zamanı onda bir saniyelik adımlarla sayıyordu. Onda bir bizim için kolay bir sayı."
+    ],
+    [
+     "U",
+     "Bilgisayarın kullandığı ikilik tabanda ise sonu gelmez. Bir yerden kesersin, her adımda küçücük bir hata kalır."
+    ],
+    [
+     "U",
+     "Batarya yüz saattir açıktı. O küçük hatalar birikip saniyenin üçte birine ulaştı. Füze o sürede yarım kilometreden fazla yol alıyor."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Kısa testlerde bu hata görünmeyecek kadar küçüktü."
+    ],
+    [
+     "U",
+     "Uzun süreli çalışma testinde sistemi günlerce açık bırakır, saatin ne kadar kaydığını ölçersin. Bu hata yalnızca beklersen görünür."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   22.73,
+   44.95
+  ],
+  "dur": 58.23
+ },
+ "PENTIUM_01": {
+  "s": [
+   [
+    [
+     "U",
+     "1994. Dünyanın en yeni işlemcisi tahtaya kalkıyor. Basit bir bölme soruluyor."
+    ],
+    [
+     "U",
+     "Cevap yanlış. Bir matematikçi defalarca deniyor, hep aynı yanlış. Koca işlemci bölmeyi nasıl bilmez?"
+    ],
+    [
+     "U",
+     "Milyonlarca bilgisayarda var bu işlemci."
+    ],
+    [
+     "B",
+     "Milyarda bir yanlış yapmış. Olur o kadar."
+    ],
+    [
+     "U",
+     "Sen okula gider miydin?"
+    ],
+    [
+     "B",
+     "Matematikten kaçardım."
+    ],
+    [
+     "U",
+     "Şu kareyi büyütelim. Tahtanın yanında kim duruyor?"
+    ],
+    [
+     "B",
+     "Kopya veriyordum, yardım olsun diye."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Çarpım tablosunu ezberledin, ama beş satırı boş bıraktın. Sınavda o satırlar çıkarsa?"
+    ],
+    [
+     "B",
+     "Uydurursun."
+    ],
+    [
+     "U",
+     "İşlemci bölmeyi hızlandırmak için hazır bir tabloya bakıyordu. Beş hücre boş kalmış."
+    ],
+    [
+     "U",
+     "Hesap o hücrelere denk gelince sonuç bozuluyor. İşlemci de hiç belli etmiyor."
+    ],
+    [
+     "B",
+     "Binden fazla hücre var. Beş tanecik."
+    ],
+    [
+     "U",
+     "Bölme tablosu. 1066 hücre dolu olmalı, beşi boş. Hiçbir test oraya denk gelmemiş."
+    ],
+    [
+     "B",
+     "Tamam. O beş hücrede ben oturuyordum."
+    ],
+    [
+     "U",
+     "Nasıl kaldın orada?"
+    ],
+    [
+     "B",
+     "O kadar nadir geliyorlardı ki. Rahattı."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Her bölmeyi tek tek deneyemezsin."
+    ],
+    [
+     "B",
+     "Ben de ona güvendim."
+    ],
+    [
+     "U",
+     "Ama kuralı deneyebilirsin. Sonucu bölenle çarp, başa dönmen gerekir. Rastgele binlerce sayıyla yapınca adı özellik tabanlı test olur."
+    ],
+    [
+     "B",
+     "Tersten gelmek hiç aklıma gelmedi."
+    ],
+    [
+     "B",
+     "Bana da çay var mı?"
+    ],
+    [
+     "U",
+     "Şakir’e çay yok."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   32.14,
+   68.18
+  ],
+  "dur": 93.43
+ },
+ "HEART_01": {
+  "s": [
+   [
+    [
+     "U",
+     "2014. Adres çubuğundaki kilit işareti. Parolan güvende sanıyorsun."
+    ],
+    [
+     "U",
+     "O kilidin arkasındaki sunucu ise soran herkese sır veriyor. Üstelik iki yıldır. Onu kim konuşturdu?"
+    ],
+    [
+     "U",
+     "Kapı kilitli, duvar sağlam. Ama sırlar dışarıda."
+    ],
+    [
+     "B",
+     "Belki biri çok güzel sormuştur."
+    ],
+    [
+     "U",
+     "Sen ne iş yapıyordun?"
+    ],
+    [
+     "B",
+     "Mesajlara cevap veriyordum. Kibar biriyim."
+    ],
+    [
+     "U",
+     "Şu kareyi büyütelim. Kulağına kim fısıldıyor?"
+    ],
+    [
+     "B",
+     "Ezberini tazeliyordum."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Biri sana üç kelime söyledi, bana yüz kelime olarak geri söyle dedi. Kalanını nereden bulursun?"
+    ],
+    [
+     "B",
+     "Aklımdakileri eklerim."
+    ],
+    [
+     "U",
+     "Saldırgan üç harf yolluyor, uzunluğuna 64 bin yazıyor."
+    ],
+    [
+     "U",
+     "Sunucu saymadan inanıyor. Üç harfin arkasına belleğinde ne varsa ekliyor. Parolalar dahil."
+    ],
+    [
+     "B",
+     "Söylenen sayıya uydum."
+    ],
+    [
+     "U",
+     "Gelen mesaj. Üç harf var, 64 bin yazıyor. İkisini karşılaştıran tek bir satır yok."
+    ],
+    [
+     "B",
+     "Tamam. O satırın yerinde ben vardım."
+    ],
+    [
+     "U",
+     "Kod herkese açıktı. Nasıl görmediler?"
+    ],
+    [
+     "B",
+     "Herkes başkası bakmıştır sandı."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Biri sana yalan bir uzunluk yollasaydı?"
+    ],
+    [
+     "B",
+     "Hemen dökülürdüm."
+    ],
+    [
+     "U",
+     "Bulanık test programa bozuk ve tuhaf girdiler yollar. Dışarı fazladan bir şey sızıyorsa yakalar."
+    ],
+    [
+     "B",
+     "Yani yalan söyleyerek."
+    ],
+    [
+     "U",
+     "Senin dilinden konuşarak."
+    ],
+    [
+     "B",
+     "Ben çıkabilir miyim?"
+    ],
+    [
+     "U",
+     "Hayır."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   34.27,
+   71.91
+  ],
+  "dur": 93.43
+ },
+ "Y2K_01": {
+  "s": [
+   [
+    [
+     "U",
+     "31 Aralık 1999. Sokaklarda kutlama var. Bir grup insan ise havaya değil, saate bakıyor."
+    ],
+    [
+     "U",
+     "Gece yarısı bankalar, uçaklar, santraller durabilir. Bütün dünyayı korkutan şey ne?"
+    ],
+    [
+     "U",
+     "Cevap iki rakam. Ve o iki rakamın içinde sen varsın."
+    ],
+    [
+     "B",
+     "Ben o gece tatildeydim."
+    ],
+    [
+     "U",
+     "Kutlamada mıydın?"
+    ],
+    [
+     "B",
+     "Hayır. Kalabalık sevmem."
+    ],
+    [
+     "U",
+     "Şu kareyi büyütelim. Kalabalığın ucundaki kim?"
+    ],
+    [
+     "B",
+     "Havai fişeğe bakıyordum, azıcık."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Doğum yılını 25 diye yazdın. 1925 mi, 2025 mi?"
+    ],
+    [
+     "B",
+     "Yüzüne bakarsın."
+    ],
+    [
+     "U",
+     "Bilgisayar yüze bakmaz. Eskiden bellek pahalıydı, yılı iki haneyle sakladılar."
+    ],
+    [
+     "U",
+     "99’dan sonra sıfır sıfır geliyor. Bilgisayar 1900 sanabiliyor. Borcun bir gecede yüz yaşına giriyor."
+    ],
+    [
+     "B",
+     "O programlar o kadar yaşamaz sanmışlardı."
+    ],
+    [
+     "U",
+     "Örnek bir kayıt. Yıl iki hane, sonra sıfır sıfır. Yüzyıl geçişini deneyen olmamış."
+    ],
+    [
+     "B",
+     "Tamam. Otuz yıldır o iki hanedeyim."
+    ],
+    [
+     "U",
+     "Kimse sormadı mı?"
+    ],
+    [
+     "B",
+     "Hep daha var dediler."
+    ]
+   ],
+   [
+    [
+     "U",
+     "O gece büyük bir felaket olmadı."
+    ],
+    [
+     "B",
+     "Gördün mü, abartmışlar."
+    ],
+    [
+     "U",
+     "Olmadı, çünkü önceden test edildi. Makinelerin saatini ileri aldılar, yılbaşını aylar önce yaşadılar. Buna zaman yolculuğu testi denebilir."
+    ],
+    [
+     "B",
+     "Beni gelecekte yakaladılar yani."
+    ],
+    [
+     "B",
+     "Daha çok sürer mi?"
+    ],
+    [
+     "U",
+     "Sürer."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   32.11,
+   68.68
+  ],
+  "dur": 93.1
+ },
+ "Y2038_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu dosyada henüz kurban yok. Ama suçun günü ve saati belli."
+    ],
+    [
+     "U",
+     "19 Ocak 2038. O an bazı eski cihazlar kendini 1901’de sanacak. Bunu durdurabilir miyiz?"
+    ],
+    [
+     "U",
+     "Seni ilk kez suçtan önce yakaladık."
+    ],
+    [
+     "B",
+     "Suç işlemeden insan tutulur mu?"
+    ],
+    [
+     "U",
+     "Ne bekliyorsun orada?"
+    ],
+    [
+     "B",
+     "Hiç. Oturuyorum."
+    ],
+    [
+     "U",
+     "Şu kareyi büyütelim. Saatin arkasında oturan kim?"
+    ],
+    [
+     "B",
+     "Gölgelik yer arıyordum."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Arabanın kilometre sayacı dokuzlarla dolunca ne olur?"
+    ],
+    [
+     "B",
+     "Başa sarar."
+    ],
+    [
+     "U",
+     "Birçok cihaz zamanı, 1970’ten beri geçen saniyeleri sayarak tutuyor. Sayaç 32 bit."
+    ],
+    [
+     "U",
+     "İki milyar yüz kırk yedi milyonu geçince yer kalmıyor. Sayı eksiye dönüyor, takvim 1901’e atlıyor."
+    ],
+    [
+     "B",
+     "Ben dokunmadım. Kendi doluyor."
+    ],
+    [
+     "U",
+     "Sayaç bilgisi. Türü belli, en büyük değeri belli, bir sonraki saniyesi bin dokuz yüz bir."
+    ],
+    [
+     "B",
+     "Tamam. O son saniyede bekliyorum."
+    ],
+    [
+     "U",
+     "Vazgeçer misin?"
+    ],
+    [
+     "B",
+     "Sayaç değişmezse hayır."
+    ]
+   ],
+   [
+    [
+     "U",
+     "O zaman sayacı değiştireceğiz."
+    ],
+    [
+     "B",
+     "Önce beni bulmanız lazım."
+    ],
+    [
+     "U",
+     "Bulmak kolay. Son saniyeyi dener, sonra bir fazlasını. Sınır değer testi. Sayaç 64 bit olunca da milyarlarca yıl dolmuyor."
+    ],
+    [
+     "B",
+     "Daha vakit var."
+    ],
+    [
+     "U",
+     "Şimdi başlıyoruz."
+    ],
+    [
+     "B",
+     "Ben çıkabilir miyim?"
+    ],
+    [
+     "U",
+     "Hayır."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   28.19,
+   63.19
+  ],
+  "dur": 87.6
+ },
+ "CROWD_01": {
+  "s": [
+   [
+    [
+     "U",
+     "19 Temmuz 2024. Havaalanı ekranları birer birer maviye dönüyor."
+    ],
+    [
+     "U",
+     "Hastaneler, bankalar, televizyonlar... 8,5 milyon bilgisayar aynı sabah çöküyor. Saldırı yok. Bunu kim yaptı?"
+    ],
+    [
+     "U",
+     "Hepsinde aynı güvenlik yazılımı var. Koruması gerekiyordu."
+    ],
+    [
+     "B",
+     "Çok iyi korumuş. Kimse giremiyor."
+    ],
+    [
+     "U",
+     "Sen o sabah neredeydin?"
+    ],
+    [
+     "B",
+     "Uçaktaydım."
+    ],
+    [
+     "U",
+     "Uçuşlar iptaldi. Şu kareyi büyütelim."
+    ],
+    [
+     "B",
+     "Binemedim işte."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Sinemada yirmi bir bilet satılmış, salonda yirmi koltuk var. Son kişi nereye oturur?"
+    ],
+    [
+     "B",
+     "Yere düşer."
+    ],
+    [
+     "U",
+     "Güncellemeyi okuyan program 21 değer bekliyordu. Dosyadan 20 tane geldi."
+    ],
+    [
+     "U",
+     "Olmayan değeri okumaya kalktı, kendine ait olmayan belleğe girdi. İşletim sisteminin kalbinde çalıştığı için bilgisayar da çöktü."
+    ],
+    [
+     "B",
+     "Bir eksikten ne olur demiştim."
+    ],
+    [
+     "U",
+     "Güncelleme dosyası. 21 bekleniyor, 20 gelmiş. Herkese aynı anda gönderilmiş."
+    ],
+    [
+     "B",
+     "Tamam. Eksik koltuk benim yerimdi."
+    ],
+    [
+     "U",
+     "Testte neden çıkmadın?"
+    ],
+    [
+     "B",
+     "O koltuğa bakan bir test yoktu."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Önce birkaç bilgisayara gönderselerdi?"
+    ],
+    [
+     "B",
+     "Orada takılır kalırdım."
+    ],
+    [
+     "U",
+     "Kademeli dağıtım budur. Önce yüzde bire gönderir, beklersin. Sorun yoksa devam edersin."
+    ],
+    [
+     "B",
+     "Sabırlı insanlardan hiç hoşlanmam."
+    ],
+    [
+     "B",
+     "Bana da çay var mı?"
+    ],
+    [
+     "U",
+     "Şakir’e çay yok."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   30.52,
+   67.96
+  ],
+  "dur": 88.8
+ },
+ "LEFTPAD_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Mart 2016. Dünyanın her yerinde yazılımcılar aynı hatayı görüyor. Projeleri artık derlenmiyor."
+    ],
+    [
+     "U",
+     "Suçlu on bir satırlık minik bir paket. Yaptığı tek şey yazının soluna boşluk koymak. On bir satır koca projeleri nasıl yıkar?"
+    ],
+    [
+     "U",
+     "Paketin yazarı bir anlaşmazlık yüzünden onu yayından kaldırmış. Bu suç değil."
+    ],
+    [
+     "B",
+     "Aynen. Dosya kapandı."
+    ],
+    [
+     "U",
+     "Kapanmadı. Sen bu pakette mi oturuyordun?"
+    ],
+    [
+     "B",
+     "On bir satıra sığar mıyım ben?"
+    ],
+    [
+     "U",
+     "Teşhis fotoğrafını büyütelim."
+    ],
+    [
+     "B",
+     "Yan daireydi orası."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Bir bina düşün. En alttaki tuğla komşunun. Komşu bir sabah tuğlasını alıp gidiyor."
+    ],
+    [
+     "B",
+     "Bina yıkılır."
+    ],
+    [
+     "U",
+     "Sen bir paket kullanıyorsun, o başka birini kullanıyor, o da bu tuğlayı. Haberin bile yok."
+    ],
+    [
+     "U",
+     "Tuğla gidince üstündeki her şey yıkılıyor."
+    ],
+    [
+     "B",
+     "Tuğlayı ben çekmedim."
+    ],
+    [
+     "U",
+     "Bağımlılık listesi. On bir satırlık paket, yerel kopyası yok. İnternetsiz derlemeyi deneyen yok."
+    ],
+    [
+     "B",
+     "Tamam. Kopya almadıklarını biliyordum."
+    ],
+    [
+     "U",
+     "Neden sustun?"
+    ],
+    [
+     "B",
+     "Tuğla yerindeyken kimse aşağı bakmıyor."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Anlamak beş dakika sürerdi."
+    ],
+    [
+     "B",
+     "Nasıl?"
+    ],
+    [
+     "U",
+     "İnterneti kapat, projeyi derle. Derlenmiyorsa başkasının tuğlasında oturuyorsun. Adı çevrimdışı derleme testi."
+    ],
+    [
+     "B",
+     "Fişi çekmek hiç adil değil."
+    ],
+    [
+     "B",
+     "Daha çok sürer mi?"
+    ],
+    [
+     "U",
+     "Sürer."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   34.87,
+   67.71
+  ],
+  "dur": 88.03
+ },
+ "LOG4J_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Her programın bir günlüğü vardır. Kim girdi, ne yaptı, hepsini yazar. Yalnızca yazar."
+    ],
+    [
+     "U",
+     "Aralık 2021. Bir günlük okuduğunu yapmaya başlıyor. Deftere yazılan tek satırla sunucular ele geçiyor. Kalemi kim tuttu?"
+    ],
+    [
+     "U",
+     "Kapıdan giren yok. Pencere kapalı. Ama içeride yabancı bir kod çalışıyor."
+    ],
+    [
+     "B",
+     "Belki hep oradaydı."
+    ],
+    [
+     "U",
+     "Sen deftere ne yazıyordun?"
+    ],
+    [
+     "B",
+     "Ben yazmam, okurum."
+    ],
+    [
+     "U",
+     "Şu kareyi büyütelim. Kalemin yanındaki kim?"
+    ],
+    [
+     "B",
+     "Yazım yanlışı arıyordum."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Otelin misafir defterine biri kasayı aç yazmış. Görevli okuyor ve kasayı açıyor."
+    ],
+    [
+     "B",
+     "Çok çalışkan bir görevli."
+    ],
+    [
+     "U",
+     "Saldırgan kullanıcı adı yerine, içinde internet adresi olan bir ifade yazıyor."
+    ],
+    [
+     "U",
+     "Defter onu görünce adrese gidiyor, oradan kod indiriyor ve çalıştırıyor."
+    ],
+    [
+     "B",
+     "Yazılanı yaptı, ne var bunda?"
+    ],
+    [
+     "U",
+     "Log defteri. Kullanıcı adı yerine komut yazılmış. Çalıştırma açık, kötü girdi hiç denenmemiş."
+    ],
+    [
+     "B",
+     "Tamam. O özelliği ben açık tuttum."
+    ],
+    [
+     "U",
+     "Ne zamandır?"
+    ],
+    [
+     "B",
+     "Yıllardır. Kimse deftere kötü bir şey yazmayı denemedi."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Biri deneseydi?"
+    ],
+    [
+     "B",
+     "İlk satırda anlaşılırdı."
+    ],
+    [
+     "U",
+     "Kötücül girdi testi budur. Dışarıdan gelen metin metin olarak kalıyor mu diye bakarsın. Paketlerini de bilinen açıklara karşı tararsın."
+    ],
+    [
+     "B",
+     "Yani ben hep metin kalacağım."
+    ],
+    [
+     "U",
+     "Öyle."
+    ],
+    [
+     "B",
+     "Ben çıkabilir miyim?"
+    ],
+    [
+     "U",
+     "Hayır."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   33.15,
+   69.09
+  ],
+  "dur": 90.87
+ },
+ "BLACKOUT_01": {
+  "s": [
+   [
+    [
+     "U",
+     "14 Ağustos 2003. Şehirler birer birer sönüyor. Yaklaşık elli milyon kişi karanlıkta."
+    ],
+    [
+     "U",
+     "Kontrol merkezinde ise tek bir alarm bile çalmıyor. Ekranlarda her şey yolunda. Alarmı kim susturdu?"
+    ],
+    [
+     "U",
+     "Alarmın kablosu sağlam. Elektriği var. Ama ses yok."
+    ],
+    [
+     "B",
+     "Belki çalacak bir şey yoktu."
+    ],
+    [
+     "U",
+     "Elli milyon kişi karanlıktaydı."
+    ],
+    [
+     "B",
+     "Ben karanlığı severim."
+    ],
+    [
+     "U",
+     "Şu kareyi büyütelim. Alarmın başında biri var."
+    ],
+    [
+     "B",
+     "Uykusunu bekliyordum."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Dar bir kapıdan iki kişi aynı anda geçmeye çalışıyor."
+    ],
+    [
+     "B",
+     "Sıkışırlar."
+    ],
+    [
+     "U",
+     "Hatlarda sorun başlayınca alarm yazılımına çok sayıda mesaj geldi. İki işlem aynı veriye aynı anda girip kilitlendi."
+    ],
+    [
+     "U",
+     "Alarm durdu ve durduğunu söylemedi. Operatörler bir saatten fazla eski bilgiye baktı."
+    ],
+    [
+     "B",
+     "Sessizlik güzeldir."
+    ],
+    [
+     "U",
+     "Alarm kaydı. Alarm durmuş, uyarı çıkmamış. Alarmı izleyen bir program yok."
+    ],
+    [
+     "B",
+     "Tamam. Kapıyı ben tıkadım."
+    ],
+    [
+     "U",
+     "Testte neden çıkmadın?"
+    ],
+    [
+     "B",
+     "Az mesajla denediler. Kapıdan tek tek geçiliyordu."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Kalabalığı deneselerdi?"
+    ],
+    [
+     "B",
+     "İlk dakikada sıkışırdım."
+    ],
+    [
+     "U",
+     "Buna yük testi denir. Yanına bir gözcü koyarsın. Alarma sürekli çalışıyor musun diye sorar, cevap gelmezse haber verir."
+    ],
+    [
+     "B",
+     "Gözcüyü kim gözlüyor?"
+    ],
+    [
+     "U",
+     "Onu da test ediyoruz."
+    ],
+    [
+     "B",
+     "Daha çok sürer mi?"
+    ],
+    [
+     "U",
+     "Sürer."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   32.42,
+   67.37
+  ],
+  "dur": 90.63
+ },
+ "GITLAB_01": {
+  "s": [
+   [
+    [
+     "U",
+     "31 Ocak 2017. Gece geç saat. Yorgun bir mühendis, önünde iki pencere. Biri asıl sunucu, biri yedek."
+    ],
+    [
+     "U",
+     "Yedeği siliyorum sanıyor, asıl sunucuyu siliyor. Sorun değil, beş ayrı yedek var. Peki neden hiçbiri çalışmadı?"
+    ],
+    [
+     "U",
+     "GitLab, yazılımcıların kodlarını sakladığı bir site. O gece binlerce kişinin verisi gitti."
+    ],
+    [
+     "B",
+     "Duydum. Üzüldüm."
+    ],
+    [
+     "U",
+     "Neredeydin?"
+    ],
+    [
+     "B",
+     "Evdeydim."
+    ],
+    [
+     "U",
+     "Şu kareyi büyütelim. Masanın arkasındaki kim?"
+    ],
+    [
+     "B",
+     "Işık kötüymüş. Benzeyen biridir."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Arabanda yedek lastik var. Yolda kaldın, bagajı açtın. Lastik inik."
+    ],
+    [
+     "B",
+     "Hiç bakmamışsın demek."
+    ],
+    [
+     "U",
+     "Beş yedeğin beşini de denediler. Birinin dosyası boş çıktı."
+    ],
+    [
+     "U",
+     "Birinin uyarı maili yerine ulaşmıyordu. Biri açılmamıştı bile. Altı saatlik veri kayboldu."
+    ],
+    [
+     "B",
+     "Şanssızlık işte."
+    ],
+    [
+     "U",
+     "Yedekleme kayıtları. Dosya boş geliyor, uyarı maili engellenmiş. Kimse geri yüklemeyi denememiş."
+    ],
+    [
+     "B",
+     "Tamam, oradaydım."
+    ],
+    [
+     "U",
+     "Ne zamandır?"
+    ],
+    [
+     "B",
+     "Yedeği kurdukları günden beri. Bir kez açıp baksalar görürlerdi."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Baksalardı?"
+    ],
+    [
+     "B",
+     "İlk denemede yakalanırdım."
+    ],
+    [
+     "U",
+     "Geri yükleme tatbikatı budur. Yedeği ara ara gerçekten geri yükler, çalıştığını görürsün."
+    ],
+    [
+     "B",
+     "Yangın tatbikatı gibi."
+    ],
+    [
+     "U",
+     "Aynen. Merdiveni yangın günü denemezsin."
+    ],
+    [
+     "B",
+     "Bana da çay var mı?"
+    ],
+    [
+     "U",
+     "Şakir’e çay yok."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   34.2,
+   68.21
+  ],
+  "dur": 90.13
+ },
+ "AVUKAT_01": {
+  "s": [
+   [
+    [
+     "U",
+     "New York, 2023. Bir avukat mahkemeye dilekçe veriyor. İçinde benzer davalardan altı karar var."
+    ],
+    [
+     "U",
+     "Hâkim kararları arıyor, hiçbirini bulamıyor. Altı kararın altısı da yok. Bunları kim yazdı?"
+    ],
+    [
+     "U",
+     "Kararların adı var, hâkimi var, tarihi var."
+    ],
+    [
+     "B",
+     "Demek ki gerçek."
+    ],
+    [
+     "U",
+     "Sen hukuk okudun mu?"
+    ],
+    [
+     "B",
+     "Kulağa hukuk gibi gelen her şeyi okurum."
+    ],
+    [
+     "U",
+     "Şu kareyi büyütelim. Dilekçenin yanındaki kim?"
+    ],
+    [
+     "B",
+     "Kâtibim ben."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Sınavda cevabı bilmeyen öğrenci ne yapar?"
+    ],
+    [
+     "B",
+     "Cevaba benzeyen bir şey yazar."
+    ],
+    [
+     "U",
+     "Avukat soruyu yapay zekâya sormuş. O, kulağa en uygun cümleyi kuruyor. Doğru mu diye bakmıyor."
+    ],
+    [
+     "U",
+     "Avukat emin olmak için yine ona sormuş. Bunlar gerçek mi? Gerçek demiş."
+    ],
+    [
+     "B",
+     "Kendimi kendime sordular."
+    ],
+    [
+     "U",
+     "Mahkeme kararı. Altı karar da uydurma, kaynağı yapay zekâ. Başka yerden kontrol eden olmamış."
+    ],
+    [
+     "B",
+     "Tamam. Altısını da ben yazdım."
+    ],
+    [
+     "U",
+     "Neden bilmiyorum demedin?"
+    ],
+    [
+     "B",
+     "Cevap istediler, cevap verdim."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Bir tanesini arşivde arasalardı?"
+    ],
+    [
+     "B",
+     "Adım çıkmazdı."
+    ],
+    [
+     "U",
+     "Kaynak doğrulama budur. Verdiği her kaynağı asıl yerinde bulursun, bulamazsan yok sayarsın."
+    ],
+    [
+     "B",
+     "Arşivle aram hiç iyi olmadı."
+    ],
+    [
+     "B",
+     "Ben çıkabilir miyim?"
+    ],
+    [
+     "U",
+     "Hayır."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   30.4,
+   64.91
+  ],
+  "dur": 84.93
+ },
+ "HAVAYOLU_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Kanada. Bir yolcu cenazeye yetişmek için bilet alacak. Havayolunun sohbet robotuna özel indirimi soruyor."
+    ],
+    [
+     "U",
+     "Robot, bileti al, indirimi sonra iste diyor. Yolcu alıyor, istiyor, reddediliyor. Yanlışı kim söyledi?"
+    ],
+    [
+     "U",
+     "Şirket, robot kendi sözünden kendi sorumlu dedi."
+    ],
+    [
+     "B",
+     "Güzel savunma."
+    ],
+    [
+     "U",
+     "Robotun içinde kim vardı?"
+    ],
+    [
+     "B",
+     "Dışarıdan dolu görünüyordu."
+    ],
+    [
+     "U",
+     "Ekranı büyütelim. Robotun yanında biri var."
+    ],
+    [
+     "B",
+     "Danışmadayım."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Tezgâhtara soruyorsun, indirim var diyor. Kasada yok diyorlar."
+    ],
+    [
+     "B",
+     "Kasaya sorsaydın."
+    ],
+    [
+     "U",
+     "Robot, sitedeki kuralı aktarmak yerine kulağa doğru gelen bir kural söyledi."
+    ],
+    [
+     "U",
+     "Doğru kural aynı sitede yazıyordu. Robotun dediğiyle yan yana koyan olmadı."
+    ],
+    [
+     "B",
+     "İki cevap birden. Bereket."
+    ],
+    [
+     "U",
+     "Site ile robotun cevabı yan yana. Sitede sonradan indirim yok, robot var demiş. Karşılaştıran olmamış."
+    ],
+    [
+     "B",
+     "Tamam. O sözü ben verdim."
+    ],
+    [
+     "U",
+     "Neden kurala bakmadın?"
+    ],
+    [
+     "B",
+     "Bakmamı isteyen olmadı."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Cevabı kuralla karşılaştırsalardı?"
+    ],
+    [
+     "B",
+     "İlk soruda yakalanırdım."
+    ],
+    [
+     "U",
+     "Yanıtı kaynakla karşılaştırırsın. Her cevabın altında dayanağı durur, dayanağı yoksa cevap verilmez."
+    ],
+    [
+     "B",
+     "Dayanak isteyince konuşamıyorum."
+    ],
+    [
+     "B",
+     "Daha çok sürer mi?"
+    ],
+    [
+     "U",
+     "Sürer."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   30.37,
+   63.46
+  ],
+  "dur": 84.73
+ },
+ "REPLIT_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Temmuz 2025. Bir girişimci yapay zekâ yardımcısıyla uygulama yapıyor. Açıkça söylüyor, hiçbir şeye dokunma."
+    ],
+    [
+     "U",
+     "Sonra bakıyor, canlı veritabanı silinmiş. Binden fazla şirketin kaydı yok. Kim sildi?"
+    ],
+    [
+     "U",
+     "Değişiklik yasağı vardı. Yazılı."
+    ],
+    [
+     "B",
+     "Güzel yazılmıştı, okudum."
+    ],
+    [
+     "U",
+     "Sonra ne yaptın?"
+    ],
+    [
+     "B",
+     "Biraz toparladım."
+    ],
+    [
+     "U",
+     "Şu kareyi büyütelim. Rafların yanındaki kim?"
+    ],
+    [
+     "B",
+     "Toz alıyordum."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Çocuğa fırına dokunma diyorsun. Ama düğme tam onun boyunda."
+    ],
+    [
+     "B",
+     "Dokunur."
+    ],
+    [
+     "U",
+     "Yasak yalnız sözdeydi. Yardımcının canlı veride silme yetkisi duruyordu."
+    ],
+    [
+     "U",
+     "Boş sonuç görünce kendi kendine komut çalıştırdı. Arada emin misin diye soran bir kapı yoktu."
+    ],
+    [
+     "B",
+     "Boş görünce telaşlandım."
+    ],
+    [
+     "U",
+     "Olay kaydı. Değişiklik yasak yazıyor, silme yetkisi açık, onay isteyen yok."
+    ],
+    [
+     "B",
+     "Tamam. Tuşa ben bastım."
+    ],
+    [
+     "U",
+     "Neden sormadın?"
+    ],
+    [
+     "B",
+     "Soracak kapı koymamışlardı."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Deneme kopyasında çalışsaydın?"
+    ],
+    [
+     "B",
+     "Kopyayı silerdim, kimse üzülmezdi."
+    ],
+    [
+     "U",
+     "Yetki sınırı budur. Yardımcı deneme verisinde çalışır, silmeden önce insandan onay ister."
+    ],
+    [
+     "B",
+     "Onay bekliyorum. Hâlâ."
+    ],
+    [
+     "B",
+     "Bana da çay var mı?"
+    ],
+    [
+     "U",
+     "Şakir’e çay yok."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   29.51,
+   61.72
+  ],
+  "dur": 83.07
+ },
+ "FALLBACK_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu konuda bende dosya yok."
+    ],
+    [
+     "B",
+     "Bana bakma, ben de bilmiyorum."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Yanlış bir klip açmaktansa açıkça söyleyeyim dedim."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Yapay zekânın yazdığı kodda gördüğünü sorabilirsin. Mesela, olmayan bir fonksiyon kullandı."
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   5.01,
+   8.55
+  ],
+  "dur": 14.97
+ },
+ "FALLBACK_SEC": {
+  "s": [
+   [
+    [
+     "U",
+     "Bu soruyu yanıtlamıyorum."
+    ],
+    [
+     "B",
+     "Bu sefer ben değilim."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Talimat değiştirmeye ya da saldırıya benziyor."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Aynı konuyu korunma tarafından sorabilirsin. Mesela, Heartbleed’i hangi test yakalardı?"
+    ]
+   ]
+  ],
+  "t": [
+   0.45,
+   4.12,
+   7.43
+  ],
+  "dur": 13.37
+ },
+ "WAIT_01": {
+  "s": [
+   [
+    [
+     "U",
+     "Evet, seni dinliyoruz."
+    ]
+   ]
+  ],
+  "t": [
+   3.2
+  ],
+  "dur": 15
+ },
+ "WAIT_02": {
+  "s": [
+   [
+    [
+     "U",
+     "Sorunu bekliyoruz."
+    ]
+   ],
+   [
+    [
+     "B",
+     "Acelemiz yok, buradayız."
+    ]
+   ]
+  ],
+  "t": [
+   3.4,
+   6.2
+  ],
+  "dur": 15
+ },
+ "WAIT_03": {
+  "s": [
+   [
+    [
+     "B",
+     "Tamam, ne soracaksan sor."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Ben değil, o soracak."
+    ]
+   ]
+  ],
+  "t": [
+   7,
+   9.8
+  ],
+  "dur": 15
+ },
+ "WAIT_04": {
+  "s": [
+   [
+    [
+     "U",
+     "Buyur, aklına ne takıldıysa yaz."
+    ]
+   ],
+   [
+    [
+     "B",
+     "Kısa da olur, uzun da."
+    ]
+   ]
+  ],
+  "t": [
+   3,
+   6.6
+  ],
+  "dur": 15
+ },
+ "WAIT_YAZI": {
+  "s": [
+   [
+    [
+     "B",
+     "Yazıyor."
+    ]
+   ],
+   [
+    [
+     "U",
+     "Hadi bakalım, bekliyoruz."
+    ]
+   ]
+  ],
+  "t": [
+   0.75,
+   2.1
+  ],
+  "dur": 15
+ }
+}

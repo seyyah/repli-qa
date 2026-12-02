@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof or Bluff</title>
+<meta name="description" content="Yapay zekâ yaptım diyor. Delili var mı? Dr. Uğur sorguya çeker.">
+<meta name="theme-color" content="#0f1722">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ffc000'/><text x='16' y='22.5' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='16' letter-spacing='-1' fill='%230f1722'>P?</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="band">
+  <div class="wrap head">
+    <a class="logo" href="./" aria-label="Proof or Bluff ana sayfa">
+      <span>Proof <i>or</i> <em>Bluff</em></span>
+    </a>
+    <form id="ask" role="search">
+      <label class="sr" for="q">Dr. Uğur’a sor</label>
+      <input id="q" type="search" maxlength="301" autocomplete="off" placeholder="Ne yaptı? Örneğin: testi değiştirmiş">
+      <button type="submit">Sor</button>
+    </form>
+  </div>
+</header>
+<nav class="nav" aria-label="Kategoriler"><div class="wrap" id="cats"></div><div id="kissa" class="wrap drop" hidden></div></nav>
+
+<main id="icerik" class="wrap">
+  <div class="watch">
+    <article>
+      <div class="screen">
+        <div class="stage">
+        <video id="va" playsinline preload="auto"></video>
+        <video id="vb" playsinline preload="auto"></video>
+        <button id="start" type="button" aria-label="Sorguyu sesli başlat">
+          <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>
+        </button>
+        <span class="bar" aria-hidden="true"></span>
+        </div>
+        <div class="ctl" id="ctl" role="group" aria-label="Oynatıcı">
+          <div class="seek"><span id="buf" aria-hidden="true"></span><input id="seek" type="range" min="0" max="100" step="0.05" value="0" aria-label="İlerleme"><span id="chap" aria-hidden="true"></span><div id="tip" hidden><video id="peek" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video><span id="tipt"></span></div></div>
+          <div class="ctlrow">
+            <button id="pp" type="button" aria-label="Oynat"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path id="ppi" d="M7 4v16l13-8z" fill="currentColor"/></svg></button>
+            <button id="b10" type="button" aria-label="10 saniye geri">−10</button>
+            <button id="f10" type="button" aria-label="10 saniye ileri">+10</button>
+            <button id="mute" type="button" aria-pressed="false" aria-label="Sesi kapat"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path id="mutei" d="M16 8a6 6 0 0 1 0 8M18.5 5a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+            <input id="vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Ses düzeyi">
+            <span id="time">0:00 / 0:00</span>
+            <span class="sp"></span>
+            <button id="again" type="button" hidden>Klibi tekrar izle</button>
+            <button id="loop" type="button" aria-pressed="false">↻ Tekrar</button>
+            <button id="more" type="button" aria-label="Diğer seçenekler" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg></button>
+            <button id="full" type="button" aria-label="Tam ekran"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+          </div>
+          <div id="menu" class="menu" hidden>
+            <div class="speeds" role="group" aria-label="Oynatma hızı"><span>Hız</span></div>
+            <button id="pip" type="button">Resim içinde resim</button>
+            <a id="dlv" download>MP4 indir</a>
+            <button id="dlt" type="button">TXT transkript indir</button>
+            <button id="link" type="button">Klip bağlantısını kopyala</button>
+          </div>
+        </div>
+      </div>
+      <div id="parts" class="parts" role="group" aria-label="Klip bölümleri"></div>
+      <div class="titleline">
+        <div>
+          <h1 id="title">Yapay zekâ sorguda</h1>
+          <p id="meta">“Yaptım” diyor. Delili var mı? Ne yaptığını yaz; hileyi, doğrusunu ve yakalayan testi görelim.</p>
+        </div>
+        <p id="state" role="status">Soru bekleniyor</p>
+      </div>
+      <ol id="tr" aria-label="Transkript"></ol>
+    </article>
+
+    <aside aria-labelledby="karar">
+      <h2 id="karar" class="mark">Neden seçildi?</h2>
+      <p id="reason" class="lead">Henüz soru sorulmadı. Kararın gerekçesi ve süresi burada görünür.</p>
+      <dl id="why" hidden>
+        <div><dt>Karar katmanı</dt><dd id="layer"></dd></div>
+        <div><dt>Güven</dt><dd id="conf"></dd></div>
+        <div><dt>Karar süresi</dt><dd id="ms"></dd></div>
+        <div><dt>Ağ dahil</dt><dd id="net"></dd></div>
+        <div><dt>Kaynak</dt><dd id="src"></dd></div>
+      </dl>
+      <details><summary>JSON çıktısı</summary><pre id="json">{}</pre></details>
+      <h2 id="dene" class="mark">Şunları dene</h2>
+      <ul id="chips"></ul>
+      <div id="gercek" hidden><h2 class="mark">Yaşanmışı</h2><button id="gercekb" type="button" class="real"><img alt=""><span><strong></strong><small></small></span></button></div>
+      <button id="playwait" type="button" class="ghost">Bekleme döngüsünü oynat</button>
+    </aside>
+  </div>
+
+  <section aria-labelledby="arsiv">
+    <div class="archead"><h2 id="arsiv" class="mark">Sorgu</h2><label class="sr" for="find">Arşivde ara</label><input id="find" type="search" placeholder="Klip adı veya replik ara" autocomplete="off"></div>
+    <p class="lead">Yapay zekâ ne yaptı? Her klip hileyi, doğrusunu ve onu yakalayan testi gösterir.</p>
+    <ul id="list" class="cards"></ul>
+    <h2 id="sikkacan" class="mark shelf">Sık kaçan hatalar</h2>
+    <p class="lead">Yapay zekânın da insanın da gözden kaçırdığı klasik hatalar: teşhis, çözüm, test.</p>
+    <ul id="list3" class="cards"></ul>
+    <h2 id="kissabaslik" class="mark shelf kissa">Kıssadan hisse</h2>
+    <p class="lead">Yaşanmışı: yapay zekânın vukuatları ve ünlü yazılım felaketleri.</p>
+    <ul id="list2" class="cards"></ul>
+  </section>
+</main>
+<footer><div class="wrap"><p>YZM301 Yazılım Mühendisliği Gerçekleme ve Test, repli-qa ödevi. Klipler ve karakter bu proje için çizildi.</p></div></footer>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
