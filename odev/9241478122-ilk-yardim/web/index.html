@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kemal Abi'ye Sor · İlk Yardım</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="top">
+    <div>
+      <h1>Kemal Abi'ye Sor</h1>
+      <p class="sub">Paramedik Kemal Abi ile ilk yardımı öğren, görevleri çöz, ritmini test et.</p>
+    </div>
+    <div class="xp" id="xpBox" title="Toplam puanın ve rütben">
+      <span id="rank">Çaylak</span>
+      <strong id="xp">0 XP</strong>
+    </div>
+  </header>
+
+  <!-- Karakter + konuşma balonu: tüm modlarda ortak -->
+  <section class="stage">
+    <div id="kemal" class="kemal idle" aria-hidden="true">
+      <svg viewBox="0 0 200 220" width="170" height="187">
+        <!-- gövde / üniforma -->
+        <path class="uniform" d="M30 220 C30 170 60 150 100 150 C140 150 170 170 170 220 Z"/>
+        <path class="stripe" d="M38 196 H162 V206 H38 Z"/>
+        <g class="badge" transform="translate(118 168)">
+          <circle r="13"/>
+          <path d="M-8 0 H-3 L-1 -6 L2 6 L4 0 H8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <rect class="neck" x="88" y="132" width="24" height="24" rx="8"/>
+        <!-- kafa -->
+        <ellipse class="skin" cx="100" cy="92" rx="50" ry="56"/>
+        <ellipse class="skin" cx="50" cy="96" rx="8" ry="12"/>
+        <ellipse class="skin" cx="150" cy="96" rx="8" ry="12"/>
+        <!-- şapka -->
+        <path class="cap" d="M48 70 C50 30 150 30 152 70 Z"/>
+        <path class="cap-brim" d="M44 70 H156 C156 78 44 78 44 70 Z"/>
+        <g class="cap-logo" transform="translate(100 52)"><circle r="9"/><path d="M-5 0 H5 M0 -5 V5" stroke-width="3" stroke-linecap="round"/></g>
+        <!-- kaşlar -->
+        <path class="brow brow-l" d="M68 80 Q80 74 90 80" fill="none" stroke-width="4" stroke-linecap="round"/>
+        <path class="brow brow-r" d="M110 80 Q120 74 132 80" fill="none" stroke-width="4" stroke-linecap="round"/>
+        <!-- gözler -->
+        <g class="eyes"><ellipse cx="80" cy="94" rx="6" ry="7"/><ellipse cx="120" cy="94" rx="6" ry="7"/></g>
+        <!-- bıyık + ağız -->
+        <path class="mustache" d="M76 118 Q88 108 100 116 Q112 108 124 118 Q112 122 100 119 Q88 122 76 118 Z"/>
+        <ellipse class="mouth" cx="100" cy="128" rx="10" ry="4"/>
+        <!-- yanaklar -->
+        <circle class="cheek" cx="70" cy="112" r="7"/><circle class="cheek" cx="130" cy="112" r="7"/>
+      </svg>
+    </div>
+    <div class="bubble" id="bubble" aria-live="polite">
+      <p id="say">Merhaba! Ben Kemal Abi. Ne olduğunu anlat, sana hemen ne yapacağını göstereyim.</p>
+      <span class="dots" id="dots" hidden><i></i><i></i><i></i></span>
+    </div>
+    <button class="sound" id="soundBtn" type="button" title="Kemal Abi sesli konuşsun mu?">🔇</button>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="ask" class="active">🗣️ Sor</button>
+    <button role="tab" data-tab="quiz">🎯 Görev Modu</button>
+    <button role="tab" data-tab="rhythm">🥁 Ritim Testi</button>
+  </nav>
+
+  <!-- ===== SOR MODU ===== -->
+  <section id="tab-ask" class="panel">
+    <form id="f">
+      <input id="q" type="text" autocomplete="off" placeholder="Örn: babam nefes almıyor" aria-label="Durumu yazın">
+      <button type="button" id="mic" class="ghost" title="Sesle sor" aria-label="Sesle sor">🎤</button>
+      <button type="submit">Sor</button>
+    </form>
+    <div class="chips" id="chips"></div>
+    <div id="out" class="card" hidden></div>
+  </section>
+
+  <!-- ===== GÖREV MODU ===== -->
+  <section id="tab-quiz" class="panel" hidden>
+    <div id="quizStart" class="card center">
+      <h2>🎯 Görev Modu</h2>
+      <p>10 acil durum senaryosu. Her soruda 20 saniyen var. Hızlı ve doğru cevap = daha çok puan, art arda doğru = seri çarpanı!</p>
+      <p class="meta" id="bestQuiz"></p>
+      <button id="quizGo" type="button">Göreve başla</button>
+    </div>
+    <div id="quizRun" class="card" hidden>
+      <div class="quizbar">
+        <span id="qNum">1/10</span>
+        <span id="qStreak"></span>
+        <strong id="qScore">0 puan</strong>
+      </div>
+      <div class="timer"><div id="timerFill"></div></div>
+      <p class="level" id="qLevel"></p>
+      <h2 id="qText"></h2>
+      <div class="options" id="qOpts"></div>
+      <div id="qFeedback" hidden>
+        <p id="qExplain"></p>
+        <div class="row">
+          <button type="button" id="qClip" class="ghost">🎬 Klibi izle</button>
+          <button type="button" id="qNext">Sonraki ➜</button>
+        </div>
+        <div id="qClipBox"></div>
+      </div>
+    </div>
+    <div id="quizEnd" class="card center" hidden></div>
+  </section>
+
+  <!-- ===== RİTİM TESTİ ===== -->
+  <section id="tab-rhythm" class="panel" hidden>
+    <div class="card center">
+      <h2>🥁 Ritim Testi</h2>
+      <p>Kalp masajında doğru hız <strong>dakikada 100–120</strong> baskıdır. 15 saniye boyunca aşağıdaki kalbe (ya da <kbd>Boşluk</kbd> tuşuna) baskı yapar gibi vur. Bakalım ritmin ne kadar tutarlı?</p>
+      <label class="meta"><input type="checkbox" id="guide"> Kılavuz metronom sesi (kolay mod, puan yarıya düşer)</label>
+      <div class="gauge"><div class="zone"></div><div id="needle" class="needle"></div></div>
+      <div class="gauge-labels"><span>60</span><span>100</span><span>120</span><span>160</span></div>
+      <button type="button" id="pad" class="pad" aria-label="Baskı yap">❤️<span id="bpm">—</span></button>
+      <p class="meta" id="rTime">Başlamak için kalbe dokun.</p>
+      <div id="rResult"></div>
+    </div>
+  </section>
+
+  <section class="card badges">
+    <h3>🏅 Rozetler</h3>
+    <div id="badges"></div>
+  </section>
+
+  <footer>
+    Bu araç 112'nin, doktorun veya ilk yardım eğitiminin yerine geçmez. Zehirlenmede 114 (Ulusal Zehir Danışma Merkezi).
+    Videolar: Türk Kızılay / Türk Kızılay Akademi YouTube kanalları. YZM301 · repli-qa.
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

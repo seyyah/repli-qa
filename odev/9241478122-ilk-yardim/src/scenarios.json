@@ -1,0 +1,159 @@
+{
+  "_comment": "Görev Modu senaryoları. 'correct' = options içindeki doğru şıkkın sırası (0'dan başlar). clip_id cevaptan sonra gösterilecek klip; catalog.json içinde olmalı. Yanlış şıklar bilinçli olarak 'doğru bilinen yanlışlar'dan seçildi.",
+  "scenarios": [
+    {
+      "id": "S01", "clip_id": "CPR_ADULT", "level": 3,
+      "text": "Parkta yaşlı bir adam yere yığıldı. Seslendin, tepki yok. Normal nefes almıyor. İlk ne yaparsın?",
+      "options": ["112'yi arar, hemen göğüs ortasına kalp masajına başlarım", "Su serpip ayılmasını beklerim", "Bacaklarını kaldırıp kolonya koklatırım", "Ağzına şeker koyarım"],
+      "correct": 0,
+      "explain": "Yanıt yok ve normal nefes yoksa her saniye önemli: 112'yi ara ve dakikada 100–120 baskıyla kalp masajına başla."
+    },
+    {
+      "id": "S02", "clip_id": "CPR_ADULT", "level": 2,
+      "text": "Kalp masajında göğsü ne kadar ve hangi hızla bastırmalısın?",
+      "options": ["5–6 cm, dakikada 100–120", "1–2 cm, dakikada 60", "10 cm, dakikada 200", "Hafifçe, ritim önemli değil"],
+      "correct": 0,
+      "explain": "Yetişkinde göğüs 5–6 cm çökmeli, hız dakikada 100–120 olmalı. Ritim Testi'nde bu hızı deneyebilirsin!"
+    },
+    {
+      "id": "S03", "clip_id": "CHOKING_ADULT", "level": 2,
+      "text": "Arkadaşın yemek yerken boğazını tutuyor, konuşamıyor ve öksüremiyor. Ne yaparsın?",
+      "options": ["5 sırt darbesi, çıkmazsa 5 karın baskısı (Heimlich)", "Hemen su içiririm", "Parmağımla boğazını karıştırırım", "Başını geriye yatırırım"],
+      "correct": 0,
+      "explain": "Tam tıkanmada öne eğip kürek kemikleri arasına 5 sırt darbesi, çıkmazsa 5 karın baskısı. Su içirmek tıkanmayı kötüleştirir."
+    },
+    {
+      "id": "S04", "clip_id": "CHOKING_ADULT", "level": 1,
+      "text": "Biri boğuluyor ama güçlü güçlü öksürebiliyor. Ne yaparsın?",
+      "options": ["Öksürmeye devam etmesini söyler, yanında kalırım", "Hemen karın baskısı yaparım", "Sırtına sürekli vururum", "Ağzına ekmek veririm"],
+      "correct": 0,
+      "explain": "Öksürebiliyorsa hava yolu kısmen açık; en etkili yöntem kendi öksürüğü. Müdahale öksüremediği anda başlar."
+    },
+    {
+      "id": "S05", "clip_id": "CHOKING_INFANT", "level": 3,
+      "text": "8 aylık bebek boğuluyor, ses çıkaramıyor. Hangisi YANLIŞ olur?",
+      "options": ["Karın baskısı (Heimlich) yapmak", "Yüzüstü önkoluna yatırıp 5 sırt darbesi vurmak", "Sırtüstü çevirip iki parmakla 5 göğüs baskısı yapmak", "112'yi aratmak"],
+      "correct": 0,
+      "explain": "1 yaş altında karın baskısı iç organlara zarar verebilir. Bebekte 5 sırt darbesi + 5 göğüs baskısı uygulanır."
+    },
+    {
+      "id": "S06", "clip_id": "NOSEBLEED", "level": 1,
+      "text": "Küçük kardeşinin burnu kanıyor. Ne yaparsın?",
+      "options": ["Oturtup başını hafif öne eğer, burnunu 10–15 dakika sıkarım", "Başını geriye yatırırım", "Sırtüstü yatırırım", "Burnuna pamuk tıkayıp oyuna devam ettiririm"],
+      "correct": 0,
+      "explain": "Başı geriye atmak kanın yutulmasına yol açar. Doğrusu: öne eğ, burnun yumuşak kısmını 10–15 dakika aralıksız sık."
+    },
+    {
+      "id": "S07", "clip_id": "BURN", "level": 1,
+      "text": "Elini kaynar su yaktı. İlk ne yaparsın?",
+      "options": ["20 dakika serin akan su altında tutarım", "Diş macunu sürerim", "Buz koyarım", "Yoğurt sürerim"],
+      "correct": 0,
+      "explain": "Yanıkta altın kural: 20 dakika serin (buzlu değil) akan su. Diş macunu, yoğurt, buz dokuyu daha çok zedeler."
+    },
+    {
+      "id": "S08", "clip_id": "BURN", "level": 2,
+      "text": "Yanık bölgede su kabarcıkları oluştu. Ne yapmalısın?",
+      "options": ["Patlatmadan temiz bir örtüyle gevşekçe örterim", "İğneyle patlatırım", "Kabarcığın derisini soyarım", "Üzerine yağ sürerim"],
+      "correct": 0,
+      "explain": "Kabarcık, altındaki dokuyu enfeksiyondan korur. Patlatma; temiz streç film veya örtüyle kapat."
+    },
+    {
+      "id": "S09", "clip_id": "BLEEDING_SEVERE", "level": 2,
+      "text": "Bacaktaki derin kesikten kan fışkırıyor. İlk müdahalen ne?",
+      "options": ["Temiz bezle yaraya doğrudan sertçe bastırır, 112'yi ararım", "Yarayı açık bırakıp kanın akmasını beklerim", "Bez kanla ıslanınca kaldırıp kontrol ederim", "Üzerine toz kahve dökerim"],
+      "correct": 0,
+      "explain": "Doğrudan baskı, hayati kanamayı durdurmanın ilk yoludur. Bez ıslanırsa kaldırma, üstüne yenisini ekle."
+    },
+    {
+      "id": "S10", "clip_id": "SEIZURE", "level": 2,
+      "text": "Biri sara nöbeti geçiriyor, kasılıyor. Hangisi DOĞRU?",
+      "options": ["Etrafını boşaltır, başının altına yumuşak bir şey koyar, süreyi tutarım", "Dilini yutmasın diye ağzına kaşık sokarım", "Kasılmaları durdurmak için sıkıca tutarım", "Yüzüne su çarpıp soğan koklatırım"],
+      "correct": 0,
+      "explain": "Nöbetteki kişinin ağzına hiçbir şey konmaz ve kişi tutulmaz. Güvenliğini sağla, süreyi tut; 5 dakikayı geçerse 112."
+    },
+    {
+      "id": "S11", "clip_id": "RECOVERY_POSITION", "level": 2,
+      "text": "Kişi bayılmış, uyanmıyor ama düzenli nefes alıyor. Ne yaparsın?",
+      "options": ["112'yi arar, koma pozisyonuna (yan yatış) getiririm", "Kalp masajına başlarım", "Oturtup su içirmeye çalışırım", "Sırtüstü bırakıp giderim"],
+      "correct": 0,
+      "explain": "Nefes alan ama bilinci kapalı kişi yan yatırılır; böylece kusarsa boğulmaz. Nefesini izlemeye devam et."
+    },
+    {
+      "id": "S12", "clip_id": "FAINTING", "level": 1,
+      "text": "Arkadaşın sıcak sınıfta bayılıp hemen kendine geldi. Ne yaparsın?",
+      "options": ["Sırtüstü yatırıp bacaklarını kaldırır, sonra yavaşça oturturum", "Hemen ayağa kaldırıp yürütürüm", "Kolonya içiririm", "Yüzüne tokat atarım"],
+      "correct": 0,
+      "explain": "Bacakları kaldırmak beyne kan akışını artırır. Kendine gelince hemen kaldırma; önce oturt."
+    },
+    {
+      "id": "S13", "clip_id": "HEART_ATTACK", "level": 2,
+      "text": "Babanın göğsünde sıkışma var, ağrı sol koluna vuruyor, terliyor. İlk ne yaparsın?",
+      "options": ["112'yi arar, yarı oturur pozisyonda dinlendiririm", "Hastaneye yürüyerek götürürüm", "Biraz egzersiz yapmasını söylerim", "Geçer diye uyumasını beklerim"],
+      "correct": 0,
+      "explain": "Kalp krizi şüphesinde 112 ve dinlenme. Yürütmek kalbin yükünü artırır."
+    },
+    {
+      "id": "S14", "clip_id": "STROKE", "level": 3,
+      "text": "Dedenin yüzü bir tarafa kaydı, bir kolunu kaldıramıyor, konuşması bozuk. Ne yaparsın?",
+      "options": ["Hemen 112'yi arar, belirtilerin başladığı saati not ederim", "Parmak uçlarına iğne batırırım", "Su ve yemek veririm", "Geçer diye yarın doktora götürürüm"],
+      "correct": 0,
+      "explain": "YÜZ-KOL-KONUŞMA: biri bile varsa inme şüphesi, dakikalar önemli. İğne batırmak işe yaramaz, yutma bozuk olabilir."
+    },
+    {
+      "id": "S15", "clip_id": "POISONING", "level": 2,
+      "text": "Çocuk çamaşır suyu içmiş, bilinci açık. Ne yaparsın?",
+      "options": ["114'ü (Ulusal Zehir Danışma Merkezi) arayıp talimatlara uyarım", "Parmağımla kusturmaya çalışırım", "Süt ve yoğurt içiririm", "Hiçbir şey yapmam"],
+      "correct": 0,
+      "explain": "Yakıcı maddelerde kusturmak yemek borusunu ikinci kez yakar. 114'ü ara; bilinç kapalıysa veya nefes darlığı varsa 112."
+    },
+    {
+      "id": "S16", "clip_id": "TICK_BITE", "level": 2,
+      "text": "Bacağına kene yapışmış. Doğru yöntem hangisi?",
+      "options": ["İnce uçlu cımbızla deriye yakın tutup düz yukarı çekerim", "Üzerine kolonya döküp beklerim", "Yanan sigarayla yakarım", "Parmaklarımla ezerim"],
+      "correct": 0,
+      "explain": "Kolonya, sigara ve ezmek kenenin daha çok salgı bırakmasına yol açabilir. Cımbızla, çevirmeden ve sıkmadan çek."
+    },
+    {
+      "id": "S17", "clip_id": "SPRAIN", "level": 1,
+      "text": "Maçta ayak bileğin burkuldu, şişiyor. Ne yaparsın?",
+      "options": ["Dinlendirir, bezle sarılı buz koyar, ayağımı yukarı kaldırırım", "Sıcak su torbası koyarım", "Koşmaya devam edip açılmasını beklerim", "Sertçe ovarım"],
+      "correct": 0,
+      "explain": "İlk saatlerde dinlenme, buz, bandaj ve yükseltme şişliği azaltır. Basamıyorsan kırık olabilir, sağlık kuruluşuna git."
+    },
+    {
+      "id": "S18", "clip_id": "FRACTURE", "level": 2,
+      "text": "Kolu düştükten sonra garip bir açıyla duruyor. Ne yaparsın?",
+      "options": ["Olduğu pozisyonda sabitler, hareket ettirmem", "Yerine oturtmaya çalışırım", "Kolu düzeltip çekerim", "Hiç önemsemem"],
+      "correct": 0,
+      "explain": "Kırığı yerine oturtmaya çalışmak damar ve sinire zarar verebilir. Bulunduğu pozisyonda destekle, sağlık ekibine bırak."
+    },
+    {
+      "id": "S19", "clip_id": "HYPOGLYCEMIA", "level": 2,
+      "text": "Şeker hastası komşun titriyor, terliyor ama konuşabiliyor. Ne verirsin?",
+      "options": ["Yarım bardak meyve suyu veya birkaç küp şeker", "İnsülin iğnesi yaparım", "Hiçbir şey vermem", "Bol tuzlu ayran"],
+      "correct": 0,
+      "explain": "Bilinci açık ve yutabiliyorsa hızlı şeker verilir. Bilinci bulanıksa ağızdan hiçbir şey verme, 112'yi ara."
+    },
+    {
+      "id": "S20", "clip_id": "BITE_STING", "level": 1,
+      "text": "Arı soktu, iğnesi derinin içinde kaldı. Ne yaparsın?",
+      "options": ["Bir kartın kenarıyla kazıyarak çıkarır, soğuk uygularım", "Cımbızla sıkarak çekerim", "Ağzımla emerim", "Üzerine çamur sürerim"],
+      "correct": 0,
+      "explain": "İğneyi sıkmak içindeki zehri boşaltır; kazıyarak çıkar. Yüz veya boğazda şişme olursa bu ağır alerjidir: 112."
+    },
+    {
+      "id": "S21", "clip_id": "ELECTRIC_SHOCK", "level": 3,
+      "text": "Usta prize dokunup elektriğe kapıldı, hâlâ temas ediyor. İlk ne yaparsın?",
+      "options": ["Önce sigortayı kapatır veya fişi çekerim", "Hemen elinden tutup çekerim", "Üzerine su dökerim", "Islak bezle iterim"],
+      "correct": 0,
+      "explain": "Akım kesilmeden dokunursan sen de çarpılırsın. Önce akımı kes; kesemiyorsan kuru tahta gibi iletken olmayan bir şey kullan."
+    },
+    {
+      "id": "S22", "clip_id": "EYE_INJURY", "level": 2,
+      "text": "Gözüne çamaşır suyu sıçradı. Ne yaparsın?",
+      "options": ["Gözü açık tutarak 15–20 dakika bol temiz suyla yıkarım", "Gözümü sıkıca ovarım", "Göz damlası damlatıp beklerim", "Gözümü kapatıp uyurum"],
+      "correct": 0,
+      "explain": "Kimyasalı seyreltmenin tek yolu bol su. Ovmak korneayı çizer. Yıkadıktan sonra mutlaka acile git."
+    }
+  ]
+}

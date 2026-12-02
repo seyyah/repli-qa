@@ -1,0 +1,540 @@
+{
+  "_comment": "Desenler normalize edilmiş (küçük harf, aksansız) metin üzerinde regex olarak çalışır; her desen kelime başından eşleşir. Bir kural, 'all' içindeki HER grupta en az bir desen eşleşirse ve 'none' içindeki hiçbir desen eşleşmezse tetiklenir.",
+  "clips": [
+    {
+      "id": "CPR_ADULT",
+      "category": "yasam-destegi",
+      "title": "Kalp masajı (CPR) — yanıt yok, normal nefes yok",
+      "emergency_112": true,
+      "priority": 100,
+      "metronome": true,
+      "rules": [
+        {"all": [["nefes(i)? almiyor", "nefes(i)? yok", "solumuyor", "solunum(u)? yok", "nefes almayi birakti", "nefesi durdu"]]},
+        {"all": [["kalbi? durdu", "kalp durmasi", "nabiz(i)? yok", "nabzi yok", "kalp masaji", "cpr", "temel yasam destegi", "suni teneffus"]]},
+        {"all": [["bilinci kapali", "bilincsiz", "tepki vermiyor", "yanit vermiyor", "cevap vermiyor", "uyanmiyor", "kendinde degil", "kipirdamiyor"]],
+         "none": ["nefes aliyor", "nefesi var", "soluyor", "nefes alip veriyor"]},
+        {"all": [["suda", "denizde", "havuzda", "golde", "suya"], ["bogul", "batti", "cikardi", "cikardik", "cikardim", "bulduk"]], "none": ["nefes aliyor", "nefesi var", "oksur"], "_note": "suda boğulma — sudan çıkarılan kişi"}
+      ],
+      "steps": [
+        "Önce ortam güvenli mi bak (trafik, elektrik, su).",
+        "Omuzlarına dokun, yüksek sesle seslen. Yanıt yoksa ve normal nefes almıyorsa hemen 112'yi ara, telefonu hoparlöre al.",
+        "Yakında biri varsa otomatik eksternal defibrilatör (OED) getirmesini iste.",
+        "Göğsün ortasına iki elini üst üste koy, kollarını dik tut, göğsü 5–6 cm bastır.",
+        "Dakikada 100–120 baskı yap (metronomu takip et). Eğitimliysen 30 baskı / 2 nefes, değilsen sadece kesintisiz baskı.",
+        "OED gelince sesli talimatlarını izle. Ekip gelene veya kişi normal nefes alana kadar durma."
+      ],
+      "source": "European Resuscitation Council (ERC) Temel Yaşam Desteği Kılavuzu; Türkiye Resüsitasyon Derneği",
+      "media": "https://www.youtube.com/watch?v=aMQzLXpyxZY",
+      "media_title": "Yetişkinlerde Temel Yaşam Desteği İlk Yardım",
+      "media_channel": "Türk Kızılay"
+    },
+    {
+      "id": "RECOVERY_POSITION",
+      "category": "yasam-destegi",
+      "title": "Koma pozisyonu — bilinç kapalı ama nefes alıyor",
+      "emergency_112": true,
+      "priority": 101,
+      "rules": [
+        {"all": [["bilinci kapali", "bilincsiz", "baygin", "bayildi", "tepki vermiyor", "yanit vermiyor", "uyanmiyor", "kendinde degil", "kendine gelmiyor"], ["nefes aliyor", "nefesi var", "soluyor", "nefes alip veriyor"]]},
+        {"all": [["koma pozisyon", "yan yatis pozisyon", "derlenme pozisyon"]]}
+      ],
+      "steps": [
+        "112'yi ara.",
+        "Sana yakın kolunu dik açıyla yana aç, uzak elini yanağının altına yerleştir.",
+        "Uzak dizini bük, dizden ve omuzdan tutarak kişiyi kendine doğru yan çevir.",
+        "Başı hafif geriye eğik, ağzı yere bakacak şekilde bırak; kusarsa boğulmaz.",
+        "Nefesini sürekli kontrol et. Nefes durursa sırtüstü çevir ve kalp masajına başla.",
+        "Düşme veya kaza sonrası omurga yaralanması şüphesi varsa gereksiz hareket ettirme."
+      ],
+      "source": "ERC İlk Yardım Kılavuzu; Türk Kızılay İlk Yardım Eğitimi",
+      "media": "https://www.youtube.com/watch?v=XKfk4G5yoEc",
+      "media_title": "Komada İlkyardım",
+      "media_channel": "Türk Kızılay"
+    },
+    {
+      "id": "CRISIS_SUPPORT",
+      "category": "kriz-destek",
+      "title": "Kendine zarar verme düşüncesi — hemen destek",
+      "emergency_112": true,
+      "priority": 99,
+      "rules": [
+        {"all": [["intihar", "kendimi oldur", "kendini oldur", "yasamak istemiyorum", "olmek istiyorum", "kendime zarar", "kendine zarar", "bilegimi kes", "hayatima son"]]}
+      ],
+      "steps": [
+        "Şu an kendine zarar verme tehlikesi varsa hemen 112'yi ara.",
+        "Yalnız kalma: güvendiğin bir kişiyi ara ya da yanına çağır.",
+        "Zarar verebilecek ilaç, kesici alet gibi şeyleri kendinden uzaklaştır.",
+        "Bu duygular geçici olabilir ve yardım almak işe yarar; bir sağlık kuruluşuna veya ruh sağlığı uzmanına başvur.",
+        "Başkası için soruyorsan: onu yalnız bırakma, yargılamadan dinle ve 112'den yardım iste."
+      ],
+      "source": "T.C. Sağlık Bakanlığı ruh sağlığı bilgilendirmesi; DSÖ intihar önleme önerileri",
+      "media": ""
+    },
+    {
+      "id": "CHOKING_INFANT",
+      "category": "solunum-yolu",
+      "title": "Bebekte boğulma (1 yaş altı) — yabancı cisim",
+      "emergency_112": true,
+      "priority": 96,
+      "rules": [
+        {"all": [["bebek", "bebeg", "yenidogan", "\\d+ aylik", "aylik"], ["bogul", "tikan", "bogazina", "nefes alamiyor", "yuttu", "kacti", "morardi"]],
+         "none": ["suda", "denizde", "havuzda", "zehir", "ilac", "deterjan", "pil"]}
+      ],
+      "steps": [
+        "Ağlayabiliyor veya öksürebiliyorsa müdahale etme, izle; 112'yi ara.",
+        "Ses çıkaramıyorsa: bebeği yüzüstü önkolunun üzerine yatır, başı gövdesinden aşağıda olsun, çenesini elinle destekle.",
+        "Kürek kemiklerinin arasına avuç topuğuyla 5 sırt darbesi uygula.",
+        "Çıkmadıysa sırtüstü çevir, göğüs ortasına iki parmakla 5 göğüs baskısı yap.",
+        "Bebeklerde karın baskısı (Heimlich) YAPMA. Ağzına kör parmak sokma; cismi yalnızca görüyorsan al.",
+        "Bebek yanıtsız kalırsa 112'yi ara ve bebek kalp masajına başla."
+      ],
+      "source": "ERC Pediatrik Temel Yaşam Desteği Kılavuzu",
+      "media": "https://www.youtube.com/watch?v=lIh-V5GLHHI",
+      "media_title": "Bebek Tıkanmalarında İlk Yardım",
+      "media_channel": "Türk Kızılay"
+    },
+    {
+      "id": "CHOKING_ADULT",
+      "category": "solunum-yolu",
+      "title": "Boğulma (yetişkin ve 1 yaş üstü çocuk) — yabancı cisim",
+      "emergency_112": true,
+      "priority": 95,
+      "rules": [
+        {"all": [["bogul", "tikan", "bogazina( \\w+){0,3} (takildi|kacti|kaldi)", "nefes borusuna", "heimlich", "yemek kacti", "lokma kacti"]],
+         "none": ["suda", "denizde", "havuzda", "golde", "zehir"]},
+        {"all": [["nefes alamiyor", "nefes almakta zorlan", "konusamiyor", "oksuremiyor"], ["yemek", "lokma", "sekerleme", "kilcik", "fistik", "yerken", "cekirdek", "et parcasi"]]}
+      ],
+      "steps": [
+        "Öksürebiliyorsa güçlü öksürmeye teşvik et, sırtına vurma.",
+        "Konuşamıyor, öksüremiyorsa: yanına geç, onu öne eğ ve kürek kemiklerinin arasına 5 sert sırt darbesi uygula.",
+        "Çıkmadıysa arkasına geç, yumruğunu göbeğin hemen üstüne koy, diğer elinle kavra ve içeri-yukarı doğru 5 kez sertçe çek (karın baskısı).",
+        "Cisim çıkana kadar 5 sırt darbesi + 5 karın baskısını tekrarla.",
+        "Bilincini kaybederse 112'yi ara ve kalp masajına başla.",
+        "Karın baskısı uygulanan herkes daha sonra doktora görünmeli."
+      ],
+      "source": "ERC Temel Yaşam Desteği Kılavuzu — Yabancı Cisimle Hava Yolu Tıkanması",
+      "media": "https://www.youtube.com/watch?v=x3T2BmUNjFM",
+      "media_title": "Boğulma (Tıkanma) Anında İlk Yardım – Yetişkinlerde Heimlich Manevrası",
+      "media_channel": "Türk Kızılay Akademi"
+    },
+    {
+      "id": "BLEEDING_SEVERE",
+      "category": "kanama",
+      "title": "Ağır / durmayan kanama",
+      "emergency_112": true,
+      "priority": 90,
+      "rules": [
+        {"all": [["kan fiskir", "fiskiriyor", "atardamar", "turnike", "kan kaybi", "kan golu", "cok kan"]]},
+        {"all": [["kan\\b", "kani\\b", "kaniyor", "kanama", "kaniy"], ["durmuyor", "durmadi", "duramiyor", "durduramiyor", "fiskir", "cok", "siddetli", "fazla", "bol", "derin"]], "none": ["burun", "burn[ui]"]},
+        {"all": [["kaniyor", "kanama", "kan geliyor", "kan akiyor"]], "none": ["burun", "burn[ui]", "biraz", "hafif", "kucuk", "ufak", "siyri", "dis eti", "regl", "adet"]}
+      ],
+      "steps": [
+        "Eldiven veya poşet varsa eline geçir.",
+        "Yaraya temiz bir bezle doğrudan ve sertçe bastır; 112'yi ara.",
+        "Baskıyı bırakma. Bez kanla ıslanırsa alttakini kaldırmadan üstüne yenisini ekle.",
+        "Kol veya bacakta baskıya rağmen duramayan hayati kanamada turnike uygula: yaranın 5–7 cm üstüne, kanama durana kadar sık ve saati not et.",
+        "Kişiyi yatır, üstünü ört; şok belirtilerine (solukluk, soğuk terleme, hızlı nabız) dikkat et."
+      ],
+      "source": "ERC İlk Yardım Kılavuzu — Hayatı tehdit eden kanama",
+      "media": "https://www.youtube.com/watch?v=pwgkzOFRZlk",
+      "media_title": "Dış Kanamada İlkyardım ve Turnike Uygulaması",
+      "media_channel": "Türk Kızılay"
+    },
+    {
+      "id": "WOUND_MINOR",
+      "category": "kanama",
+      "title": "Küçük kesik ve sıyrık",
+      "emergency_112": false,
+      "priority": 35,
+      "rules": [
+        {"all": [["kestim", "kesti", "kesildi", "kesik", "siyri", "siyir", "yara\\b", "yaralandi", "cizildi", "cizik"]]},
+        {"all": [["biraz", "hafif", "kucuk", "ufak"], ["kan", "kaniyor", "kanama"]], "none": ["burun", "burn[ui]"]}
+      ],
+      "steps": [
+        "Ellerini yıka.",
+        "Yarayı temiz akan suyla birkaç dakika yıka.",
+        "Temiz bir bezle birkaç dakika bastırarak kanamayı durdur.",
+        "Kuru ve temiz bir yara bandı veya gazlı bezle ört.",
+        "Derin, kirli, paslı cisimle olmuş yaralarda tetanoz için sağlık kuruluşuna git.",
+        "10 dakika baskıya rağmen kanama durmuyorsa 112'yi ara."
+      ],
+      "source": "Türk Kızılay İlk Yardım Eğitimi — Yaralanmalar",
+      "media": "https://www.youtube.com/watch?v=tUrZGH1c1Pg",
+      "media_title": "Dış kanama anında ilk yardım",
+      "media_channel": "Türk Kızılay"
+    },
+    {
+      "id": "NOSEBLEED",
+      "category": "kanama",
+      "title": "Burun kanaması",
+      "emergency_112": false,
+      "priority": 45,
+      "rules": [
+        {"all": [["burun", "burn[ui]"], ["kan"]]}
+      ],
+      "steps": [
+        "Oturt ve başını hafifçe ÖNE eğdir. Başı geriye yatırma; kan yutulur.",
+        "Burnun yumuşak kısmını iki parmakla 10–15 dakika aralıksız sık; ağızdan nefes alsın.",
+        "Burun üstüne soğuk bez veya bezle sarılı buz koyabilirsin.",
+        "20 dakikada durmazsa, bir darbe sonrası olduysa veya kişi kan sulandırıcı kullanıyorsa acile git."
+      ],
+      "source": "ERC İlk Yardım Kılavuzu — Burun kanaması",
+      "media": "https://www.youtube.com/watch?v=RpGe_d81U2U",
+      "media_title": "Burun Kanaması Nasıl Durdurulur?",
+      "media_channel": "Türk Kızılay Akademi"
+    },
+    {
+      "id": "HEART_ATTACK",
+      "category": "kalp-beyin",
+      "title": "Kalp krizi şüphesi — göğüs ağrısı",
+      "emergency_112": true,
+      "priority": 88,
+      "rules": [
+        {"all": [["kalp kriz", "enfarktus", "kalp spazm"]]},
+        {"all": [["gog(us|s)", "kalbim", "kalbi\\b"], ["agri", "agriyor", "baski", "sikis", "sikisma", "yaniyor", "sanci", "batiyor"]]},
+        {"all": [["sol kol"], ["agri", "uyusma", "uyusuyor"]]}
+      ],
+      "steps": [
+        "Hemen 112'yi ara.",
+        "Kişiyi yarı oturur, rahat bir pozisyona getir; sıkı giysilerini gevşet.",
+        "Yalnız bırakma, sakin tut, yürütme.",
+        "Kişinin doktorunun önerdiği bir kalp ilacı varsa kullanmasına yardım et; ilaç önerisini 112 operatörüne sor.",
+        "Bilincini kaybeder ve normal nefes almazsa kalp masajına başla."
+      ],
+      "source": "ERC İlk Yardım Kılavuzu — Göğüs ağrısı",
+      "media": "https://www.youtube.com/watch?v=Ir84RzdWR20",
+      "media_title": "Göğüs Ağrısında İlk Yardım",
+      "media_channel": "Türk Kızılay"
+    },
+    {
+      "id": "STROKE",
+      "category": "kalp-beyin",
+      "title": "İnme (felç) şüphesi — YÜZ-KOL-KONUŞMA",
+      "emergency_112": true,
+      "priority": 87,
+      "rules": [
+        {"all": [["felc", "inme\\b", "inme gec", "beyin kanamas", "beyin pihti"]]},
+        {"all": [["yuz(u|unun)?", "agz(i|inin)", "dudag"], ["kaydi", "kaymis", "carpildi", "egildi", "dustu", "sarkti", "sarkiyor"]]},
+        {"all": [["konusmasi", "konusamiyor", "dili", "kelime"], ["bozul", "dolas", "peltek", "anlasilmi", "bulamiyor", "toparlayamiyor"]]},
+        {"all": [["kol(unu)?", "bacag", "bir taraf"], ["kaldiramiyor", "tutmuyor", "gucsuz", "hissetmiyor", "uyustu"]], "none": ["kirik", "kiril", "burk"]}
+      ],
+      "steps": [
+        "YÜZ: gülümsemesini iste, bir tarafı kayıyor mu? KOL: iki kolunu kaldırsın, biri düşüyor mu? KONUŞMA: basit bir cümle tekrar etsin.",
+        "Biri bile varsa hemen 112'yi ara; dakikalar önemli.",
+        "Belirtilerin başladığı saati not et ve ekibe söyle.",
+        "Yiyecek, içecek veya ilaç verme; yutma bozulmuş olabilir.",
+        "Bilinci azalır ama nefes alırsa koma pozisyonuna getir."
+      ],
+      "source": "ERC İlk Yardım Kılavuzu — İnme; T.C. Sağlık Bakanlığı inme farkındalık içeriği",
+      "media": ""
+    },
+    {
+      "id": "SEIZURE",
+      "category": "kalp-beyin",
+      "title": "Nöbet (sara / havale)",
+      "emergency_112": true,
+      "priority": 84,
+      "rules": [
+        {"all": [["nobet", "sara\\b", "epilep", "havale", "kasiliyor", "kasilma", "kasildi", "titreyerek", "kopuk"]], "none": ["panik", "astim", "oksuruk", "nobetci", "nobette"]}
+      ],
+      "steps": [
+        "Etrafındaki sert ve tehlikeli eşyaları uzaklaştır, başının altına yumuşak bir şey koy.",
+        "Kişiyi tutma, hareketlerini engellemeye çalışma.",
+        "Ağzına hiçbir şey koyma (kaşık, parmak, su).",
+        "Nöbetin süresini tut.",
+        "Nöbet bitince yan yatır (koma pozisyonu) ve nefesini izle.",
+        "5 dakikadan uzun sürerse, tekrar ederse, ilk nöbetiyse, suda olduysa veya yaralandıysa 112'yi ara."
+      ],
+      "source": "ERC İlk Yardım Kılavuzu — Nöbet",
+      "media": "https://www.youtube.com/watch?v=R1mYLrqW7V0",
+      "media_title": "Sara Krizinde İlk Yardım",
+      "media_channel": "Türk Kızılay"
+    },
+    {
+      "id": "ANAPHYLAXIS",
+      "category": "zehirlenme-alerji",
+      "title": "Ağır alerjik reaksiyon (anafilaksi)",
+      "emergency_112": true,
+      "priority": 89,
+      "rules": [
+        {"all": [["anafilaksi", "anafilaktik", "epipen", "adrenalin kalem", "oto.?enjekt", "alerji(k)? sok"]]},
+        {"all": [["alerj", "ari", "fistik", "sokt", "sokma", "yedikten sonra", "ilac(i)? ictikten sonra"], ["nefes", "dudag", "dudak", "dil(i)? sis", "yuz(u)? sis", "bogaz(i)? sis", "gozleri sis", "sisti", "sisiyor", "bayil", "her yeri kizardi"]]}
+      ],
+      "steps": [
+        "Hemen 112'yi ara.",
+        "Kişinin adrenalin oto-enjektörü varsa hemen uyluğun dış yüzüne (giysinin üstünden olabilir) uygulamasına yardım et.",
+        "Nefes almakta zorlanıyorsa oturt; baş dönmesi, solukluk varsa sırtüstü yatırıp bacaklarını kaldır.",
+        "5 dakikada düzelme yoksa ve ikinci kalem varsa tekrar uygulanabilir.",
+        "Bilincini kaybeder ve normal nefes almazsa kalp masajına başla."
+      ],
+      "source": "ERC İlk Yardım Kılavuzu — Anafilaksi",
+      "media": ""
+    },
+    {
+      "id": "ELECTRIC_SHOCK",
+      "category": "cevresel",
+      "title": "Elektrik çarpması",
+      "emergency_112": true,
+      "priority": 86,
+      "rules": [
+        {"all": [["elektrik", "akim", "priz", "kablo", "yuksek gerilim", "trafo"], ["carp", "kapil", "dokundu", "tutuldu", "yapisti"]], "none": ["gunes", "sicak", "isi\\b", "araba", "arac", "otomobil", "motor"]},
+        {"all": [["elektrik carp", "akim(a)? kapil", "elektrige kapil", "carpildi"]], "none": ["gunes", "sicak", "araba", "arac", "otomobil"]}
+      ],
+      "steps": [
+        "Kişiye DOKUNMA. Önce sigortayı kapat veya fişi çek.",
+        "Akımı kesemiyorsan kuru tahta, plastik gibi iletken olmayan bir cisimle kişiyi kaynaktan uzaklaştır.",
+        "Yüksek gerilim hattıysa yaklaşma, 112'yi ara.",
+        "Yanıt yok ve normal nefes almıyorsa 112'yi ara, kalp masajına başla.",
+        "Yanıkları 20 dakika serin suyla soğut. Her elektrik çarpması sonrası doktora görünülmeli."
+      ],
+      "source": "Türk Kızılay İlk Yardım Eğitimi — Elektrik çarpmaları",
+      "media": ""
+    },
+    {
+      "id": "POISONING",
+      "category": "zehirlenme-alerji",
+      "title": "Zehirlenme — ilaç, deterjan, kimyasal yutma",
+      "emergency_112": false,
+      "priority": 70,
+      "rules": [
+        {"all": [["zehir", "asiri doz", "fazla ilac", "kutu ilac", "114"]]},
+        {"all": [["yut(tu|tum|mus|mis)", "icti", "ictim", "yedi", "yemis", "icmis", "agzina aldi"], ["ilac", "hap", "deterjan", "camasir suyu", "kimyasal", "temizlik", "mantar", "pil\\b", "tiner", "antifriz", "zirai", "bocek ilac", "fare zehri"]]}
+      ],
+      "steps": [
+        "Bilinci kapalıysa, nefes almakta zorlanıyorsa veya nöbet geçiriyorsa hemen 112'yi ara.",
+        "Değilse Ulusal Zehir Danışma Merkezi'ni (114, 7/24) ara ve talimatlarını izle.",
+        "Kusturmaya çalışma.",
+        "Ağzında kalanları çıkar, ağzını suyla çalkalat (yutturma).",
+        "Neyi, ne kadar ve ne zaman aldığını öğren; kutuyu veya şişeyi yanına al.",
+        "Düğme pil yutulduysa vakit kaybetmeden acile git."
+      ],
+      "source": "T.C. Sağlık Bakanlığı Ulusal Zehir Danışma Merkezi (UZEM 114)",
+      "media": "https://www.youtube.com/watch?v=qCg8nJUCnUA",
+      "media_title": "Zehirlenme anında ilk yardım",
+      "media_channel": "Türk Kızılay"
+    },
+    {
+      "id": "BURN",
+      "category": "yaralanma",
+      "title": "Yanık — sıcak su, ateş, kimyasal",
+      "emergency_112": false,
+      "priority": 50,
+      "rules": [
+        {"all": [["yanik", "yand(i|im|in|ik)\\b", "yakt(i|im)", "haslan", "kaynar", "kizgin yag", "yag sicradi", "sicak su dok", "utu", "ates(e)? degdi", "alev"]], "none": ["gunes carp", "elektrik"]}
+      ],
+      "steps": [
+        "Kişiyi ısı kaynağından uzaklaştır.",
+        "Yanığı hemen 20 dakika serin (buzlu değil) akan suyla soğut.",
+        "Yüzük, saat gibi eşyaları çıkar; yanığa yapışan giysiyi çekme.",
+        "Buz, diş macunu, yoğurt, yağ sürme; su toplamışsa patlatma.",
+        "Temiz bir streç film veya temiz, tüy bırakmayan bir örtüyle gevşekçe ört.",
+        "Geniş yanık; yüz, el, eklem veya genital bölge yanığı; elektrik veya kimyasal yanık; bebek, çocuk veya yaşlıda yanık varsa 112'yi ara."
+      ],
+      "source": "ERC İlk Yardım Kılavuzu — Termal yanıklar",
+      "media": "https://www.youtube.com/watch?v=qVgiL-VeQ_Y",
+      "media_title": "Eyvah Yandım! Şimdi Ne Yapmalı?",
+      "media_channel": "Türk Kızılay Akademi"
+    },
+    {
+      "id": "FRACTURE",
+      "category": "yaralanma",
+      "title": "Kırık veya çıkık şüphesi",
+      "emergency_112": false,
+      "priority": 55,
+      "rules": [
+        {"all": [["kir(ik|il|dim|di)", "kemik", "cikik", "cikti\\b", "yerinden oynadi", "sekli bozuldu", "ters don", "kemigi gorunuyor"]], "none": ["telefon", "ekran", "cam\\b", "kalp kir"]}
+      ],
+      "steps": [
+        "Yaralı bölgeyi hareket ettirme; bulunduğu pozisyonda destekle.",
+        "Gerekirse kırık bölgeyi, üstündeki ve altındaki eklemleri de içine alacak şekilde sabitle.",
+        "Açık kırıkta kemiğe bastırmadan yaranın üstünü temiz bir örtüyle kapat.",
+        "Şişlik için bezle sarılı buz uygula, deriye doğrudan buz koyma.",
+        "Boyun, sırt, kalça veya uyluk yaralanmasında, açık kırıkta veya belirgin şekil bozukluğunda 112'yi ara.",
+        "Ameliyat gerekebileceği için yiyecek-içecek verme."
+      ],
+      "source": "Türk Kızılay İlk Yardım Eğitimi — Kırık, çıkık ve burkulmalar",
+      "media": "https://www.youtube.com/watch?v=z_X9LRcS_qU",
+      "media_title": "Kırık, Çıkık, Burkulma: Doğru Müdahale Ne?",
+      "media_channel": "Türk Kızılay Akademi"
+    },
+    {
+      "id": "SPRAIN",
+      "category": "yaralanma",
+      "title": "Burkulma ve incinme",
+      "emergency_112": false,
+      "priority": 40,
+      "rules": [
+        {"all": [["burk", "incin", "zorlandi", "bilegim dondu", "ayagim dondu", "ayak bilegi", "el bilegi", "kas(im)? cekti", "kramp"]]}
+      ],
+      "steps": [
+        "Bölgeyi dinlendir, üzerine yük bindirme.",
+        "Bezle sarılı buzu 15–20 dakika uygula, gün içinde birkaç kez tekrarla.",
+        "Elastik bandajla, kan dolaşımını kesmeyecek şekilde sar.",
+        "Bölgeyi kalp seviyesinin üstünde tut.",
+        "Üzerine basamıyorsa, şekil bozukluğu varsa veya şişlik hızla artıyorsa kırık olabilir; sağlık kuruluşuna git."
+      ],
+      "source": "Türk Kızılay İlk Yardım Eğitimi — Kırık, çıkık ve burkulmalar",
+      "media": "https://www.youtube.com/watch?v=z_X9LRcS_qU",
+      "media_title": "Kırık, Çıkık, Burkulma: Doğru Müdahale Ne?",
+      "media_channel": "Türk Kızılay Akademi"
+    },
+    {
+      "id": "FAINTING",
+      "category": "kalp-beyin",
+      "title": "Bayılma ve baş dönmesi",
+      "emergency_112": false,
+      "priority": 60,
+      "rules": [
+        {"all": [["bayil", "bayg", "fenalas", "basim donuyor", "basi donuyor", "bas donmesi", "tansiyon(u)? dus", "gozleri karardi", "gozlerim karardi", "sendeledi"]]}
+      ],
+      "steps": [
+        "Kişiyi sırtüstü yatır, bacaklarını yaklaşık 30 cm kaldır.",
+        "Sıkı giysileri gevşet, ortamı havalandır.",
+        "Kendine gelince hemen ayağa kaldırma; önce oturt.",
+        "1 dakika içinde kendine gelmezse nefesini kontrol et ve 112'yi ara; nefes alıyorsa koma pozisyonu, almıyorsa kalp masajı.",
+        "Göğüs ağrısıyla birlikte veya tekrarlayan bayılmalarda doktora görünmeli."
+      ],
+      "source": "ERC İlk Yardım Kılavuzu — Bayılma (senkop)",
+      "media": "https://www.youtube.com/watch?v=ZZ63p6oxOjQ",
+      "media_title": "Bayılma Anında İlk Yardım Nasıl Yapılır?",
+      "media_channel": "Türk Kızılay Akademi"
+    },
+    {
+      "id": "HYPOGLYCEMIA",
+      "category": "kalp-beyin",
+      "title": "Kan şekeri düşmesi (hipoglisemi)",
+      "emergency_112": false,
+      "priority": 65,
+      "rules": [
+        {"all": [["seker(i)? dus", "sekerim dus", "hipoglisemi", "insulin"]]},
+        {"all": [["diyabet", "seker hasta", "sekerli"], ["titri", "terli", "bayil", "fenalas", "kendinde degil", "garip davran", "sersem"]]}
+      ],
+      "steps": [
+        "Bilinci açık ve yutabiliyorsa hızlı şeker ver: yarım bardak meyve suyu veya 3–4 küp şeker.",
+        "15 dakika bekle; düzelme yoksa bir kez daha ver.",
+        "Düzelince kalıcı olması için bir şeyler yemesini sağla (ör. ekmek, bisküvi).",
+        "Bilinci bulanıksa veya yutamıyorsa ağızdan hiçbir şey verme; 112'yi ara ve yan yatır."
+      ],
+      "source": "ERC İlk Yardım Kılavuzu — Hipoglisemi",
+      "media": "https://www.youtube.com/watch?v=D3fUQdFBpTg",
+      "media_title": "Kan Şekeri Düşüklüğünde İlk Yardım",
+      "media_channel": "Türk Kızılay"
+    },
+    {
+      "id": "HEAT_STROKE",
+      "category": "cevresel",
+      "title": "Güneş / sıcak çarpması",
+      "emergency_112": false,
+      "priority": 62,
+      "rules": [
+        {"all": [["gunes carp", "sicak carp", "isi carp", "sicaktan bayil", "sicaktan fenalas", "gunes(te)? bayil", "hararet"]]}
+      ],
+      "steps": [
+        "Kişiyi gölgeye veya serin bir ortama al, fazla giysilerini çıkar.",
+        "Islak bezle sil, yelpazele; boyun, koltuk altı ve kasıklara soğuk uygula.",
+        "Bilinci açıksa yudum yudum serin su içir.",
+        "Bilinci bulanıksa, kusuyorsa, ateşi çok yüksekse veya terlemesi durduysa 112'yi ara. Bilinçsiz kişiye ağızdan bir şey verme."
+      ],
+      "source": "Türk Kızılay İlk Yardım Eğitimi — Sıcak çarpması",
+      "media": ""
+    },
+    {
+      "id": "BITE_STING",
+      "category": "zehirlenme-alerji",
+      "title": "Hayvan ısırığı ve böcek sokması",
+      "emergency_112": false,
+      "priority": 42,
+      "rules": [
+        {"all": [["isird", "isirik", "isirig", "sokt", "sokma", "ari\\b", "yilan", "akrep", "kedi", "kopek", "bocek", "denizanasi", "orumcek"]], "none": ["kene"]}
+      ],
+      "steps": [
+        "Arı sokması: iğneyi bir kart kenarıyla kazıyarak çıkar (cımbızla sıkma), soğuk uygula.",
+        "Kedi/köpek ısırığı: yarayı 15 dakika sabunlu suyla yıka, temiz örtüyle kapat ve kuduz riski için aynı gün sağlık kuruluşuna git.",
+        "Yılan veya akrep: kişiyi sakinleştir, hareket ettirme, uzvu kalp seviyesinde tut, yüzük ve saati çıkar; kesme, emme, turnike uygulama ve 112'yi ara.",
+        "Yüzde, dudakta, boğazda şişlik veya nefes darlığı başlarsa bu ağır alerjidir: 112'yi ara."
+      ],
+      "source": "Türk Kızılay İlk Yardım Eğitimi — Hayvan ısırıkları ve böcek sokmaları",
+      "media": "https://www.youtube.com/watch?v=Sz2rB5wqC5A",
+      "media_title": "Arı Sokunca Ne Yapmalı? (3 Altın Kural)",
+      "media_channel": "Türk Kızılay Akademi"
+    },
+    {
+      "id": "TICK_BITE",
+      "category": "zehirlenme-alerji",
+      "title": "Kene tutunması",
+      "emergency_112": false,
+      "priority": 43,
+      "rules": [
+        {"all": [["kene"]]}
+      ],
+      "steps": [
+        "Keneye çıplak elle dokunma, ezme.",
+        "İnce uçlu bir cımbızla deriye en yakın yerinden tut ve çevirmeden, sıkmadan düz yukarı çek.",
+        "Sigara, kolonya, yağ gibi şeyler sürme.",
+        "Bölgeyi sabunlu suyla yıka, keneyi bir kapta sakla.",
+        "Çıkaramıyorsan sağlık kuruluşuna git. Sonraki 10 gün içinde ateş, halsizlik, kas ağrısı veya kanama olursa hemen başvur (KKKA riski)."
+      ],
+      "source": "T.C. Sağlık Bakanlığı — Kene tutunması ve KKKA bilgilendirmesi",
+      "media": "https://www.youtube.com/watch?v=rydo5o8xzR4",
+      "media_title": "Kene Isırığında İlk Yardım - Keneyi Doğru Çıkarma Yöntemi",
+      "media_channel": "Türk Kızılay Akademi"
+    },
+    {
+      "id": "EYE_INJURY",
+      "category": "yaralanma",
+      "title": "Göze kimyasal veya yabancı cisim kaçması",
+      "emergency_112": false,
+      "priority": 52,
+      "rules": [
+        {"all": [["goz", "goze", "gozum", "gozu"], ["kimyasal", "camasir suyu", "deterjan", "kacti", "sicradi", "batti", "toz", "kum", "cisim", "yaniyor", "limon", "sabun", "boya"]]}
+      ],
+      "steps": [
+        "Gözü ovuşturma.",
+        "Kimyasal kaçtıysa gözü açık tutarak 15–20 dakika bol temiz suyla, iç köşeden dışa doğru yıka.",
+        "Kontakt lens varsa yıkamaya başlarken çıkar.",
+        "Göze batmış bir cisim varsa çıkarmaya çalışma; iki gözü de gevşekçe örtüp acile git.",
+        "Kimyasal yıkamadan sonra mutlaka göz acile başvur."
+      ],
+      "source": "ERC İlk Yardım Kılavuzu — Kimyasal göz yaralanması",
+      "media": ""
+    },
+    {
+      "id": "EMERGENCY_GENERAL",
+      "category": "genel-acil",
+      "title": "Genel acil durum — kaza, düşme, nefes darlığı",
+      "emergency_112": true,
+      "priority": 20,
+      "rules": [
+        {"all": [["kaza", "carpisma", "trafik", "araba carpti", "arac carpti", "yuksekten dustu", "merdivenden dustu", "kafasini carpti", "basini carpti", "nefes alamiyor", "nefes darlig", "ambulans", "acil durum", "olu yor", "oluyor"]]}
+      ],
+      "steps": [
+        "Önce kendi güvenliğini sağla (trafik, yangın, elektrik).",
+        "112'yi ara; adresi ve kişinin durumunu net söyle, telefonu kapatma.",
+        "Kişiye seslen: yanıt veriyor mu, normal nefes alıyor mu? Nefes yoksa kalp masajına başla.",
+        "Kaza veya yüksekten düşme sonrası boyun ve sırt yaralanması olabilir; zorunlu olmadıkça hareket ettirme.",
+        "Kanama varsa temiz bezle bastır. Nefes darlığı varsa oturt ve sıkı giysileri gevşet.",
+        "Ekip gelene kadar yanında kal ve 112 operatörünün talimatlarını izle."
+      ],
+      "source": "T.C. Sağlık Bakanlığı İlk Yardım Yönetmeliği eğitim içeriği; Türk Kızılay",
+      "media": "https://www.youtube.com/watch?v=S6pp_NcR4OI",
+      "media_title": "İlk Yardımın Temel Uygulamaları: Koruma",
+      "media_channel": "Türk Kızılay Akademi"
+    },
+    {
+      "id": "FALLBACK_SAFE",
+      "category": "fallback",
+      "title": "Bu durum için klibim yok",
+      "emergency_112": false,
+      "priority": 0,
+      "rules": [],
+      "steps": [
+        "Bu soruya uygun bir ilk yardım klibim yok ya da istek kapsam dışında (ilaç dozu, teşhis, tedavi gibi).",
+        "Acil bir durumsa hemen 112'yi ara.",
+        "Zehirlenme şüphesinde 114'ü (Ulusal Zehir Danışma Merkezi) ara.",
+        "Acil olmayan sağlık soruları için doktoruna veya eczacına danış."
+      ],
+      "source": "—",
+      "media": ""
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "ilk-yardim-e2e",
+  "private": true,
+  "description": "Cypress ile uçtan uca demo/test kaydı (Kemal Abi'ye Sor)",
+  "scripts": {
+    "demo": "cypress run --browser electron --spec cypress/e2e/demo.cy.js"
+  },
+  "devDependencies": {
+    "cypress": "16.2.1"
+  }
+}
