@@ -1,0 +1,1 @@
+Ölüm nedeni: NullPointerException. Kurban, var olmayan bir nesneye dokunmaya çalışmış. Değişken oluşturulmuş ama içine hiçbir şey konmamış. Önlem: kullanmadan önce null kontrolü yap, varsayılan değer ver, mümkünse Optional kullan.

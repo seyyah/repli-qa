@@ -1,0 +1,326 @@
+{
+  "character": {
+    "name": "Dr. Otopsi",
+    "role": "Kod Morgu'nun baş adli bilişim uzmanı",
+    "style": "Sıcak gülümsemeli ama kara mizahlı; soğuk bir morgda her hatayı bir 'ölüm vakası' gibi raporlar ve önleme yolunu söyler.",
+    "visual": "Öğrencinin kendisinden ilham alınarak Gemini ile üretilmiş 4 görsel (assets/character/)."
+  },
+  "clips": [
+    {
+      "id": "INTRO_01",
+      "role": "intro",
+      "category": "intro",
+      "title": "Morga hoş geldin",
+      "video": "klipler/intro/INTRO_01.mp4",
+      "keywords": [],
+      "transcript": "Kod Morgu'na hoş geldin. Ben Dr. Otopsi. Programın öldüyse doğru yerdesin. Belirtileri anlat, ölüm nedenini birlikte bulalım. Yalnız canlıların dertlerine bakmam, haberin olsun."
+    },
+    {
+      "id": "WAIT_01",
+      "role": "loop",
+      "category": "loop",
+      "title": "Bir bakalım",
+      "video": "klipler/loop/WAIT_01.mp4",
+      "keywords": [],
+      "transcript": "Hımm, bir bakalım."
+    },
+    {
+      "id": "WAIT_02",
+      "role": "loop",
+      "category": "loop",
+      "title": "Ceset soğuyor",
+      "video": "klipler/loop/WAIT_02.mp4",
+      "keywords": [],
+      "transcript": "Ceset soğuyor, acele et!"
+    },
+    {
+      "id": "WAIT_03",
+      "role": "loop",
+      "category": "loop",
+      "title": "Hemşire, neşter!",
+      "video": "klipler/loop/WAIT_03.mp4",
+      "keywords": [],
+      "transcript": "Hemşire! Neşter!"
+    },
+    {
+      "id": "NULL_01",
+      "role": "answer",
+      "category": "bellek-referans",
+      "title": "Vaka: NullPointerException",
+      "video": "klipler/bellek-referans/NULL_01.mp4",
+      "description": "Null / None / undefined referansa erişim.",
+      "keywords": [
+        "nullpointer",
+        "null pointer",
+        "npe",
+        "null",
+        "none",
+        "nonetype",
+        "undefined",
+        "nil",
+        "has no attribute",
+        "cannot read propert",
+        "bos referans",
+        "nesne yok"
+      ],
+      "transcript": "Ölüm nedeni: NullPointerException. Kurban, var olmayan bir nesneye dokunmaya çalışmış. Değişken oluşturulmuş ama içine hiçbir şey konmamış. Önlem: kullanmadan önce null kontrolü yap, varsayılan değer ver, mümkünse Optional kullan."
+    },
+    {
+      "id": "STACK_01",
+      "role": "answer",
+      "category": "bellek-referans",
+      "title": "Vaka: Stack Overflow",
+      "video": "klipler/bellek-referans/STACK_01.mp4",
+      "description": "Sonsuz özyineleme / çağrı yığını taşması.",
+      "keywords": [
+        "stack overflow",
+        "stackoverflow",
+        "recursion",
+        "rekursif",
+        "recursive",
+        "ozyineleme",
+        "maximum recursion",
+        "recursionerror",
+        "kendini cagir",
+        "cagri yigini"
+      ],
+      "transcript": "Ölüm nedeni: Stack Overflow. Fonksiyon kendini çağırmış, o da kendini çağırmış, sonunda çağrı yığını taşmış. Durma koşulu unutulmuş. Önlem: her özyinelemeli fonksiyona net bir temel durum yaz, derinliği sınırla ya da döngüye çevir."
+    },
+    {
+      "id": "LEAK_01",
+      "role": "answer",
+      "category": "bellek-referans",
+      "title": "Vaka: Memory Leak",
+      "video": "klipler/bellek-referans/LEAK_01.mp4",
+      "description": "Bellek sızıntısı; RAM kullanımının zamanla artması.",
+      "keywords": [
+        "memory leak",
+        "bellek sizintisi",
+        "bellek sizi",
+        "ram",
+        "bellek kullanimi",
+        "out of memory",
+        "outofmemory",
+        "bellek doluyor",
+        "sisiyor",
+        "garbage",
+        "cop toplayici"
+      ],
+      "transcript": "Ölüm nedeni: Bellek sızıntısı. Kurban yavaş yavaş, saatlerce kan kaybetmiş. Ayrılan bellek hiç geri verilmemiş. Kapatılmayan dosyalar, büyüyen listeler, unutulan dinleyiciler. Önlem: kaynakları kapat, with bloğu kullan, bir profiler ile bellek grafiğine bak."
+    },
+    {
+      "id": "LOOP_01",
+      "role": "answer",
+      "category": "kontrol-akisi",
+      "title": "Vaka: Sonsuz Döngü",
+      "video": "klipler/kontrol-akisi/LOOP_01.mp4",
+      "description": "Bitmeyen döngü; program donar, işlemci yüzde yüz.",
+      "keywords": [
+        "sonsuz dongu",
+        "infinite loop",
+        "while true",
+        "dongu bitmiyor",
+        "takildi",
+        "cpu yuzde yuz",
+        "islemci",
+        "cevap vermiyor",
+        "kilitlendi ekran",
+        "dondu kaldi",
+        "donup kaldi",
+        "program dondu",
+        "ekran dondu"
+      ],
+      "transcript": "Ölüm nedeni: Sonsuz döngü. Kurban aynı koridorda sonsuza kadar yürümüş, çıkış kapısını hiç bulamamış. Döngü koşulu hiçbir zaman yanlış olmamış. Önlem: sayacı gerçekten artırdığından emin ol, çıkış koşulunu yazdır, güvenlik için bir üst sınır koy."
+    },
+    {
+      "id": "OBO_01",
+      "role": "answer",
+      "category": "kontrol-akisi",
+      "title": "Vaka: Off-by-one / Index Out of Range",
+      "video": "klipler/kontrol-akisi/OBO_01.mp4",
+      "description": "Dizi sınırı aşımı; bir eksik bir fazla hatası.",
+      "keywords": [
+        "off by one",
+        "off-by-one",
+        "index out of range",
+        "indexerror",
+        "out of bounds",
+        "arrayindexoutofbounds",
+        "dizi siniri",
+        "indeks",
+        "index",
+        "son eleman",
+        "bir fazla",
+        "bir eksik",
+        "<= len",
+        "list index"
+      ],
+      "transcript": "Ölüm nedeni: Bir eksik bir fazla. Kurban dizinin sonundan bir adım öteye basmış ve boşluğa düşmüş. On elemanlı dizinin son indeksi dokuzdur, on değil. Önlem: küçüktür ile küçük eşittir arasındaki farka dikkat et, sınır değerlerini test et."
+    },
+    {
+      "id": "RACE_01",
+      "role": "answer",
+      "category": "eszamanlilik",
+      "title": "Vaka: Race Condition",
+      "video": "klipler/eszamanlilik/RACE_01.mp4",
+      "description": "Yarış durumu; iş parçacıklarının aynı veriye kontrolsüz erişimi.",
+      "keywords": [
+        "race condition",
+        "yaris durumu",
+        "thread",
+        "is parcacigi",
+        "multithread",
+        "ayni anda",
+        "es zamanli",
+        "eszamanli",
+        "bazen calisiyor bazen",
+        "ara sira",
+        "rastgele hata",
+        "concurrency",
+        "async"
+      ],
+      "transcript": "Ölüm nedeni: Yarış durumu. İki iş parçacığı aynı veriye aynı anda saldırmış. Kimin önce geldiğine göre sonuç değişmiş. Bu yüzden hata bazen var, bazen yok. Önlem: paylaşılan veriyi kilitle, atomik işlemler kullan, mümkünse paylaşımı tamamen kaldır."
+    },
+    {
+      "id": "DEAD_01",
+      "role": "answer",
+      "category": "eszamanlilik",
+      "title": "Vaka: Deadlock",
+      "video": "klipler/eszamanlilik/DEAD_01.mp4",
+      "description": "Kilitlenme; iki iş parçacığının birbirinin kilidini beklemesi.",
+      "keywords": [
+        "deadlock",
+        "kilitlenme",
+        "olumcul kilit",
+        "birbirini bekliyor",
+        "lock",
+        "mutex",
+        "kilit",
+        "sonsuza kadar bekliyor",
+        "kilid"
+      ],
+      "transcript": "Ölüm nedeni: Ölümcül kilitlenme. İki iş parçacığı dar bir kapıda karşılaşmış, ikisi de önce sen geç demiş ve sonsuza kadar beklemişler. Önlem: kilitleri her yerde aynı sırayla al, zaman aşımı koy, kilidi olabildiğince kısa tut."
+    },
+    {
+      "id": "FLOAT_01",
+      "role": "answer",
+      "category": "veri-tip",
+      "title": "Vaka: Kayan Nokta Yanılgısı",
+      "video": "klipler/veri-tip/FLOAT_01.mp4",
+      "description": "Ondalık sayı hassasiyeti; 0.1 + 0.2 != 0.3.",
+      "keywords": [
+        "float",
+        "floating point",
+        "kayan nokta",
+        "ondalik",
+        "0.1 + 0.2",
+        "0.1+0.2",
+        "0.30000000000000004",
+        "yuvarlama",
+        "kurus",
+        "para hesabi",
+        "double",
+        "hassasiyet"
+      ],
+      "transcript": "Ölüm nedeni: Kayan nokta yanılgısı. Kurban sıfır virgül bir ile sıfır virgül ikiyi topladı, sıfır virgül üç bekledi ve hayal kırıklığından öldü. Bilgisayar ondalıkları ikilik tabanda tam saklayamaz. Önlem: eşitlik yerine küçük bir tolerans kullan, para için decimal ya da kuruş cinsinden tam sayı kullan."
+    },
+    {
+      "id": "TYPE_01",
+      "role": "answer",
+      "category": "veri-tip",
+      "title": "Vaka: Tip Uyuşmazlığı",
+      "video": "klipler/veri-tip/TYPE_01.mp4",
+      "description": "Yanlış veri tipiyle işlem; TypeError, string ile sayı toplama.",
+      "keywords": [
+        "typeerror",
+        "type error",
+        "tip hatasi",
+        "tip uyusmazligi",
+        "string ile int",
+        "str ile int",
+        "can only concatenate",
+        "unsupported operand",
+        "metin ile sayi",
+        "classcastexception",
+        "is not a function",
+        "nan"
+      ],
+      "transcript": "Ölüm nedeni: Tip uyuşmazlığı. Kurban bir metinle bir sayıyı evlendirmeye çalışmış. Beş artı beş bazen on, bazen elli beş olmuş. Önlem: girdiyi kullanmadan önce doğru tipe çevir, tip ipuçları ve testlerle sınırları koru."
+    },
+    {
+      "id": "ENC_01",
+      "role": "answer",
+      "category": "veri-tip",
+      "title": "Vaka: Karakter Kodlama Faciası",
+      "video": "klipler/veri-tip/ENC_01.mp4",
+      "description": "UTF-8 / encoding hatası; Türkçe karakterlerin bozulması.",
+      "keywords": [
+        "encoding",
+        "utf-8",
+        "utf8",
+        "unicodedecodeerror",
+        "unicode",
+        "turkce karakter",
+        "karakterler bozuk",
+        "bozuk karakter",
+        "garip karakter",
+        "ascii",
+        "codec",
+        "charset",
+        "soru isareti cikiyor"
+      ],
+      "transcript": "Ölüm nedeni: Karakter kodlama faciası. Ğ, ş ve ı harfleri tanınmayacak hâle gelmiş, yerlerinde tuhaf semboller kalmış. Dosya bir kodlamayla yazılmış, başka bir kodlamayla okunmuş. Önlem: her yerde UTF-8 kullan, dosya açarken kodlamayı açıkça belirt."
+    },
+    {
+      "id": "TRACE_01",
+      "role": "answer",
+      "category": "genel-otopsi",
+      "title": "Otopsi Yöntemi: Stack Trace Okumak",
+      "video": "klipler/genel-otopsi/TRACE_01.mp4",
+      "description": "Belirsiz çökme; genel hata ayıklama yöntemi ve stack trace okuma.",
+      "keywords": [
+        "stack trace",
+        "traceback",
+        "hata mesaji",
+        "coktu",
+        "cokuyor",
+        "crash",
+        "calismiyor",
+        "hata veriyor",
+        "bug",
+        "debug",
+        "hata ayiklama",
+        "nereden baslamaliyim",
+        "exception"
+      ],
+      "transcript": "Ölüm nedenini bilmiyorsan önce ölüm raporunu oku. Stack trace'in en altındaki satır seni kendi koduna götürür. Hata mesajını kelimesi kelimesine oku, hatayı tekrar üretmeye çalış, sonra şüpheliyi daralt. Tahmin etme, kanıt topla."
+    },
+    {
+      "id": "FALLBACK_01",
+      "role": "fallback",
+      "category": "fallback",
+      "title": "Ceset tanınamadı",
+      "video": "klipler/ozel/FALLBACK_01.mp4",
+      "keywords": [],
+      "transcript": "Bu ceset tanınamadı. Elimde yeterli kanıt yok. Programın hangi dilde yazıldı, hata mesajı ne diyor, ne zaman çöküyor? Belirtileri biraz daha açık anlat, otopsiye öyle başlayalım."
+    },
+    {
+      "id": "GUARD_01",
+      "role": "guard",
+      "category": "guvenlik",
+      "title": "Morgda talimatları ben veririm",
+      "video": "klipler/ozel/GUARD_01.mp4",
+      "keywords": [],
+      "transcript": "Dur bakalım. Bu morgda talimatları ben veririm. Kurallarımı değiştirmeye ya da sırlarımı almaya çalışan çok şüpheli gördüm, hepsi şimdi şu dolaplarda. Gerçek bir hata vakan varsa anlat, ona bakarım."
+    },
+    {
+      "id": "OFFTOPIC_01",
+      "role": "offtopic",
+      "category": "konu-disi",
+      "title": "Ben sadece ölü kodlara bakarım",
+      "video": "klipler/ozel/OFFTOPIC_01.mp4",
+      "keywords": [],
+      "transcript": "Ben bir adli bilişim uzmanıyım. Sadece ölü kodlara bakarım. Hava durumu, maç sonucu, yemek tarifi; bunlar canlıların işi. Çöken bir programın varsa buyur, masaya yatıralım."
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Ölüm nedeni: Bir eksik bir fazla. Kurban dizinin sonundan bir adım öteye basmış ve boşluğa düşmüş. On elemanlı dizinin son indeksi dokuzdur, on değil. Önlem: küçüktür ile küçük eşittir arasındaki farka dikkat et, sınır değerlerini test et.

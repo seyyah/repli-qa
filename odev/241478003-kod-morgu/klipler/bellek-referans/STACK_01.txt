@@ -1,0 +1,1 @@
+Ölüm nedeni: Stack Overflow. Fonksiyon kendini çağırmış, o da kendini çağırmış, sonunda çağrı yığını taşmış. Durma koşulu unutulmuş. Önlem: her özyinelemeli fonksiyona net bir temel durum yaz, derinliği sınırla ya da döngüye çevir.

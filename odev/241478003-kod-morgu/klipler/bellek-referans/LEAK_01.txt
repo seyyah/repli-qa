@@ -1,0 +1,1 @@
+Ölüm nedeni: Bellek sızıntısı. Kurban yavaş yavaş, saatlerce kan kaybetmiş. Ayrılan bellek hiç geri verilmemiş. Kapatılmayan dosyalar, büyüyen listeler, unutulan dinleyiciler. Önlem: kaynakları kapat, with bloğu kullan, bir profiler ile bellek grafiğine bak.

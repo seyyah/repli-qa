@@ -1,0 +1,1 @@
+Ölüm nedeni: Yarış durumu. İki iş parçacığı aynı veriye aynı anda saldırmış. Kimin önce geldiğine göre sonuç değişmiş. Bu yüzden hata bazen var, bazen yok. Önlem: paylaşılan veriyi kilitle, atomik işlemler kullan, mümkünse paylaşımı tamamen kaldır.

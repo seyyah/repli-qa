@@ -1,0 +1,1 @@
+Ölüm nedeni: Tip uyuşmazlığı. Kurban bir metinle bir sayıyı evlendirmeye çalışmış. Beş artı beş bazen on, bazen elli beş olmuş. Önlem: girdiyi kullanmadan önce doğru tipe çevir, tip ipuçları ve testlerle sınırları koru.

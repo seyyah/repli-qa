@@ -1,0 +1,1 @@
+Ölüm nedeni: Karakter kodlama faciası. Ğ, ş ve ı harfleri tanınmayacak hâle gelmiş, yerlerinde tuhaf semboller kalmış. Dosya bir kodlamayla yazılmış, başka bir kodlamayla okunmuş. Önlem: her yerde UTF-8 kullan, dosya açarken kodlamayı açıkça belirt.

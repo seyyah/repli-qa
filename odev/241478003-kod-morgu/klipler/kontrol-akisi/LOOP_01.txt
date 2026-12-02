@@ -1,0 +1,1 @@
+Ölüm nedeni: Sonsuz döngü. Kurban aynı koridorda sonsuza kadar yürümüş, çıkış kapısını hiç bulamamış. Döngü koşulu hiçbir zaman yanlış olmamış. Önlem: sayacı gerçekten artırdığından emin ol, çıkış koşulunu yazdır, güvenlik için bir üst sınır koy.

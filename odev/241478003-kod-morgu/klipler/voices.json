@@ -1,0 +1,20 @@
+{
+  "INTRO_01": "edge",
+  "WAIT_01": "edge",
+  "WAIT_02": "edge",
+  "NULL_01": "edge",
+  "STACK_01": "edge",
+  "LEAK_01": "edge",
+  "LOOP_01": "edge",
+  "OBO_01": "edge",
+  "RACE_01": "edge",
+  "DEAD_01": "edge",
+  "FLOAT_01": "edge",
+  "TYPE_01": "edge",
+  "ENC_01": "edge",
+  "TRACE_01": "edge",
+  "FALLBACK_01": "edge",
+  "GUARD_01": "edge",
+  "OFFTOPIC_01": "edge",
+  "WAIT_03": "edge"
+}

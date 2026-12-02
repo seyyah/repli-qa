@@ -1,0 +1,1 @@
+Ölüm nedeni: Kayan nokta yanılgısı. Kurban sıfır virgül bir ile sıfır virgül ikiyi topladı, sıfır virgül üç bekledi ve hayal kırıklığından öldü. Bilgisayar ondalıkları ikilik tabanda tam saklayamaz. Önlem: eşitlik yerine küçük bir tolerans kullan, para için decimal ya da kuruş cinsinden tam sayı kullan.

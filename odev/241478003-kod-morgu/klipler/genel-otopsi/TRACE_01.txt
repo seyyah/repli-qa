@@ -1,0 +1,1 @@
+Ölüm nedenini bilmiyorsan önce ölüm raporunu oku. Stack trace'in en altındaki satır seni kendi koduna götürür. Hata mesajını kelimesi kelimesine oku, hatayı tekrar üretmeye çalış, sonra şüpheliyi daralt. Tahmin etme, kanıt topla.
