@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101411">
+  <title>Git Acil Servisi</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="/static/clips/waiting-loop.webp" type="image/webp">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/" aria-label="Git Acil Servisi ana sayfa"><span aria-hidden="true">›_</span> git<strong>/</strong>rescue</a>
+      <span class="course">YZM301 <span aria-hidden="true">·</span> YOL B</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="led"></span> GİT KURTARMA REHBERİ</p>
+      <h1 id="page-title">Git Acil <em>Servisi<span>.</span></em></h1>
+      <p>Git sorununu Türkçe anlat, çözümünü kısa bir terminal klibiyle izle.</p>
+    </section>
+    <div class="workspace">
+      <section class="player-card" aria-labelledby="clip-title">
+        <div class="panel-bar"><span><span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span> KLİP OYNATICI</span><span id="player-label">BEKLEMEDE</span></div>
+        <div class="screen">
+          <video id="player" playsinline preload="metadata" controls aria-labelledby="clip-title" hidden></video>
+          <div class="standby" id="standby">
+            <div class="terminal-symbol" aria-hidden="true">›_</div>
+            <b>Çözüm klibiniz burada oynayacak</b>
+            <span>Sorunuzu yazın veya bir örnek seçin.</span>
+          </div>
+        </div>
+        <p id="media-status" class="media-status" role="status" hidden></p>
+        <div class="result">
+          <h2 id="clip-title">Klip seçimi</h2>
+          <p id="reason">Gönderdiğiniz soruya göre ilgili klip ve seçim bilgileri burada görünür.</p>
+          <dl id="metrics" hidden>
+            <div><dt>Kategori</dt><dd id="category"></dd></div>
+            <div><dt>Güven</dt><dd id="confidence"></dd></div>
+            <div><dt>Gecikme</dt><dd id="latency"></dd></div>
+            <div><dt>Kaynak</dt><dd id="source"></dd></div>
+          </dl>
+          <details id="transcript-panel" hidden><summary>Klip transkripti</summary><p id="transcript"></p></details>
+        </div>
+      </section>
+      <section class="ask-card" aria-labelledby="ask-heading">
+        <div class="ask-kicker" aria-hidden="true">› GİRDİ</div>
+        <h2 id="ask-heading">Ne oldu?</h2>
+        <form id="question-form">
+          <label for="query">Git sorunuz</label>
+          <textarea id="query" rows="4" maxlength="500" spellcheck="false" placeholder="Örn. Yanlış dala commit attım…" aria-describedby="input-note"></textarea>
+          <div class="input-footer"><small id="input-note">Gizli bilgi paylaşmayın.</small><span id="counter">0 / 500</span></div>
+          <button class="submit" id="submit" type="submit">Çözüm klibini bul <span aria-hidden="true">↗</span></button>
+        </form>
+        <p id="request-status" class="request-status" role="status"></p>
+        <div class="examples">
+          <h3>Örnek sorular</h3>
+          <button type="button" class="example">Yanlış branch'e commit attım.</button>
+          <button type="button" class="example">Git push rejected hatası alıyorum.</button>
+          <button type="button" class="example">Merge conflict nasıl çözülür?</button>
+          <button type="button" class="example">Silinen commitimi nasıl geri getiririm?</button>
+        </div>
+      </section>
+    </div>
+    <footer><span>GİT ACİL SERVİSİ</span><span>YZM301 · 241478053</span></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Paylaşılan bir commit’i geri almak için önce git show ile doğru kaydı incele.
+
+00:00:08.000 --> 00:00:16.000
+Çalışma ağacı temizken git revert ve commit kimliğini kullan. Git ters değişiklikleri yeni bir commit olarak ekler.
+
+00:00:16.000 --> 00:00:24.000
+Çakışma olursa çöz ve git revert --continue çalıştır. Testlerden sonra yeni commit’i paylaş.

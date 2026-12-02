@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+İki dal aynı satırı değiştirince Git birleştirmeyi durdurabilir.
+
+00:00:08.000 --> 00:00:16.000
+Git status ile çakışan dosyaları bul. Dosyada doğru satırları birleştir ve çakışma işaretlerini temizle.
+
+00:00:16.000 --> 00:00:24.000
+Testleri çalıştır, dosyayı git add ile hazırla ve git merge --continue ile bitir. Vazgeçersen git merge --abort seçeneğini değerlendir.

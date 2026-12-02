@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Dal değiştirmeden önce tamamlanmamış düzenlemeleri stash ile kaldırabilirsin.
+
+00:00:08.000 --> 00:00:16.000
+İzlenmeyen dosyalar da gerekiyorsa git stash push -u kullan. Sonra hedef dala geç.
+
+00:00:16.000 --> 00:00:24.000
+Geri alırken git stash apply kullan ve dosyaları doğrula. Kaydı ancak bundan sonra git stash drop ile sil.

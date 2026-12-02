@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Bir dosyayı yanlışlıkla hazırladıysan git restore --staged ile yalnızca hazırlama alanından çıkar.
+
+00:00:08.000 --> 00:00:16.000
+Çalışma ağacındaki düzenlemeyi silmek için önce git diff ile farkı gör ve gerekirse kopyala.
+
+00:00:16.000 --> 00:00:24.000
+Git restore dosyadaki hazırlanmamış düzenlemeleri silebilir. Hangi dosyayı hedeflediğini kontrol et.

@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Push non-fast-forward hatası veriyorsa uzak dalda sende olmayan commit’ler bulunabilir.
+
+00:00:08.000 --> 00:00:16.000
+Git fetch çalıştır ve yerel dal ile uzak dalın farkını git log ile incele.
+
+00:00:16.000 --> 00:00:24.000
+Takımın akışına göre uzak dalı birleştir ve testlerden sonra tekrar push et. Üzerine yazmak için force kullanma.

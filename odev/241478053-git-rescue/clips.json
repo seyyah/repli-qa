@@ -1,0 +1,377 @@
+[
+  {
+    "clip_id": "git-status",
+    "category": "status",
+    "title": "Çalışma durumunu oku",
+    "description": "Hangi dosyaların değiştiğini, hazırlandığını veya izlenmediğini bul.",
+    "keywords": [
+      "git status",
+      "staged ve untracked",
+      "hangi dosyalar degismis",
+      "calisma agacinin durumu",
+      "working tree clean"
+    ],
+    "media_path": "/static/clips/git-status.mp4",
+    "poster_path": "/static/clips/git-status.webp",
+    "captions_path": "/static/clips/git-status.vtt",
+    "transcript": "Ne değiştiğini bilmiyorsan önce çalışma ağacını incele. Kısa çıktı için git status --short çalıştır. İlk sütun hazırlama alanını, ikinci sütun çalışma ağacını gösterir. Soru işaretiyle işaretlenen dosyalar henüz izlenmiyor. Ayrıntılar için git diff ve git diff --staged kullan.",
+    "duration": 24,
+    "segments": [
+      "Ne değiştiğini bilmiyorsan önce çalışma ağacını incele.",
+      "Kısa çıktı için git status --short çalıştır. İlk sütun hazırlama alanını, ikinci sütun çalışma ağacını gösterir.",
+      "Soru işaretiyle işaretlenen dosyalar henüz izlenmiyor. Ayrıntılar için git diff ve git diff --staged kullan."
+    ],
+    "commands": [
+      "git status --short",
+      "git diff",
+      "git diff --staged"
+    ]
+  },
+  {
+    "clip_id": "git-merge-conflict",
+    "category": "merge",
+    "title": "Birleştirme çakışmasını çöz",
+    "description": "Birleştirme sırasında çakışan dosyaları düzenle ve işlemi tamamla.",
+    "keywords": [
+      "merge conflict",
+      "merge cakismasi",
+      "birlesme cakismasi",
+      "conflict content",
+      "ayni satiri",
+      "automatic merge failed"
+    ],
+    "media_path": "/static/clips/git-merge-conflict.mp4",
+    "poster_path": "/static/clips/git-merge-conflict.webp",
+    "captions_path": "/static/clips/git-merge-conflict.vtt",
+    "transcript": "İki dal aynı satırı değiştirince Git birleştirmeyi durdurabilir. Git status ile çakışan dosyaları bul. Dosyada doğru satırları birleştir ve çakışma işaretlerini temizle. Testleri çalıştır, dosyayı git add ile hazırla ve git merge --continue ile bitir. Vazgeçersen git merge --abort seçeneğini değerlendir.",
+    "duration": 24,
+    "segments": [
+      "İki dal aynı satırı değiştirince Git birleştirmeyi durdurabilir.",
+      "Git status ile çakışan dosyaları bul. Dosyada doğru satırları birleştir ve çakışma işaretlerini temizle.",
+      "Testleri çalıştır, dosyayı git add ile hazırla ve git merge --continue ile bitir. Vazgeçersen git merge --abort seçeneğini değerlendir."
+    ],
+    "commands": [
+      "git status",
+      "git add -- dosya.txt",
+      "git merge --continue"
+    ]
+  },
+  {
+    "clip_id": "git-wrong-branch",
+    "category": "branch",
+    "title": "Yanlış daldaki kaydı taşı",
+    "description": "Yanlış dala atılan commit'i hedef dala kopyala, sonra kaynak dalı değerlendir.",
+    "keywords": [
+      "yanlis branch",
+      "yanlis dal",
+      "yanlis dala",
+      "wrong branch"
+    ],
+    "media_path": "/static/clips/git-wrong-branch.mp4",
+    "poster_path": "/static/clips/git-wrong-branch.webp",
+    "captions_path": "/static/clips/git-wrong-branch.vtt",
+    "transcript": "Yanlış dala commit attıysan önce git log ile kimliğini bul ve bir yedek dal oluştur. Hedef dala geç ve git cherry-pick ile kaydı kopyala. Değişikliği ve testleri kontrol et. Yanlış dal paylaşılmışsa geçmişini yeniden yazmadan git revert kullan. Kaydı kaldırmadan önce hedefte bulunduğunu doğrula.",
+    "duration": 24,
+    "segments": [
+      "Yanlış dala commit attıysan önce git log ile kimliğini bul ve bir yedek dal oluştur.",
+      "Hedef dala geç ve git cherry-pick ile kaydı kopyala. Değişikliği ve testleri kontrol et.",
+      "Yanlış dal paylaşılmışsa geçmişini yeniden yazmadan git revert kullan. Kaydı kaldırmadan önce hedefte bulunduğunu doğrula."
+    ],
+    "commands": [
+      "git branch rescue-backup",
+      "git switch hedef-dal",
+      "git cherry-pick SHA"
+    ]
+  },
+  {
+    "clip_id": "git-reflog",
+    "category": "reflog",
+    "title": "Kaybolan commit’i bul",
+    "description": "Silinmiş dal veya hareket eden HEAD sonrasında yerel commit'i bul ve bir dalla koru.",
+    "keywords": [
+      "reflog",
+      "silinen commit",
+      "kaybolan commit",
+      "commitim kayboldu",
+      "onceki head konumu",
+      "reset hard attim",
+      "reset hard yaptim"
+    ],
+    "media_path": "/static/clips/git-reflog.mp4",
+    "poster_path": "/static/clips/git-reflog.webp",
+    "captions_path": "/static/clips/git-reflog.vtt",
+    "transcript": "Commit geçmişte görünmüyorsa git reflog ile yerel HEAD hareketlerini incele. Doğru kimliği git show ile doğrula. Ardından o kimlikten bir kurtarma dalı aç. Reflog yereldir ve eski kayıtlar temizlenebilir. Hiç commit edilmemiş çalışma bu yöntemle geri gelmeyebilir.",
+    "duration": 24,
+    "segments": [
+      "Commit geçmişte görünmüyorsa git reflog ile yerel HEAD hareketlerini incele.",
+      "Doğru kimliği git show ile doğrula. Ardından o kimlikten bir kurtarma dalı aç.",
+      "Reflog yereldir ve eski kayıtlar temizlenebilir. Hiç commit edilmemiş çalışma bu yöntemle geri gelmeyebilir."
+    ],
+    "commands": [
+      "git reflog",
+      "git show SHA",
+      "git branch kurtarma SHA"
+    ]
+  },
+  {
+    "clip_id": "git-reset",
+    "category": "reset",
+    "title": "Yerel commit’i güvenle düzenle",
+    "description": "Henüz paylaşılmamış son commit'i, dosyaları saklayarak kaldır.",
+    "keywords": [
+      "git reset",
+      "reset soft",
+      "reset mixed",
+      "yerel commit",
+      "push etmedigim commit"
+    ],
+    "media_path": "/static/clips/git-reset.mp4",
+    "poster_path": "/static/clips/git-reset.webp",
+    "captions_path": "/static/clips/git-reset.vtt",
+    "transcript": "Son yerel commit’i kaldırmadan önce Git durumunu kontrol et ve bir yedek dal oluştur. Git reset --soft HEAD~1 dalı geri alır; dosyalar ve hazırlama alanı korunur. Bu işlem yerel geçmişi değiştirir. Paylaşılan commit için revert kullan. Hard seçeneği yerel düzenlemeleri silebilir.",
+    "duration": 24,
+    "segments": [
+      "Son yerel commit’i kaldırmadan önce Git durumunu kontrol et ve bir yedek dal oluştur.",
+      "Git reset --soft HEAD~1 dalı geri alır; dosyalar ve hazırlama alanı korunur.",
+      "Bu işlem yerel geçmişi değiştirir. Paylaşılan commit için revert kullan. Hard seçeneği yerel düzenlemeleri silebilir."
+    ],
+    "commands": [
+      "git status",
+      "git branch rescue-backup",
+      "git reset --soft HEAD~1"
+    ]
+  },
+  {
+    "clip_id": "git-revert",
+    "category": "revert",
+    "title": "Paylaşılan commit’i geri al",
+    "description": "Paylaşılmış bir commit’in etkisini yeni bir commit ile tersine çevir.",
+    "keywords": [
+      "git revert",
+      "paylastigim commit",
+      "paylasilmis commit",
+      "push ettigim commit",
+      "uzaktaki commit"
+    ],
+    "media_path": "/static/clips/git-revert.mp4",
+    "poster_path": "/static/clips/git-revert.webp",
+    "captions_path": "/static/clips/git-revert.vtt",
+    "transcript": "Paylaşılan bir commit’i geri almak için önce git show ile doğru kaydı incele. Çalışma ağacı temizken git revert ve commit kimliğini kullan. Git ters değişiklikleri yeni bir commit olarak ekler. Çakışma olursa çöz ve git revert --continue çalıştır. Testlerden sonra yeni commit’i paylaş.",
+    "duration": 24,
+    "segments": [
+      "Paylaşılan bir commit’i geri almak için önce git show ile doğru kaydı incele.",
+      "Çalışma ağacı temizken git revert ve commit kimliğini kullan. Git ters değişiklikleri yeni bir commit olarak ekler.",
+      "Çakışma olursa çöz ve git revert --continue çalıştır. Testlerden sonra yeni commit’i paylaş."
+    ],
+    "commands": [
+      "git show SHA",
+      "git revert SHA",
+      "git revert --continue"
+    ]
+  },
+  {
+    "clip_id": "git-stash",
+    "category": "stash",
+    "title": "Değişiklikleri geçici sakla",
+    "description": "Dal değiştirirken tamamlanmamış düzenlemeleri stash ile sakla ve geri getir.",
+    "keywords": [
+      "git stash",
+      "stash",
+      "kaybetmeden branch",
+      "kaybetmeden dal",
+      "gecici sakla",
+      "commit etmeden dal",
+      "commit atmadan branch"
+    ],
+    "media_path": "/static/clips/git-stash.mp4",
+    "poster_path": "/static/clips/git-stash.webp",
+    "captions_path": "/static/clips/git-stash.vtt",
+    "transcript": "Dal değiştirmeden önce tamamlanmamış düzenlemeleri stash ile kaldırabilirsin. İzlenmeyen dosyalar da gerekiyorsa git stash push -u kullan. Sonra hedef dala geç. Geri alırken git stash apply kullan ve dosyaları doğrula. Kaydı ancak bundan sonra git stash drop ile sil.",
+    "duration": 24,
+    "segments": [
+      "Dal değiştirmeden önce tamamlanmamış düzenlemeleri stash ile kaldırabilirsin.",
+      "İzlenmeyen dosyalar da gerekiyorsa git stash push -u kullan. Sonra hedef dala geç.",
+      "Geri alırken git stash apply kullan ve dosyaları doğrula. Kaydı ancak bundan sonra git stash drop ile sil."
+    ],
+    "commands": [
+      "git stash push -u",
+      "git switch hedef-dal",
+      "git stash apply"
+    ]
+  },
+  {
+    "clip_id": "git-detached-head",
+    "category": "branch",
+    "title": "Detached HEAD’den çık",
+    "description": "Bir dala geçmeden önce detached HEAD üzerindeki yeni kayıtları koru.",
+    "keywords": [
+      "detached head",
+      "head detached",
+      "dal disinda commit"
+    ],
+    "media_path": "/static/clips/git-detached-head.mp4",
+    "poster_path": "/static/clips/git-detached-head.webp",
+    "captions_path": "/static/clips/git-detached-head.vtt",
+    "transcript": "Detached HEAD durumunda bir dal yerine doğrudan bir commit üzerindesin. Burada yaptığın kayıtları saklamak için önce git switch -c kurtarma kullan. Sonra git switch ile istediğin dala dönebilirsin. Dal açmadan ayrılırsan yeni commit’lere ulaşmak zorlaşabilir.",
+    "duration": 24,
+    "segments": [
+      "Detached HEAD durumunda bir dal yerine doğrudan bir commit üzerindesin.",
+      "Burada yaptığın kayıtları saklamak için önce git switch -c kurtarma kullan.",
+      "Sonra git switch ile istediğin dala dönebilirsin. Dal açmadan ayrılırsan yeni commit’lere ulaşmak zorlaşabilir."
+    ],
+    "commands": [
+      "git status",
+      "git switch -c kurtarma",
+      "git switch main"
+    ]
+  },
+  {
+    "clip_id": "git-push-rejected",
+    "category": "remote",
+    "title": "Reddedilen push’u araştır",
+    "description": "Non-fast-forward durumunda uzak geçmişi al ve dal farklarını incele.",
+    "keywords": [
+      "push rejected",
+      "push reddedildi",
+      "failed to push some refs",
+      "non fast forward",
+      "fetch first"
+    ],
+    "media_path": "/static/clips/git-push-rejected.mp4",
+    "poster_path": "/static/clips/git-push-rejected.webp",
+    "captions_path": "/static/clips/git-push-rejected.vtt",
+    "transcript": "Push non-fast-forward hatası veriyorsa uzak dalda sende olmayan commit’ler bulunabilir. Git fetch çalıştır ve yerel dal ile uzak dalın farkını git log ile incele. Takımın akışına göre uzak dalı birleştir ve testlerden sonra tekrar push et. Üzerine yazmak için force kullanma.",
+    "duration": 24,
+    "segments": [
+      "Push non-fast-forward hatası veriyorsa uzak dalda sende olmayan commit’ler bulunabilir.",
+      "Git fetch çalıştır ve yerel dal ile uzak dalın farkını git log ile incele.",
+      "Takımın akışına göre uzak dalı birleştir ve testlerden sonra tekrar push et. Üzerine yazmak için force kullanma."
+    ],
+    "commands": [
+      "git fetch",
+      "git log --oneline --left-right HEAD...@{upstream}",
+      "git merge @{upstream}"
+    ]
+  },
+  {
+    "clip_id": "git-commit-amend",
+    "category": "commit",
+    "title": "Son commit mesajını düzelt",
+    "description": "Henüz paylaşılmamış en son commit'in mesajını düzelt.",
+    "keywords": [
+      "commit amend",
+      "commit mesaj",
+      "yanlis mesaj",
+      "son commit basligi",
+      "yanlis aciklama"
+    ],
+    "media_path": "/static/clips/git-commit-amend.mp4",
+    "poster_path": "/static/clips/git-commit-amend.webp",
+    "captions_path": "/static/clips/git-commit-amend.vtt",
+    "transcript": "Son commit’in mesajı yanlışsa önce git status ile dosya eklenip eklenmediğine bak. Yalnızca mesajı değiştirmek için git commit --amend --only -m komutunu kullan. Amend commit kimliğini değiştirir. Paylaşılmış bir kayıtta takımın geçmiş politikasıyla ilerle.",
+    "duration": 24,
+    "segments": [
+      "Son commit’in mesajı yanlışsa önce git status ile dosya eklenip eklenmediğine bak.",
+      "Yalnızca mesajı değiştirmek için git commit --amend --only -m komutunu kullan.",
+      "Amend commit kimliğini değiştirir. Paylaşılmış bir kayıtta takımın geçmiş politikasıyla ilerle."
+    ],
+    "commands": [
+      "git status",
+      "git commit --amend --only -m \"Yeni mesaj\"",
+      "git log -1"
+    ]
+  },
+  {
+    "clip_id": "git-restore",
+    "category": "restore",
+    "title": "Dosya değişikliklerini yönet",
+    "description": "Dosyayı hazırlama alanından çıkar veya yerel düzenlemeyi kontrollü geri al.",
+    "keywords": [
+      "git restore",
+      "restore staged",
+      "stage den cikar",
+      "unstage",
+      "duzenlemelerden vazgec",
+      "dosya degisikligini geri al"
+    ],
+    "media_path": "/static/clips/git-restore.mp4",
+    "poster_path": "/static/clips/git-restore.webp",
+    "captions_path": "/static/clips/git-restore.vtt",
+    "transcript": "Bir dosyayı yanlışlıkla hazırladıysan git restore --staged ile yalnızca hazırlama alanından çıkar. Çalışma ağacındaki düzenlemeyi silmek için önce git diff ile farkı gör ve gerekirse kopyala. Git restore dosyadaki hazırlanmamış düzenlemeleri silebilir. Hangi dosyayı hedeflediğini kontrol et.",
+    "duration": 24,
+    "segments": [
+      "Bir dosyayı yanlışlıkla hazırladıysan git restore --staged ile yalnızca hazırlama alanından çıkar.",
+      "Çalışma ağacındaki düzenlemeyi silmek için önce git diff ile farkı gör ve gerekirse kopyala.",
+      "Git restore dosyadaki hazırlanmamış düzenlemeleri silebilir. Hangi dosyayı hedeflediğini kontrol et."
+    ],
+    "commands": [
+      "git restore --staged -- dosya.txt",
+      "git diff -- dosya.txt",
+      "git restore -- dosya.txt"
+    ]
+  },
+  {
+    "clip_id": "git-cherry-pick",
+    "category": "transfer",
+    "title": "Tek commit’i başka dala al",
+    "description": "Bir dalın tamamını birleştirmeden tek bir commit'i hedefe aktar.",
+    "keywords": [
+      "cherry pick",
+      "tek commit",
+      "bir commiti tasi",
+      "bir commit i tasi",
+      "commitleri baska branch"
+    ],
+    "media_path": "/static/clips/git-cherry-pick.mp4",
+    "poster_path": "/static/clips/git-cherry-pick.webp",
+    "captions_path": "/static/clips/git-cherry-pick.vtt",
+    "transcript": "Başka daldan yalnızca bir değişiklik istiyorsan commit kimliğini git log ile bul. Temiz çalışma ağacıyla hedef dala geç ve git cherry-pick ile kimliği uygula. Çakışırsa çözümden sonra git cherry-pick --continue kullan. Vazgeçmek için --abort seçeneğini kullan.",
+    "duration": 24,
+    "segments": [
+      "Başka daldan yalnızca bir değişiklik istiyorsan commit kimliğini git log ile bul.",
+      "Temiz çalışma ağacıyla hedef dala geç ve git cherry-pick ile kimliği uygula.",
+      "Çakışırsa çözümden sonra git cherry-pick --continue kullan. Vazgeçmek için --abort seçeneğini kullan."
+    ],
+    "commands": [
+      "git log kaynak-dal --oneline",
+      "git switch hedef-dal",
+      "git cherry-pick SHA"
+    ]
+  },
+  {
+    "clip_id": "git-fallback",
+    "category": "fallback",
+    "title": "Önce durumu netleştir",
+    "description": "Kapsam dışı, güvenli olmayan veya belirsiz girdide güvenli başlangıç.",
+    "keywords": [],
+    "media_path": "/static/clips/git-fallback.mp4",
+    "poster_path": "/static/clips/git-fallback.webp",
+    "captions_path": "/static/clips/git-fallback.vtt",
+    "transcript": "Güvenli bir klip seçebilmem için Git işlemini veya hata satırını belirt. Örneğin ne yapmaya çalıştığını ve git status çıktısının ilgili bölümünü paylaş. Parola ve erişim anahtarlarını yazma. Durumu anlamadan dosya silme veya geçmişi değiştirme.",
+    "duration": 24,
+    "segments": [
+      "Güvenli bir klip seçebilmem için Git işlemini veya hata satırını belirt.",
+      "Örneğin ne yapmaya çalıştığını ve git status çıktısının ilgili bölümünü paylaş.",
+      "Parola ve erişim anahtarlarını yazma. Durumu anlamadan dosya silme veya geçmişi değiştirme."
+    ],
+    "commands": [
+      "git status --short"
+    ]
+  },
+  {
+    "clip_id": "waiting-loop",
+    "category": "waiting",
+    "title": "Klip aranıyor",
+    "description": "Soru işlenirken oynatılan sessiz geçiş döngüsü.",
+    "keywords": [],
+    "media_path": "/static/clips/waiting-loop.mp4",
+    "poster_path": "/static/clips/waiting-loop.webp",
+    "captions_path": "/static/clips/waiting-loop.vtt",
+    "transcript": "Git Acil Servisi soruya uygun klibi arıyor.",
+    "duration": 2,
+    "segments": [
+      "Git Acil Servisi soruya uygun klibi arıyor."
+    ],
+    "commands": []
+  }
+]

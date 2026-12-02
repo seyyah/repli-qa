@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Son yerel commit’i kaldırmadan önce Git durumunu kontrol et ve bir yedek dal oluştur.
+
+00:00:08.000 --> 00:00:16.000
+Git reset --soft HEAD~1 dalı geri alır; dosyalar ve hazırlama alanı korunur.
+
+00:00:16.000 --> 00:00:24.000
+Bu işlem yerel geçmişi değiştirir. Paylaşılan commit için revert kullan. Hard seçeneği yerel düzenlemeleri silebilir.

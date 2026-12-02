@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Ne değiştiğini bilmiyorsan önce çalışma ağacını incele.
+
+00:00:08.000 --> 00:00:16.000
+Kısa çıktı için git status --short çalıştır. İlk sütun hazırlama alanını, ikinci sütun çalışma ağacını gösterir.
+
+00:00:16.000 --> 00:00:24.000
+Soru işaretiyle işaretlenen dosyalar henüz izlenmiyor. Ayrıntılar için git diff ve git diff --staged kullan.

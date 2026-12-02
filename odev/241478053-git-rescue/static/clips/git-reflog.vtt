@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Commit geçmişte görünmüyorsa git reflog ile yerel HEAD hareketlerini incele.
+
+00:00:08.000 --> 00:00:16.000
+Doğru kimliği git show ile doğrula. Ardından o kimlikten bir kurtarma dalı aç.
+
+00:00:16.000 --> 00:00:24.000
+Reflog yereldir ve eski kayıtlar temizlenebilir. Hiç commit edilmemiş çalışma bu yöntemle geri gelmeyebilir.

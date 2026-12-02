@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Başka daldan yalnızca bir değişiklik istiyorsan commit kimliğini git log ile bul.
+
+00:00:08.000 --> 00:00:16.000
+Temiz çalışma ağacıyla hedef dala geç ve git cherry-pick ile kimliği uygula.
+
+00:00:16.000 --> 00:00:24.000
+Çakışırsa çözümden sonra git cherry-pick --continue kullan. Vazgeçmek için --abort seçeneğini kullan.

@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Detached HEAD durumunda bir dal yerine doğrudan bir commit üzerindesin.
+
+00:00:08.000 --> 00:00:16.000
+Burada yaptığın kayıtları saklamak için önce git switch -c kurtarma kullan.
+
+00:00:16.000 --> 00:00:24.000
+Sonra git switch ile istediğin dala dönebilirsin. Dal açmadan ayrılırsan yeni commit’lere ulaşmak zorlaşabilir.

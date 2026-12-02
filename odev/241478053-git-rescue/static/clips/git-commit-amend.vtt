@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Son commit’in mesajı yanlışsa önce git status ile dosya eklenip eklenmediğine bak.
+
+00:00:08.000 --> 00:00:16.000
+Yalnızca mesajı değiştirmek için git commit --amend --only -m komutunu kullan.
+
+00:00:16.000 --> 00:00:24.000
+Amend commit kimliğini değiştirir. Paylaşılmış bir kayıtta takımın geçmiş politikasıyla ilerle.

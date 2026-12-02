@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Yanlış dala commit attıysan önce git log ile kimliğini bul ve bir yedek dal oluştur.
+
+00:00:08.000 --> 00:00:16.000
+Hedef dala geç ve git cherry-pick ile kaydı kopyala. Değişikliği ve testleri kontrol et.
+
+00:00:16.000 --> 00:00:24.000
+Yanlış dal paylaşılmışsa geçmişini yeniden yazmadan git revert kullan. Kaydı kaldırmadan önce hedefte bulunduğunu doğrula.
