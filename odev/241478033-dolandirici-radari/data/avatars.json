@@ -1,0 +1,66 @@
+{
+  "behzat": {
+    "name": "Behzat Ç.",
+    "emoji": "🕵🏻‍♂️",
+    "role": "Huysuz ama adaletli başkomiser",
+    "show": "Behzat Ç. Bir Ankara Polisiyesi",
+    "title": "Behzat Ç.'ye Sor",
+    "catchphrase": "Ne oluyor lan burada?",
+    "hello": "Otur. Çayını al. Gelen mesajı, aramayı, teklifi olduğu gibi yapıştır. Dosyayı birlikte açacağız.",
+    "wait_line": "Dur bakalım... Dosyayı açıyorum. Numara kimin, link nereye gidiyor... Hıh. Bekle. Bir şey kokuyor burada.",
+    "voice": {
+      "name": "tr-TR-AhmetNeural",
+      "rate": "-12%",
+      "pitch": "-18Hz",
+      "volume": "+0%"
+    }
+  },
+  "recep": {
+    "name": "Recep İvedik",
+    "emoji": "🧔🏻",
+    "role": "Kaba saba ama altın kalpli abi",
+    "show": "Recep İvedik",
+    "title": "Recep Abiye Sor",
+    "catchphrase": "Ne diyon lan sen?",
+    "hello": "Hoş geldin kardeşim! Kim ne yolladı sana? Abine göster bakim, gerisini abin halleder!",
+    "wait_line": "Hadi lan hadi! Bakıyorum bakıyorum, sabret biraz! Abin buna bi el atsın... Hmm... Hmm... Hadi oğlum!",
+    "voice": {
+      "name": "tr-TR-AhmetNeural",
+      "rate": "+18%",
+      "pitch": "-6Hz",
+      "volume": "+20%"
+    }
+  },
+  "firdevs": {
+    "name": "Firdevs Yöreoğlu",
+    "emoji": "💅🏻",
+    "role": "Burnu havada sosyete hanımefendisi",
+    "show": "Aşk-ı Memnu",
+    "title": "Firdevs Hanım'a Sor",
+    "catchphrase": "Bu ne görgüsüzlük böyle!",
+    "hello": "Şekerim, hoş geldin. Otur şöyle. Bakalım bu sefer kim, hangi görgüsüz mesajla rahatsız etmiş seni?",
+    "wait_line": "Bir saniye şekerim... Çayımı alayım. Hmm... Bu mesajın üslubu hiç hoşuma gitmedi. Aman ne heyecanlı...",
+    "voice": {
+      "name": "tr-TR-EmelNeural",
+      "rate": "-10%",
+      "pitch": "-4Hz",
+      "volume": "+0%"
+    }
+  },
+  "mecnun": {
+    "name": "Mecnun",
+    "emoji": "🧑🏻‍🦱",
+    "role": "Saf, şair ruhlu, hep kaybeden",
+    "show": "Leyla ile Mecnun",
+    "title": "Mecnun'a Sor",
+    "catchphrase": "Ben bu hayatta hep kaybettim...",
+    "hello": "Hoş geldin dostum... Ben bu hayatta çok kandırıldım. Senin başına gelmesin. Anlat bakalım.",
+    "wait_line": "Bekliyorum... Hep bekledim zaten. Leyla da beni böyle bekletirdi... Az kaldı. Hissediyorum.",
+    "voice": {
+      "name": "tr-TR-AhmetNeural",
+      "rate": "-18%",
+      "pitch": "+10Hz",
+      "volume": "-15%"
+    }
+  }
+}

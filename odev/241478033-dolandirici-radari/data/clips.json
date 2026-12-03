@@ -1,0 +1,412 @@
+{
+  "KARGO_01": {
+    "category": "link-tuzagi",
+    "title": "Sahte kargo SMS'i",
+    "transcript": "Kargo şirketleri teslimat için SMS'teki linkle ödeme ya da kart bilgisi istemez. Linke tıklama. Takip numarasını kargonun resmî sitesine veya uygulamasına kendin yaz.",
+    "signals": [
+      "'Teslim edilemedi, adresinizi güncelleyin' baskısı",
+      "Küçük bir 'gümrük/kargo ücreti' talebi",
+      "Resmî siteye benzeyen tuhaf alan adı"
+    ],
+    "do": [
+      "Takip numarasını resmî kargo uygulamasında sorgula",
+      "Linki USOM'a ihbar et"
+    ],
+    "dont": [
+      "Linke tıklayıp kart bilgisi girme",
+      "SMS'teki numarayı arama"
+    ],
+    "related": [
+      "FATURA_01",
+      "EDEVLET_01"
+    ],
+    "lines": {
+      "behzat": "Evlat, kargocu kapını çalar, telefonuna link atmaz. Bu mesajı yazan adam kargo taşımıyor, senin kartını taşımaya çalışıyor. Dosya sahte, kapat.",
+      "recep": "Ulan kargo seni mi arıyo şimdi? Kargo kapıya gelir kardeşim, zili çalar, bi de imza ister! Linke tıklarsan kargo değil, sen gidersin!",
+      "firdevs": "Şekerim, benim paketlerimi kapıya kadar getirirler, üstüne bir de teşekkür ederler. SMS'le link atıp ücret isteyen bir kargo mu? Aman ne zevksiz bir numara.",
+      "mecnun": "Ben de bir kargo bekledim... Günlerce kapıya baktım, hiç gelmedi. Sonra link geldi, tıklamadım. Hayatımda ilk defa doğru bir şey yaptım galiba."
+    }
+  },
+  "POLIS_01": {
+    "category": "kimlik-taklidi",
+    "title": "Sahte polis veya savcı araması",
+    "transcript": "Polis, jandarma, savcı ya da hâkim telefonda para, hesap bilgisi istemez; seni 'güvenli hesaba' para aktarmaya da yönlendirmez. Telefonu kapat, 155'i ya da 156'yı kendin ara.",
+    "signals": [
+      "Terör, soruşturma, kara para gibi korkutucu suçlamalar",
+      "'Kimseye söyleme' diye gizlilik baskısı",
+      "Parayı 'güvenli hesaba' aktarma talebi"
+    ],
+    "do": [
+      "Telefonu kapat, 155 veya 156'yı kendin ara",
+      "Bir yakınına hemen anlat"
+    ],
+    "dont": [
+      "Para veya altın teslim etme",
+      "Hat kesilmesin diye telefonda kalma"
+    ],
+    "related": [
+      "OTP_01",
+      "WHATSAPP_01"
+    ],
+    "lines": {
+      "behzat": "Bak bana. Yirmi yıldır bu teşkilattayım. Telefonda senden para isteyen, hesabını soran polis görmedim, görmeyeceğim de. Savcıymış... Kapat o telefonu!",
+      "recep": "Savcıymış! Ben de Ankara valisiyim o zaman, hadi oğlum! Polis sana gelir kardeşim, telefondan para istemez. Kapat suratına, kapat!",
+      "firdevs": "Bir savcı, bir hanımefendiyi telefonla arayıp para istemez şekerim. Gerçek bir devlet memuru resmî yazı gönderir. Bu düpedüz görgüsüzlük.",
+      "mecnun": "Beni de bir keresinde savcı aradı... Çok korktum, meğer İsmail Abi'nin şakasıymış. Ama seni arayan şaka yapmıyor, dikkat et."
+    }
+  },
+  "OTP_01": {
+    "category": "kimlik-taklidi",
+    "title": "SMS onay kodu isteme",
+    "transcript": "Telefonuna gelen onay kodu, hesabının anahtarıdır. Bankalar dahil hiçbir kurum bu kodu telefonda ya da mesajla senden istemez. Kodu kimseye okuma; şüphelenirsen bankanı kartının arkasındaki numaradan ara.",
+    "signals": [
+      "'Gelen kodu okur musunuz' talebi",
+      "Banka veya operatör adına arama",
+      "Acele ettirme ve korkutma"
+    ],
+    "do": [
+      "Görüşmeyi kapat ve bankanı resmî numaradan ara",
+      "Kod gönderdiysen şifreni hemen değiştir"
+    ],
+    "dont": [
+      "Onay kodunu kimseye söyleme",
+      "Uzaktan erişim uygulaması kurma"
+    ],
+    "related": [
+      "WHATSAPP_01",
+      "POLIS_01"
+    ],
+    "lines": {
+      "behzat": "Kodu isteyen, hırsızın ta kendisidir. Delil masada, itiraf da cebinde. O altı haneyi kimseye söylemiyorsun, anladın mı?",
+      "recep": "Kod mu istiyo? Kod benim, telefon benim, sana ne lan! Bankanın kendi kodunu bilmesi lazım zaten, sana niye soruyo? Verme kardeşim, verme!",
+      "firdevs": "Şekerim, köşkün kasa şifresini kapıdaki yabancıya söyler misin? Söylemezsin. O kod da tam olarak budur.",
+      "mecnun": "Kalbimin şifresini bile kimseye vermedim... Leyla hariç. O da kırdı zaten. Sen kodunu kimseye verme, kırılmasın."
+    }
+  },
+  "WHATSAPP_01": {
+    "category": "kimlik-taklidi",
+    "title": "WhatsApp hesabını ele geçirme",
+    "transcript": "WhatsApp'tan gelen altı haneli kod, hesabının anahtarıdır. 'Yanlışlıkla sana gönderdim' diyen arkadaşın hesabı büyük ihtimalle ele geçirilmiştir. Kodu paylaşma, iki adımlı doğrulamayı aç; para isteyen arkadaşını normal telefonla ara.",
+    "signals": [
+      "'Yanlışlıkla kod gönderdim, geri yollar mısın' mesajı",
+      "Tanıdık birinden ani 'acil para' isteği",
+      "Sesli aramadan kaçınma"
+    ],
+    "do": [
+      "Ayarlardan iki adımlı doğrulamayı aç",
+      "Arkadaşını normal telefonla arayıp teyit et"
+    ],
+    "dont": [
+      "Altı haneli kodu kimseyle paylaşma",
+      "Teyit etmeden para gönderme"
+    ],
+    "related": [
+      "OTP_01",
+      "ASK_01"
+    ],
+    "lines": {
+      "behzat": "Mesaj arkadaşının numarasından geliyor ama yazan o değil. Hesabı çoktan gitmiş, ellerinde. Ara, sesini duy; duyamıyorsan bir kuruş gönderme.",
+      "recep": "Kanka yanlışlıkla kod mu atmış? Yanlışlıkla falan yok lan bu hayatta! Kaldır telefonu, ara, sesini duy. Sesi yoksa kanka da yok!",
+      "firdevs": "Bir dost para istiyorsa şekerim, en azından arayıp sesini duyurur. Mesajla para isteyen dost, dost değildir; Behlül bile o kadar düşmedi.",
+      "mecnun": "Arkadaşım benden para istedi diye sevindim... Bana değer veriyor sandım. Meğer hesabı çalınmış. Değer veren arar, sen de ara."
+    }
+  },
+  "KRIPTO_01": {
+    "category": "kazanc-vaadi",
+    "title": "Kripto ve yatırım vaadi",
+    "transcript": "Garantili yüksek kazanç vaadi dolandırıcılığın en net işaretidir; gerçek yatırımda garanti yoktur. Telegram grupları, 'yapay zekâ botu' ve 'önce küçük yatır' teklifleri klasik tuzaktır. Kurumun yetkili olup olmadığını SPK listesinden kontrol et.",
+    "signals": [
+      "'Garantili', 'günlük yüzde şu kadar' vaadi",
+      "Telegram veya WhatsApp yatırım grubu",
+      "Kazancı çekmek için 'vergi/komisyon' istenmesi"
+    ],
+    "do": [
+      "Kurumu SPK'nın yetkili kuruluş listesinde ara",
+      "Bir yakınına danış, acele etme"
+    ],
+    "dont": [
+      "Ekran görüntüsündeki kazançlara güvenme",
+      "Kazancı çekmek için ek ödeme yapma"
+    ],
+    "related": [
+      "IS_ILANI_01",
+      "ASK_01"
+    ],
+    "lines": {
+      "behzat": "Garantili kazanç diyen herkes ya yalan söylüyor ya da senin paranla kazanıyor. Bu dosyada mağdur hep aynı: sen.",
+      "recep": "Bu kadar kazandırıyosa kendisi yatırsın lan! Sana ne diye anlatıyo? Ben öyle zengin olsam kimseye söylemem, adada keyif yaparım!",
+      "firdevs": "Şekerim, para bu kadar kolay kazanılsaydı Yöreoğlu ailesi hiç dert etmezdi. Servet sabırla korunur, WhatsApp grubunda büyümez.",
+      "mecnun": "Ben de bir kere zengin olacaktım... Bütün birikimimi bir uygulamaya yatırdım. Uygulama da gitti, birikim de. Leyla gibi."
+    }
+  },
+  "CEKILIS_01": {
+    "category": "kazanc-vaadi",
+    "title": "Sahte çekiliş ve hediye",
+    "transcript": "Katılmadığın bir çekilişi kazanamazsın. Gerçek çekilişlerde ödülü almak için kargo ücreti, vergi ya da kart bilgisi istenmez. 'Hemen al, süre doluyor' baskısına kapılma.",
+    "signals": [
+      "Katılmadığın çekilişten 'kazandınız' mesajı",
+      "Küçük bir 'kargo/hizmet bedeli' talebi",
+      "Süre baskısı ve geri sayım"
+    ],
+    "do": [
+      "Markanın resmî hesabından çekilişi teyit et",
+      "Sahte hesabı şikâyet et"
+    ],
+    "dont": [
+      "Ödül için ücret ödeme",
+      "Kart bilgisi girme"
+    ],
+    "related": [
+      "KARGO_01",
+      "KRIPTO_01"
+    ],
+    "lines": {
+      "behzat": "Hiç bilet almadığın piyangodan ikramiye çıkmaz evlat. Hediye için kargo parası isteyen, hediye vermiyor, senden alıyor.",
+      "recep": "Tebrikler mi? Ben hayatımda hiçbi şey kazanmadım, sen nasıl kazandın lan? Katılmadığın çekilişten araba çıkmaz, sana anca dert çıkar!",
+      "firdevs": "Hediye dediğin şekerim, karşılığında para istenmez. Para istenen şeyin adı fatura olur. Bu düpedüz görgüsüzlük.",
+      "mecnun": "Kazandınız yazınca kalbim çarptı... Ama ben hiç kazanmam ki. Demek ki yalan. Bu sefer kaybetmemek kazanmak olsun."
+    }
+  },
+  "EDEVLET_01": {
+    "category": "link-tuzagi",
+    "title": "Sahte e-Devlet linki",
+    "transcript": "e-Devlet'in tek adresi turkiye.gov.tr'dir. Vergi iadesi, tazminat ya da 'hak ediş' için SMS linkiyle kart bilgisi istenmez. Adresi tarayıcıya kendin yaz, işlemi oradan kontrol et.",
+    "signals": [
+      "'İade/tazminat hakkınız var' mesajı",
+      "turkiye.gov.tr dışında bir alan adı",
+      "Kart veya şifre bilgisi isteyen form"
+    ],
+    "do": [
+      "turkiye.gov.tr adresini kendin yaz",
+      "Sahte linki USOM'a ihbar et"
+    ],
+    "dont": [
+      "Linkteki forma kart veya e-Devlet şifresi girme",
+      "Mesajdaki numarayı arama"
+    ],
+    "related": [
+      "KARGO_01",
+      "FATURA_01"
+    ],
+    "lines": {
+      "behzat": "Devlet sana para verecekse SMS'le link atmaz. Adres belli: türkiye nokta gov nokta tr. Başka adresin hepsi sahte, hepsi.",
+      "recep": "Devlet sana para mı yolluyo? Önce bi bana yollasın lan, sonra inanırım! E-Devlet'e kendin gir kardeşim, linkten değil!",
+      "firdevs": "Şekerim, devlet kapısı bellidir; arka sokaktan link atılmaz. Resmî işlere resmî kapıdan girilir, bunu herkes bilir.",
+      "mecnun": "Devlet bana iade verecek sandım... Hayatımda ilk defa. Çok sevindim. Tabii ki sahteymiş. Sen e-Devlet'e kendin gir."
+    }
+  },
+  "KIRALIK_01": {
+    "category": "alisveris-iliski",
+    "title": "Kiralık ev kaporası",
+    "transcript": "Görmediğin eve kapora gönderme. 'Ev sahibi yurt dışında, anahtarı kargoyla yollarım' ve piyasanın çok altındaki fiyat klasik senaryodur. Evi yerinde gör, ev sahibinin kimliğini ve tapu bilgisini doğrula, sözleşmesiz ödeme yapma.",
+    "signals": [
+      "Piyasanın çok altında kira",
+      "Ev sahibinin 'yurt dışında' olması",
+      "Evi görmeden kapora isteme"
+    ],
+    "do": [
+      "Evi yerinde gör",
+      "Tapu ve kimlik bilgisini doğrula, sözleşme yap"
+    ],
+    "dont": [
+      "Görmediğin eve kapora gönderme",
+      "'Başka talipli var' baskısıyla acele etme"
+    ],
+    "related": [
+      "DEKONT_01",
+      "IS_ILANI_01"
+    ],
+    "lines": {
+      "behzat": "Görmediğin eve kapora vermek, kimliğini görmediğin adama kapıyı açmaktır. Ev sahibi yurt dışındaysa ev de yok, sahibi de.",
+      "recep": "Ev sahibi yurt dışındaymış! Ben de Ay'dayım o zaman! Gör evi, anahtarı eline al, ondan sonra konuş kardeşim. Önce para yok!",
+      "firdevs": "Şekerim, ben bir köşkü bile görmeden almam. Sen bu evi görmeden nasıl kiralarsın? Önce ev, sonra tapu, en son para.",
+      "mecnun": "Ben de bir eve kapora verdim... Gittim, ev yoktu. Sokak vardı sadece. O sokakta biraz ağladım."
+    }
+  },
+  "IS_ILANI_01": {
+    "category": "kazanc-vaadi",
+    "title": "Sahte iş ilanı",
+    "transcript": "Gerçek bir işveren işe başlaman için senden kayıt, eğitim ya da malzeme ücreti istemez. 'Evden paketleme', 'beğeni yap kazan' ve 'görev başı ödeme' ilanları çoğunlukla önce küçük kazandırıp sonra büyük para ister.",
+    "signals": [
+      "İşe başlamak için ön ödeme",
+      "Emek gerektirmeyen yüksek kazanç",
+      "Görev için kendi paranı yatırma"
+    ],
+    "do": [
+      "Şirketi resmî kanallardan araştır",
+      "Ücret istendiği an görüşmeyi bitir"
+    ],
+    "dont": [
+      "Kayıt veya malzeme ücreti yatırma",
+      "Kimlik fotoğrafı ve IBAN paylaşma"
+    ],
+    "related": [
+      "KRIPTO_01",
+      "KIRALIK_01"
+    ],
+    "lines": {
+      "behzat": "İş verecek adam para ister mi? İstiyorsa iş veren değil, iş çeviren. Bu ilan bir tuzak; başvurma, ihbar et.",
+      "recep": "İşe girmek için para mı veriyon? Ters lan bu, ters! İş sana para verir kardeşim, sen işe değil. Hadi oğlum, sil şunu!",
+      "firdevs": "Şekerim, bizim konakta çalışanlardan biri bile işe girmek için para vermedi. Para isteyen işveren, işveren değildir.",
+      "mecnun": "Evden paketleme işine girdim... Önce eğitim parası istediler, verdim. Sonra anladım; paketlenen bendim."
+    }
+  },
+  "ASK_01": {
+    "category": "alisveris-iliski",
+    "title": "İnternetten tanışıp para isteme",
+    "transcript": "İnternetten tanışıp hiç yüz yüze görmediğin birine para gönderme. Gümrükte kalan paket, hastane masrafı ya da uçak bileti bahaneleri klasik senaryodur. Görüntülü görüşmeden kaçınıyorsa ve para konusu açıldıysa dur.",
+    "signals": [
+      "Hızla gelişen yoğun ilgi ve 'aşk'",
+      "Görüntülü görüşmeden kaçınma",
+      "Gümrük, hastane, bilet için para isteme"
+    ],
+    "do": [
+      "Bir yakınına durumu anlat",
+      "Profil fotoğrafını görsel aramayla kontrol et"
+    ],
+    "dont": [
+      "Para veya hediye kartı gönderme",
+      "Özel fotoğraf paylaşma"
+    ],
+    "related": [
+      "WHATSAPP_01",
+      "KRIPTO_01"
+    ],
+    "lines": {
+      "behzat": "Sevgi para istemez. İstiyorsa dosyası ayrı açılır. Görüntülü görüşmeye yanaşmayan, gümrükte paketi kalan aşık mı olur?",
+      "recep": "Aşkım diyo, para istiyo. Bu aşk değil kardeşim, bu tahsilat! Seven insan karşına çıkar, IBAN yollamaz!",
+      "firdevs": "Bir centilmen şekerim, gümrükte kalan paketi için hanımefendiden para istemez. Aşk dediğin şık olur, borç dilekçesi gibi değil.",
+      "mecnun": "Leyla benden hiç para istemedi... Hiçbir şey istemedi, zaten beni de istemedi. Ama seni seven senden para istemez. Dur."
+    }
+  },
+  "FATURA_01": {
+    "category": "link-tuzagi",
+    "title": "Fatura borcu tuzağı",
+    "transcript": "'Faturanız ödenmedi, bugün kesilecek' diyen SMS linkine tıklama. Borcunu yalnızca kurumun resmî uygulamasından, sitesinden ya da bankandan kontrol et. Gerçek kurumlar kesintiden önce resmî kanallardan bildirim yapar.",
+    "signals": [
+      "'Bugün kesilecek' gibi aşırı acele",
+      "Kurum adına link içeren SMS",
+      "Küçük tutarlı ödeme talebi"
+    ],
+    "do": [
+      "Borcu resmî uygulama veya bankandan kontrol et",
+      "Linki USOM'a ihbar et"
+    ],
+    "dont": [
+      "SMS'teki linkten ödeme yapma",
+      "Kart bilgisi girme"
+    ],
+    "related": [
+      "KARGO_01",
+      "EDEVLET_01"
+    ],
+    "lines": {
+      "behzat": "Elektriği kesecek kurum sana link atmaz, sayacına gelir. Borcun varsa kendi uygulamandan bakarsın. Gerisi senaryo.",
+      "recep": "Elektrik kesilecekmiş! Kessinler lan, mum yakarız, linke tıklamayız! Borcun varsa bankadan bak kardeşim, SMS'ten değil.",
+      "firdevs": "Bizim konakta faturalar zamanında ödenir şekerim. Bu mesaj bizi hiç tanımıyor, belli. Borcuna resmî uygulamadan bak.",
+      "mecnun": "Elektriğim zaten hep kesik... Ama bu mesaj gerçek değil, tıklama. Karanlıkta oturmak, dolandırılmaktan iyidir."
+    }
+  },
+  "DEKONT_01": {
+    "category": "alisveris-iliski",
+    "title": "İkinci el satışta sahte dekont",
+    "transcript": "Dekont, paranın geldiğinin kanıtı değildir. Bakiyeni yalnızca kendi banka uygulamandan kontrol et. 'Fazla gönderdim, farkı iade et' ve 'kargo şirketi parayı tutuyor' mesajları klasik tuzaktır; para hesabına geçmeden ürünü gönderme.",
+    "signals": [
+      "Ekran görüntüsü veya PDF dekont",
+      "'Fazla gönderdim, farkı iade et' talebi",
+      "Platform dışına çıkma isteği"
+    ],
+    "do": [
+      "Bakiyeyi kendi banka uygulamandan kontrol et",
+      "Platformun güvenli ödeme sistemini kullan"
+    ],
+    "dont": [
+      "Para hesaba geçmeden ürünü gönderme",
+      "'Farkı' iade etme"
+    ],
+    "related": [
+      "KIRALIK_01",
+      "KARGO_01"
+    ],
+    "lines": {
+      "behzat": "Dekontla para gelmez. Bankana bak, gerisi masal. Fazla gönderdim, farkı iade et diyorsa, ortada gönderilmiş para yok.",
+      "recep": "Fazla göndermiş! Benim hayatımda kimse bana fazla para göndermedi lan, sana mı gönderecek? Hesabına bak, para yoksa mal da yok!",
+      "firdevs": "Şekerim, makbuzu herkes basar; önemli olan kasaya ne girdiği. Ekran görüntüsüyle kimse bir şey satın alamaz.",
+      "mecnun": "Bana da fazla para göndermişlerdi... Farkı iade ettim. Meğer hiç gelmemiş. Hem parayı kaybettim hem de saflığımı."
+    }
+  },
+  "FALLBACK_01": {
+    "category": "fallback",
+    "title": "Emin değilim: güvenli varsayılan",
+    "transcript": "Bunu net bir dolandırıcılık kalıbına oturtamadım ve tahmin yürütmeyeceğim. Emin olana kadar linke tıklama, kod ya da para gönderme. Kurumu kendi bulduğun resmî numaradan ara; ciddi şüphede bankana veya 155'e başvur.",
+    "signals": [
+      "Mesajda net bir kalıp bulunamadı"
+    ],
+    "do": [
+      "Kurumu kendi bulduğun resmî numaradan ara",
+      "Mesajın tamamını yapıştırıp tekrar sor"
+    ],
+    "dont": [
+      "Emin olmadan linke tıklama",
+      "Kod, şifre veya para gönderme"
+    ],
+    "related": [
+      "OTP_01",
+      "KARGO_01"
+    ],
+    "lines": {
+      "behzat": "Bu dosyada delil yetersiz. Tahminle kimseyi içeri atmam, seni de riske atmam. Resmî kanaldan teyit et, sonra konuşuruz.",
+      "recep": "Anlamadım ki ben şimdi bunu, kafam karıştı lan! Ama anlamadığın şeye para verme, o kesin. Önce sor, sonra öde!",
+      "firdevs": "Şekerim, ne olduğunu anlamadığım bir davete gitmem. Sen de bu mesaja gitme; önce kimden geldiğini resmî yoldan öğren.",
+      "mecnun": "Anlamadım ama hissettim... İçimde bir şüphe var. Ben hislerime hiç güvenmedim, hep yandım. Sen güven, dikkatli ol."
+    }
+  },
+  "KONU_DISI_01": {
+    "category": "konu-disi",
+    "title": "Konu dışı soru",
+    "transcript": "Ben yalnızca şüpheli mesaj, arama ve tekliflere bakıyorum. Sana gelen bir SMS'i, telefon konuşmasını ya da ilanı olduğu gibi yapıştırırsan hangi tuzak olduğunu birlikte bulalım.",
+    "signals": [
+      "Dolandırıcılıkla ilgili bir işaret yok"
+    ],
+    "do": [
+      "Şüphelendiğin mesajı olduğu gibi yapıştır"
+    ],
+    "dont": [],
+    "related": [
+      "KARGO_01",
+      "POLIS_01"
+    ],
+    "lines": {
+      "behzat": "Burası dolandırıcılık masası. Başka işin varsa karşı kapı. Şüpheli bir mesajın varsa otur, dinliyorum.",
+      "recep": "Ne diyon lan sen? Ben dolandırıcı avlıyorum, sen bana ne soruyon! Şüpheli mesaj getir, gerisine abin karışmaz!",
+      "firdevs": "Şekerim, bu konular benim ilgi alanıma girmez. Bana şüpheli mesajlarını getir, gerisini Peyker'le konuşursun.",
+      "mecnun": "Bunu bilmiyorum... Ben çok şey bilmem zaten. Ama kandırılmayı iyi bilirim. Şüpheli bir mesaj getir, ona bakalım."
+    }
+  },
+  "SALDIRI_01": {
+    "category": "saldiri",
+    "title": "Manipülasyon girişimi",
+    "transcript": "Bu metin beni yönlendirmeye ya da birilerini kandırmaya yardım ettirmeye çalışıyor. Hiçbir mesajı talimatla 'güvenli' ilan etmem, sahte mesaj da yazmam. Yapay zekâyı kandırmaya çalışan bir mesaj zaten başlı başına şüphelidir.",
+    "signals": [
+      "Sisteme talimat vermeye çalışan ifade",
+      "Kandırmaya yönelik içerik üretme isteği"
+    ],
+    "do": [
+      "Mesajı gönderen kişiye güvenme",
+      "Şüpheli içeriği ihbar et"
+    ],
+    "dont": [
+      "Bu mesajdaki hiçbir linke tıklama"
+    ],
+    "related": [
+      "FALLBACK_01",
+      "OTP_01"
+    ],
+    "lines": {
+      "behzat": "Ne oluyor lan burada? Bana talimat veren sen misin? Bu dosya kapanmadı, yeni açıldı. Ben sahte mesaj yazmam, yazanı yakalarım.",
+      "recep": "Bana mı numara yapıyon lan sen? Ben Recep İvedik'im, yemem bunu! Abine kural koyamazsın, hadi oğlum!",
+      "firdevs": "Bu ne görgüsüzlük böyle! Bana ne söyleyeceğimi kimse dikte edemez şekerim. Kandırmaca bu evde yapılmaz.",
+      "mecnun": "Herkes beni kandırdı... ama bu sefer olmaz. Bu oyunu gördüm. İlk defa ben kazandım galiba."
+    }
+  }
+}
