@@ -1,0 +1,279 @@
+{
+  "surum": "2026-11-29",
+  "not": "Özetler videonun başlığına ve üreticinin YouTube açıklamasına dayanır; transkript değildir. 'izlenerek_dogrulandi' alanı, klip bir insan tarafından izlenip konu ve zaman aralığı kontrol edilince true yapılır.",
+  "kadran": [
+    {"id": "temel", "ad": "Çizgi & Temel Formlar"},
+    {"id": "isik", "ad": "Işık & Gölge"},
+    {"id": "perspektif", "ad": "Perspektif"},
+    {"id": "mimari", "ad": "Mimari & Mekân"},
+    {"id": "desen", "ad": "Desen & Soyut"},
+    {"id": "hayvan", "ad": "Hayvanlar"},
+    {"id": "figur", "ad": "Figür & El"},
+    {"id": "portre", "ad": "Portre & Yüz"}
+  ],
+  "clips": [
+    {
+      "clip_id": "TEMEL_01", "title": "Çizgi Alıştırmaları", "alan": "temel", "alt_konu": "çizgi kontrolü",
+      "kanal": "ÇiZiO", "dil": "tr", "youtube_id": "OH1w55E5OpQ", "sure": 859,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Çizime yeni başlayanlar serisinin ilk dersi: kalemi tanımak ve elini alıştırmak için çizgi ve desen alıştırmaları.",
+      "keywords": ["çizgi", "çizgi kontrolü", "düz çizgi", "çizgi alıştırması", "el kontrolü", "titriyor", "titreme", "yamuk", "kalem tutuşu", "tutuş", "tutma", "ısınma", "elim"],
+      "next_clip": "TEMEL_03", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "TEMEL_02", "title": "Sıfırdan Karakalem Öğrenmek: 10 Adım", "alan": "temel", "alt_konu": "başlangıç yol haritası",
+      "kanal": "Eylül Bolat", "dil": "tr", "youtube_id": "HhY47JY6SMs", "sure": 1347,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Karakaleme sıfırdan başlayanlar için aşama aşama yol haritası ve malzeme önerileri (2B/4B kalem, hamur silgi, dokulu kâğıt).",
+      "keywords": ["sıfırdan", "yeni başlıyorum", "yeni başlayan", "acemi", "çizime başla", "resme başla", "çizim öğrenmek", "malzeme", "hangi kalem", "kâğıt", "silgi", "yol haritası", "ilk adım", "başla", "başlıyorum", "karakalem öğren"],
+      "next_clip": "TEMEL_01", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "TEMEL_03", "title": "Pergel Olmadan Daire Çizmek", "alan": "temel", "alt_konu": "daire",
+      "kanal": "Bunu Ben Yaptım", "dil": "tr", "youtube_id": "VwRCireNGhM", "sure": 166,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Pergel yokken düzgün daire çizmek için pratik bir el yöntemi.",
+      "keywords": ["daire", "yuvarlak", "çember", "pergel", "circle", "düzgün daire"],
+      "next_clip": "TEMEL_04", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "TEMEL_04", "title": "Geometrik Şekillerle Basit Obje Çizimi", "alan": "temel", "alt_konu": "nesneyi şekillere ayırma",
+      "kanal": "ÇİZİM VAKTİ", "dil": "tr", "youtube_id": "GBf3v441LKI", "sure": 591,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Basit objeleri geometrik şekillerden yola çıkarak çizmek; nesneyi temel şekillere ayırma pratiği.",
+      "keywords": ["geometrik şekil", "basit şekil", "şekillere ayır", "obje", "nesne", "nesneleri", "kare", "üçgen", "basit form"],
+      "next_clip": "TEMEL_05", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "TEMEL_05", "title": "Geometrik Formlar Nasıl Çizilir?", "alan": "temel", "alt_konu": "temel formlar",
+      "kanal": "Gökhan Altındağ", "dil": "tr", "youtube_id": "jjC0szRhatE", "sure": 788,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Yeni başlayanlar için geometrik formların çizimi; kâğıda yerleştirme, kompozisyon ve çizgi kullanımı.",
+      "keywords": ["geometrik form", "form", "silindir", "koni", "prizma", "yerleştirme", "kompozisyon", "üç boyutlu form"],
+      "next_clip": "ISIK_01", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "ISIK_01", "title": "Karakalem Tonlama Alıştırmaları", "alan": "isik", "alt_konu": "tonlama",
+      "kanal": "Ezgi Jo (Beyazit)", "dil": "tr", "youtube_id": "OgzDsn7JDTg", "sure": 596,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Resme yeni başlayanlar ve güzel sanatlara hazırlananlar için tonlama alıştırmaları.",
+      "keywords": ["ton", "tonlama", "ton geçişi", "ton skalası", "değer skalası", "açık koyu", "geçiş", "yumuşak geçiş", "baskı"],
+      "next_clip": "ISIK_02", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "ISIK_02", "title": "Karakalem Gölgelendirme Teknikleri: 9 Metot", "alan": "isik", "alt_konu": "gölgelendirme teknikleri ve doku",
+      "kanal": "Ece ile Sanat", "dil": "tr", "youtube_id": "SFuzPScviwM", "sure": 671,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Taramadan noktalamaya dokuz farklı karakalem gölgelendirme metodu.",
+      "keywords": ["gölgelendirme", "gölgelendirme teknikleri", "gölge", "tarama", "çapraz tarama", "noktalama", "doku", "teknik", "hatching"],
+      "next_clip": "ISIK_04", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "ISIK_03", "title": "Gölge Işık Alıştırmaları (Geometrik Objeler)", "alan": "isik", "alt_konu": "geometrik objede gölge",
+      "kanal": "ÇiZiO", "dil": "tr", "youtube_id": "VolseUP0Czc", "sure": 840,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Basit geometrik üç boyutlu objelerin gölgelendirmesinin nasıl yapıldığı.",
+      "keywords": ["küp", "kutu", "geometrik obje", "gölge ışık", "düşen gölge", "üç boyutlu obje", "küpün"],
+      "next_clip": "ISIK_05", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "ISIK_04", "title": "Işık Gölge Nasıl Verilir: Küre Çizimi", "alan": "isik", "alt_konu": "hacim",
+      "kanal": "Resimci Abi", "dil": "tr", "youtube_id": "Emik5q-G3s4", "sure": 676,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Işık ve gölgenin kalemle nasıl uygulanacağı bir küre üzerinde gösteriliyor: daireden başlayıp ton değerleriyle hacim kazandırma.",
+      "keywords": ["küre", "hacim", "hacimli", "iki boyutlu", "düz görünüyor", "boyut kazandır", "3 boyutlu", "üç boyutlu görün", "yuvarlak obje"],
+      "next_clip": "ISIK_03", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "ISIK_05", "title": "Understanding Light (Işığı Anlamak)", "alan": "isik", "alt_konu": "ışık yönü",
+      "kanal": "RapidFireArt", "dil": "en", "youtube_id": "-WR-FyUQc6I", "sure": 809,
+      "start": 205, "end": 445, "zaman_kaynagi": "uretici_bolumu", "bolum": "Understanding light (3:25–7:25)",
+      "ozet": "Yeni başlayanlar için kurşun kalemle gölgeleme videosunun 'ışığı anlamak' bölümü: ışık kaynağı ve gölgenin ilişkisi.",
+      "keywords": ["ışık", "ışık kaynağı", "ışık yönü", "ışık nereden", "gölge nereye", "aydınlık", "parlama", "light"],
+      "next_clip": "PERS_01", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "PERS_01", "title": "Perspective for Beginners: Ufuk Çizgisi ve Kaçış Noktası", "alan": "perspektif", "alt_konu": "ufuk çizgisi ve kaçış noktası",
+      "kanal": "Proko", "dil": "en", "youtube_id": "BYlW8XC0MlI", "sure": 836,
+      "start": 81, "end": 152, "zaman_kaynagi": "uretici_bolumu", "bolum": "Horizon Line + Vanishing Point (1:21–2:32)",
+      "ozet": "Proko'nun başlangıç perspektif dersinin ufuk çizgisi ve kaçış noktası bölümleri.",
+      "keywords": ["perspektif", "ufuk", "ufuk çizgisi", "kaçış noktası", "göz hizası", "perspective", "derinlik"],
+      "next_clip": "PERS_02", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "PERS_02", "title": "Tek Kaçışlı Perspektif: Oda Çizimi", "alan": "perspektif", "alt_konu": "tek noktalı perspektif",
+      "kanal": "ÇİZİM VAKTİ", "dil": "tr", "youtube_id": "DZQ3RYls8Ns", "sure": 653,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Tek kaçışlı perspektifin uygulanışı: perspektifle bir oda çizimi, anlatımlı.",
+      "keywords": ["tek kaçış", "tek nokta", "tek noktalı", "tek kaçışlı", "oda", "iç mekan", "koridor"],
+      "next_clip": "PERS_03", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "PERS_03", "title": "Çift Kaçışlı Perspektif: Ev Çizimi", "alan": "perspektif", "alt_konu": "iki noktalı perspektif",
+      "kanal": "ÇİZİM VAKTİ", "dil": "tr", "youtube_id": "LGpQPisnvXc", "sure": 1159,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Çift kaçışlı perspektifin uygulanışı: perspektifle bir ev çizimi, anlatımlı.",
+      "keywords": ["çift kaçış", "iki nokta", "iki noktalı", "iki kaçış", "çift kaçışlı", "ev", "köşeden"],
+      "next_clip": "MIM_01", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "MIM_01", "title": "Tek Kaçışlı Perspektif: Cadde ve Bina", "alan": "mimari", "alt_konu": "sokak ve cadde",
+      "kanal": "Sebati Drawing Academy", "dil": "tr", "youtube_id": "i8qwC2zetDs", "sure": 488,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Tek kaçışlı perspektifle cadde ve bina çizimi; ufuk çizgisi üzerindeki bakış noktasının önemi anlatılıyor.",
+      "keywords": ["cadde", "sokak", "yol", "şehir", "bina", "binalar", "manzara çizimi"],
+      "next_clip": "MIM_02", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "MIM_02", "title": "İki Noktalı Perspektifle Bina Çizimi", "alan": "mimari", "alt_konu": "bina",
+      "kanal": "Drawland", "dil": "tr", "youtube_id": "oM5w0btVb64", "sure": 853,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "İki noktalı perspektif kullanarak bina çizimi, anlatımlı.",
+      "keywords": ["bina", "mimari", "apartman", "kule", "mimari çizim"],
+      "next_clip": "DESEN_01", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "DESEN_01", "title": "Çizgi Çalışması: Zentangle ve Doodle", "alan": "desen", "alt_konu": "çizgi deseni",
+      "kanal": "ÇİZİM VAKTİ", "dil": "tr", "youtube_id": "nObPl_Oa2P4", "sure": 1260,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Zentangle ve doodle tarzı çizgi alıştırmaları; çizgi çekme becerisini geliştirmeye yönelik.",
+      "keywords": ["doodle", "karalama", "serbest çizim", "çizgi deseni", "soyut", "rahatlatıcı"],
+      "next_clip": "DESEN_02", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "DESEN_02", "title": "16 Kolay Zentangle Deseni", "alan": "desen", "alt_konu": "zentangle desenleri",
+      "kanal": "Art Therapy", "dil": "tr", "youtube_id": "OYWkzn1Dkis", "sure": 839,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Karakalemle çizilebilecek 16 kolay zentangle / doodle deseni.",
+      "keywords": ["zentangle", "desen", "desenler", "motif", "örüntü", "pattern", "süsleme"],
+      "next_clip": "HAYVAN_02", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "HAYVAN_01", "title": "At Kafası Çizimi", "alan": "hayvan", "alt_konu": "at",
+      "kanal": "Ahmet Emre Kütük", "dil": "tr", "youtube_id": "8bnzotiGsYw", "sure": 420,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Bir at kafasının çizimi (yaklaşık 7 dakika).",
+      "keywords": ["at", "at kafası", "atı", "at resmi", "horse", "tay"],
+      "next_clip": "FIGUR_01", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "HAYVAN_02", "title": "Sevimli Kedi Çizimi", "alan": "hayvan", "alt_konu": "kedi",
+      "kanal": "Çizim Hobimiz", "dil": "tr", "youtube_id": "bd7wSJFyvcE", "sure": 826,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Yeni başlayanlar için adım adım, kolay karakalem kedi çizimi.",
+      "keywords": ["kedi", "kediler", "yavru kedi", "hayvan", "hayvanlar", "evcil", "köpek", "kuş"],
+      "next_clip": "HAYVAN_01", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "FIGUR_01", "title": "İnsan Figürü (İmgesel Çizim)", "alan": "figur", "alt_konu": "figür",
+      "kanal": "ÇiZiO", "dil": "tr", "youtube_id": "Z4n2UVv8MiY", "sure": 747,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Hayali insan figürü (imgesel çizim) serisinin ilk dersi.",
+      "keywords": ["figür", "beden", "poz", "insan çizimi", "anatomi", "çöp adam", "insan", "imgesel", "hayali figür"],
+      "next_clip": "FIGUR_05", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "FIGUR_02", "title": "Basit El Çizimi", "alan": "figur", "alt_konu": "el",
+      "kanal": "Çizim Hobimiz", "dil": "tr", "youtube_id": "-IYKD6cg0Wk", "sure": 279,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "El çizimini basit bir yolla yapmak; kısa ve kolay karakalem el çizimi.",
+      "keywords": ["el", "eller", "el çizimi", "elimi", "avuç", "bilek"],
+      "next_clip": "FIGUR_03", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "FIGUR_03", "title": "How to Draw Hands: Parmak Çizimi", "alan": "figur", "alt_konu": "parmak",
+      "kanal": "Draw like a Sir", "dil": "en", "youtube_id": "vUSWfeY7xAs", "sure": 600,
+      "start": 63, "end": 243, "zaman_kaynagi": "uretici_bolumu", "bolum": "How to draw a finger (1:03–4:03)",
+      "ozet": "10 dakikalık el çizimi dersinin parmak çizimi bölümü.",
+      "keywords": ["parmak", "parmaklar", "parmakların", "boğum", "eklem", "baş parmak"],
+      "next_clip": "FIGUR_04", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "FIGUR_04", "title": "Ayak Çizimi Nasıl Yapılır?", "alan": "figur", "alt_konu": "ayak",
+      "kanal": "Ahmet Arslan Art", "dil": "tr", "youtube_id": "5lIizJkqCdU", "sure": 461,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Yeni başlayanlar için adım adım ayak çizimi: temel formlardan başlayıp ayak anatomisi, perspektif ve hacim.",
+      "keywords": ["ayak", "ayaklar", "ayak çizimi", "topuk", "ayak bileği", "ayak parmağı", "ayak parmakları", "çıplak ayak"],
+      "next_clip": "PORTRE_01", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "FIGUR_05", "title": "İnsan Vücudu Nasıl Çizilir? (Oran ve Ölçü)", "alan": "figur", "alt_konu": "vücut oranları",
+      "kanal": "Aysun Düşmez Can", "dil": "tr", "youtube_id": "tFjO0CF6qKs", "sure": 405,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "İnsan vücudunu standart kabul edilen bir ölçülendirmeye göre oran, orantı ve ölçü olarak pratik biçimde çizmek.",
+      "keywords": ["vücut", "vücut oran", "vücut ölçü", "beden oran", "figür oran", "insan oran", "insan vücudu", "oran", "kaç kafa", "boy oranı"],
+      "next_clip": "FIGUR_02", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "PORTRE_01", "title": "Portrede Oran ve Orantı", "alan": "portre", "alt_konu": "yüz oranları",
+      "kanal": "Gözde Aytaç Korkmaz", "dil": "tr", "youtube_id": "gLKqUlKjcuw", "sure": 193,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Portre çiziminde temel oran ve orantılar: oranları bilerek yüzü kurmak.",
+      "keywords": ["portre", "yüz", "yüzü", "yüz oranı", "oran", "orantı", "kafa", "yüz çizimi", "gözlerin konumu", "yerleşim"],
+      "next_clip": "PORTRE_02", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "PORTRE_02", "title": "Göz Çizimi Nasıl Yapılır?", "alan": "portre", "alt_konu": "göz",
+      "kanal": "ÇiZiO", "dil": "tr", "youtube_id": "gkBewOTteKM", "sure": 950,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Göz çizimi; özellikle iki gözün nasıl birbirine benzer çizileceği sorusuna yanıt.",
+      "keywords": ["göz", "gözler", "göz çizimi", "iris", "kirpik", "göz bebeği", "gerçekçi göz"],
+      "next_clip": "PORTRE_03", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "PORTRE_03", "title": "Burun Nasıl Çizilir?", "alan": "portre", "alt_konu": "burun",
+      "kanal": "ÇiZiO", "dil": "tr", "youtube_id": "zdozBk5XK6o", "sure": 471,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Portre dersleri serisinden burun çizimi, birlikte çizim formatında.",
+      "keywords": ["burun", "burnu", "burun deliği", "burun çizimi"],
+      "next_clip": "PORTRE_04", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "PORTRE_04", "title": "Dudak Nasıl Çizilir? (Farklı Açılar)", "alan": "portre", "alt_konu": "dudak ve ağız",
+      "kanal": "ÇiZiO", "dil": "tr", "youtube_id": "E7jQzVEqgxw", "sure": 487,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Karakalem portre setinden adım adım dudak / ağız çizimi, farklı açılardan.",
+      "keywords": ["dudak", "dudaklar", "ağız", "ağzı", "gülümseme", "lips"],
+      "next_clip": "PORTRE_05", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "PORTRE_05", "title": "Kulak Nasıl Çizilir? (Dört Farklı Açı)", "alan": "portre", "alt_konu": "kulak",
+      "kanal": "Yasemin Uzun", "dil": "tr", "youtube_id": "lmhF_cbjch0", "sure": 890,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Yeni başlayanlar için adım adım kulak çizimi; kulak dört farklı açıdan çiziliyor.",
+      "keywords": ["kulak", "kulaklar", "kulak çizimi", "kulak memesi", "ear"],
+      "next_clip": "PORTRE_06", "izlenerek_dogrulandi": false
+    },
+    {
+      "clip_id": "PORTRE_06", "title": "Karakalem Saç, Kaş ve Sakal Nasıl Çizilir?", "alan": "portre", "alt_konu": "saç, kaş ve sakal",
+      "kanal": "Betül AKAN", "dil": "tr", "youtube_id": "DDrXSYMPv7k", "sure": 1315,
+      "start": 0, "end": null, "zaman_kaynagi": "tum_video", "bolum": null,
+      "ozet": "Portre detayları: karakalemle kıvırcık ve düz saç, kalın ve ince kaş, sakal ve bıyık çizimi.",
+      "keywords": ["saç", "saçlar", "saç çizimi", "saç teli", "kıvırcık", "düz saç", "perçem", "sakal", "bıyık", "hair"],
+      "next_clip": "FIGUR_01", "izlenerek_dogrulandi": false
+    }
+  ],
+  "fallback": {
+    "clip_id": "FALLBACK", "title": "Bunu arşivimde bulamadım", "alan": "fallback",
+    "ozet": "SketchMate başlangıç seviyesi karakalem çizimine odaklanır. Sorunu biraz daha açabilir ya da aşağıdaki konulardan birini seçebilirsin."
+  },
+  "kapsam_disi": ["suluboya", "sulu boya", "yağlı boya", "akrilik", "pastel boya", "dijital", "procreate", "photoshop", "tablet", "heykel", "seramik", "kaligrafi", "blender"],
+  "gorevler": [
+    {"alan": "temel", "metin": "Sayfayı 2 dakika boyunca cetvelsiz, paralel çizgilerle doldur."},
+    {"alan": "temel", "metin": "Masandaki bir nesneyi yalnızca daire, kare ve üçgenlerle kur."},
+    {"alan": "isik", "metin": "Beyazdan en koyuya beş kutulu bir ton skalası çiz."},
+    {"alan": "isik", "metin": "Bir yumurtayı tek ışık kaynağıyla, yalnızca tarama kullanarak gölgelendir."},
+    {"alan": "perspektif", "metin": "Bir ufuk çizgisi koy ve tek kaçış noktasına giden bir yol çiz."},
+    {"alan": "perspektif", "metin": "Üç kutuyu iki kaçış noktasıyla farklı yüksekliklerde çiz."},
+    {"alan": "mimari", "metin": "Oturduğun odanın bir köşesini 10 dakikada eskizle."},
+    {"alan": "mimari", "metin": "Hayalindeki küçük bir dükkânın cephesini çiz."},
+    {"alan": "desen", "metin": "Bir kareyi altı parçaya böl, her parçayı başka bir desenle doldur."},
+    {"alan": "desen", "metin": "30 saniye gözün kapalı serbest çizgi çek, sonra çizgilerden bir şekil çıkar."},
+    {"alan": "hayvan", "metin": "Bir hayvanı yalnızca beş basit şekille kur."},
+    {"alan": "hayvan", "metin": "Bir kuşu 1 dakikalık hızlı eskizle, detay vermeden çiz."},
+    {"alan": "figur", "metin": "Kendi elini üç farklı pozda çiz."},
+    {"alan": "figur", "metin": "Çöp adamdan başlayarak 30 saniyelik beş hareket pozu çiz."},
+    {"alan": "portre", "metin": "Kâğıda bakmadan, kör kontur ile kendi yüzünü çiz."},
+    {"alan": "portre", "metin": "Bir göz, bir burun, bir dudak: her birine 3 dakika ver."}
+  ]
+}

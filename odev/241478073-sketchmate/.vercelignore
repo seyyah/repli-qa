@@ -1,0 +1,6 @@
+# Yayına giden dosyalardan hariç tutulanlar. Gizli anahtar dosyaları asla yüklenmez.
+.env
+.env.*
+!.env.example
+.vercel
+node_modules

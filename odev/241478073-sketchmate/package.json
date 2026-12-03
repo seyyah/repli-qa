@@ -1,0 +1,14 @@
+{
+  "name": "sketchmate",
+  "private": true,
+  "type": "module",
+  "description": "JEV System One tabanlı çizim öğrenme asistanı (YZM301 repli-qa ödevi)",
+  "scripts": {
+    "dev": "node dev.js",
+    "test": "node --test tests/*.test.js",
+    "eval": "node eval.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  }
+}
