@@ -1,0 +1,253 @@
+[
+  {
+    "id": "vals",
+    "title": "Vals ölçüsü",
+    "category": "olcu",
+    "keys": [
+      "vals",
+      "3/4",
+      "üç dörtlük"
+    ],
+    "transcript": "BİR iki üç. Kalın sesi ölçünün başında duy. Her üç vuruşta bir geri dönüyor.",
+    "pattern": [
+      3,
+      1,
+      1
+    ],
+    "step": 0.5
+  },
+  {
+    "id": "dort",
+    "title": "Dört dörtlük",
+    "category": "olcu",
+    "keys": [
+      "4/4",
+      "dört dörtlük"
+    ],
+    "transcript": "BİR iki üç dört. Güçlü vuruştan sonrakine kadar dört adım say.",
+    "pattern": [
+      3,
+      1,
+      2,
+      1
+    ],
+    "step": 0.46
+  },
+  {
+    "id": "alti",
+    "title": "Altı sekizlik",
+    "category": "olcu",
+    "keys": [
+      "6/8",
+      "altı sekizlik"
+    ],
+    "transcript": "BİR iki üç DÖRT beş altı. Altı küçük vuruşu iki büyük grup halinde duy.",
+    "pattern": [
+      3,
+      1,
+      1,
+      2,
+      1,
+      1
+    ],
+    "step": 0.24
+  },
+  {
+    "id": "aksak",
+    "title": "Aksak dokuz",
+    "category": "olcu",
+    "keys": [
+      "aksak",
+      "9/8",
+      "dokuz sekizlik"
+    ],
+    "transcript": "İki, iki, iki, üç. Son grupta bir vuruş fazla bekleyerek dokuz sekizliği tamamla.",
+    "pattern": [
+      3,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      1,
+      1
+    ],
+    "step": 0.21
+  },
+  {
+    "id": "ucle",
+    "title": "Üçleme",
+    "category": "bolme",
+    "keys": [
+      "üçleme",
+      "triplet"
+    ],
+    "transcript": "Bir ana vuruşa üç eşit ses sığar. Kalın sesler arasındaki üç parçayı say.",
+    "pattern": [
+      3,
+      1,
+      1
+    ],
+    "step": 0.19
+  },
+  {
+    "id": "sekiz",
+    "title": "Sekizlik bölme",
+    "category": "bolme",
+    "keys": [
+      "sekizlik bölme",
+      "iki eşit",
+      "sekizlik nota"
+    ],
+    "transcript": "Bir-ve, iki-ve. Her ana vuruşun ortasında bir ince ses duyarsın.",
+    "pattern": [
+      3,
+      1
+    ],
+    "step": 0.28
+  },
+  {
+    "id": "onalt",
+    "title": "Onaltılık bölme",
+    "category": "bolme",
+    "keys": [
+      "onaltılık",
+      "dört eşit"
+    ],
+    "transcript": "Bir ana vuruşta dört eşit ses. Kalın başlangıcı ayağınla, kalan üç sesi elinle izle.",
+    "pattern": [
+      3,
+      1,
+      1,
+      1
+    ],
+    "step": 0.14
+  },
+  {
+    "id": "senkop",
+    "title": "Senkop",
+    "category": "vurgu",
+    "keys": [
+      "senkop",
+      "syncopation"
+    ],
+    "transcript": "Önce düzenli nabzı dinle. İkinci vuruştan sonraki arada belirgin bir vurgu duyulur, üçüncü vuruş sessiz kalır.",
+    "pattern": [
+      3,
+      0,
+      1,
+      3,
+      0,
+      0,
+      1,
+      0
+    ],
+    "step": 0.24
+  },
+  {
+    "id": "ters",
+    "title": "Ters vuruş",
+    "category": "vurgu",
+    "keys": [
+      "ters vuruş",
+      "offbeat"
+    ],
+    "transcript": "Kalın ses ana vuruşu tutar. Daha parlak ve güçlü ses her vuruşun arasına düşer.",
+    "pattern": [
+      1,
+      3
+    ],
+    "step": 0.23
+  },
+  {
+    "id": "sus",
+    "title": "Sus işareti",
+    "category": "vurgu",
+    "keys": [
+      "sus",
+      "es işareti",
+      "sessizlik"
+    ],
+    "transcript": "Bir, iki, boş, dört. Üçüncü sesin yerini sessizlik alır. İçinden saymayı sürdür.",
+    "pattern": [
+      3,
+      1,
+      0,
+      1
+    ],
+    "step": 0.45
+  },
+  {
+    "id": "hizlan",
+    "title": "Accelerando",
+    "category": "tempo",
+    "keys": [
+      "accelerando",
+      "hızlanma",
+      "hızlanan"
+    ],
+    "transcript": "Vuruşların arası giderek kısalır. İlk ve son iki vuruşun mesafesini karşılaştır.",
+    "pattern": [
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1
+    ],
+    "step": 0.48
+  },
+  {
+    "id": "yavas",
+    "title": "Ritardando",
+    "category": "tempo",
+    "keys": [
+      "ritardando",
+      "yavaşlama",
+      "yavaşlayan"
+    ],
+    "transcript": "Vuruşların arası giderek açılır. Her yeni sesi beklerken geçen süreyi dinle.",
+    "pattern": [
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1
+    ],
+    "step": 0.19
+  },
+  {
+    "id": "yardim",
+    "title": "Soruyu daralt",
+    "category": "destek",
+    "keys": [],
+    "transcript": "İki kısa ses yardım işaretidir. Bir ritim konusu seçip yeniden sor. Örneğin: Üçleme nasıl duyulur?",
+    "pattern": [
+      2,
+      1,
+      0,
+      0
+    ],
+    "step": 0.35
+  },
+  {
+    "id": "bekle",
+    "title": "Bekleme döngüsü",
+    "category": "bekleme",
+    "keys": [],
+    "transcript": "Yumuşak iki ses dinleme alanının açık olduğunu bildirir.",
+    "pattern": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "step": 0.5
+  }
+]

@@ -1,0 +1,32 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ritim Atölyesi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e8;color:#222822;font:17px/1.5 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:30px 5%}header{border-bottom:2px solid;padding-bottom:10px;font-weight:750;letter-spacing:.09em}h1{font:700 clamp(36px,6vw,66px)/1 Georgia,serif;margin:30px 0 10px}h2{font:600 32px Georgia,serif;margin:6px 0 12px}p{margin:8px 0 16px}form{display:flex;gap:8px;margin:20px 0 12px}input,button{font:inherit;border:1px solid #535b50;border-radius:7px;padding:10px 14px}input{min-width:0;flex:1;background:#fffcf5}button{cursor:pointer;background:#e0e7da;color:#18251f}button[type=submit]{background:#243b31;color:white}button:disabled{opacity:.6}article{background:#243b31;color:#fff6dc;border-radius:14px;padding:24px;margin-top:20px}.meter{display:flex;gap:6px;margin:15px 0}.meter i{width:36px;height:20px;border-radius:4px;background:#f7be6c}.meter i[data-v="0"]{background:#60736a}.meter i[data-v="1"]{height:8px;align-self:center}.meter i[data-v="2"]{height:14px;align-self:center}small{color:#d7e4d6}aside{margin-top:16px}#status{font-size:14px} @media(max-width:550px){main{padding:18px}form{flex-wrap:wrap}input{flex-basis:100%}}
+</style><main><header>RİTİM ATÖLYESİ</header><h1>Bir ritim sor.</h1><p>Vuruşları dinle, sayımı takip et. İstersen “Üçleme nasıl duyulur?” ile başla.</p>
+<form><input aria-label="Ritim sorusu" maxlength="500" placeholder="Hangi ritmi duymak istiyorsun?"><button type="submit">Sor ve dinle</button></form>
+<button id="sound">Sesi başlat</button> <span id="status" role="status">Ses kapalı</span>
+<article aria-live="polite"><small id="kind">DİNLEME ALANI</small><h2 id="title">Bekleme döngüsü</h2><div class="meter" aria-hidden="true"></div><strong>Transkript</strong><p id="transcript">Yumuşak iki ses dinleme alanının açık olduğunu bildirir.</p><small id="decision"></small></article>
+<aside><strong>Neden seçildi?</strong><p id="reason">Sorunu gönderdiğinde seçimin gerekçesi burada görünür.</p></aside></main>
+<script>
+const $=s=>document.querySelector(s), player=new Audio(), clips=new Map();
+let enabled=false, current='bekle';
+const ready=fetch('/catalog.json').then(r=>r.json()).then(rows=>rows.forEach(c=>clips.set(c.id,c)));
+function bars(c){$('.meter').replaceChildren(...c.pattern.map(v=>{const i=document.createElement('i');i.dataset.v=v;return i}))}
+async function play(id){
+ current=id;player.loop=id==='bekle';player.src='/media/'+id+'.wav';
+ if(enabled){try{await player.play();$('#status').textContent=player.loop?'Bekleme döngüsü çalıyor':'Yanıt klibi çalıyor'}catch(e){if(e.name!=='AbortError')$('#status').textContent='Oynatma için sesi yeniden başlat'}}
+}
+player.onended=()=>{if(enabled)play('bekle')};
+ready.then(()=>bars(clips.get('bekle')));
+$('#sound').onclick=()=>{enabled=!enabled;$('#sound').textContent=enabled?'Sesi kapat':'Sesi başlat';if(enabled)play(current);else{player.pause();$('#status').textContent='Ses kapalı'}};
+$('form').onsubmit=async e=>{
+ e.preventDefault();const button=$('[type=submit]');button.disabled=true;
+ enabled=true;$('#sound').textContent='Sesi kapat';play('bekle');const start=performance.now();
+ try{
+ const res=await fetch('/route',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('input').value})});
+ if(!res.ok)throw Error();const r=await res.json(), elapsed=performance.now()-start;
+ await ready;const c=clips.get(r.clip_id);$('#title').textContent=c.title;$('#kind').textContent=r.fallback?'YARDIM KLİBİ':'YANIT KLİBİ';
+ $('#transcript').textContent=c.transcript;$('#reason').textContent=r.reason;$('#decision').textContent='Klip · '+c.id+'   /   Güven · '+Math.round(r.confidence*100)+'%   /   Gecikme · '+elapsed.toFixed(1)+' ms';
+ bars(c);await play(c.id)
+ }catch{$('#reason').textContent='Sunucuya erişilemedi. Bağlantıyı kontrol edip yeniden sor.'}finally{button.disabled=false}
+};
+</script></html>
