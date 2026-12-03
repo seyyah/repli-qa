@@ -1,0 +1,1 @@
+Dal silmek sadece bir etiketi silmektir, commitler bir süre daha yaşar. git reflog ile dalın son commitinin kodunu bul. Sonra git branch kurtarilan ve o kod diyerek dalı yeniden oluştur. Silerken terminalin yazdığı sha değerini gördüysen doğrudan onu kullanabilirsin.

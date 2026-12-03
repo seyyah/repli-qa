@@ -1,0 +1,1 @@
+Son commiti henüz pushlamadıysan kolay. git reset eksi eksi soft HEAD tilda bir yaz. Commit silinir ama dosyalardaki değişiklikler sahnede kalır, yeniden düzenleyip tekrar commitlersin. Eğer commit pushlandıysa dur, bunun yerine revert kullan.

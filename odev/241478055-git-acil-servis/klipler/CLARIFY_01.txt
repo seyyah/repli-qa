@@ -1,0 +1,1 @@
+Seni doğru servise yönlendirmem için iki şey lazım. Bir: hangi komutu yazdın? İki: bu commit pushlandı mı? Bu arada git status ve git log oneline çıktısına bak, sorunu oradan daha net anlatabilirsin.

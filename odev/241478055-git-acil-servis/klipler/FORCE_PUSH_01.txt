@@ -1,0 +1,1 @@
+Biri force push ile uzak dalı ezdiyse, kaybolan commitler hâlâ o işi yapan kişinin bilgisayarında. Onun makinesinde git reflog ile eski commiti bul ve dala geri koy, sonra pushla. Bir daha olmasın diye force yerine force with lease kullanın ve main dalını korumaya alın.
