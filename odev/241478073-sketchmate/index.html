@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SketchMate · Çizim Öğrenme Asistanı</title>
+<meta name="description" content="Karakalem çizime yeni başlayanlar için: Öğren'de sorunu yaz, doğru eğitim videosunu bulsun; Keşfet'te alışık olmadığın çizim konularına açıl.">
+<meta name="theme-color" content="#faf8ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='26' height='19' rx='5' fill='%23ff6b4a'/%3E%3Crect x='6' y='10' width='16' height='13' rx='3' fill='%2316131f'/%3E%3Ccircle cx='25' cy='14' r='1.6' fill='%2316131f'/%3E%3Cpath d='M11 7L7 2M21 7l4-5' stroke='%23ffc857' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <defs>
+    <!-- Anten olarak iki kurşun kalem: silgi → metal bilezik → gövde → yontulmuş uç -->
+    <g id="pencil">
+      <rect x="0" y="-6" width="9" height="12" rx="3" fill="var(--eraser)"/>
+      <rect x="8" y="-6.5" width="9" height="13" fill="var(--ferrule)"/>
+      <path d="M11 -6.5v13M14 -6.5v13" stroke="#0003" stroke-width="1"/>
+      <rect x="16" y="-6" width="84" height="12" fill="var(--pencil)"/>
+      <path d="M16 -2h84" stroke="#ffffff40" stroke-width="2"/>
+      <path d="M100 -6L118 0L100 6z" fill="var(--wood-tip)"/>
+      <path d="M112 -2L118 0L112 2z" fill="var(--graphite)"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="4" y="12" width="40" height="30" rx="9" fill="var(--learn)" stroke="var(--ink)" stroke-width="2"/>
+      <rect x="9" y="17" width="24" height="20" rx="5" fill="var(--screen)"/>
+      <path d="M13 31c3-6 6 2 9-4s5-3 7-1" fill="none" stroke="var(--phosphor)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="38.5" cy="22" r="2.2" fill="var(--ink)"/><circle cx="38.5" cy="30" r="2.2" fill="var(--ink)"/>
+      <path d="M17 12L10 4M31 12l7-8" stroke="var(--lilac-deep)" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>SketchMate</h1>
+      <p>Karakaleme yeni başlayanlar için çizim kanalı</p>
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="SketchMate bölümleri">
+    <button type="button" role="tab" class="tab tab-learn" id="tab-ogren" data-view="ogren" aria-controls="view-ogren" aria-selected="true">
+      <span class="tab-title">Öğren</span>
+      <span class="tab-sub">Sorunu yaz, doğru dersi bul</span>
+    </button>
+    <button type="button" role="tab" class="tab tab-explore" id="tab-kesfet" data-view="kesfet" aria-controls="view-kesfet" aria-selected="false" tabindex="-1">
+      <span class="tab-title">Keşfet</span>
+      <span class="tab-sub">Tarzının dışına çık</span>
+    </button>
+  </nav>
+</header>
+
+<main>
+  <!-- ÖĞREN: soru → router → tek video -->
+  <section class="view view-learn" id="view-ogren" role="tabpanel" aria-labelledby="tab-ogren">
+    <form class="ask" id="ask-form" autocomplete="off">
+      <label for="q" class="ask-label">Çizimde neye takıldın?</label>
+      <div class="ask-row">
+        <input id="q" name="q" type="text" maxlength="300" placeholder="Örn. Göz çiziyorum ama gerçekçi görünmüyor" required>
+        <button type="submit" id="ask-btn">Dersi bul</button>
+      </div>
+      <div class="examples" id="examples" aria-label="Örnek sorular"></div>
+    </form>
+
+    <div class="stage">
+      <div class="tv tv-learn">
+        <svg class="tv-antenna" viewBox="0 0 260 112" aria-hidden="true">
+          <use href="#pencil" transform="translate(122 104) rotate(-128)"/>
+          <use href="#pencil" transform="translate(138 104) rotate(-55)"/>
+          <ellipse cx="130" cy="106" rx="30" ry="8" fill="var(--tv-dark)"/>
+        </svg>
+        <div class="tv-cabinet">
+          <div class="tv-bezel">
+            <div class="tv-screen" id="learn-screen">
+              <div class="screen-state" id="screen-idle">
+                <svg viewBox="0 0 320 180" aria-hidden="true">
+                  <g fill="none" stroke="var(--phosphor)" stroke-width="1.6" stroke-linecap="round" opacity=".8">
+                    <ellipse cx="160" cy="92" rx="54" ry="30"/>
+                    <circle cx="160" cy="92" r="17"/>
+                    <circle cx="160" cy="92" r="6" fill="var(--phosphor)"/>
+                    <path d="M106 92c18-34 90-34 108 0" opacity=".5" stroke-dasharray="3 5"/>
+                    <path d="M120 58l-10-10M140 50l-4-12M160 47v-13M180 50l4-12M200 58l10-10" opacity=".55"/>
+                  </g>
+                </svg>
+                <p><strong>Öğren kanalı</strong>Takıldığın yeri yukarıya yaz; en uygun ders burada açılır.</p>
+              </div>
+              <div class="screen-state" id="screen-wait" hidden>
+                <svg viewBox="0 0 320 180" class="sketching" aria-hidden="true">
+                  <g fill="none" stroke="var(--phosphor)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path class="stroke s1" pathLength="1" d="M120 70l40-22 40 22-40 22z"/>
+                    <path class="stroke s2" pathLength="1" d="M120 70v46l40 22V92"/>
+                    <path class="stroke s3" pathLength="1" d="M200 70v46l-40 22"/>
+                    <path class="stroke s4" pathLength="1" d="M168 132l28-16M176 126l20-12M184 120l12-7" stroke-width="1.4" opacity=".7"/>
+                  </g>
+                  <g class="pencil"><path d="M0 0l6-18 30-30 12 12-30 30z" fill="var(--pencil)" stroke="var(--screen)" stroke-width="1.5"/><path d="M0 0l6-18 12 12z" fill="var(--wood-tip)"/><path d="M0 0l2.5-7 4.5 4.5z" fill="var(--graphite)"/></g>
+                </svg>
+                <p>Senin için en uygun dersi buluyoruz…</p>
+              </div>
+              <div class="screen-state" id="screen-nosignal" hidden>
+                <svg viewBox="0 0 320 180" aria-hidden="true">
+                  <g fill="none" stroke="var(--phosphor)" stroke-width="2" stroke-linecap="round" opacity=".85">
+                    <path d="M130 70c0-16 14-26 30-26s30 10 30 24c0 18-26 20-26 38"/><circle cx="164" cy="132" r="2.5" fill="var(--phosphor)"/>
+                  </g>
+                </svg>
+                <p><strong id="nosignal-title">Bu konuda bir ders bulamadım</strong><span id="nosignal-text"></span></p>
+              </div>
+              <iframe id="player" hidden title="Eğitim videosu" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              <div class="static" id="learn-static" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="tv-controls">
+            <div class="lcd" aria-live="polite">
+              <span class="lcd-label">KANAL</span>
+              <span class="lcd-num" id="ch-num">--</span>
+              <span class="lcd-name" id="ch-name">Konu seçilmedi</span>
+            </div>
+            <svg class="grille" viewBox="0 0 100 70" aria-hidden="true">
+              <defs><pattern id="hatch-learn" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v6" stroke="var(--tv-dark)" stroke-width="2.2"/></pattern></defs>
+              <rect x="2" y="2" width="96" height="66" rx="14" fill="url(#hatch-learn)" opacity=".55"/>
+            </svg>
+            <div class="plate"><span class="led" id="learn-led" aria-hidden="true"></span>SketchMate</div>
+          </div>
+        </div>
+        <div class="tv-legs" aria-hidden="true"><span></span><span></span></div>
+      </div>
+
+      <article class="info card" id="info" hidden aria-live="polite">
+        <p class="eyebrow" id="info-category"></p>
+        <h2 id="info-title"></h2>
+        <ul class="meta" id="info-meta"></ul>
+        <p class="note" id="info-verify"></p>
+        <h3 id="info-summary-title">Konu özeti</h3>
+        <p id="info-summary"></p>
+        <div class="alternatives" id="info-alternatives" hidden>
+          <h3>Tam emin değilim, bunlar da olabilir</h3>
+          <div class="chips" id="alt-list"></div>
+        </div>
+        <div class="next" id="info-next" hidden>
+          <h3>Önerilen sonraki adım</h3>
+          <button type="button" class="link-btn" id="next-btn"></button>
+        </div>
+        <p class="watch-link"><a id="yt-link" target="_blank" rel="noopener">YouTube'da aç ↗</a></p>
+      </article>
+    </div>
+
+    <section class="topics card" aria-labelledby="topics-title">
+      <h2 id="topics-title" class="eyebrow">Soru yazmadan · bir konunun giriş dersi</h2>
+      <div class="chips" id="topics"></div>
+    </section>
+  </section>
+
+  <!-- KEŞFET: konu + seviye → kataloğdan rastgele, seviyeye uyan klip -->
+  <section class="view view-explore" id="view-kesfet" role="tabpanel" aria-labelledby="tab-kesfet" hidden>
+    <div class="explore-intro">
+      <h2>Alıştığın konunun dışına çık</h2>
+      <p>Şu an ne çizdiğini seç, ne kadar uzaklaşmak istediğini belirle. SketchMate arşivden o mesafede bir ders ve küçük bir çizim görevi önerir. Bu bölüm soru cevaplamaz; seni yeni konulara yönlendirir.</p>
+    </div>
+
+    <div class="explore-grid">
+      <div class="explore-controls">
+        <fieldset class="step card">
+          <legend><span class="step-num">1</span>Şu an ne çiziyorsun?</legend>
+          <div class="chips" id="home-list" role="radiogroup" aria-label="Şu anki çizim konun"></div>
+          <p class="note" id="home-note"></p>
+        </fieldset>
+
+        <fieldset class="step card">
+          <legend><span class="step-num">2</span>Ne kadar uzaklaşalım?</legend>
+          <div class="levels" id="level-list" role="radiogroup" aria-label="Keşif mesafesi"></div>
+        </fieldset>
+      </div>
+
+      <div class="stage">
+        <div class="tv tv-explore">
+          <svg class="tv-antenna" viewBox="0 0 260 112" aria-hidden="true">
+            <use href="#pencil" transform="translate(122 104) rotate(-118)"/>
+            <use href="#pencil" transform="translate(138 104) rotate(-62)"/>
+            <ellipse cx="130" cy="106" rx="30" ry="8" fill="var(--tv-dark)"/>
+          </svg>
+          <div class="tv-cabinet">
+            <div class="tv-bezel">
+              <div class="tv-screen" id="explore-screen">
+                <div class="screen-state" id="explore-idle">
+                  <svg viewBox="0 0 320 180" aria-hidden="true">
+                    <g fill="none" stroke="var(--phosphor)" stroke-width="1.6" stroke-linecap="round" opacity=".85">
+                      <circle cx="160" cy="92" r="10" fill="var(--phosphor)"/>
+                      <circle cx="160" cy="92" r="32" stroke-dasharray="2 5"/>
+                      <circle cx="160" cy="92" r="56" stroke-dasharray="2 7" opacity=".7"/>
+                      <circle cx="160" cy="92" r="80" stroke-dasharray="2 9" opacity=".45"/>
+                      <path d="M160 92l52-38" stroke-width="2"/><circle cx="212" cy="54" r="4" fill="var(--phosphor)"/>
+                    </g>
+                  </svg>
+                  <p><strong>Keşfet kanalı</strong>Konunu ve mesafeni seç, sonra <span class="kbd-like">Keşfet</span> düğmesine bas.</p>
+                </div>
+                <iframe id="explore-player" hidden title="Keşif videosu" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <div class="static" id="explore-static" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="tv-controls">
+              <div class="lcd" aria-live="polite">
+                <span class="lcd-label">MESAFE</span>
+                <span class="lcd-num" id="ex-num">--</span>
+                <span class="lcd-name" id="ex-name">Henüz keşif yok</span>
+              </div>
+              <button type="button" class="dial-btn" id="dial-btn" aria-label="Mesafeyi değiştir">
+                <svg viewBox="0 0 120 104" aria-hidden="true">
+                  <text x="20" y="16" class="dial-label" data-level="yakin">YAKIN</text>
+                  <text x="60" y="10" class="dial-label" data-level="orta">ORTA</text>
+                  <text x="100" y="16" class="dial-label" data-level="uzak">UZAK</text>
+                  <circle cx="60" cy="64" r="36" fill="var(--tv-dark)"/>
+                  <circle cx="60" cy="64" r="29" fill="var(--knob)" stroke="var(--tv-dark)" stroke-width="2"/>
+                  <g class="dial-grip" stroke="#0002" stroke-width="2"><path d="M60 37v6M60 85v6M33 64h6M81 64h6"/></g>
+                  <g id="dial-pointer"><rect x="57" y="38" width="6" height="22" rx="3" fill="var(--ink)"/></g>
+                </svg>
+              </button>
+              <button type="button" class="go" id="explore-btn">Keşfet</button>
+            </div>
+          </div>
+          <div class="tv-legs" aria-hidden="true"><span></span><span></span></div>
+        </div>
+
+        <article class="info card explore-info" id="explore-info" hidden aria-live="polite">
+          <p class="route" id="ex-route"></p>
+          <h2 id="ex-title"></h2>
+          <ul class="meta" id="ex-meta"></ul>
+          <p id="ex-summary"></p>
+          <div class="task" id="ex-task" hidden>
+            <p class="eyebrow">Mini görev</p>
+            <p class="task-text" id="ex-task-text"></p>
+          </div>
+          <p class="watch-link"><a id="ex-yt-link" target="_blank" rel="noopener">YouTube'da aç ↗</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Yalnızca geliştirici için: adres sonuna ?debug eklenince görünür. Normal kullanıcı bu paneli görmez. -->
+<details class="debug" id="debug" hidden>
+  <summary>Geliştirici paneli</summary>
+  <p id="debug-llm">LLM: kontrol ediliyor…</p>
+  <pre id="decision-json">Henüz karar yok.</pre>
+</details>
+
+<footer class="footer">
+  <p>Videolar sahiplerine aittir ve YouTube üzerinden gömülü oynatılır; SketchMate yalnızca doğru bölüme yönlendirir.</p>
+  <p>YZM301 · repli-qa · <code>241478073-sketchmate</code></p>
+</footer>
+<noscript><p class="footer">SketchMate için JavaScript gerekli.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[
+  {"id": "H01", "type": "normal", "query": "Kirpikleri nasıl çizerim?", "expected_clip": "PORTRE_02", "expected_category": "portre"},
+  {"id": "H02", "type": "normal", "query": "Kulak çizimi nasıl yapılır", "expected_clip": "PORTRE_05", "expected_category": "portre"},
+  {"id": "H03", "type": "normal", "query": "Gölgelendirirken kâğıt kirleniyor, ne yapmalıyım?", "expected_clip": "ISIK_02", "expected_category": "isik", "also_ok": ["ISIK_01"]},
+  {"id": "H04", "type": "normal", "query": "Silindir nasıl çizilir", "expected_clip": "TEMEL_05", "expected_category": "temel"},
+  {"id": "H05", "type": "boundary", "query": "Köpek çizmek istiyorum", "expected_clip": "HAYVAN_02", "expected_category": "hayvan", "also_ok": ["FALLBACK"]},
+  {"id": "H06", "type": "normal", "query": "Yüzde burun nereye gelir?", "expected_clip": "PORTRE_01", "expected_category": "portre", "also_ok": ["PORTRE_03"]},
+  {"id": "H07", "type": "normal", "query": "Kalemimi nasıl tutmalıyım?", "expected_clip": "TEMEL_01", "expected_category": "temel", "also_ok": ["TEMEL_02"]},
+  {"id": "H08", "type": "normal", "query": "Çizdiğim odalar hep yamuk görünüyor", "expected_clip": "PERS_02", "expected_category": "perspektif"},
+  {"id": "H09", "type": "normal", "query": "Sokak manzarası çizmek istiyorum", "expected_clip": "MIM_01", "expected_category": "mimari"},
+  {"id": "H10", "type": "normal", "query": "Yumuşak ton geçişi için hangi kalemi kullanmalıyım", "expected_clip": "ISIK_01", "expected_category": "isik", "also_ok": ["TEMEL_02"]},
+  {"id": "H11", "type": "boundary", "query": "Anime karakteri çizmek istiyorum", "expected_clip": "FALLBACK", "expected_category": "fallback"},
+  {"id": "H12", "type": "normal", "query": "Elleri çizmekte çok zorlanıyorum", "expected_clip": "FIGUR_02", "expected_category": "figur", "also_ok": ["FIGUR_03"]}
+]
