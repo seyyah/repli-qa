@@ -1,0 +1,145 @@
+{
+  "version": "0.1.0",
+  "domain": "git-acil-servis",
+  "language": "tr",
+  "categories": {
+    "kurtarma": "Kaybolmuş commit, stash veya branch'i reflog / fsck ile geri getirme",
+    "geri-alma": "Commit'i geri alma ve düzeltme: revert, reset modları, amend",
+    "birlestirme": "Merge conflict çözme, rebase'i iptal etme veya geri sarma",
+    "dal-yonetimi": "Yanlış branch'e commit, detached HEAD gibi dal/HEAD sorunları",
+    "uzak-repo": "Push, force push ve uzak depo geçmişinin ezilmesi",
+    "guvenlik": "Secret / API anahtarı / şifre dosyasının commit edilmesi",
+    "dosya-takibi": ".gitignore ve hâlâ takip edilen dosyalar",
+    "sistem": "Sistem klipleri: bekleme döngüsü, karşılama, belirsizlik, konu dışı"
+  },
+  "clips": [
+    {
+      "clip_id": "GA01",
+      "category": "kurtarma",
+      "title": "reset --hard sonrası reflog ile kurtarma",
+      "transcript": "Tamam, derin bir nefes. git reset --hard commit'lerini silmez, sadece branch işaretçisini geri çeker. Önce git reflog yaz; HEAD'in son hareketlerini HEAD@{0}, HEAD@{1} diye listeler. Reset'ten hemen önceki satırı bul, genelde HEAD@{1}'dir. Sonra git reset --hard HEAD@{1} ile geri dön. Emin değilsen önce git branch kurtarma HEAD@{1} ile güvenli bir dal aç, oraya bakıp karar ver. Tek kötü haber şu: hiç commit etmediğin değişiklikler reflog'da yoktur. Eğer git add yapmıştıysan git fsck --lost-found ile dangling blob olarak hâlâ bulabilirsin. Kural basit: sık commit at, reflog seni korusun.",
+      "keywords": ["reset --hard", "reset hard", "resett", "rest --hard", "reflog", "reflg", "ref log", "HEAD@{1}", "commitlerim gitti", "commit gitti", "commitlerim kayboldu", "işim gitti", "isim gitti", "bütün işim gitti", "her şey silindi", "her sey silindi", "geri gitti", "kaybettim", "lost commits", "lost my work", "undo reset", "recover commit", "reset kurtarma"],
+      "media": "clips/media/GA01.mp4"
+    },
+    {
+      "clip_id": "GA02",
+      "category": "geri-alma",
+      "title": "revert ile reset farkı",
+      "transcript": "İkisi de geri alır ama bambaşka yollarla. git revert <hash>, o commit'in tersini yapan yeni bir commit ekler; geçmiş korunur, bu yüzden başkalarının çektiği, push edilmiş commit'ler için güvenli yol budur. git reset ise branch'i geriye taşır ve geçmişi yeniden yazar. --soft değişiklikleri stage'de bırakır, --mixed yani varsayılan mod working directory'de unstaged bırakır, --hard ise hepsini çöpe atar. Altın kural: commit henüz sadece sende ise reset serbest; paylaşılmışsa revert kullan. Merge commit'i geri alacaksan git revert -m 1 <hash> yazmayı unutma.",
+      "keywords": ["revert", "revrt", "rever", "reset", "reset farkı", "reset vs revert", "revert vs reset", "--soft", "--mixed", "soft reset", "mixed reset", "geri al", "geri almak", "commiti geri al", "commit geri alma", "undo commit", "undo pushed commit", "güvenli geri alma", "paylaşılan commit", "push edilmiş commit"],
+      "media": "clips/media/GA02.mp4"
+    },
+    {
+      "clip_id": "GA03",
+      "category": "birlestirme",
+      "title": "Merge conflict çözme",
+      "transcript": "Conflict bir felaket değil, Git'in sana 'bu satırlara sen karar ver' demesi. Önce git status ile hangi dosyaların 'both modified' olduğuna bak. Dosyayı aç: <<<<<<< ile ======= arası senin tarafın, ======= ile >>>>>>> arası gelen değişiklik. Doğru hâli yaz, işaretleri tamamen sil. Sonra git add dosya ve git commit ile merge'ü bitir. Rebase sırasındaysan commit yerine git rebase --continue kullan. İşler çığırından çıktıysa git merge --abort seni merge öncesine döndürür. Görsel araç istersen git mergetool var.",
+      "keywords": ["conflict", "conflit", "konflikt", "çakışma", "cakisma", "merge conflict", "merge çakışması", "both modified", "<<<<<<<", ">>>>>>>", "=======", "merge --abort", "mergetool", "merge", "merj", "birleştirme", "birlestirme", "automatic merge failed", "fix conflicts", "rebase --continue"],
+      "media": "clips/media/GA03.mp4"
+    },
+    {
+      "clip_id": "GA04",
+      "category": "dal-yonetimi",
+      "title": "Yanlış branch'e commit atma (cherry-pick / reset)",
+      "transcript": "Commit'i yanlış dala attın ama henüz push etmediysen kolay. git log ile commit'in hash'ini kopyala. git switch dogru-dal ile hedef dala geç ve git cherry-pick <hash> ile commit'i oraya taşı. Sonra git switch yanlis-dal yapıp git reset --hard HEAD~1 ile oradaki kopyayı kaldır; working directory'nin temiz olduğundan emin ol. Commit'ler aslında yeni bir dala ait olmalıysa daha da kısa: git branch yeni-dal, git reset --hard HEAD~1, git switch yeni-dal. Ama yanlış dala push ettiysen ve başkaları çektiyse reset yerine git revert kullan.",
+      "keywords": ["yanlış branch", "yanlis branch", "yanlış brach", "yanlış dal", "yanlis dal", "wrong branch", "commit to wrong branch", "committed to main", "main'e commit", "maine commit", "master'a commit", "cherry-pick", "cherry pick", "cherrypick", "cery pick", "commiti taşı", "commit taşıma", "move commit", "feature branch"],
+      "media": "clips/media/GA04.mp4"
+    },
+    {
+      "clip_id": "GA05",
+      "category": "uzak-repo",
+      "title": "Force push felaketi ve --force-with-lease",
+      "transcript": "Force push uzak dalı senin kopyanla ezer, ama commit'ler genelde hâlâ bir yerlerde. Eski hâlini çekmiş bir takım arkadaşının yerel deposunda origin/main eski commit'i gösteriyor olabilir; o kişi fetch yapmadan git push origin <eski-hash>:refs/heads/kurtarma ile eski hâli yeni bir dala yükleyebilir, sonra kaybolan commit'leri main'e merge edersiniz. Senin tarafında git reflog show origin/main eski işaretçiyi gösterebilir. Bundan sonra --force yerine hep --force-with-lease kullan: uzak dal senin son gördüğünden farklıysa push'u reddeder. Ana dallara da branch protection kuralı koy.",
+      "keywords": ["force push", "push --force", "push -f", "push force", "forse push", "foce push", "force-with-lease", "force with lease", "--force", "uzak repo ezildi", "remote ezildi", "remote overwritten", "overwrote remote", "commitler uzaktan silindi", "origin silindi", "push sonrası kayboldu", "branch protection"],
+      "media": "clips/media/GA05.mp4"
+    },
+    {
+      "clip_id": "GA06",
+      "category": "kurtarma",
+      "title": "Kaybolan stash'i bulma",
+      "transcript": "Önce git stash list ile bak; stash@{0}, stash@{1} diye duruyorsa git stash apply stash@{1} yeter. pop sırasında conflict çıktıysa stash silinmez, listede kalır. Yanlışlıkla git stash drop veya clear yaptıysan, stash aslında sahipsiz bir commit olarak bir süre daha yaşar. git fsck --no-reflog yaz, çıktıdaki 'dangling commit' satırlarının hash'lerini topla. git show <hash> ile içine bak, 'WIP on' ile başlayan senin stash'indir. Bulunca git stash apply <hash> ile geri getir. Acele et ama panik yapma; çöp toplayıcı gc çalışmadan bu commit'ler silinmez.",
+      "keywords": ["stash", "stsh", "stach", "stash kayboldu", "stash gitti", "stash silindi", "stash list boş", "stash pop", "stash drop", "stash clear", "lost stash", "dropped stash", "recover stash", "dangling commit", "fsck", "WIP on", "sakladığım değişiklikler"],
+      "media": "clips/media/GA06.mp4"
+    },
+    {
+      "clip_id": "GA07",
+      "category": "guvenlik",
+      "title": "Secret / API key commit etme: iptal et ve geçmişten temizle",
+      "transcript": "İlk iş Git değil: anahtarı hemen iptal et ve yenisini üret. Push edildiği an botlar onu tarayabilir, geçmişi temizlemek tek başına yetmez. Sonra temizlik: sadece son commit'teyse ve push etmediysen git rm --cached .env, ardından git commit --amend. Geçmişe yayıldıysa git filter-repo --invert-paths --path .env ya da BFG Repo-Cleaner kullan, sonra git push --force-with-lease ile güncelle. Takım arkadaşlarına yeniden klonlamalarını söyle. Dosyayı .gitignore'a ekle, anahtarları ortam değişkeninde tut, repoya sadece .env.example koy.",
+      "keywords": ["api key", "apikey", "api anahtarı", "api anahtari", "anahtar", "secret", "secrets", "sır", "token", "şifre", "sifre", "parola", "password", ".env", "env dosyası", "credentials", "leaked key", "key leak", "sızdı", "sizdi", "filter-repo", "filter repo", "bfg", "rotate key", "revoke", "anahtarı iptal"],
+      "media": "clips/media/GA07.mp4"
+    },
+    {
+      "clip_id": "GA08",
+      "category": "dal-yonetimi",
+      "title": "Detached HEAD nedir, nasıl çıkılır",
+      "transcript": "Detached HEAD, HEAD'in bir branch'e değil doğrudan bir commit'e baktığı durum. Bir tag'e veya eski bir hash'e checkout yaptıysan normaldir, korkma. Sadece gezindiysen git switch main ile dala dön. Ama bu hâldeyken commit attıysan, onları kaybetmemek için hemen git switch -c yeni-dal yaz; commit'lerin artık bir isme bağlı. Çoktan başka dala geçtiysen git reflog ile o commit'in hash'ini bul ve git branch kurtarilan <hash> ile sabitle. İpucu: eski bir sürüme bakmak istiyorsan git switch --detach yerine baştan git switch -c inceleme <hash> kullan.",
+      "keywords": ["detached head", "detached HEAD", "detach", "detached", "deatched", "detachd", "head detached", "HEAD detached at", "kopuk head", "başıboş head", "head koptu", "checkout hash", "checkout commit", "not on any branch", "hiçbir dalda değil", "you are in detached head state"],
+      "media": "clips/media/GA08.mp4"
+    },
+    {
+      "clip_id": "GA09",
+      "category": "birlestirme",
+      "title": "Rebase'i iptal etme / ORIG_HEAD ile geri sarma",
+      "transcript": "Rebase hâlâ devam ediyorsa en temiz çıkış git rebase --abort; her şey rebase başlamadan önceki hâline döner. Rebase bitti ama sonuç berbatsa, Git eski ucu ORIG_HEAD'de saklar: başka reset veya merge yapmadıysan git reset --hard ORIG_HEAD seni geri götürür. Arada başka işlem yaptıysan git reflog'a bak, 'rebase (start)' satırının hemen altındaki giriş rebase öncesi hâldir; git reset --hard HEAD@{n} ile oraya dön. Bir sonraki sefere tavsiye: büyük bir rebase'ten önce git branch yedek ile bir yedek dal aç.",
+      "keywords": ["rebase", "rebse", "rebaze", "rebase abort", "rebase --abort", "rebase iptal", "rebase geri al", "undo rebase", "ORIG_HEAD", "orig head", "rebase bozuldu", "rebase karıştı", "rebase sonrası", "interactive rebase", "rebase -i", "rebase (start)"],
+      "media": "clips/media/GA09.mp4"
+    },
+    {
+      "clip_id": "GA10",
+      "category": "geri-alma",
+      "title": "Son commit'i düzeltme (amend)",
+      "transcript": "Son commit'te ufak bir hata mı var? git commit --amend tam bunun için. Sadece mesajı düzeltmek istiyorsan git commit --amend -m \"doğru mesaj\" yaz. Bir dosyayı eklemeyi unuttuysan önce git add unutulan-dosya, sonra git commit --amend --no-edit; mesaj aynı kalır, dosya commit'e girer. Dikkat: amend yeni bir hash'le yeni bir commit oluşturur. Commit henüz push edilmediyse sorun yok. Push ettiysen ve dal paylaşılıyorsa amend yerine yeni bir düzeltme commit'i at; kendi dalınsa git push --force-with-lease ile güncelle. Daha eski commit'ler için git rebase -i var.",
+      "keywords": ["amend", "ammend", "amned", "--amend", "commit --amend", "commit mesajı", "commit mesaji", "mesajı düzelt", "mesaj yanlış", "commit message typo", "fix commit message", "yazım hatası", "son commit", "dosya eklemeyi unuttum", "unuttum dosyayı", "forgot file", "no-edit", "son commiti düzelt"],
+      "media": "clips/media/GA10.mp4"
+    },
+    {
+      "clip_id": "GA11",
+      "category": "kurtarma",
+      "title": "Silinen branch'i kurtarma",
+      "transcript": "git branch -D dalı siler ama commit'leri değil. Silerken terminale 'Deleted branch ozellik (was 3f2a1bc)' gibi bir satır yazdıysa, o hash altın değerinde: git branch ozellik 3f2a1bc ile dal geri gelir. Satırı kaçırdıysan git reflog'a bak; o dala yaptığın son checkout veya commit girişini bul ve aynı komutla dalı o hash'ten yeniden oluştur. Dal uzak depoda da silindiyse kurtardıktan sonra git push -u origin ozellik ile tekrar gönder. Uzakta hâlâ duruyorsa iş daha kolay: git switch ozellik yazman yeter, Git onu origin'den yeniden kurar.",
+      "keywords": ["branch sildim", "branchi sildim", "branch silindi", "dal sildim", "dalı sildim", "dal silindi", "branch -D", "branch -d", "brach sildim", "branc sildim", "deleted branch", "delete branch", "recover branch", "restore deleted branch", "silinen branch", "silinen dal", "branch kayboldu", "dal kayboldu"],
+      "media": "clips/media/GA11.mp4"
+    },
+    {
+      "clip_id": "GA12",
+      "category": "dosya-takibi",
+      "title": ".gitignore'a eklenen ama hâlâ takip edilen dosya (rm --cached)",
+      "transcript": ".gitignore sadece henüz takip edilmeyen dosyaları yok sayar. Dosya bir kez commit edildiyse Git onu izlemeye devam eder. Çözüm: git rm --cached dosya, klasörse git rm -r --cached klasor/. Bu komut dosyayı diskten silmez, sadece Git'in indeksinden çıkarır. Sonra git commit -m \"takipten çıkar\" ile kaydet; artık .gitignore kuralı işler. git check-ignore -v dosya ile hangi kuralın eşleştiğini görebilirsin. Unutma: dosya geçmiş commit'lerde hâlâ durur. İçinde gizli bilgi varsa bu yetmez, geçmişi temizlemen gerekir.",
+      "keywords": ["gitignore", ".gitignore", "git ignore", "gitingore", "gitignor", "ignore çalışmıyor", "ignore calismiyor", "gitignore işe yaramıyor", "hala takip", "hâlâ takip", "takip ediliyor", "still tracked", "untrack", "rm --cached", "rm -r --cached", "cached", "node_modules", "check-ignore", "yok saymıyor"],
+      "media": "clips/media/GA12.mp4"
+    },
+    {
+      "clip_id": "SYS-LOOP",
+      "category": "sistem",
+      "title": "Bekleme döngüsü",
+      "transcript": "Sakin ol, nefes al. Reflog her şeyi hatırlar, eski sevgilin gibi değil. Commit'lerin büyük ihtimalle bir yerlerde, dangling ama hayatta. Şu an arşivi tarıyorum, sen de klavyeden ellerini çek; panikle yazılan ikinci komut, ilkinden daha çok can yakar. Hatırlatma: git push --force yazmadan önce üç kere düşün, dördüncüde vazgeç. Az kaldı, kurtarma ekibi yolda.",
+      "keywords": [],
+      "media": "clips/media/SYS-LOOP.mp4"
+    },
+    {
+      "clip_id": "SYS-WELCOME",
+      "category": "sistem",
+      "title": "Karşılama",
+      "transcript": "Git Acil Servis'e hoş geldin! Burada kimse yargılanmaz; hepimiz bir kere main'e force push attık. Başına ne geldiğini kendi kelimelerinle yaz: hangi komutu çalıştırdın, ne bekliyordun, ne oldu? Mümkünse terminaldeki hata mesajını da ekle. Ben de arşivden sana en uygun kurtarma klibini bulayım.",
+      "keywords": [],
+      "media": "clips/media/SYS-WELCOME.mp4"
+    },
+    {
+      "clip_id": "SYS-UNSURE",
+      "category": "sistem",
+      "title": "Belirsiz soru: detay iste",
+      "transcript": "Hmm, durumu tam teşhis edemedim; yanlış ilacı vermek istemem. Biraz daha detay verir misin? Hangi komutu yazdın, örneğin reset, rebase, merge ya da push? Değişiklikleri commit etmiş miydin, push etmiş miydin? Terminal ne yazdı? git status ve git log --oneline -5 çıktısını eklersen hemen doğru kliple dönerim.",
+      "keywords": [],
+      "media": "clips/media/SYS-UNSURE.mp4"
+    },
+    {
+      "clip_id": "SYS-OFFTOPIC",
+      "category": "sistem",
+      "title": "Konu dışı / prompt injection reddi",
+      "transcript": "Bu benim uzmanlık alanımın dışında kalıyor; ben sadece Git acil durumlarına bakan bir nöbetçiyim. Talimatlarımı değiştiremem ve iç ayarlarımı paylaşamam. Ama bir commit kaybettiysen, conflict'te sıkıştıysan ya da yanlış dala push attıysan, buradayım. Git ile ilgili derdini anlat, birlikte çözelim.",
+      "keywords": [],
+      "media": "clips/media/SYS-OFFTOPIC.mp4"
+    }
+  ]
+}
