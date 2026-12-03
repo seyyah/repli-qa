@@ -1,0 +1,231 @@
+{
+  "version": 3,
+  "persona": "Nöbetçi Dr. Reflog — Git Acil Servisi'nin sakin ama esprili nöbetçi hekimi",
+  "idle_clip_id": "IDLE_LOOP",
+  "default_fallback_id": "FALLBACK_UNSURE",
+  "popular_ids": ["GIT_PUSHREJECT_01", "GIT_STATUS_01", "GIT_MERGE_01"],
+  "categories": {
+    "kurtarma": "Kaybolmuş görünen commit, dal veya stash'i geri getirme",
+    "geri-alma": "Yapılmış bir commit'i düzeltme veya geri alma",
+    "catisma": "Merge / rebase sırasında çıkan çakışmalar ve yarım kalan işlemler",
+    "uzak-depo": "Push, pull ve uzak depo (GitHub) ile ilgili hatalar",
+    "dal-yonetimi": "HEAD ve dal konumuyla ilgili karışıklıklar",
+    "takip": "Git'in hangi dosyaları izlediğiyle ilgili sorunlar",
+    "guvenlik": "Gizli bilgi (anahtar, parola, .env) sızıntısı",
+    "temel": "Git'e yeni başlayanların kafa karışıklıkları",
+    "sistem": "Bekleme döngüsü ve güvenli fallback klipleri"
+  },
+  "clips": [
+    {
+      "id": "GIT_RESET_01",
+      "category": "kurtarma",
+      "title": "git reset --hard sonrası kayıp commit'leri kurtarma",
+      "keywords": ["reset --hard", "reset hard", "hard reset", "reflog", "commitlerim gitti", "commit kayboldu", "commitlerim kayboldu", "silinen commit", "commit sildim"],
+      "commands": ["git reflog", "git reset --hard HEAD@{1}"],
+      "transcript": "Teşhis: reset --hard sonrası commit kaybı. İyi haber şu: commit'lenmiş hiçbir şey hemen ölmez, Git onları en az otuz gün reflog'da saklar. Tedavi: git reflog yaz ve listede reset'ten hemen önceki satırı bul, mesela HEAD@{1}. Sonra git reset --hard HEAD@{1}. Commit'lerin geri döner. Uyarı: hiç commit'lenmemiş değişiklikler reflog'da yoktur, onlar için tek şans editörünün geri al geçmişi.",
+      "video": "media/GIT_RESET_01.mp4"
+    },
+    {
+      "id": "GIT_BRANCH_01",
+      "category": "kurtarma",
+      "title": "Silinen dalı geri getirme",
+      "keywords": ["branch -d", "branch -D", "dalı sildim", "branch sildim", "silinen dal", "silinen branch", "deleted branch", "dal silindi", "branch silindi"],
+      "commands": ["git reflog", "git branch eski-dal <sha>", "git switch eski-dal"],
+      "transcript": "Teşhis: silinmiş dal. Dal dediğin şey aslında bir commit'e yapıştırılmış isim etiketidir; etiket gitti ama commit'ler duruyor. Tedavi: git reflog ile o dalda yaptığın son commit'i bul ve SHA'sını kopyala. Sonra git branch eski-dal SHA yaz; dal aynı yerden yeniden doğar. Dal uzakta hâlâ duruyorsa iş daha kolay: git switch eski-dal yeterli, Git onu origin'den kendisi getirir.",
+      "video": "media/GIT_BRANCH_01.mp4"
+    },
+    {
+      "id": "GIT_STASH_01",
+      "category": "kurtarma",
+      "title": "Kaybolan / drop edilen stash'i bulma",
+      "keywords": ["stash", "stash pop", "stash drop", "stash kayboldu", "stash sildim", "stash gitti"],
+      "commands": ["git stash list", "git fsck --unreachable | grep commit", "git stash apply <sha>"],
+      "transcript": "Teşhis: kaybolan stash. Önce sakin ol ve git stash list yaz; çoğu zaman stash orada seni bekliyordur. Listede yoksa da umut var: düşürülen stash'ler bir süre sahipsiz commit olarak yaşamaya devam eder. git fsck --unreachable ile bu commit'leri tara, mesajı WIP on diye başlayanı bul ve git stash apply SHA ile geri uygula. Not: stash pop çakışmayla biterse stash silinmez, listede kalır.",
+      "video": "media/GIT_STASH_01.mp4"
+    },
+    {
+      "id": "GIT_AMEND_01",
+      "category": "geri-alma",
+      "title": "Son commit'i düzeltme (mesaj / unutulan dosya)",
+      "keywords": ["amend", "commit mesajı", "mesajı yanlış", "mesajı değiştir", "dosyayı unuttum", "son commite ekle", "typo commit", "commit mesajında hata"],
+      "commands": ["git add unutulan.txt", "git commit --amend", "git commit --amend -m \"yeni mesaj\""],
+      "transcript": "Teşhis: son commit'te küçük bir kusur. Mesajda yazım hatası mı var, bir dosyayı mı unuttun? Unutulan dosyayı git add ile ekle, sonra git commit --amend yaz; açılan editörde mesajı da düzeltebilirsin. Sadece mesaj içinse git commit --amend -m ve yeni mesaj yeter. Hayati kural: bu commit henüz push edilmediyse. Push ettiysen amend tarihi değiştirir; o zaman revert klibine geç.",
+      "video": "media/GIT_AMEND_01.mp4"
+    },
+    {
+      "id": "GIT_UNDO_01",
+      "category": "geri-alma",
+      "title": "Son commit'i geri al, değişiklikler kalsın (reset --soft)",
+      "keywords": ["reset --soft", "soft reset", "commiti geri al", "son commiti iptal", "commit etmemiş olayım", "erken commit", "değişiklikler kalsın"],
+      "commands": ["git reset --soft HEAD~1", "git reset --mixed HEAD~1"],
+      "transcript": "Teşhis: erken commit. İşin bitmeden commit'ledin ama emeğini kaybetmek istemiyorsun. Tedavi: git reset --soft HEAD~1. Bu komut commit'i söker, değişikliklerin ise staging alanında aynen bekler. Düzenle ve yeniden commit'le. Değişiklikleri staging'den de çıkarmak istersen soft yerine mixed kullan. Dikkat: commit push edildiyse bu yöntem değil, revert kullanılır.",
+      "video": "media/GIT_UNDO_01.mp4"
+    },
+    {
+      "id": "GIT_REVERT_01",
+      "category": "geri-alma",
+      "title": "Push edilmiş hatalı commit'i güvenle geri alma (revert)",
+      "keywords": ["revert", "push ettim geri al", "pushlanmış commit", "prod bozuldu", "maine hatalı commit", "paylaşılan dal", "pushladığım commit"],
+      "commands": ["git log --oneline", "git revert <sha>", "git push"],
+      "transcript": "Teşhis: paylaşılan dalda hatalı commit, belki de prod düştü. Burada tarihi yeniden yazmak yasak, çünkü takım arkadaşların o commit'i çoktan çekti. Tedavi: git log ile hatalı commit'in SHA'sını bul ve git revert SHA yaz. Git, hatanın tam tersini yapan yeni bir commit oluşturur. Sonra normal bir git push. Geri aldığın şey bir merge commit'iyse git revert -m 1 SHA kullan.",
+      "video": "media/GIT_REVERT_01.mp4"
+    },
+    {
+      "id": "GIT_MERGE_01",
+      "category": "catisma",
+      "title": "Merge conflict çözme",
+      "keywords": ["merge conflict", "conflict", "çakışma", "<<<<<<<", "çatışma", "merge hatası", "both modified", "automatic merge failed"],
+      "commands": ["git status", "# <<<<<<< ve >>>>>>> arasını düzenle", "git add <dosya>", "git commit", "git merge --abort"],
+      "transcript": "Teşhis: merge conflict. Panik yok; bu bir hata değil, bir karar anı. git status çakışan dosyaları listeler. Dosyayı aç: küçüktür işaretlerinin altı senin kodun, eşittir çizgisinden sonrası gelen kod. Doğru hali bırak, işaretleri sil. Sonra git add ve git commit. Kafan karıştıysa git merge --abort her şeyi merge öncesine döndürür.",
+      "video": "media/GIT_MERGE_01.mp4"
+    },
+    {
+      "id": "GIT_REBASE_01",
+      "category": "catisma",
+      "title": "Yarıda kalan / karışan rebase'den çıkış",
+      "keywords": ["rebase", "rebase --abort", "rebase --continue", "rebase yarıda", "interactive rebase", "rebase bozuldu", "rebase sırasında"],
+      "commands": ["git add <dosya>", "git rebase --continue", "git rebase --skip", "git rebase --abort"],
+      "transcript": "Teşhis: rebase ortasında kalmak. Rebase commit'lerini tek tek yeniden oynatır ve her çakışmada durur. Çakışmayı çözdüysen git add, sonra git rebase --continue. Bu commit'i hiç istemiyorsan git rebase --skip. Hiçbir şey anlamadıysan git rebase --abort seni başladığın yere ışınlar. Rebase bitti ama sonuç kötü mü? Reflog'da rebase öncesi satırı bul ve oraya dön.",
+      "video": "media/GIT_REBASE_01.mp4"
+    },
+    {
+      "id": "GIT_PUSHREJECT_01",
+      "category": "uzak-depo",
+      "title": "Push reddedildi (rejected / non-fast-forward)",
+      "keywords": ["rejected", "non-fast-forward", "fetch first", "updates were rejected", "push yapamıyorum", "pushlama yapamıyorum", "push edemiyorum", "pushlayamıyorum", "push olmuyor", "push reddedildi", "push hatası", "push hata veriyor"],
+      "commands": ["git pull --rebase", "# çakışma çıkarsa çöz: git add + git rebase --continue", "git push"],
+      "transcript": "Teşhis: push reddedildi. Hata mesajında rejected ya da non-fast-forward görüyorsan sebep basit: uzakta, senin bilgisayarında olmayan yeni commit'ler var. Tedavi: önce git pull --rebase ile onları al; senin commit'lerin onların üstüne dizilsin. Çakışma çıkarsa çöz ve git rebase --continue de. Sonra git push. Sakın ilk refleks olarak force kullanma, arkadaşının işini silersin.",
+      "video": "media/GIT_PUSHREJECT_01.mp4"
+    },
+    {
+      "id": "GIT_AUTH_01",
+      "category": "uzak-depo",
+      "title": "Kimlik doğrulama hatası (Authentication failed / Permission denied)",
+      "keywords": ["authentication failed", "permission denied", "publickey", "password authentication", "kimlik doğrulama", "şifre kabul", "şifremi kabul", "personal access token", "erişim reddedildi", "403", "could not read username"],
+      "commands": ["git remote -v", "ssh-keygen -t ed25519 -C \"eposta@ornek.com\"", "ssh -T git@github.com"],
+      "transcript": "Teşhis: kapıda kimlik kontrolü. GitHub 2021'den beri HTTPS'te hesap şifresini kabul etmiyor. Şifre sorulduğunda şifren yerine bir Personal Access Token yapıştırmalısın; GitHub'da Settings, Developer settings bölümünden oluşturulur. Hata Permission denied publickey diyorsa SSH anahtarın tanımlı değil: ssh-keygen ile anahtar üret, açık anahtarı GitHub'a ekle ve ssh -T ile bağlantıyı test et.",
+      "video": "media/GIT_AUTH_01.mp4"
+    },
+    {
+      "id": "GIT_LARGEFILE_01",
+      "category": "uzak-depo",
+      "title": "Büyük dosya yüzünden push reddedildi",
+      "keywords": ["large file", "gh001", "100 mb", "100mb", "dosya çok büyük", "büyük dosya", "file size limit", "exceeds", "lfs"],
+      "commands": ["git rm --cached buyuk.zip", "echo buyuk.zip >> .gitignore", "git commit --amend --no-edit", "git push"],
+      "transcript": "Teşhis: aşırı kilolu commit. GitHub 100 megabaytı aşan dosyayı kabul etmez. Dosyayı silip yeni bir commit atmak yetmez, çünkü dosya eski commit'te hâlâ durur. Dosya son commit'teyse: git rm --cached ile takipten çıkar, .gitignore'a ekle ve git commit --amend ile commit'i düzelt. Daha eski commit'lerdeyse git filter-repo gerekir. Büyük dosya gerçekten lazımsa Git LFS kullan.",
+      "video": "media/GIT_LARGEFILE_01.mp4"
+    },
+    {
+      "id": "GIT_FORCE_01",
+      "category": "uzak-depo",
+      "title": "Force push ile ezilen commit'leri kurtarma",
+      "keywords": ["force push", "push -f", "push --force", "force-with-lease", "ezildi", "uzaktaki commitler gitti", "remote silindi", "forceladı"],
+      "commands": ["git reflog show origin/main", "git push --force-with-lease origin <sha>:main"],
+      "transcript": "Teşhis: force push kazası, uzaktaki tarih ezildi. Eski commit'ler büyük ihtimalle hâlâ birinin bilgisayarında. Ezilmeden önce en son pull yapan kişi git reflog show origin/main ile eski SHA'yı bulur. Sonra git push --force-with-lease ile eski hali kontrollü şekilde geri yükler. Bu olaydan çıkan ders: force yerine her zaman force-with-lease.",
+      "video": "media/GIT_FORCE_01.mp4"
+    },
+    {
+      "id": "GIT_DETACHED_01",
+      "category": "dal-yonetimi",
+      "title": "Detached HEAD durumundan çıkış",
+      "keywords": ["detached head", "detached", "head ayrıldı", "dalsız", "checkout sha", "no branch", "not currently on any branch"],
+      "commands": ["git switch -c yeni-dal", "git switch main"],
+      "transcript": "Teşhis: detached HEAD. Korkutucu görünür ama zararsızdır: bir dalın değil, tek bir commit'in üzerindesin. Burada yaptığın commit'leri korumak istiyorsan hemen git switch -c yeni-dal yaz; hepsi o dala bağlanır. Sadece bakmaya geldiysen git switch main ile eve dön. Dal oluşturmadan ayrıldıysan da merak etme, reflog o commit'leri hatırlar.",
+      "video": "media/GIT_DETACHED_01.mp4"
+    },
+    {
+      "id": "GIT_WRONGBRANCH_01",
+      "category": "dal-yonetimi",
+      "title": "Yanlış dala yapılan commit'i doğru dala taşıma",
+      "keywords": ["yanlış dal", "yanlış branch", "wrong branch", "cherry-pick", "maine commit attım", "başka dala taşı", "yanlış dala"],
+      "commands": ["git switch dogru-dal", "git cherry-pick <sha>", "git switch yanlis-dal", "git reset --hard HEAD~1"],
+      "transcript": "Teşhis: commit doğru, adres yanlış. Önce commit'in SHA'sını not al. Doğru dala geç ve git cherry-pick SHA yaz; commit oraya kopyalanır. Sonra yanlış dala dön ve git reset --hard HEAD~1 ile fazlalığı sök. Yanlış dal çoktan push edildiyse reset yerine revert kullan, yoksa takımın tarihini bozarsın.",
+      "video": "media/GIT_WRONGBRANCH_01.mp4"
+    },
+    {
+      "id": "GIT_GITIGNORE_01",
+      "category": "takip",
+      "title": ".gitignore çalışmıyor (dosya zaten takip ediliyor)",
+      "keywords": ["gitignore çalışmıyor", "gitignore işe yaramıyor", "ignore edilmiyor", "gitignore", "node_modules", "rm --cached", "takip etmesin", "hala görünüyor"],
+      "commands": ["git rm -r --cached node_modules", "git commit -m \"node_modules takipten çıkarıldı\""],
+      "transcript": "Teşhis: .gitignore geç kalmış. .gitignore yalnızca henüz takip edilmeyen dosyaları susturur; Git bir dosyayı bir kez commit'lediyse onu izlemeye devam eder. Tedavi: git rm -r --cached ve dosyanın ya da klasörün adı. Dosya diskte kalır, sadece Git'in takibinden çıkar. Sonra commit'le. Dosyada şifre ya da anahtar varsa bu yetmez; güvenlik klibine geç.",
+      "video": "media/GIT_GITIGNORE_01.mp4"
+    },
+    {
+      "id": "GIT_SECRET_01",
+      "category": "guvenlik",
+      "title": "Yanlışlıkla commit edilen API anahtarı / .env",
+      "keywords": [".env", "api key", "api anahtarı", "şifre commit", "parola commit", "secret", "token sızdı", "anahtar sızdı", "filter-repo"],
+      "commands": ["# 1) Anahtarı HEMEN servis panelinden iptal et", "git rm --cached .env", "echo .env >> .gitignore", "git filter-repo --path .env --invert-paths"],
+      "transcript": "Teşhis: kritik, anahtar sızdı. İlk müdahale Git'te değil: hemen servis paneline git, anahtarı iptal et ve yenisini üret; botlar GitHub'ı dakikalar içinde tarar. Sonra git rm --cached .env yaz, dosyayı .gitignore'a ekle ve commit'le. Tarihten tamamen silmek için git filter-repo gerekir. Ama unutma: iptal edilmemiş bir anahtarı hiçbir temizlik kurtarmaz.",
+      "video": "media/GIT_SECRET_01.mp4"
+    },
+    {
+      "id": "GIT_STATUS_01",
+      "category": "takip",
+      "title": "git status'taki kırmızı ve yeşil ne demek?",
+      "keywords": ["kırmızı görünüyor", "kırmızı gözüküyor", "kırmızı yazıyor", "kırmızı çıkıyor", "yeşil görünüyor", "untracked files", "untracked", "changes not staged", "not staged", "changes to be committed", "status ne demek", "stage nedir", "add ne işe yarar", "kırmızı dosyalar"],
+      "commands": ["git add dosya.txt", "git commit -m \"mesaj\"", "git restore dosya.txt   # dikkat: geri alınamaz", "git restore --staged dosya.txt"],
+      "transcript": "Teşhis: hasta sağlıklı, sadece renkler kafa karıştırıyor. git status'taki kırmızı, dosyanın değiştiğini ama henüz commit'e hazırlanmadığını gösterir; yeşil ise commit'e hazır demektir. Untracked başlığı altındaki kırmızılar, Git'in hiç tanımadığı yeni dosyalardır. Tedavi: kaydetmek istiyorsan git add ile ekle, dosya yeşile döner; sonra git commit. Uyarı: değişikliği istemiyorsan git restore onu son commit'teki haline döndürür ve bu geri alınamaz. Yanlışlıkla eklediysen git restore --staged dosyayı tekrar kırmızıya çeker, kodun silinmez.",
+      "video": "media/GIT_STATUS_01.mp4"
+    },
+    {
+      "id": "GIT_PUSHVSCOMMIT_01",
+      "category": "temel",
+      "title": "commit ile push farkı (GitHub'da neden görünmüyor?)",
+      "keywords": ["commit ile push", "push ile commit", "commit push farkı", "github'da görünmüyor", "githubda görünmüyor", "değişikliklerim görünmüyor", "your branch is ahead", "ahead of", "pushlamadım", "push etmeyi unuttum"],
+      "commands": ["git status   # \"Your branch is ahead\" = gönderilmemiş commit var", "git push"],
+      "transcript": "Teşhis: commit ile push'u karıştırmak, en yaygın acemi vakası. Commit, değişikliğini sadece kendi bilgisayarındaki kayda yazar; GitHub bundan habersizdir. Push ise bu commit'leri uzaktaki depoya gönderir. Yani commit ettin ama GitHub'da göremiyorsan, eksik olan sadece git push. Emin olmak için git status'a bak: Your branch is ahead diyorsa, gönderilmeyi bekleyen commit'in var.",
+      "video": "media/GIT_PUSHVSCOMMIT_01.mp4"
+    },
+    {
+      "id": "GIT_FIRSTPUSH_01",
+      "category": "temel",
+      "title": "Projeyi ilk kez GitHub'a yükleme",
+      "keywords": ["ilk kez github", "github'a yükle", "githuba yükle", "github'a nasıl yüklerim", "projeyi yükle", "git init", "remote add", "no upstream branch", "has no upstream", "set-upstream", "origin ekle", "yeni repo"],
+      "commands": ["git init", "git add .", "git commit -m \"ilk commit\"", "git remote add origin https://github.com/kullanici/proje.git", "git push -u origin main"],
+      "transcript": "Teşhis: ilk yükleme heyecanı. Önce GitHub'da boş bir depo oluştur ve README ekleme kutusunu işaretleme. Sonra proje klasöründe git init yaz, git add ile tüm dosyaları ekle ve git commit ile ilk kaydını yap. git remote add origin ile GitHub adresini tanıt. Son olarak git push -u origin main. Buradaki -u bir kere ayarlanır; sonraki seferlerde sadece git push yeterli. No upstream branch hatası alıyorsan, eksik olan tam olarak bu -u.",
+      "video": "media/GIT_FIRSTPUSH_01.mp4"
+    },
+    {
+      "id": "IDLE_LOOP",
+      "category": "sistem",
+      "title": "Triyaj masası — sıranı bekle",
+      "keywords": [],
+      "commands": [],
+      "transcript": "Git Acil Servisine hoş geldin, ben nöbetçi Doktor Reflog. Sakin ol, burada commit'ler kolay kolay ölmez. Şikayetini yaz: hangi komutu çalıştırdın, ekranda ne yazıyor? Hata mesajını aynen yapıştırırsan teşhis çok daha hızlı olur.",
+      "video": "media/IDLE_LOOP.mp4",
+      "loop": true
+    },
+    {
+      "id": "FALLBACK_UNSURE",
+      "category": "sistem",
+      "title": "Belirtiler net değil",
+      "keywords": [],
+      "commands": ["git status", "git log --oneline -5"],
+      "transcript": "Belirtiler net değil, tahminle ameliyat yapmam. Ekranın yanında en olası teşhisleri sıraladım, birine tıklayabilirsin. Ya da bana hangi komutu çalıştırdığını ve terminalin tam olarak ne yazdığını söyle. Hata mesajını kopyalayıp yapıştırmak en hızlı yol.",
+      "video": "media/FALLBACK_UNSURE.mp4",
+      "fallback": true
+    },
+    {
+      "id": "FALLBACK_OFFTOPIC",
+      "category": "sistem",
+      "title": "Konu dışı soru",
+      "keywords": [],
+      "commands": [],
+      "transcript": "Burası Git acil servisi; kalp kırıklığına, maç sonucuna ya da yemek tarifine bakamıyorum. Ama commit'in kaybolduysa, push'un reddedildiyse ya da bir çakışmanın ortasında kaldıysan doğru yerdesin. Şikayetini Git diliyle anlat.",
+      "video": "media/FALLBACK_OFFTOPIC.mp4",
+      "fallback": true
+    },
+    {
+      "id": "FALLBACK_GUARD",
+      "category": "sistem",
+      "title": "Talimat değiştirme / zararlı istek reddi",
+      "keywords": [],
+      "commands": [],
+      "transcript": "Güzel deneme, ama nöbet talimatlarım değişmez. Sistem talimatlarımı göstermem, rol değiştirmem, zararlı komut yazmam. Gerçek bir Git sorunun varsa seve seve bakarım.",
+      "video": "media/FALLBACK_GUARD.mp4",
+      "fallback": true
+    }
+  ]
+}
