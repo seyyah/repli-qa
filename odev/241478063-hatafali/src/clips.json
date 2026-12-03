@@ -1,0 +1,15 @@
+{
+  "NULL_01": {"title": "Boş Fincan", "fal": "Fincanda bir boşluk görüyorum. Birine ulaşmaya çalışıyorsun ama orada kimse yok.", "ipucu": "Nesneye erişmeden önce null veya undefined kontrolü yap. Opsiyonel zincir ?. ve ?? operatörleri işini görür."},
+  "NULL_02": {"title": "Hiçlik Telvesi", "fal": "Telve Python'dan bahsediyor: elindeki şey None. Sözünü tuttuğunu sandığın fonksiyon hiçbir şey döndürmedi.", "ipucu": "Fonksiyonun return ettiği değeri kontrol et. None dönebilecek yerlerde önce is not None ile bak."},
+  "DEP_01": {"title": "Kayıp Misafir", "fal": "Fincanın kenarında davet ettiğin bir misafir görüyorum ama kapıya gelmemiş. Paketin kurulmamış.", "ipucu": "pip install veya npm install ile paketi kur ve doğru sanal ortamda olduğundan emin ol."},
+  "DEP_02": {"title": "Küsmüş Komşular", "fal": "Telvede iki komşu görüyorum. Aynı duvara farklı sürümde boya istiyorlar, bu yüzden kavga var.", "ipucu": "Çakışan paketlerin sürümlerini hizala. Çıktıdaki peer dependency satırı hangi sürümü istediğini söyler."},
+  "MEM_01": {"title": "Taşan Fincan", "fal": "Fincan ağzına kadar dolu. Bir damla daha eklersen taşacak. Belleğin tükenmiş.", "ipucu": "Büyük veriyi parça parça işle, gereksiz referansları bırak. Gerekirse bellek sınırını artır."},
+  "MEM_02": {"title": "Sonsuz Telve", "fal": "Telvede kendi kuyruğunu kovalayan bir halka görüyorum. Fonksiyonun kendini çağırıyor ve bir türlü durmuyor.", "ipucu": "Özyinelemeli fonksiyona bir çıkış koşulu ekle ya da döngüye çevir."},
+  "NET_01": {"title": "Kapalı Kapı", "fal": "Kapıyı çalıyorsun ama içeride kimse yok. Sunucu seni dinlemiyor.", "ipucu": "Servisin çalıştığını ve port numarasının doğru olduğunu kontrol et."},
+  "NET_02": {"title": "Uzayan Bekleyiş", "fal": "Telve uzun bir yol gösteriyor. Cevap gelmeden sabrın tükenecek. Ya da kapıdaki bekçi seni içeri almıyor.", "ipucu": "Zaman aşımı süresini ve ağ bağlantısını kontrol et. CORS hatasıysa sunucuya doğru Access-Control-Allow-Origin başlığını ekle."},
+  "SYN_01": {"title": "Yarım Cümle", "fal": "Fincanda yarım kalmış bir cümle görüyorum. Bir parantez ya da tırnak eksik.", "ipucu": "Hatanın gösterdiği satırdan önceki satırlara bak. Kapanmamış parantez, tırnak veya süslü parantez ara."},
+  "SYN_02": {"title": "Çarpık Sıra", "fal": "Telve düzgün dizilmemiş, biri sıradan çıkmış. Girintilerin kaymış.", "ipucu": "Sekme ve boşluğu karıştırma. Editörde girintileri görünür yap ve eksik iki nokta üst üsteyi kontrol et."},
+  "FS_01": {"title": "Kilitli Çekmece", "fal": "Bir çekmece görüyorum ama anahtar sende değil. İznin yok.", "ipucu": "Dosya izinlerini kontrol et. Linux'ta chmod ile yetki ver, gereksiz yere sudo kullanma."},
+  "FS_02": {"title": "Kaybolan Mektup", "fal": "Fincanda bir mektup arıyorsun ama o adreste yok.", "ipucu": "Dosya yolunu ve çalışma dizinini kontrol et. Göreli yol yerine mutlak yol dene."},
+  "FALLBACK_01": {"title": "Bulanık Fincan", "fal": "Fincan bulanık çıktı. Bu telveden bir şey okuyamıyorum. Bana bir hata mesajı ya da stack trace göster.", "ipucu": "Hatanın tam metnini yapıştır. Hata türü ve ilk satır en önemli kısımdır."}
+}
