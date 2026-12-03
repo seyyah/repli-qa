@@ -1,0 +1,5 @@
+.env
+__pycache__/
+*.pyc
+klipler/_deneme/
+klipler/**/*.gemini
