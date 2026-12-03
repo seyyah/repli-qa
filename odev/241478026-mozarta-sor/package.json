@@ -1,0 +1,12 @@
+{
+  "name": "mozarta-sor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=18"},
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "eval": "node src/evaluate.mjs"
+  }
+}
