@@ -1,0 +1,222 @@
+{
+ "loop": {
+  "video": "klipler/loop.mp4",
+  "transcript": "Lehim Acil Servisi. Sorununu yaz, havyayı yerine koy. Triyaj sürüyor, kimse sıcak uca dokunmasın."
+ },
+ "clips": [
+  {
+   "clip_id": "JOINT_01",
+   "category": "joint",
+   "title": "Soğuk lehim",
+   "video": "klipler/JOINT_01.mp4",
+   "transcript": "Mat ve taneli bir eklem genellikle soğuk lehimdir. Havyayı pad ve bacağa birlikte değdir, ikisi ısınınca teli ekle. Teli çektikten sonra havyayı bir saniye daha tut ve soğurken parçayı kımıldatma. İyi eklem parlak ve küçük bir koni gibidir.",
+   "terms": {
+    "soguk lehim": 3,
+    "mat": 2,
+    "taneli": 2,
+    "puruzlu": 2,
+    "catlak+lehim": 2,
+    "top gibi": 2,
+    "yayilma": 2
+   }
+  },
+  {
+   "clip_id": "JOINT_02",
+   "category": "joint",
+   "title": "Lehim köprüsü",
+   "video": "klipler/JOINT_02.mp4",
+   "transcript": "İki pin arasında istemediğin bir köprü oluştuysa önce flux sür. Temiz ve hafif nemli uçla köprüyü pinler boyunca dışarı doğru çek. Fazlalık gitmiyorsa lehim fitili kullan. Güç vermeden önce multimetreyle kontrol et.",
+   "terms": {
+    "kopru": 3,
+    "pin+yapis": 3,
+    "bacak+birles": 3,
+    "pinler+birbir": 3,
+    "kisa devre": 1
+   }
+  },
+  {
+   "clip_id": "TOOL_01",
+   "category": "tool",
+   "title": "Oksitlenen havya ucu",
+   "video": "klipler/TOOL_01.mp4",
+   "transcript": "Uç kararmışsa oksitlenmiştir ve ısıyı aktaramaz. Pirinç yün ya da nemli süngerle sil, hemen taze lehimle kapla. Eğe veya zımpara kullanma, kaplamayı bozarsın. İşin bitince ucu lehimli bırakıp havyayı kapat.",
+   "terms": {
+    "lehim tutmu": 3,
+    "lehim tutmaz": 3,
+    "lehim yapismi": 3,
+    "oksit": 3,
+    "uc+karar": 3,
+    "uc+siyah": 3,
+    "uc+temiz": 3,
+    "havya ucu": 1
+   }
+  },
+  {
+   "clip_id": "TOOL_02",
+   "category": "tool",
+   "title": "Havya sıcaklığı",
+   "video": "klipler/TOOL_02.mp4",
+   "transcript": "Kurşunlu lehim için üç yüz yirmi, kurşunsuz için üç yüz elli derece civarı iyi bir başlangıçtır. Eklem üç saniyede oluşmuyorsa sıcaklığı körlemesine yükseltme; daha geniş bir uç dene. Aşırı sıcaklık pedi ve komponenti yakar.",
+   "terms": {
+    "derece": 3,
+    "sicaklik": 3,
+    "kac c": 2,
+    "ayarla+havya": 2
+   }
+  },
+  {
+   "clip_id": "TOOL_03",
+   "category": "tool",
+   "title": "Flux kullanımı",
+   "video": "klipler/TOOL_03.mp4",
+   "transcript": "Flux oksit tabakasını temizler ve lehimin akmasını sağlar. Lehimlemeden hemen önce az miktarda sür. Elektronikte yalnızca elektronik flux kullan; tesisat pastası asidiktir ve kartı çürütür. Kalıntıyı izopropil alkolle temizle.",
+   "terms": {
+    "flux": 3,
+    "flaks": 3,
+    "pasta": 1,
+    "recine": 2
+   }
+  },
+  {
+   "clip_id": "REWORK_01",
+   "category": "rework",
+   "title": "Lehim sökme",
+   "video": "klipler/REWORK_01.mp4",
+   "transcript": "Lehim sökmek için iki aracın var. Fitili eklemin üstüne koyup havyayı fitile bastır, lehim örgüye emilsin. Delikli kartta pompa daha hızlıdır. Eski lehim zor eriyorsa önce biraz taze lehim ekle ve bacağı asla zorlayarak çekme.",
+   "terms": {
+    "sok": 3,
+    "fitil": 3,
+    "pompa": 3,
+    "desolder": 3,
+    "fazla kalay": 3,
+    "fazla lehim": 3,
+    "geri al": 1
+   }
+  },
+  {
+   "clip_id": "REWORK_02",
+   "category": "rework",
+   "title": "Kalkan bakır pad",
+   "video": "klipler/REWORK_02.mp4",
+   "transcript": "Pad kalktıysa havyayı çek ve kartın soğumasını bekle. İz sağlamsa üstündeki lakı kazı ve ince bir telle komponent bacağını ize bağla. Teli yapıştırıcıyla sabitle. Bunun nedeni çoğunlukla fazla ısı veya bacağı zorlamaktır.",
+   "terms": {
+    "pad": 3,
+    "bakir+kalk": 3,
+    "yol+kop": 3,
+    "iz+kop": 3,
+    "bakir yol": 2
+   }
+  },
+  {
+   "clip_id": "REWORK_03",
+   "category": "rework",
+   "title": "SMD ve mezar taşı",
+   "video": "klipler/REWORK_03.mp4",
+   "transcript": "SMD parçada önce tek pade lehim koy, parçayı cımbızla tutup o ucu lehimle, hizayı kontrol et ve diğer ucu bitir. Mezar taşı hatasında bir uç diğerinden önce erir ve parça dikilir; iki padi eşit ısıt.",
+   "terms": {
+    "smd": 3,
+    "mezar tasi": 3,
+    "cimbiz": 2,
+    "0805": 3,
+    "0603": 3,
+    "ucu havaya": 2
+   }
+  },
+  {
+   "clip_id": "SAFE_01",
+   "category": "safety",
+   "title": "Havya yanığı",
+   "video": "klipler/SAFE_01.mp4",
+   "transcript": "Yandıysan havyayı yerine koy ve yanan yeri hemen yirmi dakika serin akan suyun altında tut. Buz, diş macunu veya yağ sürme, su toplayan yeri patlatma. Yanık geniş, derin ya da yüzdeyse sağlık kuruluşuna başvur; acilde yüz on iki.",
+   "terms": {
+    "yanik": 3,
+    "yakti": 3,
+    "yandi": 3,
+    "yaktim": 3,
+    "ilk yardim": 2
+   }
+  },
+  {
+   "clip_id": "SAFE_02",
+   "category": "safety",
+   "title": "Duman ve havalandırma",
+   "video": "klipler/SAFE_02.mp4",
+   "transcript": "Lehim dumanının çoğu flux'tan gelir ve solunum yollarını tahriş eder. Yüzünü dumanın üstünde tutma, pencere aç, mümkünse karbon filtreli bir duman emici kullan. Öksürük veya nefes darlığı olursa çalışmayı bırak ve temiz havaya çık.",
+   "terms": {
+    "duman": 3,
+    "havalandir": 3,
+    "solu": 2,
+    "fan": 2,
+    "koku": 2,
+    "nefes": 2
+   }
+  },
+  {
+   "clip_id": "SAFE_03",
+   "category": "safety",
+   "title": "Kurşunlu mu kurşunsuz mu",
+   "video": "klipler/SAFE_03.mp4",
+   "transcript": "Kurşunlu lehim daha kolay akar ama kurşun toksiktir. Okul ve hobi işlerinde kurşunsuz tercih et. Hangisini kullanırsan kullan, çalışırken yeme içme, bitince ellerini sabunla yıka ve artıkları elektronik atık olarak ayır.",
+   "terms": {
+    "kursunlu": 2,
+    "kursunsuz": 2,
+    "kursun": 2,
+    "toksik": 2,
+    "el+yika": 2,
+    "atik": 2
+   }
+  },
+  {
+   "clip_id": "CARE_01",
+   "category": "component",
+   "title": "ESD koruması",
+   "video": "klipler/CARE_01.mp4",
+   "transcript": "Statik elektrik hissetmeyeceğin kadar küçükken bile entegreye zarar verebilir. Antistatik bileklik tak, topraklı mat üzerinde çalış, kartı kenarlarından tut ve hassas parçaları antistatik poşette sakla.",
+   "terms": {
+    "esd": 3,
+    "statik": 3,
+    "bileklik": 3,
+    "antistatik": 3
+   }
+  },
+  {
+   "clip_id": "CARE_02",
+   "category": "component",
+   "title": "Multimetre testi",
+   "video": "klipler/CARE_02.mp4",
+   "transcript": "Önce devrenin gücünü kes. Multimetreyi süreklilik moduna al. Bağlı olması gereken noktalarda bip duymalısın, besleme ile toprak arasında sürekli bip ise kısa devre işaretidir. Büyük kondansatörler ilk anda kısa bir ses verebilir.",
+   "terms": {
+    "multimetre": 3,
+    "sureklilik": 3,
+    "olcu aleti": 3,
+    "avometre": 3,
+    "bip": 2,
+    "kisa devre+test": 2
+   }
+  },
+  {
+   "clip_id": "CARE_03",
+   "category": "component",
+   "title": "Isı ve polarite",
+   "video": "klipler/CARE_03.mp4",
+   "transcript": "LED, elektrolitik kondansatör ve diyotun yönü vardır; lehimlemeden önce kart işaretini kontrol et. Isıya hassas bacaklarda temas süresini üç saniyenin altında tut, gerekirse bacağa pense ya da soğutucu klips takıp ısıyı çek.",
+   "terms": {
+    "led": 3,
+    "polarite": 3,
+    "diyot": 3,
+    "ters tak": 3,
+    "yonu": 2,
+    "isidan": 2,
+    "kondansator": 1
+   }
+  },
+  {
+   "clip_id": "FALLBACK_01",
+   "category": "fallback",
+   "title": "Sorunu netleştirelim",
+   "video": "klipler/FALLBACK_01.mp4",
+   "transcript": "Bu soruyu lehim klipleriyle güvenle yanıtlayamıyorum. Lehim masasındaki belirtiyi yaz: örneğin uç lehim tutmuyor, iki pin birleşti ya da pad kalktı. Tehlikeli veya konu dışı isteklere klip seçmiyorum.",
+   "terms": {}
+  }
+ ]
+}
