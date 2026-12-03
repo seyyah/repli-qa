@@ -29,7 +29,7 @@ python3 serve.py   # sonra tarayıcıda http://127.0.0.1:8000
 - **Klip sınırı:** Klipler şu an gerçek video/ses dosyası değil. `src/clips.json` içindeki 12 fal metni ve 1 fallback metni tarayıcının Türkçe konuşma sentezi (TTS) ile okunur. Gerçek ses/video klipleri sonraki iştir.
 
 ## Demo Video
-- Demo video linki: *(60–90 sn video linki buraya eklenecek)*
+- Demo video linki: https://youtube.com/shorts/WB6s7UGUU2o?feature=share
 
 ## AI Ajan Beyanı
 - **Kullanılan araçlar:** Claude (Anthropic) sohbet arayüzü. SPEC taslağı, `router.py`, `golden_eval.json`, birim testleri, `run_eval.py` ve bu README için adım adım kod üretimi ve yönlendirme alındı. Üretilen her şey terminalde çalıştırılıp çıktılarla doğrulandı.

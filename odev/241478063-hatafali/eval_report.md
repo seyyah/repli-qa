@@ -1,6 +1,6 @@
 # eval_report.md — Hata Falı ☕ (`241478063-hatafali`)
 
-- **Tarih:** 2026-12-03 10:18
+- **Tarih:** 2026-12-03 10:37
 - **Mod:** yalnızca kural katmanı (LLM kapalı)
 - **Soru sayısı:** 29
 - **Komut:** `python odev/241478063-hatafali/run_eval.py`
