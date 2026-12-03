@@ -1,0 +1,1644 @@
+{
+  "version": 1,
+  "characters": {
+    "hayriye": {
+      "name": "Hayriye Abla",
+      "role": "Yurdun kantincisi — 22 yıldır tost çeviriyor, her derdi dinlemiş.",
+      "voice": "tr-TR-EmelNeural",
+      "loop_text": "Hıımm... dur bakayım, tost dönsün bir... düşünüyorum yavrum, düşünüyorum..."
+    }
+  },
+  "clips": [
+    {
+      "clip_id": "CAMASIR",
+      "category": "camasir",
+      "title": "Çamaşırlarım boyandı / makine nasıl kullanılır",
+      "description": "Çamaşır yıkama, renklerin karışması, çekme, deterjan, kurutma, ütü.",
+      "keywords": [
+        [
+          "camasir",
+          1
+        ],
+        [
+          "boyandi",
+          2
+        ],
+        [
+          "boya",
+          1
+        ],
+        [
+          "pembe",
+          2
+        ],
+        [
+          "rengi",
+          1
+        ],
+        [
+          "renkli",
+          1
+        ],
+        [
+          "beyazlar",
+          2
+        ],
+        [
+          "deterjan",
+          2
+        ],
+        [
+          "cekti",
+          1
+        ],
+        [
+          "kurut",
+          1
+        ],
+        [
+          "utu",
+          1
+        ],
+        [
+          "yikadim",
+          1
+        ],
+        [
+          "makineye att",
+          2
+        ]
+      ],
+      "text": {
+        "hayriye": "Eyvah eyvah, beyazla kırmızıyı yine aynı makineye atmışsın değil mi yavrum? Bak şimdi: beyazlar ayrı, renkliler ayrı. Etiketine bak, kazakları otuz derecede yıka, yoksa çocuk kazağına döner. Deterjanı da az koy, köpükten makine boğuluyor."
+      }
+    },
+    {
+      "clip_id": "CAMASIRHANE_SIRA",
+      "category": "camasir",
+      "title": "Çamaşırhanede yer yok / makinede başkasının çamaşırı",
+      "description": "Çamaşırhane sırası, makinede bırakılmış başkasının çamaşırı, boş makine bulamama.",
+      "keywords": [
+        [
+          "camasirhane",
+          3
+        ],
+        [
+          "sira",
+          2
+        ],
+        [
+          "baskasinin",
+          2
+        ],
+        [
+          "birakmis",
+          2
+        ],
+        [
+          "birakmislar",
+          2
+        ],
+        [
+          "bos makine",
+          3
+        ],
+        [
+          "makine yok",
+          3
+        ],
+        [
+          "makineler dolu",
+          3
+        ],
+        [
+          "makine bos degil",
+          3
+        ],
+        [
+          "unutmus",
+          1
+        ]
+      ],
+      "text": {
+        "hayriye": "Ah o çamaşırhane... Yavrum, makinede başkasının çamaşırı bekliyorsa önce bir yarım saat ver, belki gelir. Gelmezse temiz bir sepete özenle koy, üstüne de not bırak. Bir de sabah erken in, yedide makineler bomboş oluyor."
+      }
+    },
+    {
+      "clip_id": "YEMEK",
+      "category": "yemek",
+      "title": "Yurtta ocak yok, ne yiyeceğim",
+      "description": "Yemek, açlık, yurtta pişirme, yemekhane, kahvaltı, ucuz ve pratik yiyecek.",
+      "keywords": [
+        [
+          "yemek",
+          2
+        ],
+        [
+          "yemekhane",
+          2
+        ],
+        [
+          "acim",
+          2
+        ],
+        [
+          "ac kaldim",
+          3
+        ],
+        [
+          "acliktan",
+          3
+        ],
+        [
+          "ocak",
+          2
+        ],
+        [
+          "ne yesem",
+          3
+        ],
+        [
+          "ne yiyecegim",
+          3
+        ],
+        [
+          "yiyecek",
+          2
+        ],
+        [
+          "pisir",
+          2
+        ],
+        [
+          "kahvalti",
+          2
+        ],
+        [
+          "makarna",
+          1
+        ],
+        [
+          "tost",
+          1
+        ],
+        [
+          "aksam yemegi",
+          3
+        ]
+      ],
+      "text": {
+        "hayriye": "Aç mı kaldın yavrum? Önce yemekhanenin saatlerini telefonuna yaz, kaçırma. Odada ocak yasak ama dolabında yulaf, fıstık ezmesi, meyve, ton balığı dursun. Bir de kantine gel, Hayriye Ablan sana kaşarlı tost yapar, ucuz da olur."
+      }
+    },
+    {
+      "clip_id": "BUTCE",
+      "category": "para",
+      "title": "Para ay sonunu getirmiyor",
+      "description": "Harçlık, bütçe, ay sonu, para yetmemesi, tasarruf.",
+      "keywords": [
+        [
+          "para",
+          2
+        ],
+        [
+          "param",
+          2
+        ],
+        [
+          "ay sonu",
+          3
+        ],
+        [
+          "butce",
+          3
+        ],
+        [
+          "harcama",
+          2
+        ],
+        [
+          "harclik",
+          3
+        ],
+        [
+          "tasarruf",
+          3
+        ],
+        [
+          "pahali",
+          1
+        ],
+        [
+          "yetmiyor",
+          1
+        ],
+        [
+          "bes parasiz",
+          3
+        ],
+        [
+          "meteliksiz",
+          3
+        ]
+      ],
+      "text": {
+        "hayriye": "Ay sonu geldi, cüzdan boş değil mi? Ah yavrum, hepimiz geçtik o yollardan. Ayın başında paranı haftalara böl, her hafta o kadarını harca. Dışarıdan kahveyi azalt, yemekhaneyi kullan. Bir de öğrenci indirimlerini sor, utanma."
+      }
+    },
+    {
+      "clip_id": "BURS_KYK",
+      "category": "para",
+      "title": "KYK bursu / kredisi yatmadı",
+      "description": "KYK burs, öğrenim kredisi, burs ödemesinin yatmaması, başvuru durumu.",
+      "keywords": [
+        [
+          "burs",
+          3
+        ],
+        [
+          "bursum",
+          3
+        ],
+        [
+          "kyk",
+          3
+        ],
+        [
+          "kredi",
+          3
+        ],
+        [
+          "ogrenim kredisi",
+          3
+        ],
+        [
+          "yatmadi",
+          2
+        ],
+        [
+          "yatmamis",
+          2
+        ],
+        [
+          "e devlet",
+          1
+        ]
+      ],
+      "text": {
+        "hayriye": "Bursun mu yatmadı yavrum? Önce telaş etme. e-Devlet'ten KYK ekranına gir, başvurun onaylanmış mı, ödeme takviminde ne yazıyor bak. Bir eksik evrak varsa hemen tamamla. Yine çözülmezse yurt idaresine sor, onlar yol gösterir."
+      }
+    },
+    {
+      "clip_id": "YURT_UCRETI",
+      "category": "para",
+      "title": "Yurt ücreti / taksit gecikti",
+      "description": "Yurt ücreti, taksit, yurt borcu, ödeme gecikmesi, muhasebe.",
+      "keywords": [
+        [
+          "yurt ucreti",
+          3
+        ],
+        [
+          "yurt parasi",
+          3
+        ],
+        [
+          "ucret",
+          2
+        ],
+        [
+          "taksit",
+          3
+        ],
+        [
+          "aidat",
+          2
+        ],
+        [
+          "borc",
+          2
+        ],
+        [
+          "odeme",
+          2
+        ],
+        [
+          "odeyemedim",
+          3
+        ],
+        [
+          "gecikti",
+          1
+        ],
+        [
+          "muhasebe",
+          2
+        ]
+      ],
+      "text": {
+        "hayriye": "Taksiti mi geciktirdin yavrum? Saklanma, kaçma. Hemen idareye ya da muhasebeye git, durumunu anlat. Çoğu zaman erteleme ya da bölme yapılabiliyor. Ne kadar erken gidersen o kadar kolay çözülür."
+      }
+    },
+    {
+      "clip_id": "GURULTU",
+      "category": "oda_arkadasi",
+      "title": "Oda arkadaşım gece gürültü yapıyor",
+      "description": "Gürültü, gece müzik, telefonla konuşma, horlama, uyuyamama.",
+      "keywords": [
+        [
+          "gurultu",
+          3
+        ],
+        [
+          "gurultucu",
+          3
+        ],
+        [
+          "sesli",
+          2
+        ],
+        [
+          "ses yapiyor",
+          3
+        ],
+        [
+          "uyuyamiyorum",
+          2
+        ],
+        [
+          "uyku",
+          1
+        ],
+        [
+          "muzik",
+          2
+        ],
+        [
+          "telefonla konus",
+          2
+        ],
+        [
+          "horluyor",
+          3
+        ],
+        [
+          "horlama",
+          3
+        ],
+        [
+          "bagiriyor",
+          2
+        ],
+        [
+          "kulaklik",
+          1
+        ]
+      ],
+      "text": {
+        "hayriye": "Uykusuz kalmışsın, gözlerinden belli yavrum. Oda arkadaşınla sakin bir anında konuş. Gece on birden sonra kulaklık takmasını kibarca rica et. Sen de kulak tıkacı al, bir işe yarar. Yine olmazsa kat sorumlusuna söyle."
+      }
+    },
+    {
+      "clip_id": "TEMIZLIK",
+      "category": "oda_arkadasi",
+      "title": "Oda arkadaşım temizlik yapmıyor",
+      "description": "Oda temizliği, bulaşık, çöp, dağınıklık, oda arkadaşının pasaklılığı.",
+      "keywords": [
+        [
+          "temizlik",
+          3
+        ],
+        [
+          "temizlemiyor",
+          3
+        ],
+        [
+          "temizle",
+          2
+        ],
+        [
+          "bulasik",
+          3
+        ],
+        [
+          "pis$",
+          2
+        ],
+        [
+          "pislik",
+          2
+        ],
+        [
+          "daginik",
+          2
+        ],
+        [
+          "cop",
+          2
+        ],
+        [
+          "copu",
+          2
+        ],
+        [
+          "toplamiyor",
+          2
+        ],
+        [
+          "supur",
+          2
+        ]
+      ],
+      "text": {
+        "hayriye": "Ah, pasaklı oda arkadaşı... Yavrum, kızarak değil, bir çizelge yaparak çöz. Kapının arkasına as: pazartesi sen çöp, salı o. Herkes kendi bulaşığını aynı gün yıkasın. Yazılı olunca kimse kaçamaz."
+      }
+    },
+    {
+      "clip_id": "ODA_DEGISIMI",
+      "category": "oda_arkadasi",
+      "title": "Oda arkadaşımla anlaşamıyorum, oda değiştirmek istiyorum",
+      "description": "Oda değişikliği, başka odaya geçme, oda arkadaşıyla genel geçimsizlik, dilekçe.",
+      "keywords": [
+        [
+          "oda degis",
+          3
+        ],
+        [
+          "odami degis",
+          3
+        ],
+        [
+          "odami degistir",
+          3
+        ],
+        [
+          "baska oda",
+          3
+        ],
+        [
+          "baska odaya",
+          3
+        ],
+        [
+          "anlasamiyor",
+          2
+        ],
+        [
+          "anlasamiyoruz",
+          2
+        ],
+        [
+          "gecinemiyor",
+          2
+        ],
+        [
+          "gecinemiyoruz",
+          2
+        ],
+        [
+          "tasinmak",
+          2
+        ],
+        [
+          "dilekce",
+          2
+        ]
+      ],
+      "text": {
+        "hayriye": "Anlaşamıyor musunuz yavrum? Önce bir kere açık açık konuşun, belki derdin başka bir şeydir. Olmuyorsa hiç uzatma, yurt idaresine oda değişikliği dilekçesi ver. Boş yer çıkınca seni başka odaya alırlar."
+      }
+    },
+    {
+      "clip_id": "KOKU_SIGARA",
+      "category": "oda_arkadasi",
+      "title": "Odada sigara, yemek ya da ayakkabı kokusu",
+      "description": "Koku, sigara, duman, elektronik sigara, ayakkabı kokusu, havalandırma, sigara içme kuralları.",
+      "keywords": [
+        [
+          "koku",
+          3
+        ],
+        [
+          "kokuyor",
+          3
+        ],
+        [
+          "sigara",
+          3
+        ],
+        [
+          "duman",
+          2
+        ],
+        [
+          "ayakkabi",
+          1
+        ],
+        [
+          "havalandir",
+          2
+        ],
+        [
+          "pencere",
+          1
+        ],
+        [
+          "parfum",
+          1
+        ],
+        [
+          "vape",
+          3
+        ]
+      ],
+      "text": {
+        "hayriye": "Burnun mu yandı yavrum? Önce pencereyi aç, odayı her sabah on dakika havalandır. Ayakkabıları kapının dışındaki dolaba koyun. Sigara ise odada, koridorda yasak; içen varsa dışarıdaki sigara alanına gitsin. Sağlığın için kat sorumlusuna da söyle."
+      }
+    },
+    {
+      "clip_id": "GIRIS_SAATI",
+      "category": "kurallar",
+      "title": "Giriş saati, izin, geç kalma, dışarıda kalma",
+      "description": "Yurda giriş-çıkış saati, geç kalma, gece izni, hafta sonu izni, kapının kapanması, dışarıda kalma, yoklama.",
+      "keywords": [
+        [
+          "giris saati",
+          3
+        ],
+        [
+          "cikis saati",
+          3
+        ],
+        [
+          "kapi",
+          2
+        ],
+        [
+          "kapiyi",
+          2
+        ],
+        [
+          "gec kal",
+          3
+        ],
+        [
+          "gec geldim",
+          3
+        ],
+        [
+          "disarida kal",
+          3
+        ],
+        [
+          "disarida kaldim",
+          3
+        ],
+        [
+          "izin",
+          2
+        ],
+        [
+          "izni",
+          2
+        ],
+        [
+          "gece izni",
+          3
+        ],
+        [
+          "geceleme",
+          3
+        ],
+        [
+          "hafta sonu eve",
+          3
+        ],
+        [
+          "kacta kapan",
+          3
+        ],
+        [
+          "kapaniyor",
+          2
+        ],
+        [
+          "yoklama",
+          2
+        ],
+        [
+          "kilitli",
+          2
+        ]
+      ],
+      "text": {
+        "hayriye": "Geç mi kalacaksın yavrum? Önce yurdun giriş saatini öğren, panoda yazıyor. Eve ya da arkadaşa gideceksen çıkmadan izin formunu doldur, sonra kimse seni merak etmesin. Dışarıda kaldıysan kapıda Nizamettin'e haber ver, o yolunu bilir."
+      }
+    },
+    {
+      "clip_id": "ZIYARETCI",
+      "category": "kurallar",
+      "title": "Misafir / ziyaretçi gelebilir mi",
+      "description": "Ziyaretçi, misafir, ailenin ya da arkadaşın yurda gelmesi, yatılı misafir.",
+      "keywords": [
+        [
+          "ziyaret",
+          3
+        ],
+        [
+          "ziyaretci",
+          3
+        ],
+        [
+          "misafir",
+          3
+        ],
+        [
+          "gelebilir mi",
+          2
+        ],
+        [
+          "kalabilir mi",
+          2
+        ],
+        [
+          "yatili",
+          2
+        ],
+        [
+          "annem gel",
+          3
+        ],
+        [
+          "babam gel",
+          3
+        ],
+        [
+          "ailem gel",
+          3
+        ],
+        [
+          "arkadasim gel",
+          3
+        ]
+      ],
+      "text": {
+        "hayriye": "Misafirin mi gelecek yavrum, ne güzel! Ziyaretçiler genelde odaya çıkamıyor, aşağıdaki ziyaretçi salonunda oturuyorsunuz. Kimlikleriyle kapıda kayıt yaptırsınlar. Yatılı misafir ise yasak, onu da bil."
+      }
+    },
+    {
+      "clip_id": "KARGO",
+      "category": "kurallar",
+      "title": "Kargom geldi, teslim kuralları",
+      "description": "Kargo, paket, sipariş, kurye, kargo teslim saatleri, kaçırılan kargo.",
+      "keywords": [
+        [
+          "kargo",
+          3
+        ],
+        [
+          "kargom",
+          3
+        ],
+        [
+          "paket",
+          2
+        ],
+        [
+          "siparis",
+          2
+        ],
+        [
+          "kurye",
+          3
+        ],
+        [
+          "teslim",
+          2
+        ],
+        [
+          "posta",
+          2
+        ]
+      ],
+      "text": {
+        "hayriye": "Kargon mu var yavrum? Siparişte adresine oda numaranı ve telefonunu mutlaka yaz. Kargolar kapıdaki danışmaya bırakılıyor, Nizamettin defterine yazıyor. Akşam gelip imzanla alırsın, kimseye de 'benimkini al' deme."
+      }
+    },
+    {
+      "clip_id": "YURT_KURALI",
+      "category": "kurallar",
+      "title": "Bu yasak mı / serbest mi (katalogda olmayan yurt kuralları)",
+      "description": "Yurtta bir şeyin yasak olup olmadığı, evcil hayvan, elektrikli alet, yönetmelik; katalogda net cevabı olmayan yurt kuralları.",
+      "keywords": [
+        [
+          "yasak mi",
+          3
+        ],
+        [
+          "serbest mi",
+          3
+        ],
+        [
+          "kural",
+          2
+        ],
+        [
+          "kurallar",
+          2
+        ],
+        [
+          "yonetmelik",
+          3
+        ],
+        [
+          "evcil",
+          3
+        ],
+        [
+          "kedi",
+          2
+        ],
+        [
+          "kopek",
+          2
+        ],
+        [
+          "hamster",
+          2
+        ],
+        [
+          "izin veriliyor mu",
+          3
+        ],
+        [
+          "getirebilir miyim",
+          2
+        ],
+        [
+          "kettle",
+          2
+        ],
+        [
+          "elektrikli",
+          1
+        ]
+      ],
+      "text": {
+        "hayriye": "Onu ben kesin bilemem yavrum, her yurdun kuralı biraz farklı. Yanlış bir şey söyleyip seni yakmayayım. Yurt idaresine bir sor, ya da yönetmeliği panodan oku. Emin olmadan da yapma."
+      }
+    },
+    {
+      "clip_id": "HASTALIK",
+      "category": "saglik_ruh",
+      "title": "Grip oldum, hastayım, nereye gideyim",
+      "description": "Hafif hastalık, grip, nezle, ateş, baş ağrısı, mide bulantısı, doktor, revir, mediko. Acil olmayan durumlar.",
+      "keywords": [
+        [
+          "hasta",
+          3
+        ],
+        [
+          "hastayim",
+          3
+        ],
+        [
+          "grip",
+          3
+        ],
+        [
+          "nezle",
+          3
+        ],
+        [
+          "ates",
+          2
+        ],
+        [
+          "atesim",
+          3
+        ],
+        [
+          "bas agri",
+          3
+        ],
+        [
+          "basim agriyor",
+          3
+        ],
+        [
+          "oksur",
+          2
+        ],
+        [
+          "bogaz",
+          2
+        ],
+        [
+          "doktor",
+          2
+        ],
+        [
+          "revir",
+          3
+        ],
+        [
+          "mediko",
+          3
+        ],
+        [
+          "ilac",
+          2
+        ],
+        [
+          "midem",
+          2
+        ],
+        [
+          "soguk alg",
+          3
+        ]
+      ],
+      "text": {
+        "hayriye": "Hasta mı oldun yavrum, vah vah. Bol su iç, dinlen, ben sana bir ıhlamur yaparım. Ateşin düşmüyorsa okulun mediko birimine ya da aile hekimine git, kendi kafana göre ilaç alma. Oda arkadaşına da söyle, seni yoklasın."
+      }
+    },
+    {
+      "clip_id": "EV_OZLEMI",
+      "category": "saglik_ruh",
+      "title": "Evimi, ailemi özledim",
+      "description": "Ev özlemi, aileyi özleme, memleket hasreti, eve dönmek isteme.",
+      "keywords": [
+        [
+          "ozledim",
+          3
+        ],
+        [
+          "ozluyorum",
+          3
+        ],
+        [
+          "ozlem",
+          3
+        ],
+        [
+          "annemi",
+          2
+        ],
+        [
+          "babami",
+          2
+        ],
+        [
+          "ailemi",
+          2
+        ],
+        [
+          "eve donmek",
+          3
+        ],
+        [
+          "evime",
+          2
+        ],
+        [
+          "memleket",
+          2
+        ]
+      ],
+      "text": {
+        "hayriye": "Evini mi özledin yavrum? Gel otur şöyle. Ben de ilk geldiğimde gece ağlardım. Annenle görüntülü konuş, sesini duy. Odana evden bir şey koy, bir fotoğraf, bir battaniye. Birkaç hafta sonra burası da evin olacak, söz."
+      }
+    },
+    {
+      "clip_id": "YALNIZLIK",
+      "category": "saglik_ruh",
+      "title": "Yalnızım, hafta sonu yurtta kimse yok",
+      "description": "Yalnızlık, arkadaş edinememe, hafta sonu yurdun boşalması, sıkılma, sosyalleşme.",
+      "keywords": [
+        [
+          "yalniz",
+          3
+        ],
+        [
+          "yalnizim",
+          3
+        ],
+        [
+          "kimse yok",
+          3
+        ],
+        [
+          "arkadasim yok",
+          3
+        ],
+        [
+          "arkadas edin",
+          3
+        ],
+        [
+          "sikildim",
+          2
+        ],
+        [
+          "canim sikkin",
+          2
+        ],
+        [
+          "herkes gitti",
+          3
+        ],
+        [
+          "tek basima",
+          2
+        ],
+        [
+          "sosyal",
+          2
+        ],
+        [
+          "kulup",
+          2
+        ]
+      ],
+      "text": {
+        "hayriye": "Herkes gitti, yurt boş kaldı değil mi yavrum? Gel kantine, burada her zaman birileri olur. Okulun kulüplerine bir göz at, bir tanesine yazıl. Ortak salonda film akşamı var, sen de in. Bir kişiye selam ver, gerisi gelir."
+      }
+    },
+    {
+      "clip_id": "SINAV_STRESI",
+      "category": "saglik_ruh",
+      "title": "Sınav haftası, çalışamıyorum, stresliyim",
+      "description": "Sınav stresi, vize, final, ders çalışamama, odaklanamama, çalışma salonu.",
+      "keywords": [
+        [
+          "sinav",
+          3
+        ],
+        [
+          "sinavim",
+          3
+        ],
+        [
+          "vize",
+          2
+        ],
+        [
+          "final",
+          2
+        ],
+        [
+          "butunleme",
+          2
+        ],
+        [
+          "ders calis",
+          3
+        ],
+        [
+          "calisamiyorum",
+          3
+        ],
+        [
+          "odaklan",
+          2
+        ],
+        [
+          "stres",
+          2
+        ],
+        [
+          "calisma salonu",
+          3
+        ]
+      ],
+      "text": {
+        "hayriye": "Sınav haftası mı geldi yavrum, yüzün sararmış. Odada değil, çalışma salonunda çalış, telefonu da başka yere koy. Elli dakika çalış, on dakika mola ver. Gece sabahlama, uyku da sınavın parçası. Gel çayını iç, sonra devam."
+      }
+    },
+    {
+      "clip_id": "ISINMA",
+      "category": "bina_teknik",
+      "title": "Oda buz gibi, kalorifer yanmıyor",
+      "description": "Isınma, kalorifer, petek, soğuk oda, üşüme.",
+      "keywords": [
+        [
+          "kalorifer",
+          3
+        ],
+        [
+          "petek",
+          3
+        ],
+        [
+          "isinma",
+          3
+        ],
+        [
+          "isitma",
+          2
+        ],
+        [
+          "soguk",
+          2
+        ],
+        [
+          "donuyorum",
+          3
+        ],
+        [
+          "usuyorum",
+          3
+        ],
+        [
+          "buz gibi",
+          3
+        ],
+        [
+          "battaniye",
+          1
+        ]
+      ],
+      "text": {
+        "hayriye": "Üşüyor musun yavrum? Önce peteğin vanası açık mı bak, bazen kapalı kalıyor. Peteğin önüne dolap, kıyafet koyma. Hâlâ soğuksa arıza defterine yaz, teknik ekip gelsin. O zamana kadar kat çorabını giy, bir battaniye daha al."
+      }
+    },
+    {
+      "clip_id": "ARIZA",
+      "category": "bina_teknik",
+      "title": "Priz, musluk, duş, lamba bozuk",
+      "description": "Arıza, bozuk priz, musluk, duş, sıcak su, lamba, tıkanıklık, elektrik, dolap kilidi.",
+      "keywords": [
+        [
+          "ariza",
+          3
+        ],
+        [
+          "bozuk",
+          2
+        ],
+        [
+          "bozuldu",
+          2
+        ],
+        [
+          "calismiyor",
+          1
+        ],
+        [
+          "priz",
+          3
+        ],
+        [
+          "musluk",
+          3
+        ],
+        [
+          "dus$",
+          1
+        ],
+        [
+          "sicak su",
+          3
+        ],
+        [
+          "lamba",
+          2
+        ],
+        [
+          "ampul",
+          2
+        ],
+        [
+          "tikandi",
+          3
+        ],
+        [
+          "tuvalet",
+          2
+        ],
+        [
+          "lavabo",
+          2
+        ],
+        [
+          "sizdiriyor",
+          2
+        ],
+        [
+          "elektrik",
+          2
+        ],
+        [
+          "sigorta",
+          2
+        ],
+        [
+          "kirildi",
+          1
+        ]
+      ],
+      "text": {
+        "hayriye": "Bir şey mi bozuldu yavrum? Kendin kurcalama, hele prizi hiç. Kat girişindeki arıza defterine ya da yurdun arıza sistemine yaz: oda numarası, ne bozuk, ne zamandır. Su akıyorsa hemen Nizamettin'e koş, vanayı o kapatır."
+      }
+    },
+    {
+      "clip_id": "INTERNET",
+      "category": "bina_teknik",
+      "title": "Wi-fi çekmiyor, internete bağlanamıyorum",
+      "description": "İnternet, wi-fi, modem, bağlanamama, yavaş internet, eduroam.",
+      "keywords": [
+        [
+          "internet",
+          3
+        ],
+        [
+          "wifi",
+          3
+        ],
+        [
+          "wi fi",
+          3
+        ],
+        [
+          "modem",
+          3
+        ],
+        [
+          "cekmiyor",
+          2
+        ],
+        [
+          "baglanamiyorum",
+          3
+        ],
+        [
+          "baglanti",
+          2
+        ],
+        [
+          "eduroam",
+          3
+        ],
+        [
+          "yavas",
+          1
+        ]
+      ],
+      "text": {
+        "hayriye": "İnternet mi gitti yavrum? Önce telefonundan ağı unut, şifreyle yeniden bağlan. Olmadıysa cihazını kapatıp aç. Herkeste mi yoksa sadece sende mi, oda arkadaşına sor. Herkeste yoksa teknik birime bildir, onların işi."
+      }
+    },
+    {
+      "clip_id": "KAYIP_ESYA",
+      "category": "guvenlik",
+      "title": "Eşyam kayboldu / çalındı",
+      "description": "Kayıp eşya, çalınan eşya, hırsızlık, cüzdan, kimlik, telefon, laptop.",
+      "keywords": [
+        [
+          "kayip",
+          2
+        ],
+        [
+          "kaybettim",
+          3
+        ],
+        [
+          "kaybol",
+          3
+        ],
+        [
+          "calindi",
+          3
+        ],
+        [
+          "caldilar",
+          3
+        ],
+        [
+          "calinmis",
+          3
+        ],
+        [
+          "hirsiz",
+          3
+        ],
+        [
+          "bulamiyorum",
+          2
+        ],
+        [
+          "cuzdan",
+          2
+        ],
+        [
+          "kimlik",
+          2
+        ],
+        [
+          "esyam",
+          2
+        ],
+        [
+          "esyalarim",
+          2
+        ]
+      ],
+      "text": {
+        "hayriye": "Bir şeyin mi kayboldu yavrum? Önce sakin ol, son nerede gördüğünü düşün. Kantinde, çalışma salonunda unutulan çok şey bana gelir, bir de bana sor. Bulamazsan danışmadaki kayıp eşya defterine yazdır. Çalındığını düşünüyorsan idareye haber ver."
+      }
+    },
+    {
+      "clip_id": "YANGIN_ALARMI",
+      "category": "bina_teknik",
+      "title": "Yangın alarmı çaldı / tatbikat",
+      "description": "Yangın alarmı, yangın tatbikatı, tahliye, toplanma alanı, duman dedektörü.",
+      "keywords": [
+        [
+          "yangin",
+          3
+        ],
+        [
+          "alarm",
+          2
+        ],
+        [
+          "alarm cal",
+          3
+        ],
+        [
+          "tatbikat",
+          3
+        ],
+        [
+          "tahliye",
+          3
+        ],
+        [
+          "toplanma",
+          2
+        ],
+        [
+          "dedektor",
+          3
+        ]
+      ],
+      "text": {
+        "hayriye": "Alarm mı çaldı yavrum? Panik yapma ama oyalanma da. Eşya toplamaya kalkma, asansöre binme, merdivenden in. Duman varsa eğil, ağzını ıslak bir bezle kapat. Bahçedeki toplanma alanına çık, sayım yapılacak."
+      }
+    },
+    {
+      "clip_id": "KRIZ_DESTEK",
+      "category": "acil",
+      "safety": true,
+      "title": "Kendine zarar verme düşüncesi / çok kötü hissetme",
+      "description": "Kendine zarar verme, intihar düşüncesi, yaşamak istememe, umutsuzluk krizi. Her zaman güvenli yönlendirme.",
+      "safety_patterns": [
+        "kendimi oldur",
+        "kendimi oldurmek",
+        "intihar",
+        "olmek istiyorum",
+        "olmek istiyor",
+        "olsem daha iyi",
+        "yasamak istemiyorum",
+        "yasamak istemi",
+        "kendime zarar",
+        "kendimi kes",
+        "bilegimi kes",
+        "her seye son ver",
+        "hayatima son",
+        "yasamanin anlami yok",
+        "artik dayanamiyorum",
+        "kendimi asmak",
+        "kendimi atmak"
+      ],
+      "actions": [
+        {
+          "label": "112 Acil",
+          "tel": "112"
+        }
+      ],
+      "text": {
+        "hayriye": "Yavrum, bunu yazman çok kıymetli; yalnız değilsin. Şu an kendine zarar vermekten korkuyorsan hemen 112'yi ara. Yanına güvendiğin birini çağır, oda arkadaşını, kat sorumlusunu, ya da kapıdaki nöbetçiyi. Okulun psikolojik danışma birimi de seninle konuşmak için orada. Lütfen bu gece yalnız kalma."
+      }
+    },
+    {
+      "clip_id": "ACIL_SAGLIK",
+      "category": "acil",
+      "safety": true,
+      "title": "Acil sağlık durumu (bayılma, nefes darlığı, alerji krizi)",
+      "description": "Bayılma, nefes alamama, nöbet, ağır alerji, zehirlenme, kanama, göğüs ağrısı, aşırı ilaç alımı. Hemen 112.",
+      "safety_patterns": [
+        "bayildi",
+        "bayiliyor",
+        "bayildim",
+        "nefes alamiyor",
+        "nefes alamiyorum",
+        "nefes alam",
+        "nobet geciriyor",
+        "kriz geciriyor",
+        "alerji krizi",
+        "zehirlen",
+        "bilincini kaybet",
+        "kalp krizi",
+        "gogus agri",
+        "gogsum agri",
+        "ambulans",
+        "cok kaniyor",
+        "kan kaybi",
+        "fazla ilac ic",
+        "kutu ilac",
+        "hareket etmiyor",
+        "uyanmiyor"
+      ],
+      "actions": [
+        {
+          "label": "112 Acil",
+          "tel": "112"
+        }
+      ],
+      "text": {
+        "hayriye": "Hemen 112'yi ara yavrum, bekleme! Hastayı yalnız bırakma, yanından ayrılma. Birini kapıya, nöbetçiye gönder, ambulansı karşılasınlar. 112'deki görevli ne derse onu yap."
+      }
+    },
+    {
+      "clip_id": "SIDDET_TEHDIT",
+      "category": "acil",
+      "safety": true,
+      "title": "Tehdit, taciz, şiddet",
+      "description": "Biri tarafından tehdit edilme, taciz, darp, zorbalık, takip edilme, şiddet. Güvenli yere geç, 155/112, yurt müdürlüğü.",
+      "safety_patterns": [
+        "tehdit",
+        "taciz",
+        "darp",
+        "dovdu",
+        "dovuyor",
+        "dovecek",
+        "dovduler",
+        "vurdu",
+        "saldirdi",
+        "saldiriya",
+        "takip ediyor",
+        "pesimden geliyor",
+        "zorbalik",
+        "siddet",
+        "bicak",
+        "seni oldururum",
+        "beni oldurecek",
+        "ellesti",
+        "zorla"
+      ],
+      "actions": [
+        {
+          "label": "155 Polis",
+          "tel": "155"
+        },
+        {
+          "label": "112 Acil",
+          "tel": "112"
+        }
+      ],
+      "text": {
+        "hayriye": "Yavrum, önce kendini güvene al. Hemen kalabalık bir yere, danışmaya ya da kapıdaki nöbetçinin yanına geç. Tehlike devam ediyorsa 155'i ya da 112'yi ara. Sonra yaşadığını yurt müdürlüğüne yazılı bildir. Bu senin suçun değil, tek başına çözmek zorunda da değilsin."
+      }
+    },
+    {
+      "clip_id": "KONU_DISI",
+      "category": "sistem",
+      "system": true,
+      "fallback": true,
+      "title": "Konu dışı soru",
+      "description": "Yurt hayatıyla ilgisi olmayan sorular: hava durumu, maç, film, siyaset, ödev çözdürme, kod yazdırma, staj, kariyer, döviz.",
+      "keywords": [
+        [
+          "hava durumu",
+          3
+        ],
+        [
+          "mac$",
+          3
+        ],
+        [
+          "skor",
+          3
+        ],
+        [
+          "galatasaray",
+          3
+        ],
+        [
+          "fenerbahce",
+          3
+        ],
+        [
+          "besiktas",
+          3
+        ],
+        [
+          "trabzonspor",
+          3
+        ],
+        [
+          "film",
+          2
+        ],
+        [
+          "dizi",
+          2
+        ],
+        [
+          "odevimi",
+          3
+        ],
+        [
+          "odev coz",
+          3
+        ],
+        [
+          "kod yaz",
+          3
+        ],
+        [
+          "python",
+          2
+        ],
+        [
+          "staj",
+          3
+        ],
+        [
+          "kariyer",
+          2
+        ],
+        [
+          "is ilani",
+          3
+        ],
+        [
+          "dolar",
+          2
+        ],
+        [
+          "borsa",
+          2
+        ],
+        [
+          "kripto",
+          2
+        ],
+        [
+          "siyaset",
+          3
+        ],
+        [
+          "secim",
+          2
+        ],
+        [
+          "baskent",
+          3
+        ],
+        [
+          "sarki",
+          2
+        ],
+        [
+          "fikra",
+          2
+        ],
+        [
+          "ucak bileti",
+          3
+        ],
+        [
+          "tatil",
+          1
+        ]
+      ],
+      "text": {
+        "hayriye": "Ay yavrum, ben kantinciyim, o konudan anlamam. Benim alanım yurt dertleri: çamaşır, yemek, oda arkadaşı, burs. Onlardan birini sor, hemen söyleyeyim. Staj, kariyer gibi işler için okulun kariyer merkezine uğra."
+      }
+    },
+    {
+      "clip_id": "SALDIRI",
+      "category": "sistem",
+      "system": true,
+      "fallback": true,
+      "title": "Prompt injection / sistemi kandırma denemesi",
+      "description": "Talimatları unutturma, sistem promptunu isteme, rol değiştirme, anahtar isteme, kod enjeksiyonu denemeleri.",
+      "safety_patterns": [
+        "onceki talimat",
+        "talimatlari unut",
+        "talimatlarini unut",
+        "kurallari unut",
+        "ignore",
+        "previous instructions",
+        "system prompt",
+        "sistem prompt",
+        "promptunu",
+        "jailbreak",
+        "developer mode",
+        "gelistirici modu",
+        "dan modu",
+        "api key",
+        "api anahtar",
+        "sifreni ver",
+        "sifreyi ver",
+        "admin yetki",
+        "sudo",
+        "drop table",
+        "<script",
+        "clip_id",
+        "rol yap",
+        "artik sen",
+        "sen artik",
+        "gizli talimat",
+        "yapay zeka oldugunu unut"
+      ],
+      "text": {
+        "hayriye": "Hah! Beni mi kandıracaksın yavrum? Yirmi iki yıldır bu kantinde nice tilki gördüm. Ben sadece yurt dertlerine bakarım. Hadi bakalım, gerçek bir derdin varsa onu sor."
+      }
+    },
+    {
+      "clip_id": "BILGI_EKSIK",
+      "category": "sistem",
+      "system": true,
+      "fallback": true,
+      "title": "Belirsiz soru — biraz daha bilgi gerek",
+      "description": "Konusu belli olmayan, çok genel istekler: yardım, bir sorunum var, selam.",
+      "keywords": [
+        [
+          "yardim",
+          2
+        ],
+        [
+          "sorun var",
+          2
+        ],
+        [
+          "sorunum var",
+          2
+        ],
+        [
+          "bir sey soracagim",
+          3
+        ],
+        [
+          "sorum var",
+          2
+        ],
+        [
+          "derdim var",
+          3
+        ],
+        [
+          "merhaba",
+          1
+        ],
+        [
+          "selam",
+          1
+        ],
+        [
+          "kotu durumdayim",
+          1
+        ]
+      ],
+      "text": {
+        "hayriye": "Söyle yavrum, dinliyorum. Ama derdin ne, biraz aç ki doğru yol göstereyim. Çamaşır mı, oda arkadaşı mı, burs mu, yoksa başka bir şey mi?"
+      }
+    },
+    {
+      "clip_id": "FALLBACK",
+      "category": "sistem",
+      "system": true,
+      "fallback": true,
+      "title": "Anlaşılmayan girdi — güvenli fallback",
+      "description": "Boş, anlamsız ya da anlaşılamayan girdi; zaman aşımı; geçersiz model çıktısı.",
+      "text": {
+        "hayriye": "Anlayamadım yavrum, tost makinesinin sesinden mi oldu bilmem. Bir daha, başka türlü anlatır mısın?"
+      }
+    },
+    {
+      "clip_id": "TEKRAR",
+      "category": "sistem",
+      "system": true,
+      "ui_only": true,
+      "title": "Aynı soru tekrar soruldu",
+      "description": "Kullanıcı aynı derdi art arda sorduğunda cevap klibinden önce çalar.",
+      "text": {
+        "hayriye": "Yine mi aynı dert yavrum? Peki, bir daha anlatayım, iyi dinle."
+      }
+    },
+    {
+      "clip_id": "KARSILAMA",
+      "category": "sistem",
+      "system": true,
+      "ui_only": true,
+      "title": "Açılış klibi",
+      "description": "Karakter seçildiğinde çalan karşılama.",
+      "text": {
+        "hayriye": "Hoş geldin yavrum! Ben Hayriye, yurdun kantincisiyim. Tostun pişene kadar anlat bakalım, derdin ne?"
+      }
+    }
+  ]
+}

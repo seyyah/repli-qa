@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hayriye Abla — Yurt Dertleri Kantini</title>
+<style>
+  :root {
+    --krem: #f6efe2; --kagit: #fffaf0; --murekkep: #2b2420; --soluk: #7b6d62;
+    --domates: #c8553d; --cay: #b5651d; --lacivert: #2f3e5c; --yesil: #5e8a6a;
+    --tahta: #2e3b34; --tebesir: #eef2e8; --acil: #b3261e;
+    --golge: 0 1px 0 rgba(43,36,32,.06), 0 8px 24px -12px rgba(43,36,32,.25);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--murekkep); background: var(--krem);
+    font: 16px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif;
+    background-image:
+      linear-gradient(90deg, rgba(43,36,32,.035) 1px, transparent 1px),
+      linear-gradient(rgba(43,36,32,.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  header { max-width: 1180px; margin: 0 auto; padding: 22px 20px 8px; display: flex; align-items: end; gap: 16px; flex-wrap: wrap; }
+  header h1 { font-family: Georgia, "Times New Roman", serif; font-size: 30px; margin: 0; letter-spacing: -.5px; }
+  header h1 small { display: block; font: 500 13px/1.3 "Segoe UI", system-ui, sans-serif; color: var(--soluk); letter-spacing: .2px; margin-top: 4px; }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 8px 20px 40px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 22px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+
+  .sahne { background: var(--kagit); border-radius: 18px; box-shadow: var(--golge); overflow: hidden; position: relative; }
+  .tezgah { position: relative; height: 380px; display: grid; grid-template-columns: 300px 1fr; align-items: end; padding: 0 24px;
+    background: linear-gradient(#fbeedd 0 70%, #e9d2b4 70% 100%); }
+  .tezgah::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: #c79f73; box-shadow: inset 0 3px 0 #d9b48a; }
+  .tezgah .tabela { position: absolute; top: 16px; left: 24px; font: 700 12px/1 system-ui, sans-serif; letter-spacing: 2px; text-transform: uppercase;
+    background: var(--murekkep); color: var(--kagit); padding: 7px 12px; border-radius: 6px; }
+  .karakter { position: relative; z-index: 1; height: 340px; }
+  .karakter svg { width: 300px; height: 340px; display: block; }
+  .karakter svg[hidden] { display: none; }
+  .balon { align-self: center; margin: 0 0 40px 10px; background: #fff; border: 2px solid var(--murekkep); border-radius: 18px; padding: 16px 18px;
+    position: relative; min-height: 110px; font-size: 17px; box-shadow: 4px 4px 0 var(--murekkep); }
+  .balon::before { content: ""; position: absolute; left: -14px; bottom: 34px; border: 12px solid transparent; border-right-color: var(--murekkep); border-left: 0; }
+  .balon::after { content: ""; position: absolute; left: -10px; bottom: 36px; border: 10px solid transparent; border-right-color: #fff; border-left: 0; }
+  .balon .kim { font: 700 12px system-ui, sans-serif; letter-spacing: 1px; text-transform: uppercase; color: var(--soluk); margin-bottom: 4px; }
+  .balon.acil { border-color: var(--acil); box-shadow: 4px 4px 0 var(--acil); }
+  .noktalar span { display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; background: var(--soluk); animation: zipla 1s infinite; }
+  .noktalar span:nth-child(2) { animation-delay: .15s } .noktalar span:nth-child(3) { animation-delay: .3s }
+  @keyframes zipla { 0%,60%,100% { transform: translateY(0); opacity: .4 } 30% { transform: translateY(-6px); opacity: 1 } }
+  .eylemler { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .eylemler a { background: var(--acil); color: #fff; text-decoration: none; font-weight: 700; padding: 8px 14px; border-radius: 10px; }
+
+  form { display: flex; gap: 10px; padding: 16px 18px 6px; }
+  input[type=text] { flex: 1; font: inherit; padding: 13px 16px; border-radius: 12px; border: 2px solid #e2d6c4; background: #fff; outline: none; }
+  input[type=text]:focus { border-color: var(--murekkep); }
+  form button { font: 700 15px system-ui, sans-serif; border: 0; border-radius: 12px; padding: 0 20px; background: var(--domates); color: #fff; cursor: pointer; }
+  form button:disabled { opacity: .55; cursor: wait; }
+  .ipucu { padding: 4px 18px 0; color: var(--soluk); font-size: 14px; }
+  .ornekler { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 18px 18px; }
+  .ornekler button { font: 500 13px system-ui, sans-serif; border: 1.5px dashed #cdbca6; background: transparent; color: var(--murekkep); padding: 6px 11px; border-radius: 999px; cursor: pointer; }
+  .ornekler button:hover { border-style: solid; background: #fff; }
+
+  aside { display: flex; flex-direction: column; gap: 16px; }
+  .tahta { background: var(--tahta); color: var(--tebesir); border-radius: 16px; padding: 18px; box-shadow: var(--golge), inset 0 0 0 6px #4a3a2a; }
+  .tahta h2 { font: 700 13px system-ui, sans-serif; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 12px; opacity: .8; }
+  .tahta dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 7px 12px; font-size: 14px; }
+  .tahta dt { opacity: .65; } .tahta dd { margin: 0; font-family: ui-monospace, Consolas, monospace; word-break: break-word; }
+  .rozet { display: inline-block; padding: 1px 8px; border-radius: 6px; font: 700 12px system-ui, sans-serif; background: #4d6b57; }
+  .rozet.llm { background: #6a5a9b } .rozet.guvenlik { background: var(--acil) } .rozet.fallback, .rozet.kural-zayif { background: #8a6d3b }
+  .bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.15); margin-top: 4px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #d7e8a8; width: 0; transition: width .4s; }
+  .neden { margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(238,242,232,.3); font-size: 14px; }
+  .kart { background: var(--kagit); border-radius: 16px; padding: 16px 18px; box-shadow: var(--golge); font-size: 14px; }
+  .kart h2 { font: 700 13px system-ui, sans-serif; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 8px; color: var(--soluk); }
+  .gecmis { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .gecmis li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid #efe5d6; padding-bottom: 5px; }
+  .gecmis code { color: var(--soluk); font-size: 12px; white-space: nowrap; }
+  .mod { font-size: 13px; color: var(--soluk); }
+
+
+  /* video modu: SadTalker klipleri varsa tezgâh 16:9 video ekranına döner, transkript altyazı olur */
+  .ekran { position: absolute; inset: 0; z-index: 2; background: #1d1915; display: none; }
+  .tezgah.video-modu { height: auto; aspect-ratio: 16 / 9; }
+  .tezgah.video-modu::after { display: none; }
+  .tezgah.video-modu .ekran { display: block; }
+  .ekran video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s; }
+  .ekran video.aktif { opacity: 1; }
+  .tezgah.video-modu .karakter { visibility: hidden; }
+  .tezgah.video-modu .tabela { z-index: 3; }
+  .tezgah.video-modu .balon { position: absolute; z-index: 3; left: 14px; right: 14px; bottom: 12px; margin: 0; min-height: 0;
+    padding: 9px 14px; font-size: 15px; line-height: 1.4; background: rgba(255,255,255,.93); box-shadow: none; border-width: 1.5px; }
+  .tezgah.video-modu .balon .kim { display: none; }
+  .tezgah.video-modu .balon::before, .tezgah.video-modu .balon::after { display: none; }
+
+  /* animasyonlar */
+  .goz { transform-box: fill-box; transform-origin: center; animation: kirp 4.5s infinite; }
+  @keyframes kirp { 0%, 94%, 100% { transform: scaleY(1) } 96% { transform: scaleY(.1) } }
+  .dusunuyor .alet { animation: cevir 1.1s ease-in-out infinite; transform-box: fill-box; }
+  #h-alet { transform-origin: 10% 90%; }
+  @keyframes cevir { 0%,100% { transform: rotate(0) } 50% { transform: rotate(-28deg) } }
+  .dusunuyor svg { animation: salla 2.2s ease-in-out infinite; transform-origin: 50% 100%; }
+  @keyframes salla { 0%,100% { transform: rotate(0) } 50% { transform: rotate(1.4deg) } }
+  .buhar { opacity: 0; } .dusunuyor .buhar { animation: buhar 1.6s infinite; }
+  @keyframes buhar { 0% { opacity: 0; transform: translateY(6px) } 40% { opacity: .7 } 100% { opacity: 0; transform: translateY(-14px) } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Yurt Dertleri Kantini<small>Yurdun 22 yıllık kantincisi Hayriye Abla'ya yurtta başına gelen bir derdi anlat — sana en uygun cevabı seçsin.</small></h1>
+</header>
+
+<main>
+  <section class="sahne">
+    <div class="tezgah" id="tezgah">
+      <div class="tabela" id="tabela">Kantin</div>
+      <div class="ekran" aria-hidden="true">
+        <video id="vLoop" playsinline loop preload="auto"></video>
+        <video id="vCevap" playsinline preload="auto"></video>
+      </div>
+      <div class="karakter">
+        <!-- Hayriye Abla: özgün çizim -->
+        <svg id="svg-hayriye" viewBox="0 0 300 340" aria-label="Hayriye Abla">
+          <path d="M30 340 Q34 252 150 238 Q266 252 270 340Z" fill="#5e8a6a"/>
+          <path d="M92 340 L98 262 Q150 280 202 262 L208 340Z" fill="#fffaf0"/>
+          <rect x="128" y="292" width="44" height="30" rx="6" fill="none" stroke="#e2d6c4" stroke-width="3"/>
+          <rect x="132" y="222" width="36" height="26" fill="#ebbd92"/>
+          <ellipse cx="150" cy="150" rx="92" ry="102" fill="#c8553d"/>
+          <g fill="#f3d9a4" opacity=".85">
+            <circle cx="80" cy="110" r="5"/><circle cx="104" cy="74" r="5"/><circle cx="150" cy="60" r="5"/><circle cx="196" cy="74" r="5"/>
+            <circle cx="220" cy="110" r="5"/><circle cx="72" cy="160" r="5"/><circle cx="228" cy="160" r="5"/><circle cx="84" cy="208" r="5"/><circle cx="216" cy="208" r="5"/>
+          </g>
+          <path d="M126 236 Q150 262 174 236 L166 228 Q150 242 134 228Z" fill="#a9432f"/>
+          <ellipse cx="150" cy="160" rx="62" ry="70" fill="#f2c9a0"/>
+          <circle cx="114" cy="182" r="11" fill="#e89a86" opacity=".55"/><circle cx="186" cy="182" r="11" fill="#e89a86" opacity=".55"/>
+          <path d="M112 136 Q126 128 138 136" stroke="#6b4a36" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M162 136 Q174 128 188 136" stroke="#6b4a36" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <ellipse class="goz" cx="125" cy="154" rx="5" ry="6" fill="#2b2420"/>
+          <ellipse class="goz" cx="175" cy="154" rx="5" ry="6" fill="#2b2420"/>
+          <circle cx="125" cy="154" r="17" fill="none" stroke="#7b5b45" stroke-width="3"/>
+          <circle cx="175" cy="154" r="17" fill="none" stroke="#7b5b45" stroke-width="3"/>
+          <path d="M142 154 Q150 148 158 154" stroke="#7b5b45" stroke-width="3" fill="none"/>
+          <path d="M150 162 Q146 178 152 180" stroke="#d9a47c" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <ellipse id="h-agiz" cx="150" cy="200" rx="15" ry="3" fill="#7a2e2e"/>
+          <path d="M134 196 Q150 192 166 196" stroke="#b9675a" stroke-width="2" fill="none" opacity=".6"/>
+          <g id="h-alet" class="alet">
+            <path d="M238 300 Q262 262 252 232" stroke="#f2c9a0" stroke-width="20" fill="none" stroke-linecap="round"/>
+            <rect x="247" y="150" width="8" height="78" rx="3" fill="#6b4a36"/>
+            <rect x="236" y="120" width="30" height="40" rx="5" fill="#b7bcc2"/>
+            <path d="M241 128 v24 M251 128 v24 M261 128 v24" stroke="#8d939a" stroke-width="2"/>
+          </g>
+          <g class="buhar" stroke="#cfc4b6" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M244 110 q-6 -10 0 -20 q6 -10 0 -20"/><path d="M258 112 q-6 -10 0 -20 q6 -10 0 -20"/>
+          </g>
+        </svg>
+      </div>
+      <div class="balon" id="balon" aria-live="polite">
+        <div class="kim" id="kim">Hayriye Abla</div>
+        <div id="metin">…</div>
+        <div class="eylemler" id="eylemler"></div>
+      </div>
+    </div>
+
+    <form id="form" autocomplete="off">
+      <input type="text" id="soru" maxlength="500" placeholder="Örn: Oda arkadaşım her gece telefonla bağıra bağıra konuşuyor…" aria-label="Derdini yaz">
+      <button id="gonder" type="submit">Sor</button>
+    </form>
+    <div class="ipucu">Yurtta başına gelen bir derdi anlat: çamaşır, oda arkadaşı, burs, giriş saati, arıza… Ne kadar kendi cümlenle yazarsan o kadar iyi.</div>
+    <div class="ornekler" id="ornekler"></div>
+  </section>
+
+  <aside>
+    <div class="tahta">
+      <h2>Neden bu klip?</h2>
+      <dl>
+        <dt>clip_id</dt><dd id="d-clip">—</dd>
+        <dt>kategori</dt><dd id="d-kat">—</dd>
+        <dt>katman</dt><dd><span class="rozet" id="d-katman">—</span></dd>
+        <dt>güven</dt><dd><span id="d-guven">—</span><div class="bar"><i id="d-bar"></i></div></dd>
+        <dt>fallback</dt><dd id="d-fb">—</dd>
+        <dt>yönlendirme</dt><dd id="d-ms">—</dd>
+        <dt>toplam</dt><dd id="d-toplam">—</dd>
+      </dl>
+      <div class="neden" id="d-neden">Bir soru sor, kararın gerekçesi burada görünecek.</div>
+    </div>
+    <div class="kart">
+      <h2>Son sorular</h2>
+      <ul class="gecmis" id="gecmis"><li><span class="mod">Henüz soru yok.</span></li></ul>
+    </div>
+    <div class="kart mod" id="mod">Mod yükleniyor…</div>
+  </aside>
+</main>
+
+<script>
+const ORNEKLER = [
+  "Çamaşırlarım pembe çıktı 😭", "Oda arkadaşım hiç bulaşık yıkamıyor", "KYK bursum hâlâ yatmadı",
+  "Gece dışarıda kaldım, kapı kapandı", "Oda buz gibi, kalorifer yanmıyor", "Hafta sonu herkes gitti, çok yalnızım",
+  "Kargom geldi, nereden alacağım?", "Galatasaray maçı kaç kaç bitti?"
+];
+const MIN_DUSUNME_MS = 900;   // bekleme döngüsünün en az görünme süresi
+const $ = id => document.getElementById(id);
+let config = null, karakter = "hayriye", sonClip = null, aktifSes = null, dongu = null, konusmaId = 0;
+let audioCtx = null;
+
+function adi(k) { return config?.characters?.[k]?.name || "Hayriye Abla"; }
+function agizAc(oran) { const a = $("h-agiz"); if (a) a.setAttribute("ry", 3 + oran * 11); }
+
+function videoModu(acik) { $("tezgah").classList.toggle("video-modu", acik); }
+
+function sesiDurdur() {
+  konusmaId++;
+  $("vCevap").pause();
+  if (aktifSes) { aktifSes.pause(); aktifSes = null; }
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  agizAc(0);
+}
+
+/* Klip oynatma: mp3 varsa WebAudio ile ağız senkronu; yoksa tarayıcı TTS; o da yoksa metin süresince ağız animasyonu */
+function konus(clip) {
+  sesiDurdur();
+  if (clip.video) return videoOyna(clip);
+  videoModu(false); $("vLoop").pause();          // videosu olmayan klip: çizgi Hayriye + ses
+  const benim = konusmaId;
+  return new Promise(resolve => {
+    const bitir = () => { if (benim === konusmaId) agizAc(0); resolve(); };
+    if (clip.audio) {
+      const ses = new Audio(clip.audio); aktifSes = ses;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const kaynak = audioCtx.createMediaElementSource(ses), analiz = audioCtx.createAnalyser();
+        analiz.fftSize = 512; kaynak.connect(analiz); analiz.connect(audioCtx.destination);
+        const buf = new Uint8Array(analiz.fftSize);
+        const tik = () => {
+          if (benim !== konusmaId || ses.ended || ses.paused) return;
+          analiz.getByteTimeDomainData(buf);
+          let t = 0; for (const v of buf) t += Math.abs(v - 128);
+          agizAc(Math.min(1, (t / buf.length) / 18)); requestAnimationFrame(tik);
+        };
+        ses.addEventListener("play", () => requestAnimationFrame(tik));
+      } catch (e) { /* analizör yoksa ağız sabit kalır */ }
+      ses.onended = bitir; ses.onerror = () => { aktifSes = null; ttsIleKonus(clip.transcript, benim).then(resolve); };
+      ses.play().catch(() => ttsIleKonus(clip.transcript, benim).then(resolve));
+      return;
+    }
+    ttsIleKonus(clip.transcript, benim).then(resolve);
+  });
+}
+
+/* Video klip: bekleme döngüsünün üstüne yumuşak geçişle açılır; hata olursa sese/çizgiye düşer */
+function videoOyna(clip) {
+  const benim = konusmaId, v = $("vCevap"), l = $("vLoop");
+  return new Promise(resolve => {
+    const sese_dus = () => { if (benim === konusmaId) konus({ ...clip, video: null }).then(resolve); else resolve(); };
+    videoModu(true);
+    v.onended = () => resolve();
+    v.onerror = sese_dus;
+    v.src = clip.video; v.currentTime = 0;
+    v.play().then(() => {
+      if (benim !== konusmaId) return;
+      v.classList.add("aktif"); l.classList.remove("aktif");
+      setTimeout(() => { if (!l.classList.contains("aktif")) l.pause(); }, 400);
+    }).catch(sese_dus);
+  });
+}
+
+function ttsIleKonus(metin, benim) {
+  return new Promise(resolve => {
+    let acik = false;
+    const flap = setInterval(() => { if (benim !== konusmaId) return clearInterval(flap); acik = !acik; agizAc(acik ? 0.4 + Math.random() * 0.6 : 0.05); }, 120);
+    const bitir = () => { clearInterval(flap); if (benim === konusmaId) agizAc(0); resolve(); };
+    const sesler = window.speechSynthesis ? speechSynthesis.getVoices().filter(v => v.lang && v.lang.startsWith("tr")) : [];
+    if (!sesler.length) return setTimeout(bitir, Math.min(9000, 55 * metin.length));
+    const u = new SpeechSynthesisUtterance(metin); u.lang = "tr-TR";
+    const tercih = sesler.find(v => /emel|female|kadın|yelda|seda/i.test(v.name));
+    u.voice = tercih || sesler[0]; u.pitch = 1.1; u.rate = 1.02;
+    u.onend = bitir; u.onerror = bitir; speechSynthesis.speak(u);
+  });
+}
+
+function dusunmeBasla() {
+  sesiDurdur();
+  $("tezgah").classList.add("dusunuyor");
+  $("balon").classList.remove("acil");
+  $("metin").innerHTML = '<span class="noktalar"><span></span><span></span><span></span></span> <span class="mod">' +
+    "Hayriye Abla tostu çeviriyor, düşünüyor…</span>";
+  $("eylemler").innerHTML = "";
+  const ch = config?.characters?.[karakter];
+  if (ch?.loop_video) {                              // bekleme döngüsü videosu (tost çeviren Hayriye)
+    const l = $("vLoop"); videoModu(true);
+    if (!l.src.endsWith(ch.loop_video)) l.src = ch.loop_video;
+    l.currentTime = 0; l.volume = 0.6; l.play().catch(() => {});
+    l.classList.add("aktif"); $("vCevap").classList.remove("aktif");
+    return;
+  }
+  const src = ch?.loop_audio;
+  if (src) { dongu = new Audio(src); dongu.loop = true; dongu.volume = 0.55; dongu.play().catch(() => {}); }
+}
+function dusunmeBitir() {
+  $("tezgah").classList.remove("dusunuyor");
+  if (dongu) { const d = dongu; dongu = null; let v = d.volume; const f = setInterval(() => { v -= 0.1; if (v <= 0) { clearInterval(f); d.pause(); } else d.volume = v; }, 30); }
+}
+
+function goster(res, toplamMs) {
+  const clip = res.clip;
+  $("balon").classList.toggle("acil", !!clip.safety);
+  $("metin").textContent = clip.transcript;
+  $("eylemler").innerHTML = (clip.actions || []).map(a => `<a href="tel:${a.tel}">📞 ${a.label}</a>`).join("");
+  $("d-clip").textContent = res.clip_id; $("d-kat").textContent = res.category;
+  const k = $("d-katman"); k.textContent = res.layer; k.className = "rozet " + res.layer;
+  $("d-guven").textContent = (res.confidence * 100).toFixed(0) + "%"; $("d-bar").style.width = (res.confidence * 100) + "%";
+  $("d-fb").textContent = res.fallback ? "evet" : "hayır";
+  $("d-ms").textContent = res.latency_ms + " ms"; $("d-toplam").textContent = toplamMs + " ms (ağ + bekleme dahil)";
+  $("d-neden").textContent = (res.repeat ? "↻ Aynı dert tekrar soruldu. " : "") + res.reason;
+}
+
+function gecmiseEkle(soru, res) {
+  const ul = $("gecmis"); if (ul.querySelector(".mod")) ul.innerHTML = "";
+  const li = document.createElement("li");
+  li.innerHTML = `<span></span><code>${res.clip_id}</code>`; li.firstChild.textContent = soru.length > 38 ? soru.slice(0, 38) + "…" : soru;
+  ul.prepend(li); while (ul.children.length > 6) ul.lastChild.remove();
+}
+
+async function sor(soru) {
+  soru = soru.trim();
+  $("gonder").disabled = true;
+  const t0 = performance.now();
+  dusunmeBasla();
+  try {
+    const [res] = await Promise.all([
+      fetch("/api/route", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: soru, character: karakter, last_clip: sonClip }) }).then(r => r.json()),
+      new Promise(r => setTimeout(r, MIN_DUSUNME_MS))
+    ]);
+    const toplam = Math.round(performance.now() - t0);
+    dusunmeBitir();
+    gecmiseEkle(soru || "(boş)", res);
+    if (!res.fallback) sonClip = res.clip_id;
+    if (res.repeat && config?.characters?.[karakter]?.repeat) {
+      $("metin").textContent = config.characters[karakter].repeat.transcript;
+      await konus(config.characters[karakter].repeat);
+    }
+    goster(res, toplam);
+    konus(res.clip);
+  } catch (e) {
+    dusunmeBitir();
+    $("metin").textContent = "Sunucuya ulaşılamadı. `python3 src/server.py` çalışıyor mu?";
+  } finally {
+    $("gonder").disabled = false; $("soru").focus();
+  }
+}
+
+function karakterSec(k, selamla = true) {
+  karakter = k; sonClip = null;
+  $("kim").textContent = adi(k);
+  const hos = config?.characters?.[k]?.welcome;
+  $("metin").textContent = hos ? hos.transcript : "…";
+  if (hos?.video && !selamla) {                      // açılışta karşılama videosunun ilk karesini göster
+    videoModu(true); const v = $("vCevap"); v.src = hos.video; v.classList.add("aktif");
+  }
+  $("eylemler").innerHTML = ""; $("balon").classList.remove("acil");
+  if (selamla && hos) konus(hos);
+}
+
+$("form").onsubmit = e => { e.preventDefault(); const s = $("soru").value; $("soru").value = ""; sor(s); };
+$("ornekler").innerHTML = ORNEKLER.map(o => `<button type="button">${o}</button>`).join("");
+$("ornekler").onclick = e => { if (e.target.tagName === "BUTTON") sor(e.target.textContent); };
+
+fetch("/api/config").then(r => r.json()).then(c => {
+  config = c;
+  $("mod").textContent = c.llm ? `Mod: hibrit — kural katmanı + ${c.model}` : "Mod: yalnızca kural katmanı (LLM API anahtarı tanımlı değil). Belirsiz sorular güvenli fallback'e düşer.";
+  karakterSec("hayriye", false);
+  document.addEventListener("pointerdown", e => {
+    if (!sonClip && !aktifSes && !e.target.closest("form, .ornekler")) karakterSec("hayriye", true);
+  }, { once: true });
+}).catch(() => { $("mod").textContent = "Sunucu bulunamadı."; });
+</script>
+</body>
+</html>
