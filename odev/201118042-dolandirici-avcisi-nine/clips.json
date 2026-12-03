@@ -1,0 +1,523 @@
+{
+  "fallback": {
+    "clip_id": "fallback_guvenli",
+    "category": "fallback",
+    "title": "Bunu ben de çözemedim",
+    "transcript": "Evladım, bunu ben de çözemedim. Ama kural değişmez: emin olmadığın mesajdaki linke basma, kod verme, para yollama. Kurumu mesajdaki numaradan değil, kendi bildiğin resmî yoldan ara. İstersen mesajın kendisini yapıştır, gözlüğümü takıp daha iyi bakayım."
+  },
+  "bekleme": {
+    "clip_id": "bekleme_dongusu",
+    "lines": [
+      "Nine gözlüğünü arıyor, meğer kafasındaymış.",
+      "Nine mesajı büyüteçle okuyor.",
+      "Nine bu filmi yıllar önce izlemişti, bölümü hatırlıyor.",
+      "Nine telefonu kolunu uzatarak tutuyor, linke bakıyor.",
+      "Çay demleniyor, dolandırıcıların derdi büyük.",
+      "Nine komşuya soruyor: sen de aldın mı bu mesajı?",
+      "Nine yine mi kargo diyor, örgüsünü bırakıyor.",
+      "Az kaldı, Nine son ilmeği atıyor."
+    ]
+  },
+  "clips": [
+    {
+      "clip_id": "sahte_kargo",
+      "category": "sahte_kurum",
+      "title": "Kargo yok, tuzak var",
+      "transcript": "Evladım, ben yıllardır kargo bekliyorum, bir kere bile SMS'le adres sormadılar. Sahte kargo mesajı hep aynıdır: teslim edilemedi, adresini güncelle der ve seni sahte bir sayfaya yollar. O sayfa küçük bir teslimat ücreti bahanesiyle senden kart bilgisi ister. Takip numaranı kargo firmasının kendi uygulamasına ya da sitesine elle yaz, linke basma.",
+      "yapilacak": "Linke basma. Takip numaranı firmanın resmî uygulamasına ya da sitesine kendin yaz.",
+      "tablo": {
+        "kolonlar": [
+          "Kırmızı bayrak",
+          "Nine'nin yorumu"
+        ],
+        "satirlar": [
+          [
+            "Beklemediğin kargo",
+            "Sipariş vermediysen paket de gelmez."
+          ],
+          [
+            "Kısaltılmış ya da garip link",
+            "Firmanın adresine benzer ama değildir."
+          ],
+          [
+            "Küçük bir ücret isteği",
+            "Amaç ücret değil, kart bilgindir."
+          ]
+        ]
+      },
+      "keywords": {
+        "kargo": 2,
+        "teslim edilemedi": 3,
+        "adres guncelle": 3,
+        "adres": 1,
+        "paket": 1,
+        "gonderi": 2,
+        "takip": 1,
+        "ptt": 2,
+        "dagitim": 1
+      }
+    },
+    {
+      "clip_id": "banka_bloke",
+      "category": "sahte_kurum",
+      "title": "Banka seni SMS'le azarlamaz",
+      "transcript": "Banka hesabını bloke edecekse seni link göndererek uyarmaz, evladım. Bu mesajlar kartınız askıya alındı, hemen doğrulayın diye acele ettirir, çünkü düşünürsen yakalarsın. Linkin ucundaki sayfa bankaya benzer ama değildir; şifreni de SMS kodunu da oraya yazarsan dolandırıcıya vermiş olursun. Şüphen varsa kartın arkasındaki numaradan bankayı ara.",
+      "yapilacak": "Linke girme. Kartın arkasındaki numaradan ya da bankanın uygulamasından hesabını kontrol et.",
+      "tablo": {
+        "kolonlar": [
+          "Kırmızı bayrak",
+          "Nine'nin yorumu"
+        ],
+        "satirlar": [
+          [
+            "Acele ettiren dil",
+            "Düşünme fırsatı vermemek için yazılır."
+          ],
+          [
+            "Linkten şifre ya da kod istemesi",
+            "Banka bunu bağlantıyla istemez."
+          ],
+          [
+            "Taklit edilmiş gönderen adı",
+            "Gönderen adı kolayca taklit edilebilir."
+          ]
+        ]
+      },
+      "keywords": {
+        "bloke": 3,
+        "askiya": 3,
+        "kartiniz": 2,
+        "hesabiniz": 2,
+        "banka": 2,
+        "guvenlik nedeniyle": 2,
+        "mobil onay": 2,
+        "internet bankaciligi": 2,
+        "sifreniz": 2
+      }
+    },
+    {
+      "clip_id": "sahte_savci",
+      "category": "sahte_kurum",
+      "title": "Savcı telefonda para istemez",
+      "transcript": "Aradı: ben savcıyım, hesabınız soruşturmada, paranızı güvenli hesaba aktarın. Evladım, ben bu filmi çok izledim. Gerçek bir savcılık, polis ya da kamu kurumu seni telefonla arayıp para aktarmanı veya şifre vermeni istemez. Ses ciddidir, dil korkutucudur ve kimseye söyleme der; çünkü sen birine danışırsan oyun biter. Telefonu kapat, yakınına anlat.",
+      "yapilacak": "Telefonu kapat. Kurumu kendi bildiğin resmî numaradan ara ya da yakın karakola git.",
+      "tablo": {
+        "kolonlar": [
+          "Kırmızı bayrak",
+          "Nine'nin yorumu"
+        ],
+        "satirlar": [
+          [
+            "Korkutma ve baskı",
+            "Düşünmeni engellemek için kullanılır."
+          ],
+          [
+            "Kimseye söyleme demesi",
+            "Dolandırıcı danışılmasını istemez."
+          ],
+          [
+            "Para aktarma talebi",
+            "Kamu kurumları bunu telefonla istemez."
+          ]
+        ]
+      },
+      "keywords": {
+        "savci": 3,
+        "savcilik": 3,
+        "polis": 2,
+        "emniyet": 2,
+        "teror": 3,
+        "sorusturma": 3,
+        "kara para": 3,
+        "tutuklama": 2,
+        "mahkeme": 2,
+        "dosyaniz": 2,
+        "jandarma": 2
+      }
+    },
+    {
+      "clip_id": "vergi_iade",
+      "category": "sahte_kurum",
+      "title": "Devlet seni IBAN'la tatlıya bağlamaz",
+      "transcript": "Vergi iadeniz var, IBAN bilgilerinizi girin mesajı bedava para vaadidir. Devlet iadeyi sana bir linke tıklatarak ve kart bilgisi isteyerek vermez. E-Devlet şifreni de kimseyle paylaşma, çocuğun da olsa. İade ya da borç işlerine bakacaksan tarayıcıya adresi kendin yaz, mesajdaki linke basma.",
+      "yapilacak": "Linke basma. e-Devlet adresini tarayıcıya kendin yazarak gir ve işlemini oradan kontrol et.",
+      "tablo": {
+        "kolonlar": [
+          "Kırmızı bayrak",
+          "Nine'nin yorumu"
+        ],
+        "satirlar": [
+          [
+            "Bedava para vaadi",
+            "Devlet SMS'le link atıp bilgi toplamaz."
+          ],
+          [
+            "Taklit resmî sayfa",
+            "Adres benzer, alan adı farklıdır."
+          ],
+          [
+            "Kişisel bilgi talebi",
+            "IBAN, TC ve şifre dolandırıcının hedefidir."
+          ]
+        ]
+      },
+      "keywords": {
+        "vergi": 3,
+        "iade": 3,
+        "e devlet": 3,
+        "edevlet": 3,
+        "gelir idaresi": 3,
+        "sgk": 2,
+        "emekli": 1,
+        "hakkiniz": 2
+      }
+    },
+    {
+      "clip_id": "tanidik_acil_para",
+      "category": "sosyal_muhendislik",
+      "title": "Evladın değil o",
+      "transcript": "Anne, telefonum bozuldu, bu yeni numaram, acil para lazım mesajı en tatlı tuzaktır. Dolandırıcı sevdiğin kişinin yerine geçer, hemen bir IBAN yollar ve acele ettirir. Gerçek evladını eski numarasından ara ya da sesli görüşme iste; sadece yazan kişiye para yollama. Ailece bir gizli kelime belirlemek de çok işe yarar.",
+      "yapilacak": "Para yollama. Kişiyi eski numarasından arayıp sesini duy.",
+      "tablo": {
+        "kolonlar": [
+          "Kırmızı bayrak",
+          "Nine'nin yorumu"
+        ],
+        "satirlar": [
+          [
+            "Yeni numara",
+            "Gerçek kişiye eski numarasından ulaş."
+          ],
+          [
+            "Acil para",
+            "Acele, dikkatini dağıtmak içindir."
+          ],
+          [
+            "Yabancı bir hesaba IBAN",
+            "Hesap sahibinin adı tanıdığın biri mi?"
+          ]
+        ]
+      },
+      "keywords": {
+        "yeni numara": 3,
+        "numaram": 3,
+        "anne": 2,
+        "baba": 2,
+        " abi ": 1,
+        "acil para": 3,
+        "para lazim": 3,
+        "iban": 2,
+        "telefonum bozuldu": 3,
+        "whatsapp": 1,
+        "gonderebilir misin": 2
+      }
+    },
+    {
+      "clip_id": "kod_isteme",
+      "category": "sosyal_muhendislik",
+      "title": "Kodu verirsen kapıyı açarsın",
+      "transcript": "Yanlışlıkla sana bir kod gönderdim, iletir misin mesajı kapı anahtarını isteyen yabancı gibidir. O kod senin hesabına giriş için gönderilmiştir; sen iletirsen hesabın onların olur. Doğrulama kodunu hiç kimseyle paylaşma; ne arkadaşın, ne banka, ne de kargocu istese.",
+      "yapilacak": "Kodu kimseyle paylaşma. Mesajı sil; hesabından şüphelenirsen şifreni değiştir.",
+      "tablo": {
+        "kolonlar": [
+          "Kırmızı bayrak",
+          "Nine'nin yorumu"
+        ],
+        "satirlar": [
+          [
+            "Yanlışlıkla gönderdim demesi",
+            "Kod senin hesabın için gelmiştir."
+          ],
+          [
+            "Kodu iletme isteği",
+            "Kod yalnızca senin kullanımın içindir."
+          ],
+          [
+            "Acele ve ısrar",
+            "Düşünmeni engellemek için yapılır."
+          ]
+        ]
+      },
+      "keywords": {
+        "dogrulama kodu": 3,
+        "onay kodu": 3,
+        "yanlislikla gonderdim": 3,
+        "yanlis numara": 2,
+        "sms kodu": 3,
+        "alti haneli": 2,
+        "kodu ilet": 3,
+        "kodu paylas": 3,
+        "kodu soyle": 3,
+        "kodu yaz": 2
+      }
+    },
+    {
+      "clip_id": "romantik_hediye",
+      "category": "sosyal_muhendislik",
+      "title": "Prens değil, tuzak",
+      "transcript": "Yurt dışında askerim, sana hediye paket yolladım, gümrük için para lazım diyen kişi bir şey satıyor, aşk değil. Hiç görmediğin biri duygusal bağ kurar, sonra bir sorun çıkar ve senden para ister: gümrük, uçak bileti, hastane. Tanımadığın kişiye para yollama. Görüntülü konuşmayı reddederse zaten cevabını vermiş olur.",
+      "yapilacak": "Para yollama. Görüntülü konuşmayı iste, fotoğrafını tersine arayarak kontrol et.",
+      "tablo": {
+        "kolonlar": [
+          "Kırmızı bayrak",
+          "Nine'nin yorumu"
+        ],
+        "satirlar": [
+          [
+            "Hiç görmediğin biri",
+            "Görüntülü konuşmadan kaçar."
+          ],
+          [
+            "Gümrük ya da bilet parası",
+            "Hep yeni bir sorun çıkar."
+          ],
+          [
+            "Hızlı duygusal yakınlık",
+            "Güven kazanmak için yapılır."
+          ]
+        ]
+      },
+      "keywords": {
+        "gumruk": 3,
+        "hediye": 2,
+        "paket": 1,
+        "yurt disi": 2,
+        "asker": 2,
+        "sevgili": 2,
+        "evlenmek": 2,
+        "miras": 3
+      }
+    },
+    {
+      "clip_id": "yatirim_kripto",
+      "category": "para_vaadi",
+      "title": "Garanti kazanç, garantili dolandırıcılık",
+      "transcript": "Garanti kazanç diyen herkes bir şey saklıyor. Telegram grubu, günlük yüzde beş getiri, bugün son gün aceleliği: bu üçlü klasiktir. Önce küçük kâr gösterirler ki güvenesin, sonra büyük para yatırtıp ortadan kaybolurlar. Yatırım için lisanslı kurumlara bak, garanti kelimesini görünce de kaç.",
+      "yapilacak": "Para yatırma. Aracı kurumu kendi resmî sitesinden ve düzenleyici kurumun listesinden kontrol et.",
+      "tablo": {
+        "kolonlar": [
+          "Kırmızı bayrak",
+          "Nine'nin yorumu"
+        ],
+        "satirlar": [
+          [
+            "Garanti kazanç",
+            "Hiçbir yatırım garanti değildir."
+          ],
+          [
+            "Telegram ya da WhatsApp grubu",
+            "Sahte kâr ekran görüntüleri paylaşılır."
+          ],
+          [
+            "Önce küçük kâr",
+            "Güven kazanıp büyük para çekmek içindir."
+          ]
+        ]
+      },
+      "keywords": {
+        "yatirim": 3,
+        "kripto": 3,
+        "bitcoin": 3,
+        "garanti kazanc": 4,
+        "kazanc": 2,
+        "telegram": 2,
+        "grup": 1,
+        "forex": 3,
+        "gunluk getiri": 3,
+        "getiri": 2,
+        "usdt": 3,
+        "sinyal": 2
+      }
+    },
+    {
+      "clip_id": "cekilis_odul",
+      "category": "para_vaadi",
+      "title": "Kazanan sen değilsin, kasa onda",
+      "transcript": "Tebrikler, iPhone kazandınız, ödülünüz için kargo ücretini yatırın mesajı, katılmadığın bir yarışta birinci olmak gibidir. Katılmadığın çekilişten ödül çıkmaz. Ödül için baştan para istemek klasik tuzaktır; asıl amaç kartın ve bilgin. Sevinmeyi sakla, mesajı sil.",
+      "yapilacak": "Ücret ödeme, linke basma. Mesajı sil ve gönderen numarayı engelle.",
+      "tablo": {
+        "kolonlar": [
+          "Kırmızı bayrak",
+          "Nine'nin yorumu"
+        ],
+        "satirlar": [
+          [
+            "Katılmadığın çekiliş",
+            "Katılım yoksa kazanma da yoktur."
+          ],
+          [
+            "Ödül için ücret",
+            "Baştan para istemek klasik tuzaktır."
+          ],
+          [
+            "Süre baskısı",
+            "Düşünmeni önlemek için konur."
+          ]
+        ]
+      },
+      "keywords": {
+        "cekilis": 3,
+        "tebrikler": 2,
+        "kazandiniz": 3,
+        "odul": 2,
+        "iphone": 2,
+        "talih": 1
+      }
+    },
+    {
+      "clip_id": "is_ilani",
+      "category": "para_vaadi",
+      "title": "Evden çalış, evden kaybet",
+      "transcript": "Evden çalış, günlük kazanç, sadece kayıt ücreti yatır ilanı çalışmanın değil, ödeme yapmanın reklamıdır. Ciddi bir işveren işe başlamak için senden para istemez. Önce küçük görevler verip küçük para öderler, sonra bir üst seviye için daha çok yatır derler. Sonunda hem para gider hem emek. İşe girmek için para veriyorsan ona iş değil, bağış denir.",
+      "yapilacak": "Ödeme yapma. Şirketi resmî sitesinden ve iletişim bilgilerinden doğrula.",
+      "tablo": {
+        "kolonlar": [
+          "Kırmızı bayrak",
+          "Nine'nin yorumu"
+        ],
+        "satirlar": [
+          [
+            "İşe girmek için ödeme",
+            "Ciddi işveren başvuruda para istemez."
+          ],
+          [
+            "Az emek, çok kazanç",
+            "Gerçek olamayacak kadar iyidir."
+          ],
+          [
+            "Sadece mesajlaşma uygulaması üzerinden görev",
+            "Şirket yok, kimlik yok."
+          ]
+        ]
+      },
+      "keywords": {
+        "is ilani": 5,
+        "evden calis": 3,
+        "evden": 1,
+        "gunluk kazanc": 3,
+        "part time": 2,
+        "ek gelir": 3,
+        "gorev": 2,
+        "komisyon": 2,
+        "sermaye": 2,
+        "kayit ucreti": 3,
+        "depozito": 2
+      }
+    },
+    {
+      "clip_id": "kredi_avans",
+      "category": "para_vaadi",
+      "title": "Faizsiz kredi, bedelsiz kahve",
+      "transcript": "Ön ödemesiz, teminatsız kredi, kart borcunu silelim diyorsa şüphelen. Borç silme vaadi genelde önce dosya masrafı yatır diye başlar. Güvenilir kurumlar kredi için peşin ücret istemez. Kredi için bankanın kendi şubesine ya da uygulamasına git; kapına gelmiş tekliflere, özellikle ücret isteyenlere güvenme.",
+      "yapilacak": "Dosya masrafı ya da ön ödeme gönderme. Başvuruyu yalnızca bankanın resmî kanalından yap.",
+      "tablo": {
+        "kolonlar": [
+          "Kırmızı bayrak",
+          "Nine'nin yorumu"
+        ],
+        "satirlar": [
+          [
+            "Dosya masrafı ya da ön ödeme",
+            "Güvenilir kurumlar peşin ücret istemez."
+          ],
+          [
+            "Borç silme vaadi",
+            "Borç böyle silinmez."
+          ],
+          [
+            "Arayıp ya da yazıp gelen teklif",
+            "Resmî kanal bankanın kendi uygulamasıdır."
+          ]
+        ]
+      },
+      "keywords": {
+        "kredi": 3,
+        "borc silme": 3,
+        "faiz": 1,
+        "limit": 2,
+        "teminatsiz": 3,
+        "kefilsiz": 3,
+        "kart borcu": 3,
+        "on odemesiz": 2
+      }
+    },
+    {
+      "clip_id": "ilan_kapora",
+      "category": "alisveris",
+      "title": "Kapora bazen ceza",
+      "transcript": "İkinci el ilanda alıcı kapora yollayayım, güvenli ödeme linkini aç diyorsa dikkat. Satıcıysan sana ödeme gelmez, kart bilgin gider. Alıcıysan kapora gönder, ürünü kargolarım diyen satıcıya para atma. Ürünü görmeden, tanımadığın kişiye havale yapma; ödemeyi ilan sitesinin kendi güvenli sistemiyle yap.",
+      "yapilacak": "Ödemeyi yalnızca ilan sitesinin resmî sisteminden yap. Yabancıya havale etme.",
+      "tablo": {
+        "kolonlar": [
+          "Kırmızı bayrak",
+          "Nine'nin yorumu"
+        ],
+        "satirlar": [
+          [
+            "Link ile ödeme",
+            "Sahte sayfa kart bilgini çalar."
+          ],
+          [
+            "Ürünü göstermeden kapora",
+            "Ürün hiç yok olabilir."
+          ],
+          [
+            "Platform dışına çıkma",
+            "WhatsApp'a taşımak klasik taktiktir."
+          ]
+        ]
+      },
+      "keywords": {
+        "ilan": 3,
+        "kapora": 4,
+        "sahibinden": 3,
+        "guvenli odeme": 3,
+        "guvenli alisveris": 3,
+        "ikinci el": 3,
+        "satilik": 3,
+        "kiralik": 2,
+        "havale": 2
+      }
+    },
+    {
+      "clip_id": "dolandirildim_ne_yapmaliyim",
+      "category": "yardim",
+      "title": "Olduysa panik yok",
+      "transcript": "Önce nefes al evladım, herkesin başına gelebilir, utanılacak bir şey yok. Para gönderdiysen ya da kart bilgisi verdiysen hemen bankanı kartının arkasındaki numaradan ara ve işlemleri durdurmasını iste. Sonra delilleri sakla: mesajlar, numaralar, dekont. En yakın karakola ya da savcılığa şikayette bulun. Aynı şifreyi başka yerde kullandıysan onları da değiştir.",
+      "yapilacak": "Bankayı hemen ara, delilleri sakla (mesaj, numara, dekont) ve karakola ya da savcılığa şikayette bulun.",
+      "tablo": {
+        "kolonlar": [
+          "Kırmızı bayrak",
+          "Nine'nin yorumu"
+        ],
+        "satirlar": [
+          [
+            "Hemen bankayı ara",
+            "İşlemi durdurma şansı en çok ilk dakikalardadır."
+          ],
+          [
+            "Delilleri sakla",
+            "Ekran görüntüsü, numara ve dekont lazım olur."
+          ],
+          [
+            "Şikayet et",
+            "Karakola ya da Cumhuriyet savcılığına başvur."
+          ]
+        ]
+      },
+      "keywords": {
+        "dolandirildim": 4,
+        "dolandirildik": 4,
+        "ne yapmaliyim": 2,
+        "para gonderdim": 3,
+        "sifremi verdim": 3,
+        "linke tikladim": 4,
+        "kodu verdim": 3,
+        "sikayet": 2,
+        "tikladim": 3,
+        "gonderdim": 2,
+        "kaptirdim": 3
+      }
+    }
+  ]
+}

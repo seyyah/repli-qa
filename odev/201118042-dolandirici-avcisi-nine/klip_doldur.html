@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replik kliplerini doldur</title>
+<style>
+  :root { --bg: #ebe8f1; --paper: #fbfafd; --ink: #1f1b2e; --muted: #5f5a72; --line: #cfcadc; --accent: #b3365a; --yarn: #e7b84a; --ok: #2f7d5b; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #15131d; --paper: #1f1c2b; --ink: #ece9f4; --muted: #a29cb8; --line: #373248; --accent: #e0678a; --ok: #6cc59b; color-scheme: dark; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 120px; }
+  h1 { font-size: 1.6rem; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 18px; max-width: 70ch; }
+  .slot { background: var(--paper); border: 1px solid var(--line); border-left: 6px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+  .slot.hazir { border-left-color: var(--ok); }
+  .slot h2 { font-size: 1.05rem; margin: 0 0 2px; }
+  .hint { color: var(--muted); font-size: .88rem; margin: 0 0 10px; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 10px; }
+  .grid .wide { grid-column: span 2; }
+  .grid .full { grid-column: 1 / -1; }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr 1fr; } .grid .wide { grid-column: 1 / -1; } }
+  label { display: flex; flex-direction: column; gap: 3px; font-size: .85rem; color: var(--muted); }
+  input, textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 7px 9px; }
+  textarea { min-height: 54px; resize: vertical; }
+  .row { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+  button { font: inherit; cursor: pointer; padding: 7px 12px; border-radius: 5px; border: 1px solid var(--ink); background: transparent; color: var(--ink); }
+  .preview { margin-top: 10px; }
+  .preview iframe, .preview video { width: 100%; max-width: 480px; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; background: #000; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--paper); border-top: 1px solid var(--line); padding: 12px 16px; }
+  .bar .in { max-width: 980px; margin: 0 auto; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .save { background: var(--yarn); color: #2a2008; font-weight: 700; border: 2px solid var(--ink); }
+  .msg { font-size: .92rem; }
+  .msg.err { color: var(--accent); }
+  .msg.ok { color: var(--ok); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Replik kliplerini doldur</h1>
+  <p class="lead">Her dolandırıcılık türü için bir film ya da dizi repliği seç. YouTube linkini yapıştır, sahnenin başladığı ve bittiği saniyeyi yaz (1:23 gibi de yazabilirsin), repliği transkripte kendin yaz. Bir klip ancak video ve transkripti doluysa hazır sayılır. Klipler en fazla 60 saniye olabilir.</p>
+  <div id="slots"></div>
+</div>
+<div class="bar"><div class="in">
+  <button class="save" id="save" type="button">Kaydet</button>
+  <span id="durum"></span>
+  <span class="msg" id="msg" role="status"></span>
+</div></div>
+
+<script>
+(function () {
+  var FIELDS = ["kaynak", "sahne", "youtube", "dosya", "baslangic", "bitis", "transkript", "neden"];
+  var slotsEl = document.getElementById("slots");
+  var slots = [];
+
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+  function ytId(u) { var m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/))([A-Za-z0-9_-]{11})/.exec(u || ""); return m ? m[1] : null; }
+  function toSec(v) {
+    v = String(v || "").trim();
+    if (!v) return 0;
+    if (v.indexOf(":") !== -1) { var p = v.split(":").map(Number); return p.reduce(function (a, b) { return a * 60 + b; }, 0); }
+    return Number(v);
+  }
+  function fmt(s) { if (!s) return ""; var m = Math.floor(s / 60), r = Math.round((s - m * 60) * 10) / 10; return m + ":" + (r < 10 ? "0" : "") + r; }
+
+  function field(name, label, value, cls, multi) {
+    var l = el("label", cls); l.appendChild(document.createTextNode(label));
+    var i = el(multi ? "textarea" : "input"); i.name = name; i.value = value || "";
+    l.appendChild(i); return l;
+  }
+
+  function readSlot(s) {
+    var o = {};
+    FIELDS.forEach(function (f) {
+      var v = s.node.querySelector('[name="' + f + '"]').value;
+      o[f] = (f === "baslangic" || f === "bitis") ? toSec(v) : v.trim();
+    });
+    return o;
+  }
+
+  function isReady(o) { return Boolean((o.youtube || o.dosya) && o.transkript); }
+
+  function refresh() {
+    var ready = 0;
+    slots.forEach(function (s) { var ok = isReady(readSlot(s)); s.node.classList.toggle("hazir", ok); if (ok) ready++; });
+    document.getElementById("durum").textContent = ready + " / " + slots.length + " klip hazır";
+  }
+
+  function preview(s) {
+    var o = readSlot(s), box = s.node.querySelector(".preview");
+    box.textContent = "";
+    var id = ytId(o.youtube);
+    if (id) {
+      var f = el("iframe"); f.title = "Önizleme"; f.allow = "autoplay; encrypted-media";
+      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0" + (o.baslangic ? "&start=" + Math.floor(o.baslangic) : "") + (o.bitis ? "&end=" + Math.ceil(o.bitis) : "");
+      box.appendChild(f);
+    } else if (o.dosya) {
+      var v = el("video"); v.controls = true; v.src = "/" + o.dosya + "#t=" + (o.baslangic || 0) + (o.bitis ? "," + o.bitis : "");
+      v.addEventListener("loadedmetadata", function () { v.currentTime = o.baslangic || 0; v.play(); });
+      v.addEventListener("timeupdate", function () { if (o.bitis && v.currentTime >= o.bitis) v.pause(); });
+      box.appendChild(v);
+    } else {
+      box.appendChild(el("span", "hint", "Önce bir YouTube linki ya da klipler/ altındaki dosya adını yaz."));
+    }
+  }
+
+  function addSlot(id, title, hint, rep) {
+    rep = rep || {};
+    var node = el("section", "slot");
+    node.appendChild(el("h2", null, title + " (" + id + ")"));
+    node.appendChild(el("p", "hint", hint));
+    var g = el("div", "grid");
+    g.appendChild(field("kaynak", "Kaynak (film/dizi adı)", rep.kaynak, "wide"));
+    g.appendChild(field("sahne", "Sahne (kendi cümlenle)", rep.sahne, "wide"));
+    g.appendChild(field("youtube", "YouTube linki", rep.youtube, "wide"));
+    g.appendChild(field("dosya", "ya da dosya (klipler/ad.mp4)", rep.dosya, "wide"));
+    g.appendChild(field("baslangic", "Başlangıç (sn ya da 1:23)", fmt(rep.baslangic)));
+    g.appendChild(field("bitis", "Bitiş", fmt(rep.bitis)));
+    g.appendChild(field("transkript", "Transkript (replik)", rep.transkript, "full", true));
+    g.appendChild(field("neden", "Neden bu replik? (bu dolandırıcılığa nasıl uyuyor)", rep.neden, "full", true));
+    node.appendChild(g);
+    var row = el("div", "row"), b = el("button", null, "Önizle"); b.type = "button";
+    row.appendChild(b); node.appendChild(row);
+    node.appendChild(el("div", "preview"));
+    var s = {id: id, node: node};
+    b.addEventListener("click", function () { preview(s); });
+    node.addEventListener("input", refresh);
+    slots.push(s); slotsEl.appendChild(node);
+  }
+
+  fetch("/api/clips").then(function (r) { return r.json(); }).then(function (c) {
+    addSlot(c.bekleme.clip_id, "Bekleme döngüsü", "Sistem düşünürken dönecek kısa, tekrar izlenebilir bir sahne.", c.bekleme.replik);
+    Object.keys(c.clips).forEach(function (id) {
+      var k = c.clips[id];
+      addSlot(id, k.title, "Tür: " + k.category.replace(/_/g, " ") + ". Nine’nin metni: " + k.transcript.slice(0, 140) + "…", k.replik);
+    });
+    addSlot(c.fallback.clip_id, "Güvenli yedek", "Emin olunmadığında ya da saldırı geldiğinde oynar. “Bu iş bende değil” havasında bir sahne iyi gider.", c.fallback.replik);
+    refresh();
+  });
+
+  document.getElementById("save").addEventListener("click", function () {
+    var data = {}, msg = document.getElementById("msg");
+    slots.forEach(function (s) { data[s.id] = readSlot(s); });
+    fetch("/api/replikler", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(data)})
+      .then(function (r) { return r.json().then(function (j) { return {ok: r.ok, j: j}; }); })
+      .then(function (res) {
+        if (res.ok) { msg.className = "msg ok"; msg.textContent = "Kaydedildi: " + res.j.replik_durumu.hazir + " / " + res.j.replik_durumu.toplam + " hazır."; }
+        else { msg.className = "msg err"; msg.textContent = (res.j.hatalar || [res.j.error]).join(" · "); }
+      })
+      .catch(function () { msg.className = "msg err"; msg.textContent = "Sunucuya ulaşılamadı. python3 server.py çalışıyor mu?"; });
+  });
+})();
+</script>
+</body>
+</html>
