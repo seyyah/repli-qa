@@ -7,12 +7,14 @@
 
 ---
 
-## Canlı Demo & Video
+## Teslim Bağlantıları & Demo
 
-- **Canlı Web Uygulaması (GitHub Pages):** [https://yavuzgoktas4-commits.github.io/repli-qa/odev/241478028-siber-acil/](https://yavuzgoktas4-commits.github.io/repli-qa/odev/241478028-siber-acil/)
-- **60–90 sn Demo Video:** [https://youtu.be/qEzHvYZY0Dw](https://youtu.be/qEzHvYZY0Dw)
+- **Demo Video (60–90 sn):** [https://youtu.be/qEzHvYZY0Dw](https://youtu.be/qEzHvYZY0Dw)
+- **Pull Request (#27):** [https://github.com/seyyah/repli-qa/pull/27](https://github.com/seyyah/repli-qa/pull/27)
+- **Ödev Dalı / Klasör:** [https://github.com/yavuzgoktas4-commits/repli-qa/tree/odev/241478028-siber-acil](https://github.com/yavuzgoktas4-commits/repli-qa/tree/odev/241478028-siber-acil)
+- **GitHub Pages (Kök Repo):** [https://yavuzgoktas4-commits.github.io/repli-qa/](https://yavuzgoktas4-commits.github.io/repli-qa/)
 
-> **Not:** Web arayüzü (`index.html`) harici sunucu veya kırık dış medya bağlantısı gerektirmeden yerel dosya olarak, `http.server` üzerinde, GitHub Pages'te veya Vercel'de tek başına çalışır. İsteğe bağlı OpenRouter API anahtarı yalnızca tarayıcının `localStorage` alanına kaydedilir; kod içinde sabit anahtar bulunmaz.
+> **Not:** Web arayüzü (`index.html`) harici sunucu veya kırık dış medya bağlantısı gerektirmeden yerel olarak (`python3 -m http.server 8000`) ya da statik barındırmada tek başına çalışır. İsteğe bağlı OpenRouter API anahtarı yalnızca tarayıcının `localStorage` alanına kaydedilir; kod içinde sabit anahtar bulunmaz.
 
 ---
 
