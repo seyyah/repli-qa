@@ -1,0 +1,1 @@
+Misafir ya da tedarikçi girişi. Kimliği ve iş emrini doğrula, ziyaretçi kartını sisteme kaydet. Misafir salonda her an refakatle bulunmalı. Çıkışta kartı geri al.

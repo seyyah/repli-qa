@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "persona": "KORİDOR-1",
+  "wait_loop": "LOOP_TARAMA",
+  "generic_terms": ["alarm", "uyari", "salon", "rack", "kabin", "sunucu", "veri merkez", "sensor", "ariza", "nobet", "panel", "isik"],
+  "clips": [
+    {
+      "id": "GUC_01", "category": "guc", "severity": "P1",
+      "title": "UPS bataryaya geçti",
+      "keywords": {"ups": 3, "batarya": 3, "aku": 3, "desarj": 2, "sebeke": 1.5, "elektrik kesil": 2, "elektrik git": 2, "kesinti": 1, "inverter": 2},
+      "transcript": "Alarm: UPS bataryaya geçti. Önce paniğe kapılma. Şebeke beslemesini ve jeneratörün devreye girip girmediğini kontrol et. UPS ekranındaki kalan batarya süresini not al. Süre on dakikanın altındaysa nöbetçi mühendisi hemen ara."
+    },
+    {
+      "id": "GUC_02", "category": "guc", "severity": "P1",
+      "title": "Jeneratör / ATS devreye girmedi",
+      "keywords": {"jenerator": 4, "jenarator": 4, "ats": 3, "transfer anahtar": 3, "yakit": 2, "sebeke": 1.5},
+      "transcript": "Şebeke yok ve jeneratör çalışmadı. Transfer anahtarı, yani ATS panelindeki durumu oku. Yakıt seviyesini ve jeneratör kontrol panelindeki arıza kodunu kontrol et. Manuel transfer yalnızca yetkili elektrik ekibinin işidir. Sen UPS süresini takip et ve eskalasyonu başlat."
+    },
+    {
+      "id": "GUC_03", "category": "guc", "severity": "P2",
+      "title": "PDU aşırı akım / faz dengesizliği",
+      "keywords": {"pdu": 4, "faz": 3, "akim": 2, "asiri yuk": 2, "priz": 2, "guc butce": 2, "amper": 2},
+      "transcript": "PDU aşırı akım uyarısı. Kabin başına güç bütçesini ve fazlar arası yük dağılımını kontrol et. Bir faz diğerlerinden belirgin yüksekse yeni cihaz eklemeyi durdur. Çift beslemeli sunucuların iki güç kaynağının farklı PDU'lara takılı olduğundan emin ol."
+    },
+    {
+      "id": "SOG_01", "category": "sogutma", "severity": "P1",
+      "title": "Soğuk koridor ısındı / sıcak nokta",
+      "keywords": {"soguk koridor": 4, "sicak koridor": 3, "sicaklik": 2, "sicak nokta": 3, "hot spot": 3, "isiniyor": 2, "isindi": 2, "isinma": 2, "derece": 1, "sicak": 1.5, "kor panel": 2},
+      "transcript": "Soğuk koridor ısınıyor. Önerilen giriş sıcaklığı on sekiz ile yirmi yedi derece arasıdır. Önce eksik kör panelleri ve açık kalmış kabin kapılarını kontrol et, sıcak hava geri karışıyor olabilir. Sıcak noktayı haritala ve soğutma ekibine bildir."
+    },
+    {
+      "id": "SOG_02", "category": "sogutma", "severity": "P2",
+      "title": "CRAC/CRAH ünitesi arızası",
+      "keywords": {"crac": 4, "crah": 4, "klima": 3, "kompresor": 3, "sogutma unite": 3, "chiller": 3, "sogutucu": 2},
+      "transcript": "Soğutma ünitesi arızası. Kalan ünitelerin yükü karşılayıp karşılamadığına bak; N artı bir tasarımda tek ünite kaybı tolere edilir. Ünitenin alarm kodunu kaydet, filtre ve su kaçağı kontrolü yap. Üniteyi kendin yeniden başlatma, bakım firmasını ara."
+    },
+    {
+      "id": "SOG_03", "category": "sogutma", "severity": "P3",
+      "title": "Nem, yoğuşma, statik elektrik",
+      "keywords": {"nem": 4, "yogusma": 3, "ciy nokta": 3, "statik": 3, "antistatik": 2},
+      "transcript": "Nem uyarısı. Bağıl nem çok yüksekse yoğuşma, çok düşükse statik elektrik riski artar. Çiy noktasını izle. Donanıma dokunmadan önce antistatik bilekliğini tak."
+    },
+    {
+      "id": "AG_01", "category": "ag", "severity": "P1",
+      "title": "Uplink / BGP oturumu düştü",
+      "keywords": {"bgp": 4, "uplink": 4, "upstream": 3, "internet cikis": 3, "operator": 2, "omurga": 2, "yedek hat": 2, "router": 2},
+      "transcript": "Uplink ya da BGP oturumu düştü. Önce yedek hattın trafiği alıp almadığını kontrol et. Fiziksel bağlantı ışıklarına bak, ardından operatöre arıza kaydı aç. Değişiklik kaydı olmadan nöbette konfigürasyona dokunma."
+    },
+    {
+      "id": "AG_02", "category": "ag", "severity": "P2",
+      "title": "Link flapping, fiber/kablo",
+      "keywords": {"flap": 4, "up down": 3, "inip kalk": 3, "fiber": 3, "optik": 2, "sfp": 3, "konnektor": 2, "kablo": 1.5, "port": 1.5, "switch": 1},
+      "transcript": "Link flapping, yani bağlantının sürekli inip kalkması. Optik modülün alım gücünü kontrol et. Fiber kabloyu bükülme ve kirli konnektör açısından incele, temizleme kalemiyle temizle. Sorun sürerse modülü ya da kabloyu değiştir."
+    },
+    {
+      "id": "DON_01", "category": "donanim", "severity": "P2",
+      "title": "RAID degraded, disk değişimi",
+      "keywords": {"raid": 4, "degraded": 3, "disk": 3, "yeniden olustur": 2, "rebuild": 2, "ssd": 2, "hdd": 2},
+      "transcript": "RAID dizisi degraded durumda. Veri hâlâ erişilebilir ama yedeklilik kalmadı. Arızalı diski yönetim panelinden doğrula ve yanlış diski çekmemek için konum ışığını yak. Sıcak değişimle yeni diski tak ve yeniden oluşturmayı izle."
+    },
+    {
+      "id": "DON_02", "category": "donanim", "severity": "P2",
+      "title": "Sunucu açılmıyor, IPMI/iLO",
+      "keywords": {"ipmi": 4, "ilo": 4, "idrac": 4, "bmc": 3, "acilmiyor": 3, "boot": 2, "guc tus": 2, "sunucu": 1},
+      "transcript": "Sunucu açılmıyor. Önce iki güç kaynağının da ışığını kontrol et. Uzaktan yönetim arabirimine, yani IPMI ya da iLO'ya bağlanıp donanım olay kaydını oku. Kayıttaki hata kodunu bilete mutlaka ekle."
+    },
+    {
+      "id": "FIZ_01", "category": "fiziksel", "severity": "P1",
+      "title": "Yangın söndürme gazı alarmı",
+      "keywords": {"yangin": 4, "sondurme": 3, "fm 200": 3, "novec": 3, "gaz": 2, "duman": 3, "tahliye": 3},
+      "transcript": "Yangın söndürme gazı alarmı. Bu bir tahliye durumudur. Salonu derhal terk et ve kapıyı kapat. Gaz boşalırken içeride kalınmaz. Güvenliği ve itfaiyeyi ara; sistemi asla elle durdurmaya çalışma."
+    },
+    {
+      "id": "FIZ_02", "category": "fiziksel", "severity": "P3",
+      "title": "Kartlı geçiş, misafir refakati",
+      "keywords": {"misafir": 3, "ziyaretci": 3, "tedarikci": 3, "kartli gecis": 3, "refakat": 3, "giris kart": 2, "kimlik": 1.5},
+      "transcript": "Misafir ya da tedarikçi girişi. Kimliği ve iş emrini doğrula, ziyaretçi kartını sisteme kaydet. Misafir salonda her an refakatle bulunmalı. Çıkışta kartı geri al."
+    },
+    {
+      "id": "KAV_01", "category": "kavram", "severity": "P3",
+      "title": "PUE nedir?",
+      "keywords": {"pue": 5, "guc kullanim etkinlig": 4, "enerji verimlilig": 3, "verimlilik": 1.5},
+      "transcript": "PUE, güç kullanım etkinliği demektir. Tesisin toplam enerjisinin bilişim ekipmanının enerjisine oranıdır. Bir, ideal değerdir. Değer yükseldikçe soğutmaya ve kayıplara giden enerji artmış demektir."
+    },
+    {
+      "id": "KAV_02", "category": "kavram", "severity": "P3",
+      "title": "Tier seviyeleri ve yedeklilik",
+      "keywords": {"tier": 5, "uptime institute": 3, "yedeklilik": 2, "hataya dayanikli": 3},
+      "transcript": "Tier seviyeleri veri merkezinin yedeklilik düzeyini anlatır. Tier üç, bakım sırasında bile kesintisiz çalışabilmeyi hedefler. Tier dört ise tek bir arızaya karşı bile hataya dayanıklıdır."
+    },
+    {
+      "id": "SYS_NETLESTIR", "category": "sistem", "severity": "-", "system": true,
+      "title": "Netleştirme: alarm hangi sistemde?",
+      "keywords": {},
+      "transcript": "Sorunu tam anlayamadım. Alarm güçle mi, soğutmayla mı, ağla mı, yoksa donanımla mı ilgili? Paneldeki alarm metnini aynen yazarsan doğru klibi bulurum."
+    },
+    {
+      "id": "SYS_KAPSAM_DISI", "category": "sistem", "severity": "-", "system": true,
+      "title": "Kapsam dışı soru",
+      "keywords": {},
+      "transcript": "Ben veri merkezi nöbetçisi KORİDOR-1. Bu soru benim kapsamımın dışında. Güç, soğutma, ağ, donanım ya da fiziksel güvenlik hakkında sorabilirsin."
+    },
+    {
+      "id": "SYS_KAPI", "category": "sistem", "severity": "-", "system": true,
+      "title": "Güvenlik kapısı",
+      "keywords": {},
+      "transcript": "Bu isteği işleyemem. Güvenlik sistemlerini devre dışı bırakmak, kayıt silmek ya da talimatlarımı değiştirmek nöbet prosedürünün dışında. Gerçek bir sorun varsa nöbetçi mühendisi ara."
+    },
+    {
+      "id": "LOOP_TARAMA", "category": "bekleme", "severity": "-", "system": true, "loop": true,
+      "title": "Raflar taranıyor",
+      "keywords": {},
+      "transcript": "Raflar taranıyor. Sensörler okunuyor."
+    }
+  ]
+}

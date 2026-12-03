@@ -1,0 +1,1 @@
+Sunucu açılmıyor. Önce iki güç kaynağının da ışığını kontrol et. Uzaktan yönetim arabirimine, yani IPMI ya da iLO'ya bağlanıp donanım olay kaydını oku. Kayıttaki hata kodunu bilete mutlaka ekle.

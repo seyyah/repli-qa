@@ -1,0 +1,1 @@
+RAID dizisi degraded durumda. Veri hâlâ erişilebilir ama yedeklilik kalmadı. Arızalı diski yönetim panelinden doğrula ve yanlış diski çekmemek için konum ışığını yak. Sıcak değişimle yeni diski tak ve yeniden oluşturmayı izle.

@@ -1,0 +1,1 @@
+Link flapping, yani bağlantının sürekli inip kalkması. Optik modülün alım gücünü kontrol et. Fiber kabloyu bükülme ve kirli konnektör açısından incele, temizleme kalemiyle temizle. Sorun sürerse modülü ya da kabloyu değiştir.

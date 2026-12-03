@@ -1,0 +1,1 @@
+PDU aşırı akım uyarısı. Kabin başına güç bütçesini ve fazlar arası yük dağılımını kontrol et. Bir faz diğerlerinden belirgin yüksekse yeni cihaz eklemeyi durdur. Çift beslemeli sunucuların iki güç kaynağının farklı PDU'lara takılı olduğundan emin ol.

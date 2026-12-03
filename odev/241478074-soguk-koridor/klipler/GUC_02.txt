@@ -1,0 +1,1 @@
+Şebeke yok ve jeneratör çalışmadı. Transfer anahtarı, yani ATS panelindeki durumu oku. Yakıt seviyesini ve jeneratör kontrol panelindeki arıza kodunu kontrol et. Manuel transfer yalnızca yetkili elektrik ekibinin işidir. Sen UPS süresini takip et ve eskalasyonu başlat.

@@ -1,0 +1,1 @@
+Tier seviyeleri veri merkezinin yedeklilik düzeyini anlatır. Tier üç, bakım sırasında bile kesintisiz çalışabilmeyi hedefler. Tier dört ise tek bir arızaya karşı bile hataya dayanıklıdır.

@@ -1,0 +1,1 @@
+Alarm: UPS bataryaya geçti. Önce paniğe kapılma. Şebeke beslemesini ve jeneratörün devreye girip girmediğini kontrol et. UPS ekranındaki kalan batarya süresini not al. Süre on dakikanın altındaysa nöbetçi mühendisi hemen ara.

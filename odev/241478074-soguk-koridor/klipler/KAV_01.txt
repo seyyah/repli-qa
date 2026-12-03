@@ -1,0 +1,1 @@
+PUE, güç kullanım etkinliği demektir. Tesisin toplam enerjisinin bilişim ekipmanının enerjisine oranıdır. Bir, ideal değerdir. Değer yükseldikçe soğutmaya ve kayıplara giden enerji artmış demektir.

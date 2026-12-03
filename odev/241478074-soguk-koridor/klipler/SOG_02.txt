@@ -1,0 +1,1 @@
+Soğutma ünitesi arızası. Kalan ünitelerin yükü karşılayıp karşılamadığına bak; N artı bir tasarımda tek ünite kaybı tolere edilir. Ünitenin alarm kodunu kaydet, filtre ve su kaçağı kontrolü yap. Üniteyi kendin yeniden başlatma, bakım firmasını ara.

@@ -1,0 +1,1 @@
+Uplink ya da BGP oturumu düştü. Önce yedek hattın trafiği alıp almadığını kontrol et. Fiziksel bağlantı ışıklarına bak, ardından operatöre arıza kaydı aç. Değişiklik kaydı olmadan nöbette konfigürasyona dokunma.
