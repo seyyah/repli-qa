@@ -44,12 +44,14 @@ kullanıcı ─► web/index.html ──POST /api/route──► src/server.py �
                 ◄── {clip_id, category, confidence, reason, fallback, layer, latency_ms, repeat} + transkript + ses
 ```
 
-## Ses klipleri nasıl üretildi?
+## Ses ve video klipler nasıl üretildi?
 
 1. İlk deneme Edge TTS ile yapıldı (`tools/uret_klipler.py`). Sesler fazla robotik geldiği için bırakıldı.
 2. **Gemini TTS** ile karaktere "nasıl konuşacağı" tarif edildi (*"elli yaşlarında, sıcak kalpli bir kantinci teyze gibi; spiker gibi değil"*). Acil durum kliplerinde ton otomatik olarak sakin ve ciddiye geçiyor.
 3. 4 kadın sesi aynı karşılama metniyle denendi (`--deneme`), **Achernar** seçildi.
 4. Ücretsiz kota proje ve model başına günde 10 istekle sınırlı. Script kota bitince sıradaki modele ve anahtara geçecek şekilde yazıldı (`tools/uret_klipler_gemini.py`), kota durumu `tools/kota_kontrol.py` ile ölçüldü.
+
+5. **Video:** Gemini ile ürettiğim gerçekçi kantinci teyze portresi (`hayriye.png`, hayali bir kişi) ve her ses klibi, **SadTalker** ile Colab'da (T4 GPU) dudak senkronlu konuşan videolara çevrildi (`tools/hayriye_video_colab.ipynb`, 33 video, klip başına ~3 dk). Arayüz videosu olan klipte videoyu, olmayanda ses + çizgi animasyonu oynatır.
 
 ```bash
 python -m pip install imageio-ffmpeg                         # WAV -> mp3
@@ -58,7 +60,14 @@ python tools/uret_klipler_gemini.py --hayriye-ses Achernar   # .env içinde GEMI
 
 ## Demo video
 
-- 60–90 sn demo: **(link buraya eklenecek)**
+- **60–90 sn demo (76 sn):** https://youtu.be/7qBQP5JGPDo
+
+Demo elle değil, **otomatik uçtan uca test** ile çekildi (`tests/e2e_demo.py`, Playwright). Script gerçek tarayıcıda arayüzü açıyor ve 5 soru tipini sırayla soruyor: normal, belirsiz, konu dışı, prompt injection ve acil durum. Her soruda "Neden bu klip?" panelindeki `clip_id`'nin beklenen klip olduğunu doğruluyor (5/5 ✓). Ekran kaydına video oynatıcıların olay zamanlarına göre klip seslerini ekliyor.
+
+```bash
+python src/server.py &                 # ayrı pencerede
+python tests/e2e_demo.py               # -> demo/demo.mp4 (pip install playwright && playwright install chromium)
+```
 
 ## AI Ajan Beyanı
 
