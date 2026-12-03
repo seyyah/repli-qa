@@ -1,0 +1,38 @@
+Git Acil Servisi — Cherry-pick Çakışması ve Güvenli İptal
+Klip: git-cherry-pick · Kategori: Dal Yönetimi (branching) · Süre: ~55 sn
+
+[Vaka] Bir hotfix commiti main'e cherry-pick edilirken çakışma çıktı.
+
+[1] Cherry-pick tek bir commitin değişikliğini bulunduğun dala uygular; burada çakıştı.
+    $ git cherry-pick 9a8b7c6
+      CONFLICT (content): Merge conflict in src/oturum.py
+      error: could not apply 9a8b7c6... Oturum süresi düzeltildi
+      hint: After resolving the conflicts, mark them with
+
+[2] Durumu gör: Git hangi commiti uyguladığını ve çakışan dosyayı söyler.
+    $ git status
+      You are currently cherry-picking commit 9a8b7c6.
+              both modified:   src/oturum.py
+
+[3] Çözebiliyorsan: dosyayı düzelt, ekle ve devam et.
+    $ git add src/oturum.py
+    $ git cherry-pick --continue
+
+[4] Alternatif: vazgeçmek istersen --abort ile işlem öncesine güvenle dön.
+    # Alternatif: çözmek yerine vazgeç
+    $ git cherry-pick --abort
+
+[5] Ayrı vaka: yanlış commit cherry-pick edildi ve push edilmedi. --hard commitlenmemiş işi de siler; önce git status.
+    # DİKKAT: yalnızca push edilmemişse; --hard veri kaybettirebilir
+    $ git status --short
+    $ git reset --hard HEAD~1
+
+[Dikkat]
+- Cherry-pick yeni hash'li bir kopya üretir; aynı değişiklik iki dalda farklı hash'le durur.
+- -x seçeneği mesaja kaynak commit bilgisini ekler.
+- Push edilmiş bir cherry-pick'i geri almak için git revert kullan.
+
+[Özet]
+- git cherry-pick <hash>
+- git cherry-pick --continue
+- git cherry-pick --abort

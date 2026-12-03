@@ -1,0 +1,99 @@
+{
+  "git-reflog-recovery": {
+    "ok": true,
+    "currentTime": 1.49,
+    "duration": 55.15,
+    "width": 1280
+  },
+  "git-branch-recovery": {
+    "ok": true,
+    "currentTime": 1.49,
+    "duration": 45.95,
+    "width": 1280
+  },
+  "git-stash-recovery": {
+    "ok": true,
+    "currentTime": 1.49,
+    "duration": 45.35,
+    "width": 1280
+  },
+  "git-reset-modes": {
+    "ok": true,
+    "currentTime": 1.49,
+    "duration": 61.85,
+    "width": 1280
+  },
+  "git-undo-commit": {
+    "ok": true,
+    "currentTime": 1.49,
+    "duration": 47.9,
+    "width": 1280
+  },
+  "git-detached-head": {
+    "ok": true,
+    "currentTime": 1.49,
+    "duration": 47.75,
+    "width": 1280
+  },
+  "git-wrong-branch": {
+    "ok": true,
+    "currentTime": 1.49,
+    "duration": 52.5,
+    "width": 1280
+  },
+  "git-cherry-pick": {
+    "ok": true,
+    "currentTime": 1.49,
+    "duration": 55.4,
+    "width": 1280
+  },
+  "git-merge-conflict": {
+    "ok": true,
+    "currentTime": 1.49,
+    "duration": 56.65,
+    "width": 1280
+  },
+  "git-rebase-recovery": {
+    "ok": true,
+    "currentTime": 1.49,
+    "duration": 49,
+    "width": 1280
+  },
+  "git-force-push": {
+    "ok": true,
+    "currentTime": 1.49,
+    "duration": 58.05,
+    "width": 1280
+  },
+  "git-secret-leak": {
+    "ok": true,
+    "currentTime": 1.49,
+    "duration": 60.85,
+    "width": 1280
+  },
+  "git-triage-fallback": {
+    "ok": true,
+    "currentTime": 1.49,
+    "duration": 42.5,
+    "width": 1280
+  },
+  "wait-loop": {
+    "ok": true,
+    "currentTime": 1.49,
+    "duration": 8,
+    "width": 1280
+  },
+  "ui_wait_flow": {
+    "ok": true,
+    "waiting": {
+      "stage": "stage waiting",
+      "muted": true,
+      "paused": false,
+      "soundButton": false
+    },
+    "answering": {
+      "waitPaused": true,
+      "answerTime": 0.8169
+    }
+  }
+}

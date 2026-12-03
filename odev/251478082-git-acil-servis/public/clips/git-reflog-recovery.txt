@@ -1,0 +1,38 @@
+Git Acil Servisi — Kaybolan Commit'i Reflog ile Kurtarma
+Klip: git-reflog-recovery · Kategori: Kurtarma (recovery) · Süre: ~55 sn
+
+[Vaka] Ayşe 'git reset --hard HEAD~2' çalıştırdı. Son iki commit artık 'git log' çıktısında görünmüyor.
+
+[1] Sakin ol: commitler genellikle silinmez, yalnızca hiçbir dal onları göstermez.
+    $ git log --oneline
+      a1b2c3d (HEAD -> main) Giriş sayfası eklendi
+
+[2] git reflog, HEAD'in uğradığı her noktayı kaydeder. Kaybolan commit burada.
+    $ git reflog
+      a1b2c3d HEAD@{0}: reset: moving to HEAD~2
+      9f8e7d6 HEAD@{1}: commit: Ödeme formu doğrulaması
+      5c4b3a2 HEAD@{2}: commit: Ödeme formu eklendi
+      a1b2c3d HEAD@{3}: commit: Giriş sayfası eklendi
+
+[3] Önce bir kurtarma dalı oluştur; böylece hiçbir şeyin üzerine yazmazsın.
+    $ git branch kurtarma 9f8e7d6
+    $ git log --oneline kurtarma -3
+      9f8e7d6 (kurtarma) Ödeme formu doğrulaması
+      5c4b3a2 Ödeme formu eklendi
+      a1b2c3d (HEAD -> main) Giriş sayfası eklendi
+
+[4] --hard commitlenmemiş değişiklikleri kalıcı siler: önce git status temiz mi kontrol et, sonra main'i kurtarılan commite taşı.
+    # DİKKAT: --hard commitlenmemiş işi geri dönüşsüz siler
+    $ git status --short
+    $ git reset --hard 9f8e7d6
+      HEAD is now at 9f8e7d6 Ödeme formu doğrulaması
+
+[Dikkat]
+- Reflog yereldir: yalnızca senin makinende tutulur, klonlara gitmez.
+- Ulaşılamayan reflog kayıtları varsayılan olarak yaklaşık 30 gün sonra temizlenebilir.
+- Reflog yalnızca commitlenmiş işi kurtarır; commitlenmemiş değişiklikler reset --hard ile gider.
+
+[Özet]
+- git reflog
+- git branch kurtarma <hash>
+- git reset --hard <hash>

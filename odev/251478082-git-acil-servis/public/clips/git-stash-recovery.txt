@@ -1,0 +1,32 @@
+Git Acil Servisi — Stash Kullanımı ve Kaybolan Stash'i Kurtarma
+Klip: git-stash-recovery · Kategori: Kurtarma (recovery) · Süre: ~45 sn
+
+[Vaka] Elif yarım kalan işini stash'ledi, sonra yanlışlıkla 'git stash drop' çalıştırdı.
+
+[1] Önce stash listesini kontrol et.
+    $ git stash list
+      stash@{0}: WIP on main: a1b2c3d Giriş sayfası
+
+[2] apply stash'i uygular ama silmez; pop uygular ve çakışma yoksa siler. Emin değilsen apply kullan.
+    $ git stash apply stash@{0}
+
+[3] Drop edilen stash'in hash'i ekrana yazılır; o hash ile hâlâ uygulayabilirsin.
+    # Vaka: stash yanlışlıkla drop edildi
+    $ git stash drop
+      Dropped refs/stash@{0} (5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e)
+    $ git stash apply 5d6e7f8
+
+[4] Hash'i kaçırdıysan ulaşılamayan commitleri git fsck ile tara.
+    $ git fsck --no-reflog | grep commit
+      dangling commit 5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e
+    $ git stash apply 5d6e7f8
+
+[Dikkat]
+- Takip edilmeyen dosyalar varsayılan olarak stash'lenmez: git stash -u kullan.
+- Dangling commitler gc ile temizlenebilir; hızlı davran.
+- Stash'e açıklama ekle: git stash push -m "odeme formu".
+
+[Özet]
+- git stash list
+- git stash apply <hash>
+- git fsck --no-reflog

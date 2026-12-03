@@ -1,0 +1,33 @@
+Git Acil Servisi — Silinen Branch'i Geri Getirme
+Klip: git-branch-recovery · Kategori: Kurtarma (recovery) · Süre: ~46 sn
+
+[Vaka] Can, henüz birleştirilmemiş ozellik/rapor dalını 'git branch -D' ile sildi.
+
+[1] Silme mesajındaki hash'i not al: bu, dalın son commiti.
+    $ git branch -D ozellik/rapor
+      Deleted branch ozellik/rapor (was 3f4a5b6).
+
+[2] Silinen sadece dal etiketidir; commitler hâlâ depoda. Aynı adla yeniden oluştur.
+    $ git branch ozellik/rapor 3f4a5b6
+
+[3] Mesajı kaçırdıysan reflog'da dalın son commitini ara. -i büyük/küçük harf farkını yok sayar.
+    $ git reflog | grep -i rapor
+      3f4a5b6 HEAD@{4}: commit: Rapor PDF çıktısı
+      c1d2e3f HEAD@{7}: checkout: moving from main to ozellik/rapor
+
+[4] Dala geç ve commitlerin yerinde olduğunu doğrula.
+    $ git switch ozellik/rapor
+      Switched to branch 'ozellik/rapor'
+    $ git log --oneline -2
+      3f4a5b6 (HEAD -> ozellik/rapor) Rapor PDF çıktısı
+      c1d2e3f Rapor tablosu
+
+[Dikkat]
+- -d birleştirilmemiş dalı silmeyi reddeder; -D zorla siler.
+- Reflog yereldir: kurtarmayı dalın kullanıldığı makinede yap.
+- Uzakta da silindiyse kurtardıktan sonra: git push -u origin ozellik/rapor.
+
+[Özet]
+- git reflog
+- git branch <dal> <hash>
+- git switch <dal>

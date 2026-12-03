@@ -1,0 +1,3 @@
+Bekleme döngüsü (~8 sn, kesintisiz tekrar, sessiz).
+Ekranda: 'GİT ACİL SERVİSİ — Vakanız triyaj ediliyor' yazısı, yanıp sönen acil ışıkları, commit noktalarından oluşan bir nabız çizgisi ve 'İpucu: Panik yapma, önce git status' notu.
+Yönlendirme tamamlanınca bu döngü seçilen eğitsel klibe çapraz geçişle değişir.

@@ -1,0 +1,38 @@
+Git Acil Servisi — reset --soft, --mixed ve --hard Farkı
+Klip: git-reset-modes · Kategori: Geri Alma (undo) · Süre: ~62 sn
+
+[Vaka] Mert son commiti geri almak istiyor ama --soft, --mixed ve --hard arasında kararsız.
+
+[1] Üç örnek ayrı alternatiflerdir; her biri aynı başlangıçtan çalışır. --soft: yalnızca HEAD geri gider, değişiklik staging'de bekler.
+    # Seçenek A (aynı başlangıç durumundan)
+    $ git reset --soft HEAD~1
+    $ git status --short
+      M  app.py
+
+[2] --mixed varsayılandır: HEAD ve staging geri gider, dosyaların çalışma dizininde kalır.
+    # Seçenek B (aynı başlangıç durumundan)
+    $ git reset HEAD~1
+      Unstaged changes after reset:
+      M	app.py
+    $ git status --short
+       M app.py
+
+[3] --hard: HEAD, staging ve çalışma dizini sıfırlanır. Commitlenmemiş iş kalıcı olarak kaybolur.
+    # Seçenek C — DİKKAT: veri kaybı riski
+    $ git reset --hard HEAD~1
+      HEAD is now at 3e4f5a6 Menü düzeltildi
+
+[4] Kısa kural: soft commiti yeniden yazdırır, mixed staging'i boşaltır, hard her şeyi atar.
+    # --soft  : HEAD          | index + dosyalar korunur
+    # --mixed : HEAD + index  | dosyalar korunur
+    # --hard  : HEAD + index + dosyalar sıfırlanır
+
+[Dikkat]
+- --hard commitlenmemiş değişiklikleri kalıcı siler; öncesinde git stash veya yedek dal oluştur.
+- Reset komutları art arda çalıştırılırsa birikir: iki kez HEAD~1, iki commit geri gider.
+- Push edilmiş commitlerde reset yerine git revert tercih et; kaybolan commitler için git reflog'a bak.
+
+[Özet]
+- git reset --soft HEAD~1
+- git reset HEAD~1
+- git reset --hard HEAD~1

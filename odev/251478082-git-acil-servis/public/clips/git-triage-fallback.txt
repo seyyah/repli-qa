@@ -1,0 +1,28 @@
+Git Acil Servisi — Git İlk Yardım: Önce Durumu Güvene Al
+Klip: git-triage-fallback · Kategori: İlk Yardım (fallback) · Süre: ~42 sn
+
+[Vaka] Sorunun bir klibe güvenle eşlenemedi ya da soru Git dışında kaldı. Önce durumu güvene alalım.
+
+[1] Bu servis yalnızca Git ve GitHub acil durumları içindir. Sorunu biraz daha ayrıntılı yazmayı dene.
+    # Örnek: 'Commitim kayboldu', 'Yanlış dala commit attım'
+
+[2] Panik anında ilk üç komut yalnızca okur, hiçbir şeyi değiştirmez.
+    $ git status
+      On branch main
+    $ git log --oneline -3
+      a1b2c3d (HEAD -> main) Son commit
+    $ git reflog -3
+      a1b2c3d HEAD@{0}: commit: Son commit
+
+[3] Bir şey denemeden önce mevcut durumu yedek dal olarak sakla.
+    $ git branch yedek-acil
+
+[Dikkat]
+- reset --hard, clean -fd ve push --force komutlarını emin olmadan çalıştırma.
+- Commitlenmemiş değişiklikleri Git kurtaramayabilir; önce stash veya commit.
+- Gizli bilgi sızdıysa önce anahtarı iptal et.
+
+[Özet]
+- git status
+- git reflog
+- git branch yedek-acil

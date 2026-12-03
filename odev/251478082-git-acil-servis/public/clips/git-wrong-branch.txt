@@ -1,0 +1,39 @@
+Git Acil Servisi — Yanlış Branch'e Commit Attım
+Klip: git-wrong-branch · Kategori: Dal Yönetimi (branching) · Süre: ~52 sn
+
+[Vaka] Deniz, feature dalı yerine main'e iki commit attı. Henüz push etmedi.
+
+[1] Önce hangi dalda olduğunu ve fazladan commitleri kontrol et.
+    $ git branch --show-current
+      main
+    $ git log --oneline -3
+      e5f6a7b (HEAD -> main) Profil fotoğrafı
+      d4e5f6a Profil sayfası
+      c3d4e5f (origin/main) Sürüm 1.4
+
+[2] Commitleri taşımak için bulunduğun yerden doğru adlı yeni bir dal oluştur.
+    $ git branch ozellik/profil
+
+[3] Commitler yeni dalda güvende. Commitlenmemiş değişiklik olmadığını kontrol et, sonra main'i uzak sürüme geri al.
+    # DİKKAT: --hard commitlenmemiş değişiklikleri kalıcı siler
+    $ git status --short
+    $ git reset --hard origin/main
+      HEAD is now at c3d4e5f Sürüm 1.4
+
+[4] Doğru dala geç ve commitleri kontrol et.
+    $ git switch ozellik/profil
+      Switched to branch 'ozellik/profil'
+
+[5] Ayrı vaka: değişiklikler henüz commitlenmediyse stash, dal değiştir, stash pop yeterli.
+    # Ayrı vaka: değişiklikler commitlenmediyse
+    $ git stash && git switch ozellik/profil && git stash pop
+
+[Dikkat]
+- reset --hard'dan önce commitlerin yeni dalda olduğunu doğrula.
+- Zaten push ettiysen main'de reset yerine git revert kullan.
+- Terminal isteminin dal adını göstermesi bu hatayı önler.
+
+[Özet]
+- git branch <dogru-dal>
+- git reset --hard origin/main
+- git switch <dogru-dal>

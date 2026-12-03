@@ -1,0 +1,37 @@
+Git Acil Servisi — Rebase Bozulduğunda: --continue, --abort, ORIG_HEAD
+Klip: git-rebase-recovery · Kategori: Çakışma (conflict) · Süre: ~49 sn
+
+[Vaka] ozellik/api dalı main üzerine rebase edilirken çakışma çıktı ve işler karıştı.
+
+[1] Rebase commitleri tek tek yeniden uygular; biri çakışınca durur.
+    $ git rebase main
+      CONFLICT (content): Merge conflict in src/api.py
+      error: could not apply 2c3d4e5... API sürümü
+
+[2] Çözüp devam et. --skip commitin değişikliğini tamamen atar; yalnızca bilerek kullan.
+    $ git add src/api.py
+    $ git rebase --continue
+    # git rebase --skip  <- commitin değişikliği kaybolur
+
+[3] Alternatif: hepsinden vazgeçmek için --abort; dal rebase öncesi hâline döner.
+    # Alternatif: rebase sürerken vazgeç
+    $ git rebase --abort
+
+[4] Rebase bittikten sonra pişman olduysan reflog'da 'rebase (start)' öncesini bul. --hard commitlenmemiş işi siler.
+    $ git reflog -4
+      6f7a8b9 HEAD@{0}: rebase (finish): returning to refs/heads/ozellik/api
+      6f7a8b9 HEAD@{1}: rebase (pick): API sürümü
+      1a2b3c4 HEAD@{2}: rebase (start): checkout main
+      2c3d4e5 HEAD@{3}: commit: API sürümü
+    $ git reset --hard HEAD@{3}
+      HEAD is now at 2c3d4e5 API sürümü
+
+[Dikkat]
+- Başkalarıyla paylaşılan dalları rebase etme.
+- ORIG_HEAD sonraki reset/merge ile değişebilir; reflog daha güvenilirdir.
+- Rebase öncesi yedek dal oluştur: git branch yedek.
+
+[Özet]
+- git rebase --continue
+- git rebase --abort
+- git reset --hard HEAD@{n}

@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "fallback_clip_id": "git-triage-fallback",
+  "categories": {
+    "recovery": "Kurtarma",
+    "undo": "Geri Alma",
+    "branching": "Dal Yönetimi",
+    "conflict": "Çakışma",
+    "remote": "Uzak Depo",
+    "security": "Güvenlik",
+    "fallback": "İlk Yardım"
+  },
+  "wait_loop": {
+    "id": "wait-loop",
+    "title": "Triyaj: Vakanız inceleniyor",
+    "video": "clips/wait-loop.mp4",
+    "transcript": "clips/wait-loop.txt"
+  },
+  "clips": [
+    {
+      "id": "git-reflog-recovery",
+      "title": "Kaybolan Commit'i Reflog ile Kurtarma",
+      "category": "recovery",
+      "summary": "reset --hard veya benzeri bir işlemden sonra görünmeyen/kaybolan commitleri git reflog ile bulup kurtarma.",
+      "video": "clips/git-reflog-recovery.mp4",
+      "transcript": "clips/git-reflog-recovery.txt"
+    },
+    {
+      "id": "git-branch-recovery",
+      "title": "Silinen Branch'i Geri Getirme",
+      "category": "recovery",
+      "summary": "git branch -D ile yanlışlıkla silinen dalı silme mesajındaki hash veya reflog ile yeniden oluşturma.",
+      "video": "clips/git-branch-recovery.mp4",
+      "transcript": "clips/git-branch-recovery.txt"
+    },
+    {
+      "id": "git-stash-recovery",
+      "title": "Stash Kullanımı ve Kaybolan Stash'i Kurtarma",
+      "category": "recovery",
+      "summary": "git stash apply/pop farkı, drop edilen stash'i hash veya git fsck ile geri getirme.",
+      "video": "clips/git-stash-recovery.mp4",
+      "transcript": "clips/git-stash-recovery.txt"
+    },
+    {
+      "id": "git-reset-modes",
+      "title": "reset --soft, --mixed ve --hard Farkı",
+      "category": "undo",
+      "summary": "git reset modlarının HEAD, staging alanı ve çalışma dizinine etkisini karşılaştırma; unstage etme.",
+      "video": "clips/git-reset-modes.mp4",
+      "transcript": "clips/git-reset-modes.txt"
+    },
+    {
+      "id": "git-undo-commit",
+      "title": "Commit Geri Alma: revert mi reset mi?",
+      "category": "undo",
+      "summary": "Hatalı commiti push edilmişse git revert, edilmemişse git reset veya --amend ile geri alma.",
+      "video": "clips/git-undo-commit.mp4",
+      "transcript": "clips/git-undo-commit.txt"
+    },
+    {
+      "id": "git-detached-head",
+      "title": "Detached HEAD: Ne Oldu, İşimi Nasıl Korurum?",
+      "category": "branching",
+      "summary": "Bir commit hash'ine checkout sonrası oluşan detached HEAD durumunu anlama ve yapılan commitleri yeni dala bağlama.",
+      "video": "clips/git-detached-head.mp4",
+      "transcript": "clips/git-detached-head.txt"
+    },
+    {
+      "id": "git-wrong-branch",
+      "title": "Yanlış Branch'e Commit Attım",
+      "category": "branching",
+      "summary": "main gibi yanlış bir dala atılan commitleri doğru dala taşıma ve yanlış daldaki değişiklikleri stash ile aktarma.",
+      "video": "clips/git-wrong-branch.mp4",
+      "transcript": "clips/git-wrong-branch.txt"
+    },
+    {
+      "id": "git-cherry-pick",
+      "title": "Cherry-pick Çakışması ve Güvenli İptal",
+      "category": "branching",
+      "summary": "Tek bir commiti başka dala cherry-pick ederken çıkan çakışmayı çözme veya --abort ile iptal etme.",
+      "video": "clips/git-cherry-pick.mp4",
+      "transcript": "clips/git-cherry-pick.txt"
+    },
+    {
+      "id": "git-merge-conflict",
+      "title": "Merge Conflict Nasıl Çözülür?",
+      "category": "conflict",
+      "summary": "git merge sırasında oluşan çakışma işaretlerini okuma, çözme, commitleme veya merge --abort.",
+      "video": "clips/git-merge-conflict.mp4",
+      "transcript": "clips/git-merge-conflict.txt"
+    },
+    {
+      "id": "git-rebase-recovery",
+      "title": "Rebase Bozulduğunda: --continue, --abort, ORIG_HEAD",
+      "category": "conflict",
+      "summary": "Rebase sırasında çakışma, yarıda kalan rebase'i --abort ile iptal etme ve tamamlanmış rebase'i reflog ile geri alma.",
+      "video": "clips/git-rebase-recovery.mp4",
+      "transcript": "clips/git-rebase-recovery.txt"
+    },
+    {
+      "id": "git-force-push",
+      "title": "Force Push Riskleri ve --force-with-lease",
+      "category": "remote",
+      "summary": "Reddedilen push sonrası --force yerine --force-with-lease kullanma; uzak dalda ezilen commitler.",
+      "video": "clips/git-force-push.mp4",
+      "transcript": "clips/git-force-push.txt"
+    },
+    {
+      "id": "git-secret-leak",
+      "title": "API Anahtarı GitHub'a Sızdı: Ne Yapmalıyım?",
+      "category": "security",
+      "summary": "Commitlenen/pushlanan API anahtarı, şifre veya .env dosyası: anahtarı iptal etme, takipten çıkarma, geçmişi temizleme.",
+      "video": "clips/git-secret-leak.mp4",
+      "transcript": "clips/git-secret-leak.txt"
+    },
+    {
+      "id": "git-triage-fallback",
+      "title": "Git İlk Yardım: Önce Durumu Güvene Al",
+      "category": "fallback",
+      "summary": "Güvenli fallback: soru eşlenemediğinde veya Git dışında kaldığında okuma amaçlı komutlar ve yedek dal önerisi.",
+      "video": "clips/git-triage-fallback.mp4",
+      "transcript": "clips/git-triage-fallback.txt"
+    }
+  ]
+}

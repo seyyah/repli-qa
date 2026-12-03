@@ -1,0 +1,33 @@
+Git Acil Servisi — Commit Geri Alma: revert mi reset mi?
+Klip: git-undo-commit · Kategori: Geri Alma (undo) · Süre: ~48 sn
+
+[Vaka] Hatalı bir commit main dalına push edildi; ekip arkadaşları da çekmiş olabilir.
+
+[1] Önce hatalı commiti bul.
+    $ git log --oneline -3
+      7d8e9f0 (HEAD -> main, origin/main) Vergi hesabı değişti
+      6c7d8e9 Sepet testi eklendi
+      5b6c7d8 Sepet sayfası
+
+[2] Push edilmiş commit için revert kullan: geçmişi silmez, tersini yapan yeni bir commit ekler.
+    $ git revert --no-edit 7d8e9f0
+      [main 1a2b3c4] Revert "Vergi hesabı değişti"
+       1 file changed, 2 insertions(+), 2 deletions(-)
+    $ git push origin main
+
+[3] Alternatif: commit henüz push edilmediyse reset --soft ile geri alabilirsin; değişiklikler staging'de kalır.
+    # Alternatif: yalnızca push EDİLMEMİŞ commit için
+    $ git reset --soft HEAD~1
+
+[4] Yalnızca commit mesajı yanlışsa ve push edilmediyse --amend yeterli.
+    $ git commit --amend -m "Vergi hesabı düzeltildi"
+
+[Dikkat]
+- Push edilmiş geçmişi reset + force push ile yeniden yazmak ekibi bozar.
+- Merge commitini geri alırken 'git revert -m 1 <hash>' gerekir.
+- Bir revert'i geri almak için revert commitini revert edebilirsin.
+
+[Özet]
+- git revert <hash>
+- git reset --soft HEAD~1
+- git commit --amend

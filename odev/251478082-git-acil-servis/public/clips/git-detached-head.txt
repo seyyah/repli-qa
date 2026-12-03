@@ -1,0 +1,31 @@
+Git Acil Servisi — Detached HEAD: Ne Oldu, İşimi Nasıl Korurum?
+Klip: git-detached-head · Kategori: Dal Yönetimi (branching) · Süre: ~48 sn
+
+[Vaka] Eski bir sürümü incelemek için bir hash'e checkout yapıldı ve orada yeni bir commit atıldı.
+
+[1] Detached HEAD: HEAD bir dala değil doğrudan bir commite bakıyor.
+    $ git checkout 4b5c6d7
+      Note: switching to '4b5c6d7'.
+      You are in 'detached HEAD' state.
+      HEAD is now at 4b5c6d7 v1.2 sürümü
+
+[2] Burada attığın commitler hiçbir dala bağlı değil; dal değiştirince ortada kalırlar.
+    $ git commit -am "Hızlı düzeltme"
+      [detached HEAD 8e9f0a1] Hızlı düzeltme
+
+[3] Çözüm: işini korumak için hemen bulunduğun yerden yeni bir dal oluştur.
+    $ git switch -c hizli-duzeltme
+      Switched to a new branch 'hizli-duzeltme'
+
+[4] Zaten başka dala geçtiysen commit hash'ini reflog'da bul ve ona dal bağla.
+    $ git branch hizli-duzeltme 8e9f0a1
+
+[Dikkat]
+- Detached HEAD bir hata değildir; eski sürümü incelemek için güvenlidir.
+- Dal oluşturmadan ayrılırsan commitlerin zamanla gc ile temizlenebilir.
+- Geri dönmek için: git switch - (önceki dala döner).
+
+[Özet]
+- git switch -c <yeni-dal>
+- git branch <dal> <hash>
+- git switch -

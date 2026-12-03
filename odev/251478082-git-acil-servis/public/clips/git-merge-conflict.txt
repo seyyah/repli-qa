@@ -1,0 +1,41 @@
+Git Acil Servisi — Merge Conflict Nasıl Çözülür?
+Klip: git-merge-conflict · Kategori: Çakışma (conflict) · Süre: ~57 sn
+
+[Vaka] feature/odeme dalı main'e birleştirilirken iki kişi aynı satırı farklı değiştirdi.
+
+[1] Git aynı satırdaki iki değişikliği kendi başına seçemez ve birleştirmeyi durdurur.
+    $ git merge feature/odeme
+      Auto-merging src/odeme.py
+      CONFLICT (content): Merge conflict in src/odeme.py
+      Automatic merge failed; fix conflicts and then commit the result.
+
+[2] Hangi dosyalarda çakışma olduğunu git status ile gör. UU, iki taraf da değiştirdi demek.
+    $ git status --short
+      UU src/odeme.py
+
+[3] İşaretleri oku: üst kısım senin dalın, alt kısım gelen dal.
+    $ cat src/odeme.py
+      <<<<<<< HEAD
+      KDV_ORANI = 0.18
+      =======
+      KDV_ORANI = 0.20
+      >>>>>>> feature/odeme
+
+[4] Doğru satırı bırak, işaretleri sil, dosyayı ekle ve commitle.
+    $ git add src/odeme.py
+    $ git commit --no-edit
+      [main 2b3c4d5] Merge branch 'feature/odeme'
+
+[5] Alternatif: commitlemeden önce vazgeçersen merge --abort birleştirme öncesine döner. Committen sonra çalışmaz.
+    # Alternatif: çözmek yerine vazgeç (commitlemeden ÖNCE)
+    $ git merge --abort
+
+[Dikkat]
+- <<<<<<<, ======= ve >>>>>>> işaretlerini dosyada bırakma.
+- Çözümden sonra commitlemeden önce testleri çalıştır.
+- Bir tarafı seçmek için git checkout --ours / --theirs <dosya>; rebase sırasında anlamları ters döner.
+
+[Özet]
+- git status
+- git add <dosya> && git commit
+- git merge --abort

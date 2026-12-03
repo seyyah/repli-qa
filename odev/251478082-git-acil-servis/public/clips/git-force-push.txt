@@ -1,0 +1,33 @@
+Git Acil Servisi — Force Push Riskleri ve --force-with-lease
+Klip: git-force-push · Kategori: Uzak Depo (remote) · Süre: ~58 sn
+
+[Vaka] Rebase sonrası push reddedildi. Burak 'git push --force' yazmak üzere.
+
+[1] Push reddedildi çünkü uzak dalda senin yerelinde olmayan commitler var.
+    $ git push
+       ! [rejected]  ozellik/api -> ozellik/api (non-fast-forward)
+      error: failed to push some refs
+
+[2] --force uzak dalı körlemesine ezer: arkadaşının commitleri uzak daldan silinir, bu bir veri kaybıdır.
+    # git push --force  <- TEHLİKELİ: uzak commitleri ezer
+
+[3] --force-with-lease ise uzak dal son bildiğin yerde değilse push'u reddeder.
+    $ git push --force-with-lease
+       ! [rejected]  ozellik/api -> ozellik/api (stale info)
+
+[4] Reddedildiyse yeni commitleri getir, incele, üstüne rebase et ve tekrar dene.
+    $ git fetch origin
+    $ git log --oneline HEAD..origin/ozellik/api
+      b7c8d9e Ekip: hata kodları
+    $ git rebase origin/ozellik/api
+    $ git push --force-with-lease --force-if-includes
+
+[Dikkat]
+- Düz --force başkalarının commitlerini uzak daldan siler (veri kaybı); main gibi paylaşılan dallara yapma.
+- İncelemeden fetch edip --force-with-lease yapmak korumayı boşa çıkarır; --force-if-includes ekle.
+- Ezilen commitler, onları hâlâ içeren bir klondan veya reflog'dan geri push edilerek kurtarılabilir.
+
+[Özet]
+- git push --force-with-lease
+- git fetch && git log HEAD..origin/<dal>
+- --force-if-includes
