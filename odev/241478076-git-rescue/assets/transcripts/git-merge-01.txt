@@ -1,0 +1,3 @@
+Bir özellik dalındaki işiniz bittiğinde önce git switch main ile ana dala geçin.
+Ardından git merge ozellik_dali komutunu çalıştırarak iki dalın geçmişini birleştirin.
+Ana dalda yeni commit yoksa Fast-Forward, her iki dalda da geliştirme varsa otomatik bir Merge Commit oluşturulur.

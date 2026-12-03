@@ -1,0 +1,3 @@
+Yanlışlıkla git reset --hard attığınızda veya bir dalı sildiğinizde commitler hemen yok olmaz.
+git reflog komutu HEAD'in son hareketlerini kronolojik olarak listeler ve kayıp sandığınız commit hash'ini gösterir.
+Bulduğunuz hash ile git switch -c kurtarma <hash> çalıştırarak tüm çalışmanızı kurtarabilirsiniz.

@@ -1,0 +1,3 @@
+Herhangi bir kurtarma işleminden önce nerede olduğunuzu görmek için git status çalıştırın.
+Ardından git log --oneline --graph --decorate komutuyla commit geçmişini ve dalların yapısını özet halinde inceleyebilirsiniz.
+Bu iki komut, yanlış işlem yapmadan önce durumu netleştirmenin en güvenli yoludur.

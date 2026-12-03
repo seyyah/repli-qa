@@ -1,0 +1,4 @@
+git reset komutu HEAD işaretçisini önceki bir commite taşır.
+--soft yalnızca commiti geri alır, değişiklikleriniz staging alanında kalır. --mixed ise değişiklikleri çalışma dizininde tutar.
+Ancak git reset --hard hem commiti hem de çalışma dizinindeki kaydedilmemiş değişiklikleri siler.
+Ekip arkadaşlarınızla paylaştığınız dallarda reset yerine git revert kullanın; aksi halde veri kaybı ve geçmiş çakışması yaşarsınız.

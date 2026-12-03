@@ -1,0 +1,257 @@
+{
+  "project": "git-rescue",
+  "version": "1.0.0",
+  "clips": [
+    {
+      "clip_id": "GIT_INIT_01",
+      "category": "getting-started",
+      "title": "Git Init — Depo Oluşturma",
+      "description": "Yeni bir projede Git deposu başlatma ve .git klasörü mantığı",
+      "video_path": "assets/clips/git-init-01.mp4",
+      "transcript_path": "assets/transcripts/git-init-01.txt",
+      "poster_path": "assets/posters/git-init-01.png",
+      "keywords": [
+        "init",
+        "git init",
+        "yeni repo",
+        "depo oluştur",
+        "başlat",
+        ".git"
+      ],
+      "duration_seconds": 16
+    },
+    {
+      "clip_id": "GIT_STAGE_01",
+      "category": "staging",
+      "title": "Git Add — Staging Area Mantığı",
+      "description": "Değişiklikleri staging alanına ekleme ve commit öncesi hazırlama",
+      "video_path": "assets/clips/git-stage-01.mp4",
+      "transcript_path": "assets/transcripts/git-stage-01.txt",
+      "poster_path": "assets/posters/git-stage-01.png",
+      "keywords": [
+        "add",
+        "git add",
+        "stage",
+        "staging",
+        "hazırlama",
+        "untracked"
+      ],
+      "duration_seconds": 16
+    },
+    {
+      "clip_id": "GIT_COMMIT_01",
+      "category": "commit-history",
+      "title": "Git Commit — Kayıt Oluşturma ve Amend",
+      "description": "Anlamlı commit oluşturma ve son commiti --amend ile güncelleme",
+      "video_path": "assets/clips/git-commit-01.mp4",
+      "transcript_path": "assets/transcripts/git-commit-01.txt",
+      "poster_path": "assets/posters/git-commit-01.png",
+      "keywords": [
+        "commit",
+        "git commit",
+        "amend",
+        "commit mesajı",
+        "son commit",
+        "kayıt"
+      ],
+      "duration_seconds": 18
+    },
+    {
+      "clip_id": "GIT_LOG_01",
+      "category": "inspection",
+      "title": "Git Status ve Log — Geçmişi İnceleme",
+      "description": "Çalışma dizini durumunu ve commit geçmişini görselleştirme",
+      "video_path": "assets/clips/git-log-01.mp4",
+      "transcript_path": "assets/transcripts/git-log-01.txt",
+      "poster_path": "assets/posters/git-log-01.png",
+      "keywords": [
+        "status",
+        "log",
+        "git log",
+        "git status",
+        "geçmiş",
+        "oneline"
+      ],
+      "duration_seconds": 16
+    },
+    {
+      "clip_id": "GIT_RESET_01",
+      "category": "undo-reset",
+      "title": "Git Reset — Değişiklikleri Geri Alma",
+      "description": "soft, mixed ve hard reset farkları ile veri kaybı uyarısı",
+      "video_path": "assets/clips/git-reset-01.mp4",
+      "transcript_path": "assets/transcripts/git-reset-01.txt",
+      "poster_path": "assets/posters/git-reset-01.png",
+      "keywords": [
+        "reset",
+        "git reset",
+        "hard",
+        "soft",
+        "geri al",
+        "değişiklik"
+      ],
+      "duration_seconds": 20
+    },
+    {
+      "clip_id": "GIT_REVERT_01",
+      "category": "undo-reset",
+      "title": "Git Revert — Güvenli Geri Alma",
+      "description": "Paylaşılan dallarda geçmişi bozmadan yeni commit ile geri alma",
+      "video_path": "assets/clips/git-revert-01.mp4",
+      "transcript_path": "assets/transcripts/git-revert-01.txt",
+      "poster_path": "assets/posters/git-revert-01.png",
+      "keywords": [
+        "revert",
+        "git revert",
+        "güvenli geri alma",
+        "paylaşılan dal",
+        "geri çevir"
+      ],
+      "duration_seconds": 18
+    },
+    {
+      "clip_id": "GIT_BRANCH_01",
+      "category": "branch-checkout",
+      "title": "Git Branch & Switch — Dal Yönetimi",
+      "description": "Yeni branch oluşturma, dallar arası geçiş ve Detached HEAD çözümü",
+      "video_path": "assets/clips/git-branch-01.mp4",
+      "transcript_path": "assets/transcripts/git-branch-01.txt",
+      "poster_path": "assets/posters/git-branch-01.png",
+      "keywords": [
+        "branch",
+        "switch",
+        "checkout",
+        "detached head",
+        "dal",
+        "yeni dal"
+      ],
+      "duration_seconds": 18
+    },
+    {
+      "clip_id": "GIT_MERGE_01",
+      "category": "branch-checkout",
+      "title": "Git Merge — Dal Birleştirme",
+      "description": "Özellik dalını ana dala Fast-Forward veya Merge Commit ile birleştirme",
+      "video_path": "assets/clips/git-merge-01.mp4",
+      "transcript_path": "assets/transcripts/git-merge-01.txt",
+      "poster_path": "assets/posters/git-merge-01.png",
+      "keywords": [
+        "merge",
+        "git merge",
+        "birleştir",
+        "fast-forward",
+        "ana dal"
+      ],
+      "duration_seconds": 18
+    },
+    {
+      "clip_id": "GIT_CONFLICT_01",
+      "category": "merge-conflict",
+      "title": "Merge Conflict — Çakışma Çözümü",
+      "description": "Çakışma işaretçilerini temizleme ve merge işlemini tamamlama",
+      "video_path": "assets/clips/git-conflict-01.mp4",
+      "transcript_path": "assets/transcripts/git-conflict-01.txt",
+      "poster_path": "assets/posters/git-conflict-01.png",
+      "keywords": [
+        "conflict",
+        "çakışma",
+        "merge conflict",
+        "head",
+        "çözüm"
+      ],
+      "duration_seconds": 20
+    },
+    {
+      "clip_id": "GIT_REBASE_01",
+      "category": "branch-checkout",
+      "title": "Git Rebase — Doğrusal Geçmiş",
+      "description": "Commitleri güncel ana dal üzerine taşıma ve paylaşılan dal uyarısı",
+      "video_path": "assets/clips/git-rebase-01.mp4",
+      "transcript_path": "assets/transcripts/git-rebase-01.txt",
+      "poster_path": "assets/posters/git-rebase-01.png",
+      "keywords": [
+        "rebase",
+        "git rebase",
+        "doğrusal geçmiş",
+        "taşımak",
+        "onto"
+      ],
+      "duration_seconds": 18
+    },
+    {
+      "clip_id": "GIT_STASH_01",
+      "category": "stash-clean",
+      "title": "Git Stash — Geçici Saklama",
+      "description": "Yarım kalan değişiklikleri rafa kaldırma ve stash pop ile geri getirme",
+      "video_path": "assets/clips/git-stash-01.mp4",
+      "transcript_path": "assets/transcripts/git-stash-01.txt",
+      "poster_path": "assets/posters/git-stash-01.png",
+      "keywords": [
+        "stash",
+        "git stash",
+        "sakla",
+        "geçici",
+        "pop",
+        "apply"
+      ],
+      "duration_seconds": 18
+    },
+    {
+      "clip_id": "GIT_REMOTE_01",
+      "category": "remote-push",
+      "title": "Git Remote — Push, Pull ve Force Push Riski",
+      "description": "Uzak depo senkronizasyonu ve --force yerine --force-with-lease kullanımı",
+      "video_path": "assets/clips/git-remote-01.mp4",
+      "transcript_path": "assets/transcripts/git-remote-01.txt",
+      "poster_path": "assets/posters/git-remote-01.png",
+      "keywords": [
+        "remote",
+        "push",
+        "pull",
+        "force push",
+        "force-with-lease",
+        "rejected"
+      ],
+      "duration_seconds": 20
+    },
+    {
+      "clip_id": "GIT_RECOVERY_01",
+      "category": "undo-reset",
+      "title": "Git Reflog — Kaybolan Commitleri Kurtarma",
+      "description": "git reset --hard veya dal silinmesi sonrası reflog ile acil kurtarma",
+      "video_path": "assets/clips/git-recovery-01.mp4",
+      "transcript_path": "assets/transcripts/git-recovery-01.txt",
+      "poster_path": "assets/posters/git-recovery-01.png",
+      "keywords": [
+        "reflog",
+        "kurtar",
+        "kaybolan commit",
+        "recovery",
+        "acil"
+      ],
+      "duration_seconds": 20
+    },
+    {
+      "clip_id": "FALLBACK_01",
+      "category": "fallback",
+      "title": "Güvenli Yönlendirme — Kapsam Dışı veya Belirsiz Soru",
+      "description": "Soru eşleştirilemediğinde veya güvenlik kuralı tetiklendiğinde gösterilen klip",
+      "video_path": "assets/clips/fallback.mp4",
+      "transcript_path": "assets/transcripts/fallback.txt",
+      "poster_path": "assets/posters/fallback.png",
+      "keywords": [],
+      "duration_seconds": 15
+    },
+    {
+      "clip_id": "WAITING_LOOP",
+      "category": "system-loop",
+      "title": "Bekleme Döngüsü — Soru Analiz Ediliyor",
+      "description": "Kullanıcı soru sorarken sürekli oynatılabilen bekleme animasyonu",
+      "video_path": "assets/clips/waiting.mp4",
+      "transcript_path": "assets/transcripts/waiting.txt",
+      "poster_path": "assets/posters/waiting.png",
+      "keywords": [],
+      "duration_seconds": 16
+    }
+  ]
+}

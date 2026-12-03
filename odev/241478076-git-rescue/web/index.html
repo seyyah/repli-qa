@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git Rescue · JEV System One Eğitim Asistanı</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Yan Menü">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">GR</div>
+        <div>
+          <h1 class="brand-title">Git Rescue</h1>
+          <p class="brand-sub">JEV System One · Klip Asistanı</p>
+        </div>
+      </div>
+
+      <div class="status-card">
+        <span class="status-dot" id="health-dot" aria-hidden="true"></span>
+        <div>
+          <div class="status-label">Sistem Durumu</div>
+          <div class="status-value" id="health-text">Kontrol ediliyor...</div>
+        </div>
+      </div>
+
+      <nav class="nav-section">
+        <h2 class="nav-heading">Örnek Git Soruları</h2>
+        <div class="sample-list" id="sample-questions">
+          <button type="button" class="sample-btn" data-question="Yanlışlıkla son commitimi sildim.">Yanlışlıkla son commitimi sildim.</button>
+          <button type="button" class="sample-btn" data-question="Merge conflict nasıl çözülür?">Merge conflict nasıl çözülür?</button>
+          <button type="button" class="sample-btn" data-question="Branch nasıl oluşturulur?">Branch nasıl oluşturulur?</button>
+          <button type="button" class="sample-btn" data-question="Değişikliklerimi geçici olarak saklamak istiyorum.">Değişikliklerimi geçici olarak saklamak istiyorum.</button>
+          <button type="button" class="sample-btn" data-question="Git rebase nedir?">Git rebase nedir?</button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>YZM301 · <code>241478076-git-rescue</code></p>
+        <p>Deterministik Ön Katman + Hibrit Yönlendirme</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="sidebar">Menü</button>
+        <div class="topbar-info">
+          <span class="badge-pill">15 Doğrulanmış Klip</span>
+          <span class="topbar-hint">Doğal dilde Git sorunuzu yazın; en uygun eğitim klibi seçilsin.</span>
+        </div>
+      </header>
+
+      <section class="query-panel" aria-label="Soru Giriş Alanı">
+        <form id="question-form" class="question-form">
+          <label for="question-input" class="sr-only">Git sorunuzu yazın</label>
+          <input
+            id="question-input"
+            name="question"
+            type="text"
+            autocomplete="off"
+            placeholder="Örn: Yanlışlıkla git reset --hard attım, commitlerimi nasıl kurtarırım?"
+            required
+          >
+          <div class="form-actions">
+            <button type="submit" id="submit-btn" class="btn-primary">Klibi Bul</button>
+            <button type="button" id="reset-btn" class="btn-secondary">Yeni Soru</button>
+          </div>
+        </form>
+        <div class="inline-samples" aria-label="Hızlı Sorular">
+          <span class="inline-label">Hızlı dene:</span>
+          <button type="button" class="chip-btn" data-question="Yanlışlıkla son commitimi sildim.">Commit kurtarma</button>
+          <button type="button" class="chip-btn" data-question="Merge conflict nasıl çözülür?">Merge conflict</button>
+          <button type="button" class="chip-btn" data-question="Değişikliklerimi geçici olarak saklamak istiyorum.">Git stash</button>
+          <button type="button" class="chip-btn" data-question="Git rebase nedir?">Git rebase</button>
+        </div>
+      </section>
+
+      <section class="stage-grid">
+        <div class="player-card">
+          <div class="video-stage" id="video-stage">
+            <video
+              id="waiting-video"
+              class="stage-video is-hidden"
+              muted
+              loop
+              playsinline
+              preload="auto"
+              aria-label="Bekleme döngüsü animasyonu"
+            ></video>
+            <video
+              id="answer-video"
+              class="stage-video is-hidden"
+              controls
+              playsinline
+              preload="auto"
+              aria-label="Seçilen Git eğitim videosu"
+            ></video>
+            <div class="stage-placeholder" id="stage-placeholder">
+              <div class="placeholder-icon">▶</div>
+              <p>Bir Git sorusu sorun veya soldaki örnek sorulardan birini seçin.</p>
+            </div>
+            <div class="waiting-banner is-hidden" id="waiting-banner" role="status" aria-live="polite">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span id="waiting-text">JEV System One soruyu analiz ediyor, lütfen bekleyin...</span>
+            </div>
+          </div>
+
+          <div class="player-error is-hidden" id="player-error" role="alert"></div>
+
+          <div class="transcript-box">
+            <div class="section-label">Türkçe Transkript</div>
+            <div id="transcript-text" class="transcript-body">Henüz bir klip seçilmedi.</div>
+          </div>
+        </div>
+
+        <aside class="explain-card" aria-label="Neden Seçildi Açıklaması">
+          <div class="explain-header">
+            <span class="section-label">Neden Bu Klip Seçildi?</span>
+            <span class="clip-badge" id="clip-id-badge">—</span>
+          </div>
+
+          <h2 class="clip-title" id="clip-title">Soru bekleniyor</h2>
+
+          <dl class="meta-grid">
+            <div class="meta-item">
+              <dt>Kategori</dt>
+              <dd id="meta-category">—</dd>
+            </div>
+            <div class="meta-item">
+              <dt>Güven (Confidence)</dt>
+              <dd id="meta-confidence">—</dd>
+            </div>
+            <div class="meta-item">
+              <dt>Gecikme (Latency)</dt>
+              <dd id="meta-latency">—</dd>
+            </div>
+            <div class="meta-item">
+              <dt>Fallback</dt>
+              <dd id="meta-fallback">—</dd>
+            </div>
+          </dl>
+
+          <div class="reason-box">
+            <div class="section-label">Seçim Gerekçesi</div>
+            <p id="meta-reason">Sorunuzu gönderdiğinizde yönlendirme motorunun gerekçesi burada görüntülenecektir.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

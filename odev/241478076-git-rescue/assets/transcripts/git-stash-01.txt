@@ -1,0 +1,3 @@
+Kod yazarken acil başka bir dala geçmeniz gerekirse yarım işi commitlemek zorunda değilsiniz.
+git stash push komutuyla değişikliklerinizi geçici bir rafa kaldırıp temiz bir çalışma dizini elde edebilirsiniz.
+İşiniz bitip geri döndüğünüzde git stash pop ile sakladığınız tüm değişiklikleri geri getirebilirsiniz.

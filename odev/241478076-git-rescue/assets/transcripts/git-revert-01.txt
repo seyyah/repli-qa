@@ -1,0 +1,3 @@
+Paylaşılan bir main veya develop dalında hatalı bir commiti geri almanız gerektiğinde en güvenli yöntem git revert komutudur.
+git revert geçmişi yeniden yazmaz; seçilen commitin yaptığı değişikliklerin tam tersini uygulayan yeni bir commit oluşturur.
+Böylece ekip arkadaşlarınızın yerel kopyalarıyla hiçbir çakışma yaşanmaz.

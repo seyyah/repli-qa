@@ -1,0 +1,3 @@
+git rebase, özellik dalınızdaki commitleri sanki main dalının en güncel halinden başlatılmış gibi yeniden uygular.
+Bu sayede gereksiz merge commitleri olmadan temiz ve doğrusal bir geçmiş elde edersiniz.
+Önemli kural: Rebase commit kimliklerini değiştirdiği için yalnızca kendi yerel dalınızda kullanın; paylaşılan dallarda uygulamayın.

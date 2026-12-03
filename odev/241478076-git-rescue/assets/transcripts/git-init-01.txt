@@ -1,0 +1,3 @@
+Yeni bir projeye Git eklemek için proje klasörüne girip git init komutunu çalıştırırız.
+Bu komut, projenin tüm sürüm geçmişini, dallarını ve yapılandırmasını tutan gizli .git klasörünü oluşturur.
+Mevcut dosyalarınıza dokunulmaz; artık git status ve git add ile takip başlatabilirsiniz.

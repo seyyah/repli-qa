@@ -1,0 +1,3 @@
+Git'te değişiklikler doğrudan kaydedilmez; önce Staging Area adı verilen hazırlık alanına alınır.
+git add dosya_adi komutuyla yalnızca istediğiniz dosyaları bir sonraki commite hazırlarsınız.
+Bu sayede yarım kalan kodları dışarıda bırakıp temiz ve odaklı commitler oluşturabilirsiniz.

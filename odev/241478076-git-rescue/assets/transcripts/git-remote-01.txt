@@ -1,0 +1,3 @@
+Uzak depoyla çalışırken önce git pull ile güncel değişiklikleri alıp ardından git push ile kendi commitlerinizi gönderin.
+Eğer push rejected hatası alırsanız asla refleks olarak git push --force çalıştırmayın; bu komut ekibinizin commitlerini ezebilir.
+Geçmişi güncellemeniz şartsa uzak dalı kontrol eden --force-with-lease bayrağını tercih edin.

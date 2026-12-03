@@ -1,0 +1,3 @@
+Yeni özellikler geliştirirken ana dalı temiz tutmak için git switch -c dal_adi ile yeni bir branch oluşturun.
+Eğer yanlışlıkla bir commit hash'ine checkout yapıp Detached HEAD durumuna düştüyseniz panik yapmayın.
+Bulunduğunuz noktada git switch -c yeni-dal çalıştırarak yaptığınız tüm commitleri güvenle bir dala bağlayabilirsiniz.

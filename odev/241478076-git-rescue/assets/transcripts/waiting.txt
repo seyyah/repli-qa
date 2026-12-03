@@ -1,0 +1,2 @@
+Sorunuz Git Rescue System One yönlendirme motoru tarafından analiz ediliyor.
+Önce deterministik güvenlik ve anahtar kelime katmanı kontrol ediliyor, ardından en alakalı eğitim klibi seçiliyor.

@@ -1,0 +1,3 @@
+Sorduğunuz soru Git Rescue eğitim kapsamı dışında, çok kısa veya güvenlik filtresine takılmış görünüyor.
+Lütfen sorunuzu 'git reset --hard yaptım nasıl kurtarırım?' veya 'merge conflict nasıl çözülür?' şeklinde netleştirin.
+Size en uygun eğitici klibi ve gerekçesini hemen paylaşacağım.

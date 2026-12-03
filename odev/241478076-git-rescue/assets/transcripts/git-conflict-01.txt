@@ -1,0 +1,3 @@
+İki dal aynı dosyanın aynı satırını değiştirdiğinde Git otomatik birleştirme yapamaz ve Merge Conflict oluşur.
+Dosyayı açtığınızda <<<<<<< HEAD ve >>>>>>> dal_adi arasındaki iki sürümü görürsünüz.
+İhtiyacınız olan kodu seçip çakışma işaretçilerini tamamen silin, ardından git add ve git commit ile birleştirmeyi tamamlayın.
