@@ -41,6 +41,7 @@ Router (deterministik katman veya LLM) **yalnızca** aşağıdaki nesneyi üreti
 | `reason` | `str` | En fazla **200 karakter**. Uzunsa 200'e kırpılır. Kullanıcıya gösterilmez, loglanır. |
 | `fallback` | `bool` | Sonuç bir sistem klibiyse (`SYS-*`) `true`, içerik klibiyse (`GA*`) `false`. |
 
+- **`layer`** (ek alan, sözleşmeyi değiştirmez; sistem ekler, LLM üretmez): kararı veren katman. `"kural"` = Katman 1 (V1–V4 veya anahtar kelime kararı), `"llm"` = doğrulamadan geçen LLM seçimi (V4 veya V8), `"fallback"` = Katman 3 güvenli fallback (V5, V6, V7, API anahtarı yok, LLM kapalı, beklenmeyen hata). Arayüzdeki "Neden seçildi?" kartı bunu gösterir. LLM çıktısında `layer` varsa yok sayılır.
 - **`latency_ms`** alanını **LLM üretmez**; sistem, yönlendirme bittiğinde ölçüp nihai yanıta ekler (`int`, milisaniye). LLM çıktısında `latency_ms` veya sözleşme dışı başka bir alan varsa yok sayılır.
 - LLM yanıtı tam olarak tek bir JSON nesnesi olmalıdır; JSON ayrıştırılamazsa, zorunlu alan eksikse veya tipler yanlışsa yanıt **geçersiz** sayılır ve güvenli fallback'e düşülür.
 
@@ -110,3 +111,27 @@ API anahtarı yok, ağ hatası, timeout, ayrıştırma hatası veya doğrulama r
 | **Tekrar tutarlılığı** | `type == repeat` sorularda, `note`'ta belirtilen orijinal soruyla aynı `clip_id` dönme oranı | **= %100** |
 
 Eşiklerden biri bile tutmazsa iş "bitti" sayılmaz; hata analizi `eval_report.md`'de yapılır ve eşikler sonradan gevşetilmez.
+
+Golden set etiketleri yalnızca alan bilgisine dayanan gerekçeyle değiştirilir; her değişiklik `golden_eval.json`'daki `note` alanında `vN:` önekiyle ve `tests/golden_changelog.md`'de kayıt altına alınır, `eval_report.md`'de "Golden Set Revizyonları" bölümünde raporlanır.
+
+## 6. UX Kuralları
+
+- **U1 — Minimum bekleme süresi:** Soru gönderildiği anda `SYS-LOOP` sesli ve döngülü başlar ve hedef klip hazır olsa bile **en az ~700 ms** ekranda kalır; çok hızlı yanıtlarda (Katman 1 ≈ 1 ms) ekranın titremesini önler. Bu yapay bekleme **gecikme metriği değildir**: gecikme göstergesi router'ın gerçek `latency_ms` değerini ve istemcinin ölçtüğü gerçek istek süresini (fetch başlangıcı → yanıt) **ayrı ayrı** gösterir; 700 ms bu sayılara eklenmez.
+- **U2 — Kesintisiz geçiş:** İki `<video>` ile çift tampon. Hedef klip arka tamponda önyüklenir; oynatılabilir olunca ~300 ms crossfade ile geçilir. Siyah kare gösterilmez; döner ikon (spinner) kullanılmaz.
+- **U3 — Sesli oynatma izni:** Tarayıcıların otomatik oynatma kısıtı nedeniyle açılışta "Acil Servise Gir" butonu vardır; tıklanınca `SYS-WELCOME` oynar.
+- **U4 — Medya yoksa çökme yok:** Klip dosyası yoksa veya yüklenemezse transkript büyük bir metin kartı olarak gösterilir ve uzunluğuna göre (~2,5 kelime/sn, en az 4 sn) ekranda tutulur.
+- **U5 — Güvenli metin:** Kullanıcı metni, `reason` ve transkript yalnızca `textContent` ile basılır; `innerHTML` kullanılmaz.
+- **U6 — Erişilebilirlik:** Soru Enter ile gönderilebilir; transkript videonun yanında her zaman okunabilir.
+
+## 7. HTTP API (`server.py`, yalnızca standart kütüphane, yalnızca `127.0.0.1`)
+
+| Uç | Yanıt |
+|---|---|
+| `GET /` | `index.html` |
+| `GET /api/catalog` | Klip listesi; yalnızca `clip_id`, `category`, `title`, `transcript`, `media` (`keywords` dönmez) |
+| `POST /api/route` `{"question": str}` | §2 sözleşme alanları + `layer` + `latency_ms`, ayrıca `"clip": {"media", "title", "transcript"}` |
+| `GET /clips/media/<dosya>` | Yalnızca `clips/media/` altındaki `.mp4`/`.webm`/`.mp3`; `Range` desteği (206/416) |
+
+`media` alanı, dosya `clips/media/` altında henüz yoksa `null` döner; istemci bu durumda dosyayı istemeden doğrudan metin kartına (U4) geçer ve tarayıcı konsolunda 404 kaydı oluşmaz.
+
+Hatalar her zaman JSON (`{"error": ...}`) döner, stack trace sızmaz: bozuk JSON veya `question` yok / string değil → **400**, gövde > 10 KB → **413**, bulunamayan / izin verilmeyen yol (path traversal, `.env`, `.py`, `.json` vb.) → **404**. API anahtarı hiçbir yanıtta veya log satırında yer almaz.

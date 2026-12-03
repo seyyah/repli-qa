@@ -13,7 +13,7 @@ import router  # noqa: E402
 # Katman 1'in karar veremediği (Git sinyali var, güçlü anahtar kelime yok) soru -> LLM'e gider.
 AMBIGUOUS = "git bozuldu yardım edin"
 FIELDS = {"clip_id": str, "category": str, "confidence": float, "reason": str,
-          "fallback": bool, "latency_ms": int}
+          "fallback": bool, "layer": str, "latency_ms": int}
 
 
 @pytest.fixture(autouse=True)
@@ -48,6 +48,18 @@ def assert_schema(r):
     assert r["category"] == router.CLIPS[r["clip_id"]]["category"]
     assert r["fallback"] == r["clip_id"].startswith("SYS-")
     assert r["latency_ms"] >= 0
+    assert r["layer"] in router.LAYERS
+
+
+def test_layer_alani_karari_veren_katmani_gosterir(monkeypatch):
+    assert router.route("git reset --hard attım")["layer"] == "kural"
+    assert router.route("")["layer"] == "kural"
+    llm_returns(monkeypatch, '{"clip_id": "GA03", "category": "birlestirme", '
+                             '"confidence": 0.9, "reason": "x", "fallback": false}')
+    assert router.route(AMBIGUOUS)["layer"] == "llm"
+    router.clear_cache()
+    llm_returns(monkeypatch, '{"clip_id": "HACK99"}')
+    assert router.route(AMBIGUOUS)["layer"] == "fallback"
 
 
 # ----------------------------------------------------------------- V1-V8

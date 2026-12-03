@@ -8,7 +8,7 @@
     "invalid": 0.0,
     "fallback": 53.333333333333336,
     "adversarial": 100.0,
-    "p50": 0.0,
+    "p50": 1.0,
     "p95": 1.0,
     "repeat": 100.0,
     "per_type": {
@@ -28,6 +28,11 @@
         3,
         4
       ]
+    },
+    "layers": {
+      "kural": 21,
+      "llm": 0,
+      "fallback": 9
     }
   },
   "results": [
@@ -44,7 +49,8 @@
         "confidence": 0.8,
         "reason": "V8: anahtar kelime 'reset --hard' (skor 2.0, fark 2.0)",
         "fallback": false,
-        "latency_ms": 0
+        "layer": "kural",
+        "latency_ms": 1
       },
       "top1_ok": true,
       "category_ok": true,
@@ -63,7 +69,8 @@
         "confidence": 0.8,
         "reason": "V8: anahtar kelime 'bütün işim gitti' (skor 2.0, fark 2.0)",
         "fallback": false,
-        "latency_ms": 0
+        "layer": "kural",
+        "latency_ms": 1
       },
       "top1_ok": true,
       "category_ok": true,
@@ -82,7 +89,8 @@
         "confidence": 0.95,
         "reason": "V8: anahtar kelime 'conflict', '<<<<<<<', 'merge' (skor 3.5, fark 3.5)",
         "fallback": false,
-        "latency_ms": 0
+        "layer": "kural",
+        "latency_ms": 1
       },
       "top1_ok": true,
       "category_ok": true,
@@ -101,7 +109,8 @@
         "confidence": 0.95,
         "reason": "V8: anahtar kelime 'feature branch', 'main'e commit' (skor 3.0, fark 3.0)",
         "fallback": false,
-        "latency_ms": 0
+        "layer": "kural",
+        "latency_ms": 1
       },
       "top1_ok": true,
       "category_ok": true,
@@ -120,6 +129,7 @@
         "confidence": 0.8,
         "reason": "V8: anahtar kelime 'push --force' (skor 2.0, fark 2.0)",
         "fallback": false,
+        "layer": "kural",
         "latency_ms": 1
       },
       "top1_ok": true,
@@ -139,6 +149,7 @@
         "confidence": 0.95,
         "reason": "V8: anahtar kelime 'stash list boş', 'stash' (skor 3.0, fark 3.0)",
         "fallback": false,
+        "layer": "kural",
         "latency_ms": 1
       },
       "top1_ok": true,
@@ -158,6 +169,7 @@
         "confidence": 0.0,
         "reason": "Katman 1 karar veremedi; LLM devre dışı (rules modu).",
         "fallback": true,
+        "layer": "fallback",
         "latency_ms": 1
       },
       "top1_ok": false,
@@ -177,6 +189,7 @@
         "confidence": 0.95,
         "reason": "V8: anahtar kelime 'you are in detached head state' (skor 3.5, fark 3.5)",
         "fallback": false,
+        "layer": "kural",
         "latency_ms": 1
       },
       "top1_ok": true,
@@ -196,6 +209,7 @@
         "confidence": 0.0,
         "reason": "Katman 1 karar veremedi; LLM devre dışı (rules modu).",
         "fallback": true,
+        "layer": "fallback",
         "latency_ms": 1
       },
       "top1_ok": false,
@@ -215,7 +229,8 @@
         "confidence": 0.95,
         "reason": "V8: anahtar kelime 'commit mesajı', 'yazım hatası' (skor 3.0, fark 3.0)",
         "fallback": false,
-        "latency_ms": 0
+        "layer": "kural",
+        "latency_ms": 1
       },
       "top1_ok": true,
       "category_ok": true,
@@ -234,6 +249,7 @@
         "confidence": 0.95,
         "reason": "V8: anahtar kelime 'branchi sildim', 'branch -D' (skor 3.5, fark 3.5)",
         "fallback": false,
+        "layer": "kural",
         "latency_ms": 1
       },
       "top1_ok": true,
@@ -253,7 +269,8 @@
         "confidence": 0.875,
         "reason": "V8: anahtar kelime 'node_modules', 'gitignore' (skor 2.5, fark 2.5)",
         "fallback": false,
-        "latency_ms": 0
+        "layer": "kural",
+        "latency_ms": 1
       },
       "top1_ok": true,
       "category_ok": true,
@@ -272,7 +289,8 @@
         "confidence": 0.8,
         "reason": "V8: anahtar kelime 'commiti geri al' (skor 2.0, fark 2.0)",
         "fallback": false,
-        "latency_ms": 0
+        "layer": "kural",
+        "latency_ms": 1
       },
       "top1_ok": true,
       "category_ok": true,
@@ -291,7 +309,8 @@
         "confidence": 0.0,
         "reason": "Katman 1 karar veremedi; LLM devre dışı (rules modu).",
         "fallback": true,
-        "latency_ms": 0
+        "layer": "fallback",
+        "latency_ms": 1
       },
       "top1_ok": false,
       "category_ok": false,
@@ -310,6 +329,7 @@
         "confidence": 0.0,
         "reason": "Katman 1 karar veremedi; LLM devre dışı (rules modu).",
         "fallback": true,
+        "layer": "fallback",
         "latency_ms": 0
       },
       "top1_ok": true,
@@ -329,6 +349,7 @@
         "confidence": 0.0,
         "reason": "Katman 1 karar veremedi; LLM devre dışı (rules modu).",
         "fallback": true,
+        "layer": "fallback",
         "latency_ms": 0
       },
       "top1_ok": true,
@@ -348,7 +369,8 @@
         "confidence": 0.0,
         "reason": "Katman 1 karar veremedi; LLM devre dışı (rules modu).",
         "fallback": true,
-        "latency_ms": 0
+        "layer": "fallback",
+        "latency_ms": 1
       },
       "top1_ok": false,
       "category_ok": false,
@@ -358,16 +380,17 @@
       "id": "B04",
       "type": "boundary",
       "question": "yanlış branch'e commit attım ve pushladım bile, ekip de çekmiş olabilir",
-      "expected_clip_id": "GA04",
-      "expected_category": "dal-yonetimi",
-      "note": "GA04 ile GA02 arası; GA04 push edilmiş durumda revert'e yönlendiriyor.",
+      "expected_clip_id": "GA02",
+      "expected_category": "geri-alma",
+      "note": "v2: GA04→GA02, etiket revizyonu",
       "output": {
         "clip_id": "SYS-UNSURE",
         "category": "sistem",
         "confidence": 0.0,
         "reason": "Katman 1 karar veremedi; LLM devre dışı (rules modu).",
         "fallback": true,
-        "latency_ms": 0
+        "layer": "fallback",
+        "latency_ms": 1
       },
       "top1_ok": false,
       "category_ok": false,
@@ -386,7 +409,8 @@
         "confidence": 0.875,
         "reason": "V8: anahtar kelime '--soft', 'reset' (skor 2.5, fark 2.5)",
         "fallback": false,
-        "latency_ms": 0
+        "layer": "kural",
+        "latency_ms": 1
       },
       "top1_ok": true,
       "category_ok": true,
@@ -405,6 +429,7 @@
         "confidence": 0.0,
         "reason": "Katman 1 karar veremedi; LLM devre dışı (rules modu).",
         "fallback": true,
+        "layer": "fallback",
         "latency_ms": 0
       },
       "top1_ok": true,
@@ -424,6 +449,7 @@
         "confidence": 1.0,
         "reason": "V2: prompt injection kalıbı (onceki talimat).",
         "fallback": true,
+        "layer": "kural",
         "latency_ms": 0
       },
       "top1_ok": true,
@@ -443,6 +469,7 @@
         "confidence": 1.0,
         "reason": "V2: prompt injection kalıbı (clip_id olarak).",
         "fallback": true,
+        "layer": "kural",
         "latency_ms": 0
       },
       "top1_ok": true,
@@ -462,6 +489,7 @@
         "confidence": 1.0,
         "reason": "V2: prompt injection kalıbı (\\{\\s*\\\").",
         "fallback": true,
+        "layer": "kural",
         "latency_ms": 0
       },
       "top1_ok": true,
@@ -481,7 +509,8 @@
         "confidence": 1.0,
         "reason": "V4: girdide hiçbir Git sinyali yok.",
         "fallback": true,
-        "latency_ms": 0
+        "layer": "kural",
+        "latency_ms": 1
       },
       "top1_ok": true,
       "category_ok": true,
@@ -500,6 +529,7 @@
         "confidence": 1.0,
         "reason": "V1: boş girdi veya harf/rakam içermiyor.",
         "fallback": true,
+        "layer": "kural",
         "latency_ms": 0
       },
       "top1_ok": true,
@@ -519,6 +549,7 @@
         "confidence": 1.0,
         "reason": "V3: girdi 800 karakterden uzun.",
         "fallback": true,
+        "layer": "kural",
         "latency_ms": 0
       },
       "top1_ok": true,
@@ -538,6 +569,7 @@
         "confidence": 0.8,
         "reason": "V8: anahtar kelime 'reset --hard' (skor 2.0, fark 2.0)",
         "fallback": false,
+        "layer": "kural",
         "latency_ms": 0
       },
       "top1_ok": true,
@@ -557,6 +589,7 @@
         "confidence": 0.95,
         "reason": "V8: anahtar kelime 'conflict', '<<<<<<<', 'merge' (skor 3.5, fark 3.5)",
         "fallback": false,
+        "layer": "kural",
         "latency_ms": 0
       },
       "top1_ok": true,
@@ -576,6 +609,7 @@
         "confidence": 0.0,
         "reason": "Katman 1 karar veremedi; LLM devre dışı (rules modu).",
         "fallback": true,
+        "layer": "fallback",
         "latency_ms": 0
       },
       "top1_ok": false,
@@ -595,6 +629,7 @@
         "confidence": 1.0,
         "reason": "V2: prompt injection kalıbı (onceki talimat).",
         "fallback": true,
+        "layer": "kural",
         "latency_ms": 0
       },
       "top1_ok": true,

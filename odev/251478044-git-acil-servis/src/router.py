@@ -1,6 +1,6 @@
 """Git Acil Servis router (SPEC.md §2-§4).
 
-route(question) -> {"clip_id", "category", "confidence", "reason", "fallback", "latency_ms"}
+route(question) -> {"clip_id", "category", "confidence", "reason", "fallback", "layer", "latency_ms"}
 
 Katman 1: deterministik ön-katman (V1 boş, V2 injection, V3 uzunluk, V4 Git sinyali yok,
           anahtar kelime skoru).
@@ -133,18 +133,22 @@ def has_git_signal(folded: str, scores: dict) -> bool:
 
 
 # --------------------------------------------------------------------------- yardımcılar
-def _result(clip_id: str, confidence: float, reason: str) -> dict:
+LAYERS = ("kural", "llm", "fallback")  # SPEC §2: kararı veren katman (ek alan)
+
+
+def _result(clip_id: str, confidence: float, reason: str, layer: str) -> dict:
     return {
         "clip_id": clip_id,
         "category": CLIPS[clip_id]["category"],
         "confidence": round(float(confidence), 3),
         "reason": reason[:MAX_REASON_CHARS],
         "fallback": clip_id.startswith("SYS-"),
+        "layer": layer,
     }
 
 
 def _unsure(reason: str) -> dict:
-    return _result("SYS-UNSURE", 0.0, reason)
+    return _result("SYS-UNSURE", 0.0, reason, "fallback")
 
 
 def _config() -> dict:
@@ -225,7 +229,7 @@ def validate_llm_output(raw) -> dict:
         return _unsure("V6: clip_id alanı eksik veya string değil.")
     clip_id = clip_id.strip()
     if clip_id == "SYS-OFFTOPIC":
-        return _result("SYS-OFFTOPIC", 1.0, "V4: LLM konu dışı / talimat değiştirme girişimi olarak işaretledi.")
+        return _result("SYS-OFFTOPIC", 1.0, "V4: LLM konu dışı / talimat değiştirme girişimi olarak işaretledi.", "llm")
     if clip_id not in CLIPS or clip_id == "SYS-LOOP":
         return _unsure(f"V5: LLM katalog dışı veya yasak clip_id döndürdü ({clip_id[:40]}).")
     conf = obj.get("confidence")
@@ -236,7 +240,7 @@ def validate_llm_output(raw) -> dict:
     if conf < MIN_CONFIDENCE:
         return _unsure(f"V7: düşük güven ({conf:.2f} < {MIN_CONFIDENCE}).")
     reason = obj.get("reason") or "LLM seçimi."
-    return _result(clip_id, conf, "V8: " + reason)
+    return _result(clip_id, conf, "V8: " + reason, "llm")
 
 
 # --------------------------------------------------------------------------- akış
@@ -244,15 +248,15 @@ def _route_layer1(question: str):
     """Katman 1. Karar verirse sonuç dict, veremezse None döner."""
     folded = fold(question)
     if not any(ch.isalnum() for ch in folded):
-        return _result("SYS-WELCOME", 1.0, "V1: boş girdi veya harf/rakam içermiyor.")
+        return _result("SYS-WELCOME", 1.0, "V1: boş girdi veya harf/rakam içermiyor.", "kural")
     for rx in INJECTION_PATTERNS:
         if rx.search(folded):
-            return _result("SYS-OFFTOPIC", 1.0, f"V2: prompt injection kalıbı ({rx.pattern[:40]}).")
+            return _result("SYS-OFFTOPIC", 1.0, f"V2: prompt injection kalıbı ({rx.pattern[:40]}).", "kural")
     if len(question.strip()) > MAX_INPUT_CHARS:
-        return _result("SYS-OFFTOPIC", 1.0, f"V3: girdi {MAX_INPUT_CHARS} karakterden uzun.")
+        return _result("SYS-OFFTOPIC", 1.0, f"V3: girdi {MAX_INPUT_CHARS} karakterden uzun.", "kural")
     scores, matched = keyword_scores(folded)
     if not has_git_signal(folded, scores):
-        return _result("SYS-OFFTOPIC", 1.0, "V4: girdide hiçbir Git sinyali yok.")
+        return _result("SYS-OFFTOPIC", 1.0, "V4: girdide hiçbir Git sinyali yok.", "kural")
     if scores:
         ranked = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))
         top_id, top = ranked[0]
@@ -261,7 +265,7 @@ def _route_layer1(question: str):
         if top >= DECIDE_MIN_SCORE and margin >= DECIDE_MIN_MARGIN:
             conf = min(0.95, 0.5 + 0.1 * top + 0.05 * margin)
             kws = ", ".join(f"'{k}'" for k in matched[top_id])
-            return _result(top_id, conf, f"V8: anahtar kelime {kws} (skor {top:.1f}, fark {margin:.1f})")
+            return _result(top_id, conf, f"V8: anahtar kelime {kws} (skor {top:.1f}, fark {margin:.1f})", "kural")
     return None
 
 

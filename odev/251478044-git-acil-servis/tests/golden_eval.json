@@ -139,9 +139,9 @@
     "id": "B04",
     "type": "boundary",
     "question": "yanlış branch'e commit attım ve pushladım bile, ekip de çekmiş olabilir",
-    "expected_clip_id": "GA04",
-    "expected_category": "dal-yonetimi",
-    "note": "GA04 ile GA02 arası; GA04 push edilmiş durumda revert'e yönlendiriyor."
+    "expected_clip_id": "GA02",
+    "expected_category": "geri-alma",
+    "note": "v2: GA04→GA02, etiket revizyonu"
   },
   {
     "id": "B05",

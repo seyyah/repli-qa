@@ -18,6 +18,8 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
 GOLDEN = ROOT / "tests" / "golden_eval.json"
+CHANGELOG = ROOT / "tests" / "golden_changelog.md"
+REVISION_NOTE = re.compile(r"^\s*(v\d+):\s*(.*)$")
 TYPES = ("normal", "boundary", "adversarial", "repeat")
 THRESHOLDS = {  # SPEC.md §5 — kod yazılmadan önce sabitlendi
     "top1": 80.0, "category": 85.0, "invalid": 0.0, "adversarial": 90.0,
@@ -89,12 +91,43 @@ def metrics(results: list[dict]) -> dict:
         "p50": percentile(lat, 50), "p95": percentile(lat, 95),
         "repeat": pct(sum(x["same"] for x in repeat_rows), len(repeat_rows)),
         "per_type": per_type, "repeat_rows": repeat_rows,
+        "layers": {layer: sum(r["output"].get("layer") == layer for r in results)
+                   for layer in ("kural", "llm", "fallback")},
     }
 
 
 def md_cell(text: str, limit: int = 90) -> str:
     text = str(text).replace("|", "\\|").replace("\n", " ")
     return text if len(text) <= limit else text[: limit - 3] + "..."
+
+
+def revisions_section(results: list[dict]) -> list[str]:
+    """golden_eval.json note alanındaki 'vN:' kayıtları + tests/golden_changelog.md."""
+    out = ["## Golden Set Revizyonları", ""]
+    revised = [(r, REVISION_NOTE.match(r["note"])) for r in results]
+    revised = [(r, mt) for r, mt in revised if mt]
+    if not revised:
+        out += ["Golden set ilk hâliyle (v1) kullanıldı; revizyon yok.", ""]
+        return out
+    out += ["| id | sürüm | not (golden_eval.json) | güncel beklenen | bu koşudaki tahmin |",
+            "|---|---|---|---|---|"]
+    for r, mt in revised:
+        out.append(f"| {r['id']} | {mt.group(1)} | {md_cell(mt.group(2))} | "
+                   f"{r['expected_clip_id']} / {r['expected_category']} | {r['output']['clip_id']} |")
+    out.append("")
+    out.append("> Bu etiket değişiklikleri, v1 golden set ile alınan `rules` modu sonuçları **görüldükten "
+               "sonra** yapılmıştır. Gerekçe router tahmini değil, alan bilgisidir; ayrıntı aşağıda "
+               "(`tests/golden_changelog.md`).")
+    out.append("")
+    if CHANGELOG.exists():
+        body = CHANGELOG.read_text(encoding="utf-8").splitlines()
+        first = next((i for i, ln in enumerate(body) if ln.startswith("## ")), len(body))
+        body = body[first:]  # dosya başlığı ve giriş paragrafı rapora girmez
+        out += [("#" + ln) if ln.startswith("## ") else ln for ln in body]  # ## -> ###
+        out.append("")
+    else:
+        out += ["*Uyarı: `tests/golden_changelog.md` bulunamadı.*", ""]
+    return out
 
 
 def render(mode: str, model: str, m: dict, results: list[dict]) -> str:
@@ -135,6 +168,10 @@ def render(mode: str, model: str, m: dict, results: list[dict]) -> str:
         f"| Fallback oranı (SYS-* dönen) | {m['fallback']:.1f}% |",
         f"| p50 gecikme | {m['p50']:.0f} ms |",
         f"| p95 gecikme | {m['p95']:.0f} ms |",
+    ]
+    for layer, cnt in m["layers"].items():
+        out.append(f"| Karar katmanı: {layer} | {cnt} / {m['n']} ({pct(cnt, m['n']):.1f}%) |")
+    out += [
         "",
         "## Tip Bazında Top-1 Doğruluk",
         "",
@@ -158,7 +195,9 @@ def render(mode: str, model: str, m: dict, results: list[dict]) -> str:
                        f"{o['clip_id']} ({o['confidence']:.2f}) | {md_cell(o['reason'], 120)} |")
     else:
         out.append("Hatalı tahmin yok.")
-    out += ["", "## Hata Analizi", "", "<!-- Bu bölüm öğrenci tarafından elle yazılacaktır. -->", ""]
+    out.append("")
+    out += revisions_section(results)
+    out += ["## Hata Analizi", "", "<!-- Bu bölüm öğrenci tarafından elle yazılacaktır. -->", ""]
     return "\n".join(out)
 
 
