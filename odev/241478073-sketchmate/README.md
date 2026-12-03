@@ -10,8 +10,8 @@ Uygulamanın iki ayrı bölümü vardır:
 
 | | |
 |---|---|
-| **Canlı adres (Vercel)** | `[YER TUTUCU: Vercel adresi]`. **Henüz deploy edilmedi.** Uygulama yalnızca yerelde (`npm run dev`) çalıştırılıp test edildi. |
-| **Demo video (60–90 sn)** | `[YER TUTUCU: demo video bağlantısı]`. Henüz kaydedilmedi. |
+| **Canlı proje (Vercel)** | **[sketchmate-one.vercel.app/#ogren](https://sketchmate-one.vercel.app/#ogren)** · LLM durumu ve kota için bkz. *Bilinen sınırlar* |
+| **Demo videosu (60–90 sn teslim videosu)** | **[youtu.be/ImZjqHSPMLQ](https://youtu.be/ImZjqHSPMLQ)** · 78 sn, canlı siteden gerçek ekran kaydı. Gösterilenler: soru → bekleme animasyonu → video; Keşfet (Yakın / Orta / Uzak); `?debug` ile karar kaynağı; LLM kotası dolu (HTTP 429) iken kural tabanlı devam ve arşiv dışı konuda fallback |
 | Sözleşme ve eşikler | [`SPEC.md`](SPEC.md) |
 | Ölçümler | [`eval_report.md`](eval_report.md) |
 
@@ -92,8 +92,14 @@ Kaynak: [`eval_report.md`](eval_report.md) (`npm run eval`, 2026-12-03, yerel or
 - **Hiçbir klip izlenerek doğrulanmadı** (`izlenerek_dogrulandi: false`). Arayüz her klipte "İzlenerek doğrulanmadı" etiketi gösterir.
 
 ## Bilinen sınırlar
-- **Vercel'e deploy edilmedi.** `/api/select` fonksiyonunun Vercel'deki çalışması, ortam değişkenleri ve CSP başlıkları henüz gerçek ortamda görülmedi.
-- **Ücretsiz LLM kotası:** OpenRouter'ın ücretsiz modelleri sağlayıcı tarafında 429 verebilir. Geliştirme sırasında `google/gemma-4-26b-a4b-it:free` bu yüzden hiç yanıt vermedi.
+- **Canlı ortamda doğrulananlar (2026-12-03/04):**
+  - Arayüz, kural tabanlı yönlendirme, YouTube oynatma, Keşfet ve fallback mesajları çalışıyor.
+  - API korumaları çalışıyor: başka siteden gelen istek → 403, prompt injection → 400.
+  - `/.env` dosyası yayında değil; anahtar tarayıcıya gitmiyor; CSP başlıkları geçerli.
+  - **Henüz doğrulanmayan:** Canlıda LLM'in başarılı bir seçim yaptığı henüz gözlenmedi. Kontrol anlarında OpenRouter'ın hesap düzeyindeki günlük ücretsiz istek sınırı (`free-models-per-day`, HTTP 429) dolmuştu; site bu sürede kurallarla çalıştı.
+- **Ücretsiz LLM kotası:** OpenRouter iki tür 429 verebilir:
+  - **Model bazında sağlayıcı sınırı:** Geliştirme sırasında `google/gemma-4-26b-a4b-it:free` bu yüzden hiç yanıt vermedi; böyle bir durumda sıradaki model denenir.
+  - **Hesap bazında günlük sınır (`free-models-per-day`):** Kredisi olmayan hesaplarda günlük ücretsiz istek sayısı sınırlıdır ve sınır UTC gece yarısı sıfırlanır. Her hibrit `npm run eval` çalıştırması bu hakkın önemli bir kısmını harcar.
   - Böyle bir durumda sunucu ve tarayıcı `Retry-After` süresi boyunca modeli çağırmaz; sistem kural tabanlı yönlendirmeyle çalışmaya devam eder.
   - Kullanıcıya teknik bir hata gösterilmez; durum yalnızca `?debug` panelinde ve sunucu loglarında görünür.
 - **Ön filtrenin sınırı:** Anlamı yalnızca kelimelerden çıkarır. Anahtar kelime içermeyen sorular ("Çizimlerim düz duruyor") LLM olmadan yanlış videoya gidebilir.
@@ -104,7 +110,7 @@ Kaynak: [`eval_report.md`](eval_report.md) (`npm run eval`, 2026-12-03, yerel or
 - **Keşfet tekrarları:** *Yakın* seviyesinde her alanda 2–6 klip olduğu için "son 6 öneriyi tekrar etme" kuralı birkaç denemeden sonra gevşer; aynı klip tekrar gelebilir. Seviye kuralı korunur.
 - **Güvenlik önlemlerinin kapsamı:** Önbellek, kota beklemesi ve IP başına dakikada 20 istek sınırı her fonksiyon örneğinin belleğinde tutulur. Vercel'de bunlar "en iyi çaba" düzeyindedir, kesin bir koruma değildir.
 
-## Vercel'de yayınlama (yapılacak)
+## Vercel'de yayınlama
 1. Vercel → **Add New → Project** → bu repoyu (fork) içe aktar.
 2. **Root Directory:** `odev/241478073-sketchmate` · **Framework Preset:** Other · Build Command ve Output Directory boş kalır.
 3. **Settings → Environment Variables:** `OPENROUTER_API_KEY` (Sensitive), isteğe bağlı `OPENROUTER_MODEL` ve `ROUTER_TIMEOUT_MS`. Değişken ekledikten sonra **Redeploy** gerekir.
@@ -112,34 +118,8 @@ Kaynak: [`eval_report.md`](eval_report.md) (`npm run eval`, 2026-12-03, yerel or
 5. Yayından sonra `https://<adres>/api/select` adresinin `{"llm":"enabled",…}` döndürdüğü ve `?debug` panelinde belirsiz bir soruda `"source": "llm"` göründüğü kontrol edilir.
 
 ## AI Ajan Beyanı
-**Kullanılan araç:** Claude Code (model: Claude Opus 5.5).
-
-**Ajanın kullanıldığı işler:**
-- Repo ve teslim kurallarının incelenmesi.
-- Yönlendirici (router), LLM katmanı, Vercel Function, Keşfet modülü ve arayüz kodunun yazılması.
-- Birim testleri, altın set ve eval koşucusu.
-- YouTube video kaynaklarının aranması ve varlık/gömülebilirlik kontrolü.
-- OpenRouter hatalarının teşhisi.
-- Headless Chrome ile tarayıcı testleri.
-
-Ajanın yazdığı kodu yerelde (`localhost:8000`) çalıştırarak kendim denedim; aşağıdaki sorunları bu denemelerde ben fark ettim.
-
-**Benim tespit ettiğim sorunlar ve güncel durumları:**
-1. **Serbest cümlelerde video bulunamıyordu.** Yalnızca önerilen 5 örnek soru çalışıyor gibiydi. Nedeni: ek almış kısa kelimeler ("ellerimi", "atları"), ünsüz yumuşaması ("ışığın") ve tek harf hataları tanınmıyordu; sözlükte "insan", "köpek", "karakalem" gibi sık kelimeler yoktu. → **Düzeltildi**; regresyon testleri eklendi.
-2. **Kulak, saç gibi temel sorulara uygun video gelmiyordu.** Nedeni eşleştirme değil, katalogda bu konularda video olmamasıydı. → **Düzeltildi:** Kulak, saç/kaş/sakal, ayak ve vücut oranları için 4 Türkçe video eklendi. Varlıkları ve gömülebilirlikleri kontrol edildi, içerikleri izlenmedi. Katalogda olmayan konular (ör. ağaç) hâlâ fallback'e düşer; bu bilinçli bir tercih.
-3. **LLM hiç çalışmıyordu; arayüzde "ücretsiz model kotası doldu" yazıyordu.** İki neden vardı:
-   - Tek kullanılan model (Gemma) sağlayıcı tarafında 429 veriyordu. Bu bir kota sorunuydu, kod hatası değil.
-   - Diğer ücretsiz modeller düşünme aşamasında 60 tokenlık sınırı tüketip boş yanıt döndürüyordu; kod da sıradaki modeli denemiyordu.
-
-   → **Yerelde düzeltildi:** Düşünme kapatıldı, okunamayan yanıtta sıradaki model deneniyor, yedek model listesi eklendi. Gerçek anahtarla ölçüldü (bkz. Eval). Vercel'de doğrulanmadı.
-4. **Kullanıcı arayüzünde teknik bilgiler görünüyordu:** router kararı (JSON), LLM durumu, fallback gerekçeleri, kota mesajları. → **Düzeltildi:** Bunlar yalnızca `?debug` panelinde ve sunucu loglarında görünüyor; kullanıcıya sade açıklamalar gösteriliyor.
-5. **Rastgele içerik geçişi soru-cevap akışına karışıyordu;** tasarım da video uygulamasına uymayan bir radyo görünümündeydi. → **Düzeltildi:** Öğren ve Keşfet ayrı sekmelere ayrıldı; arayüz televizyon temasıyla ve pastel bir paletle yenilendi.
-
-**Ajanın kendi hatalarından testlerin ve eval'in yakaladıkları (hepsi düzeltildi):**
-- Yazım hatası toleransını genişletmek için eşik 2'ye indirildi. Bu, "bugün" ile "burun" gibi yanlış eşleşmeler üretti; serbest cümle testi yakaladı ve geri alındı.
-- Kataloğa eklenen "karakaleme" anahtar kelimesi, altın setteki Q15'i bozdu; eval yakaladı ve kelime kaldırıldı.
-- Geliştirici paneli metnine ortam değişkeni adı (`OPENROUTER_API_KEY`) yazıldı; gizli anahtar hijyeni testi yakaladı.
-- Önceki geliştirme oturumlarında:
-  - Yazım hatası toleransı "çizilir" fiilini "çizgi" ile eşleştiriyordu.
-  - Asgari eşik ek almış tek kelimeyi ("daireyi") reddediyordu.
-  - Kısa anahtar kelimeler ("yapı", "baş") fiillere takılıyordu.
+1. **Ajanı nerede kullandım:** Claude Code'u (Claude Opus 5.5) yönlendirici, LLM katmanı, Vercel fonksiyonu ve arayüz kodunda; hata ayıklamada; birim testleri, altın set ve eval koşucusunda; video kaynaklarını aramada; README/SPEC yazımında ve demo videosunun ekran kaydında kullandım. Her değişiklikten sonra uygulamayı `localhost:8000`'de ve canlı sitede kendim denedim.
+2. **Serbest cümlelerde video gelmiyordu:** Yerelde denerken yalnızca önerilen 5 örnek sorunun video getirdiğini, kendi yazdığım cümlelerin eşleşmediğini fark ettim. Ajanın anahtar kelime eşleştirmesi Türkçe ekleri ve ünsüz yumuşamasını tanımıyordu; bunu düzelttirip regresyon testleri eklettim.
+3. **Kulak, saç gibi temel sorular ve çalışmayan LLM:** "Kulak" ve "saç" sorularında uygun video gelmediğini, arayüzde de sürekli kota uyarısı göründüğünü fark edip incelettim. Katalogda bu konularda video yoktu (4 Türkçe video eklendi; içerikleri izlenerek doğrulanmadı). LLM tarafında kota sorununun yanında ajanın kodunda da hata çıktı: token sınırı düşünen modellerde tükeniyordu ve yedek modele geçilmiyordu. Yerelde düzeltildi ve ölçüldü; canlıda başarılı bir LLM seçimi, günlük ücretsiz kota dolu olduğu için henüz gözlenmedi.
+4. **Arayüzde teknik bilgiler görünüyordu:** Ajanın arayüzü ham JSON'u, router kararını ve LLM durum mesajlarını son kullanıcıya gösteriyordu; rastgele keşif de soru-cevap akışına karışıyordu. Teknik bilgileri yalnızca `?debug` paneline taşıttım, Öğren ve Keşfet'i ayrı sekmelere ayırttım.
+5. **Teslim ve yayın:** Ajan GitHub CLI olmadığı için PR açamadı; PR #40'ı tarayıcıdan ben oluşturdum. Vercel'de doğru öğrenci klasörünün yayınlanması için branch ve Root Directory ayarlarını ben takip ettim. Canlı siteyi kontrol edip demo videosunu YouTube'a yükledim.

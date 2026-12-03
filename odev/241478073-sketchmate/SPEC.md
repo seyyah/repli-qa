@@ -1,5 +1,7 @@
 # SPEC.md — SketchMate (`241478073-sketchmate`)
 
+**Canlı yayın (Vercel):** https://sketchmate-one.vercel.app/#ogren
+
 ## 1. Alan ve problem
 Karakaleme yeni başlayanlar binlerce video arasında hangi dersin kendi sorununa cevap verdiğini bilemiyor.
 SketchMate iki şey yapar:
@@ -42,7 +44,19 @@ OpenRouter isteği düşünmeyi kapatır (`reasoning: {enabled: false}`, `max_to
 | kota (OpenRouter 429) ya da hız sınırı | `429` + `Retry-After`; bekleme bitene kadar OpenRouter çağrılmaz |
 | model hatası / aday dışı ID / zaman aşımı | `502` / `504` |
 
-> **Doğrulama durumu:** Bu sözleşme yalnızca yerelde sınandı (`tests/api.test.js` ve `npm run dev` ile aynı kod). Gerçek Vercel yayını henüz yapılmadı ve doğrulanmadı.
+> **Doğrulama durumu:** Sözleşme yerelde `tests/api.test.js` ile sınanıyor. Canlı yayında (https://sketchmate-one.vercel.app, 2026-12-03/04) şu yanıtlar gözlendi:
+> - `GET` → `enabled`, kota sonrasında `cooldown`
+> - farklı Origin → `403`
+> - prompt injection → `400`
+> - OpenRouter günlük ücretsiz kotası dolu → `429 {"error":"quota"}`; istemci kural kararına düştü
+>
+> Canlıda başarılı bir LLM seçimi (`200`) henüz gözlenmedi.
+
+**Ücretsiz LLM kotası:** OpenRouter'ın ücretsiz modelleri zaman zaman `429` döndürebilir. Bunun iki nedeni olabilir:
+- tek bir modelin sağlayıcı tarafındaki geçici sınırı: bu durumda listedeki sıradaki model denenir;
+- hesabın günlük ücretsiz istek sınırı (`free-models-per-day`): kredisi olmayan hesaplarda bu sınır UTC gece yarısı sıfırlanır.
+
+Her iki durumda da sistem çökmez ve kullanıcıya hata gösterilmez. Sunucu `Retry-After` süresince OpenRouter'ı çağırmaz; tarayıcı kural kararını (en yüksek skorlu aday) kullanır ve deterministik yönlendirmeyle çalışmaya devam eder. Bu davranış `tests/api.test.js` (kota testleri) ve eval'deki kota senaryosuyla (42/42 geçerli çıktı) sınanır; canlıda da gözlendi.
 
 Tarayıcı (`src/remote.js`) 2xx dışındaki her yanıtı `null` sayar; router en yüksek skorlu adayı seçer. Uç nokta yoksa (404) ya da anahtar yoksa (503) oturum boyunca, kota ve hata sonrasında ise bekleme süresince yeniden denenmez.
 
