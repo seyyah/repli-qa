@@ -1,0 +1,1 @@
+Detached HEAD, bir dalda değil doğrudan bir committe durduğun anlamına gelir. Burada yaptığın commitleri korumak istiyorsan git switch eksi c yeni dal adı yaz. Sadece geri dönmek istiyorsan git switch main yeterli.

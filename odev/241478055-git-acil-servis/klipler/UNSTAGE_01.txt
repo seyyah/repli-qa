@@ -1,0 +1,1 @@
+git add ile istemediğin bir dosya sahneye mi girdi? git restore eksi eksi staged ve dosya adını yaz. Dosya diskte aynen durur, sadece commite girmez. Klasör hiç girmesin istiyorsan, mesela node modules, onu gitignore dosyasına ekle.

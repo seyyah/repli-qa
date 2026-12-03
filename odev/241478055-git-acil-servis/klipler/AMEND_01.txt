@@ -1,0 +1,1 @@
+Son commitin mesajında hata varsa ya da bir dosyayı eklemeyi unuttuysan amend kullan. Unuttuğun dosyayı git add ile ekle, sonra git commit eksi eksi amend yaz. Dikkat: bu commit pushlandıysa amend geçmişi değiştirir, ekip arkadaşlarını üzersin.

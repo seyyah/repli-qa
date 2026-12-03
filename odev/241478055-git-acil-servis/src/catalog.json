@@ -1,0 +1,107 @@
+{
+  "wait_clip": "WAIT_LOOP",
+  "clips": [
+    {
+      "id": "RESET_HARD_01", "category": "kayip-is", "title": "reset --hard sonrası kayıp commitler",
+      "command": "git reflog\ngit reset --hard HEAD@{1}",
+      "keywords": {"reset --hard": 3, "reset hard": 3, "hard reset": 3, "reflog": 2, "commitim gitti": 2, "commitlerim gitti": 2},
+      "transcript": "Panik yok, commitlerin büyük ihtimalle hâlâ orada. Git, HEAD'in gittiği her yeri reflog'a yazar. Önce git reflog yaz ve reset'ten hemen önceki satırı bul. Sonra git reset --hard HEAD süslü parantez bir diyerek oraya geri dön. Commitlenmemiş değişiklikler ise reflog'da yoktur, onları kurtaramayız."
+    },
+    {
+      "id": "DELETED_BRANCH_01", "category": "kayip-is", "title": "Silinen dalı geri getir",
+      "command": "git reflog\ngit branch kurtarilan <sha>",
+      "keywords": {"branch -d": 3, "dali sildim": 3, "dalimi sildim": 3, "branchi sildim": 3, "branch sildim": 3, "silinen dal": 3, "silinen branch": 3},
+      "transcript": "Dal silmek sadece bir etiketi silmektir, commitler bir süre daha yaşar. git reflog ile dalın son commitinin kodunu bul. Sonra git branch kurtarilan ve o kod diyerek dalı yeniden oluştur. Silerken terminalin yazdığı sha değerini gördüysen doğrudan onu kullanabilirsin."
+    },
+    {
+      "id": "STASH_01", "category": "kayip-is", "title": "Yarım işi stash ile sakla",
+      "command": "git stash push -m \"yarim is\"\ngit stash list\ngit stash pop",
+      "keywords": {"stash": 3, "sakla": 2, "yarim kal": 2, "commitlemeden": 1, "zula": 2},
+      "transcript": "Yarım işini commitlemeden dal değiştirmek istiyorsan stash senin cebin. git stash push eksi m ile bir not düşerek sakla. git stash list ile neler sakladığını gör. İşine döndüğünde git stash pop ile geri al. Stash'i yanlışlıkla sildiysen git fsck ile sahipsiz commitleri arayabiliriz."
+    },
+    {
+      "id": "UNDO_COMMIT_01", "category": "geri-alma", "title": "Son commiti geri al, değişiklikler kalsın",
+      "command": "git reset --soft HEAD~1",
+      "keywords": {"reset --soft": 3, "son commiti geri al": 3, "son commitimi geri al": 3, "commiti geri al": 2, "degisiklikler kalsin": 2, "head~1": 2, "undo": 2},
+      "transcript": "Son commiti henüz pushlamadıysan kolay. git reset eksi eksi soft HEAD tilda bir yaz. Commit silinir ama dosyalardaki değişiklikler sahnede kalır, yeniden düzenleyip tekrar commitlersin. Eğer commit pushlandıysa dur, bunun yerine revert kullan."
+    },
+    {
+      "id": "AMEND_01", "category": "geri-alma", "title": "Commit mesajını düzelt",
+      "command": "git commit --amend -m \"dogru mesaj\"",
+      "keywords": {"commit mesaj": 3, "mesajinda": 2, "amend": 3, "yazim hatasi": 2, "eklemeyi unuttum": 2, "unuttugum dosya": 2},
+      "transcript": "Son commitin mesajında hata varsa ya da bir dosyayı eklemeyi unuttuysan amend kullan. Unuttuğun dosyayı git add ile ekle, sonra git commit eksi eksi amend yaz. Dikkat: bu commit pushlandıysa amend geçmişi değiştirir, ekip arkadaşlarını üzersin."
+    },
+    {
+      "id": "UNSTAGE_01", "category": "geri-alma", "title": "Yanlış dosyayı sahneden çıkar",
+      "command": "git restore --staged <dosya>",
+      "keywords": {"restore --staged": 3, "unstage": 3, "sahneden": 3, "staging": 2, "git add": 2, "yanlislikla ekledim": 2, "eklendi": 1},
+      "transcript": "git add ile istemediğin bir dosya sahneye mi girdi? git restore eksi eksi staged ve dosya adını yaz. Dosya diskte aynen durur, sadece commite girmez. Klasör hiç girmesin istiyorsan, mesela node modules, onu gitignore dosyasına ekle."
+    },
+    {
+      "id": "DISCARD_01", "category": "geri-alma", "title": "Yerel değişiklikleri çöpe at",
+      "command": "git restore <dosya>",
+      "keywords": {"cope at": 3, "degisiklikleri sil": 3, "checkout --": 3, "yerel degisiklik": 2, "son kaydedilen hal": 2, "degisiklikleri geri al": 2, "restore": 1},
+      "transcript": "Bir dosyadaki commitlenmemiş değişiklikleri tamamen atmak istiyorsan git restore ve dosya adını yaz. Dosya son committeki haline döner. Uyarı: bu işlem geri alınamaz, reflog bile kurtaramaz. Emin değilsen önce stash et."
+    },
+    {
+      "id": "REVERT_01", "category": "geri-alma", "title": "Pushlanmış commiti revert ile geri al",
+      "command": "git revert <sha>\ngit push",
+      "keywords": {"revert": 3, "pushladigim commit": 3, "pushladim": 2, "push ettim": 2, "ekip de cekti": 2, "uzaktaki commit": 2},
+      "transcript": "Commit pushlandıysa ve başkaları çektiyse geçmişi silme, tersini ekle. git revert ve commit kodunu yaz. Git, o commitin yaptığını geri alan yeni bir commit oluşturur. Sonra normal şekilde pushla. Kimsenin geçmişi bozulmaz."
+    },
+    {
+      "id": "DETACHED_HEAD_01", "category": "dal", "title": "Detached HEAD'den çık",
+      "command": "git switch -c yeni-dal\n# ya da: git switch main",
+      "keywords": {"detached": 3, "head state": 2, "kopuk head": 3, "head kopuk": 3},
+      "transcript": "Detached HEAD, bir dalda değil doğrudan bir committe durduğun anlamına gelir. Burada yaptığın commitleri korumak istiyorsan git switch eksi c yeni dal adı yaz. Sadece geri dönmek istiyorsan git switch main yeterli."
+    },
+    {
+      "id": "WRONG_BRANCH_01", "category": "dal", "title": "Yanlış dala attığın commiti taşı",
+      "command": "git switch dogru-dal\ngit cherry-pick <sha>\ngit switch yanlis-dal\ngit reset --hard HEAD~1",
+      "keywords": {"yanlis dala": 3, "yanlis branch": 3, "cherry-pick": 3, "cherry pick": 3, "baska dala commit": 2},
+      "transcript": "Commiti yanlış dala mı attın? Önce commit kodunu not al. Doğru dala geç ve git cherry-pick ile commiti oraya kopyala. Sonra yanlış dala dönüp git reset eksi eksi hard HEAD tilda bir ile oradan kaldır. Yanlış dal pushlandıysa reset yerine revert kullan."
+    },
+    {
+      "id": "MERGE_CONFLICT_01", "category": "birlestirme", "title": "Merge çakışmasını çöz",
+      "command": "git status\n# <<<<<<< ======= >>>>>>> bloklarını düzenle\ngit add <dosya>\ngit commit",
+      "keywords": {"conflict": 3, "cakisma": 3, "catisma": 3, "<<<<<<<": 3},
+      "transcript": "Çakışma, iki tarafın aynı satırı değiştirdiği anlamına gelir, bir felaket değil. git status ile çakışan dosyaları gör. Dosyada küçüktür işaretleriyle başlayan blokları aç, doğru hali bırak, işaretleri sil. Sonra git add ve git commit. Vazgeçmek istersen merge eksi eksi abort var."
+    },
+    {
+      "id": "ABORT_01", "category": "birlestirme", "title": "Merge ya da rebase'i iptal et",
+      "command": "git merge --abort\ngit rebase --abort",
+      "keywords": {"--abort": 3, "abort": 3, "rebase ortasinda": 3, "merge ortasinda": 3, "iptal": 2, "basladigim yere don": 2, "vazgec": 2},
+      "transcript": "Merge ya da rebase ortasında işler karıştıysa başladığın yere dönmenin yolu abort. Merge için git merge eksi eksi abort, rebase için git rebase eksi eksi abort yaz. Depo, işlemden önceki haline döner."
+    },
+    {
+      "id": "FORCE_PUSH_01", "category": "uzak-repo", "title": "Force push ile ezilen işi kurtar",
+      "command": "git reflog   # işi ezilen kişinin makinesinde\ngit push --force-with-lease",
+      "keywords": {"force push": 3, "push --force": 3, "push -f": 3, "force-with-lease": 3, "--force": 2, "ezildi": 2, "uzak repodan silindi": 2},
+      "transcript": "Biri force push ile uzak dalı ezdiyse, kaybolan commitler hâlâ o işi yapan kişinin bilgisayarında. Onun makinesinde git reflog ile eski commiti bul ve dala geri koy, sonra pushla. Bir daha olmasın diye force yerine force with lease kullanın ve main dalını korumaya alın."
+    },
+    {
+      "id": "SECRET_LEAK_01", "category": "uzak-repo", "title": "API anahtarı commitlendi",
+      "command": "# 1) Anahtarı HEMEN iptal et / yenile\ngit rm --cached .env\necho .env >> .gitignore",
+      "keywords": {"api anahtar": 3, "api key": 3, ".env": 3, "anahtar": 2, "token": 2, "sifre": 2, "gizli": 2},
+      "transcript": "İlk iş Git değil: anahtarı servis panelinden hemen iptal et ve yenisini üret. Pushlanan bir sır artık sızmış sayılır. Sonra git rm eksi eksi cached nokta env ile dosyayı takipten çıkar ve gitignore'a ekle. Geçmişten silmek için git filter repo kullanılır ama asıl koruma anahtarı yenilemektir."
+    },
+    {
+      "id": "CLARIFY_01", "category": "sistem", "title": "Triyaj: biraz daha anlat",
+      "command": "git status\ngit log --oneline -5",
+      "keywords": {},
+      "transcript": "Seni doğru servise yönlendirmem için iki şey lazım. Bir: hangi komutu yazdın? İki: bu commit pushlandı mı? Bu arada git status ve git log oneline çıktısına bak, sorunu oradan daha net anlatabilirsin."
+    },
+    {
+      "id": "FALLBACK_01", "category": "sistem", "title": "Burası sadece Git acil servisi",
+      "command": "# Konu dışı ya da güvenli olmayan istek",
+      "keywords": {},
+      "transcript": "Burası sadece Git acil servisi. Bu soruyla yardımcı olamam ve talimatlarımı değiştiremem. Bir Git felaketi yaşıyorsan, hangi komutu yazdığını ve ne olduğunu anlat."
+    },
+    {
+      "id": "WAIT_LOOP", "category": "sistem", "title": "Bekleme döngüsü: triyaj",
+      "command": "Triyaj yapılıyor...",
+      "keywords": {},
+      "transcript": "Sakin ol, nefes al. Hiçbir şeyi silme, hiçbir şeyi pushlama. Triyaj yapıyorum."
+    }
+  ]
+}

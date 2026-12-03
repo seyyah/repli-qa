@@ -1,0 +1,1 @@
+Yarım işini commitlemeden dal değiştirmek istiyorsan stash senin cebin. git stash push eksi m ile bir not düşerek sakla. git stash list ile neler sakladığını gör. İşine döndüğünde git stash pop ile geri al. Stash'i yanlışlıkla sildiysen git fsck ile sahipsiz commitleri arayabiliriz.

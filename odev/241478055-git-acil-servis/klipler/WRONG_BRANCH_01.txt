@@ -1,0 +1,1 @@
+Commiti yanlış dala mı attın? Önce commit kodunu not al. Doğru dala geç ve git cherry-pick ile commiti oraya kopyala. Sonra yanlış dala dönüp git reset eksi eksi hard HEAD tilda bir ile oradan kaldır. Yanlış dal pushlandıysa reset yerine revert kullan.

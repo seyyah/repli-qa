@@ -1,0 +1,1 @@
+Merge ya da rebase ortasında işler karıştıysa başladığın yere dönmenin yolu abort. Merge için git merge eksi eksi abort, rebase için git rebase eksi eksi abort yaz. Depo, işlemden önceki haline döner.

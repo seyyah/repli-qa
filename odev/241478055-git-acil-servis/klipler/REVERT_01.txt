@@ -1,0 +1,1 @@
+Commit pushlandıysa ve başkaları çektiyse geçmişi silme, tersini ekle. git revert ve commit kodunu yaz. Git, o commitin yaptığını geri alan yeni bir commit oluşturur. Sonra normal şekilde pushla. Kimsenin geçmişi bozulmaz.

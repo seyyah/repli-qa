@@ -1,0 +1,1 @@
+Burası sadece Git acil servisi. Bu soruyla yardımcı olamam ve talimatlarımı değiştiremem. Bir Git felaketi yaşıyorsan, hangi komutu yazdığını ve ne olduğunu anlat.

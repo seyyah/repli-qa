@@ -1,0 +1,1 @@
+Bir dosyadaki commitlenmemiş değişiklikleri tamamen atmak istiyorsan git restore ve dosya adını yaz. Dosya son committeki haline döner. Uyarı: bu işlem geri alınamaz, reflog bile kurtaramaz. Emin değilsen önce stash et.

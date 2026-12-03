@@ -1,0 +1,1 @@
+Çakışma, iki tarafın aynı satırı değiştirdiği anlamına gelir, bir felaket değil. git status ile çakışan dosyaları gör. Dosyada küçüktür işaretleriyle başlayan blokları aç, doğru hali bırak, işaretleri sil. Sonra git add ve git commit. Vazgeçmek istersen merge eksi eksi abort var.

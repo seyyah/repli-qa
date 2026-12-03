@@ -1,0 +1,1 @@
+Panik yok, commitlerin büyük ihtimalle hâlâ orada. Git, HEAD'in gittiği her yeri reflog'a yazar. Önce git reflog yaz ve reset'ten hemen önceki satırı bul. Sonra git reset --hard HEAD süslü parantez bir diyerek oraya geri dön. Commitlenmemiş değişiklikler ise reflog'da yoktur, onları kurtaramayız.
