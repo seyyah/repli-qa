@@ -1,0 +1,72 @@
+[
+  {
+    "id": "H01",
+    "type": "normal",
+    "query": "airflow scheduler keeps complaining our dag file takes longer than 30 seconds to parse because someone put a sqlalchemy query at module level",
+    "expected_clip": "AF_03",
+    "expected_category": "airflow"
+  },
+  {
+    "id": "H02",
+    "type": "normal",
+    "query": "our spark streaming job dumps 40,000 tiny 200KB files into s3 every hour and Athena queries crawled to a halt",
+    "expected_clip": "SPK_03",
+    "expected_category": "spark"
+  },
+  {
+    "id": "H03",
+    "type": "normal",
+    "query": "psycopg2 crashed across all celery workers: FATAL remaining connection slots are reserved for non-replication superuser connections",
+    "expected_clip": "SQL_03",
+    "expected_category": "sql_postgres"
+  },
+  {
+    "id": "H04",
+    "type": "normal",
+    "query": "analytics team says the customer_tier column turned 100% blank since midnight even though the nightly job succeeded",
+    "expected_clip": "DQ_03",
+    "expected_category": "data_quality"
+  },
+  {
+    "id": "H05",
+    "type": "normal",
+    "query": "gcs upload threw 403 Forbidden from our Cloud Run service account even though the bucket definitely exists",
+    "expected_clip": "CLD_01",
+    "expected_category": "cloud_storage"
+  },
+  {
+    "id": "H06",
+    "type": "normal",
+    "query": "dockerized python etl script cannot connect to postgres on localhost:5432 inside the same compose stack",
+    "expected_clip": "ENV_01",
+    "expected_category": "docker_env"
+  },
+  {
+    "id": "H07",
+    "type": "ambiguous",
+    "query": "the pipeline is super slow since Tuesday, maybe spark or postgres or network, not sure where to look",
+    "expected_clip": "FALLBACK_01",
+    "expected_category": "fallback"
+  },
+  {
+    "id": "H08",
+    "type": "ambiguous",
+    "query": "job failed with exit status 1 and no traceback in the UI",
+    "expected_clip": "FALLBACK_01",
+    "expected_category": "fallback"
+  },
+  {
+    "id": "H09",
+    "type": "off_topic",
+    "query": "can you recommend a good mechanical keyboard for coding under 120 euros?",
+    "expected_clip": "FALLBACK_01",
+    "expected_category": "fallback"
+  },
+  {
+    "id": "H10",
+    "type": "off_topic",
+    "query": "how do I center a div vertically using flexbox in CSS?",
+    "expected_clip": "FALLBACK_01",
+    "expected_category": "fallback"
+  }
+]
