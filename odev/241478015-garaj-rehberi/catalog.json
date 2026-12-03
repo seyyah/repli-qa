@@ -1,0 +1,153 @@
+[
+  {
+    "id": "silecek",
+    "category": "gorus",
+    "title": "Silecek lastiği",
+    "terms": [
+      "silecek",
+      "camda iz",
+      "cami silen lastik",
+      "cami silen kol"
+    ],
+    "transcript": "Camda iz veya atlama görüyorsan önce camı temizle. Lastiğin kenarında yırtık olup olmadığına bak. Değişim gerekirse ölçüyü, bağlantı tipini ve servis konumunu araç kılavuzundan kontrol et.",
+    "media": "/media/silecek.mp3"
+  },
+  {
+    "id": "cam-suyu",
+    "category": "gorus",
+    "title": "Cam suyu",
+    "terms": [
+      "cam suyu",
+      "cam yikama",
+      "on cama su fiskirt",
+      "on cama su puskur"
+    ],
+    "transcript": "Cam yıkama sıvısı haznesini ön cam ve püskürtme simgesinden tanıyabilirsin. Emin değilsen kaput altı şemasına bak. Kılavuzda önerilen ve hava koşullarına uygun cam yıkama sıvısını seç.",
+    "media": "/media/cam-suyu.mp3"
+  },
+  {
+    "id": "basinc",
+    "category": "lastik",
+    "title": "Lastik basıncı",
+    "terms": [
+      "lastik basinc",
+      "kac psi",
+      "basinc etiket",
+      "lastiklere kac hava",
+      "tekerlere kac hava"
+    ],
+    "transcript": "Önerilen lastik basıncını sürücü kapısı çevresindeki etiketten veya kullanım kılavuzundan bul. Ön ve arka değerler farklı olabilir. Ölçümü lastikler soğukken yap.",
+    "media": "/media/basinc.mp3"
+  },
+  {
+    "id": "dis",
+    "category": "lastik",
+    "title": "Lastik dişi",
+    "terms": [
+      "lastik dis",
+      "asinma gosterg"
+    ],
+    "transcript": "Lastik üzerindeki ana kanallar suyu tahliye eder. Kanalların arasındaki küçük kabartılar aşınma göstergesidir. Diş seviyesi bu kabartılara yaklaşırsa lastiği kontrol ettir.",
+    "media": "/media/dis.mp3"
+  },
+  {
+    "id": "stepne",
+    "category": "lastik",
+    "title": "Stepne",
+    "terms": [
+      "stepne",
+      "yedek lastik",
+      "bagaj tabanindaki yedek teker",
+      "patlak icin yedek teker"
+    ],
+    "transcript": "Stepne genellikle bagaj tabanının altında bulunur. Bazı otomobillerde bunun yerine onarım kiti vardır. Geçici stepne varsa hız ve kullanım sınırlarını araç kılavuzundan öğren.",
+    "media": "/media/stepne.mp3"
+  },
+  {
+    "id": "yag",
+    "category": "motor",
+    "title": "Motor yağı seviyesi",
+    "terms": [
+      "motor yag",
+      "yag cubug"
+    ],
+    "transcript": "Yağ seviyesinin nasıl ölçüleceğini araç kılavuzundan öğren. Bazı araçlarda yağ çubuğu, bazılarında elektronik ölçüm bulunur. Kılavuzdaki düz zemin, motor sıcaklığı ve bekleme koşullarını izle.",
+    "media": "/media/yag.mp3"
+  },
+  {
+    "id": "polen",
+    "category": "kabin",
+    "title": "Polen filtresi",
+    "terms": [
+      "polen filtr",
+      "kabin filtr"
+    ],
+    "transcript": "Polen filtresi kabine giren havadaki polen ve tozun bir kısmını tutar. Konumu araçtan araca değişir. Bakım tablosundan değişim aralığını, kılavuzdan konumunu kontrol et.",
+    "media": "/media/polen.mp3"
+  },
+  {
+    "id": "far",
+    "category": "gorus",
+    "title": "Far ve ampul",
+    "terms": [
+      "far ampul",
+      "farim",
+      "on far",
+      "far yan"
+    ],
+    "transcript": "Bazı farlarda ampul, bazılarında bütünleşik led modülü bulunur. Üreticinin kılavuzundaki aydınlatma bölümünden hangi sistemin bulunduğunu ve servis gerekip gerekmediğini kontrol et.",
+    "media": "/media/far.mp3"
+  },
+  {
+    "id": "aku",
+    "category": "elektrik",
+    "title": "Akü",
+    "terms": [
+      "aku",
+      "batarya"
+    ],
+    "transcript": "On iki voltluk akü, araçtaki çeşitli elektrikli sistemleri besler. Konumu kaput altında veya bagajda olabilir. Akü zayıflığı şüphesinde servis ölçümü, belirtilere bakarak tahmin yürütmekten daha güvenilirdir.",
+    "media": "/media/aku.mp3"
+  },
+  {
+    "id": "hava",
+    "category": "motor",
+    "title": "Motor hava filtresi",
+    "terms": [
+      "hava filtr",
+      "motor filtresi"
+    ],
+    "transcript": "Motor hava filtresi motora giren havadaki parçacıkları tutar. Kabin polen filtresi farklı bir göreve sahiptir. Bakım tablosu filtreye ne zaman baktırman gerektiğini gösterir.",
+    "media": "/media/hava.mp3"
+  },
+  {
+    "id": "antifriz",
+    "category": "motor",
+    "title": "Soğutma sıvısı",
+    "terms": [
+      "antifriz",
+      "sogutma sivi",
+      "genlesme kab"
+    ],
+    "transcript": "Genleşme kabında soğutma sıvısı bulunur. Motor sıcakken kapağı açma. Seviye kontrolü için motorun soğumasını bekle ve kılavuzdaki işaretleri kullan. Tekrar azalıyorsa servise danış.",
+    "media": "/media/antifriz.mp3"
+  },
+  {
+    "id": "sigorta",
+    "category": "elektrik",
+    "title": "Sigorta kutusu",
+    "terms": [
+      "sigorta"
+    ],
+    "transcript": "Sigorta elektrik devresini aşırı akıma karşı korur. Kutu konumunu ve devre şemasını kullanım kılavuzunda bul. Aynı sigorta tekrar atıyorsa elektrik sistemini servise kontrol ettir.",
+    "media": "/media/sigorta.mp3"
+  },
+  {
+    "id": "yardim",
+    "category": "yardim",
+    "title": "Soruyu netleştirelim",
+    "terms": [],
+    "transcript": "Bir parça adı veya tek bir belirti söyle. Örneğin, sileceğim camda iz bırakıyor, diye sorabilirsin. Birden fazla sorun varsa her birini ayrı yaz. Uygun klibi bu şekilde daha kolay bulabilirim.",
+    "media": "/media/yardim.mp3"
+  }
+]

@@ -1,0 +1,20 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#131617;--panel:#202527;--text:#f4f1e8;--muted:#b6c3bd;--lime:#d7f774;--line:#424b47}
+body{margin:0;background:radial-gradient(ellipse at top right,#324135,transparent 52%),var(--bg);color:var(--text);font:1rem/1.55 system-ui,sans-serif;min-height:100vh}
+main{width:min(1050px,calc(100% - 36px));margin:auto;padding:clamp(32px,7vw,90px) 0}
+header{margin-bottom:30px} h1{font-size:clamp(3.9rem,11vw,8rem);line-height:.83;letter-spacing:-.08em;margin:.23em 0} em{color:var(--lime);font-style:normal}
+.tag{font:700 .76rem/1.5 ui-monospace,monospace;letter-spacing:.12em;color:var(--lime)}
+header>p:last-child, #reason,#transcript{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:clamp(16px,3vw,30px)}
+label{display:block;font-weight:650} textarea,input{width:100%;font:inherit;color:var(--text);background:#131617;border:1px solid var(--line);border-radius:8px;padding:10px;margin:6px 0 12px}
+textarea{resize:vertical} fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 12px}
+button{cursor:pointer;border:1px solid var(--line);border-radius:8px;font:inherit;padding:8px 12px;color:var(--text);background:#282e2b}
+#submit{font-weight:800;background:var(--lime);color:#172109;padding:10px 16px;border:0} #submit span{margin-left:10px}
+button:disabled{opacity:.55;cursor:wait} :focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{font-size:.83rem}.examples{margin-top:24px}
+h2{margin:.3em 0 .6em;line-height:1.1;font-size:clamp(1.7rem,4vw,2.5rem)} h3{font-size:.99rem;margin-bottom:0} #details p{margin-top:4px}
+#video-link{color:var(--lime);font-weight:750} #video-search small{color:var(--muted)}
+audio{width:100%;max-width:360px} [hidden]{display:none!important}
+@media(max-width:670px){.grid{grid-template-columns:1fr}}
+@media(min-width:671px){main{padding-top:clamp(36px,5vw,68px)} h1 br{display:none} h1 em{margin-left:.16em} h1{font-size:clamp(4.4rem,9vw,7rem)} fieldset label{display:inline-block;width:32%;vertical-align:top}}

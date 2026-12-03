@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garaj Rehberi</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<main>
+<header><p class="tag">OTOMOBİL · TEMEL BAKIM</p><h1>Garaj<br><em>Rehberi.</em></h1><p>Parçanın adını bilmiyorsan gördüğün belirtiyi, simgeyi veya konumu tarif et.</p></header>
+<div class="grid">
+<section class="panel">
+<form id="question-form">
+<label for="question">Aracınla ilgili neyi merak ediyorsun?</label>
+<textarea id="question" maxlength="500" rows="3" placeholder="Camı silen lastik çizgi bırakıyor…"></textarea>
+<fieldset id="vehicle" hidden><legend>Araç bilgisi</legend>
+<label>Marka <input name="brand" maxlength="60" required disabled></label>
+<label>Model <input name="model" maxlength="60" required disabled></label>
+<label>Model yılı <input name="year" inputmode="numeric" pattern="[0-9]{4}" required disabled></label>
+</fieldset>
+<button id="submit">Klibi bul <span aria-hidden="true">→</span></button>
+</form>
+<p class="tag examples">BİR SORUYLA BAŞLA</p>
+<div class="chips">
+<button type="button" data-question="Camı silen lastik çizgi bırakıyor">Camda çizgi kalıyor</button>
+<button type="button" data-question="Lastik basıncı etiketini nerede bulurum?">Lastik basıncı</button>
+<button type="button" data-question="Far ampulünü nasıl değiştiririm?">Far ampulü değişimi</button>
+</div>
+</section>
+<section class="panel result" aria-labelledby="clip-title">
+<p class="tag" id="status" role="status">DİNLEME ALANI</p>
+<h2 id="clip-title">Klibin burada oynayacak.</h2>
+<audio id="waiting" src="/media/bekleme.mp3" preload="auto" loop></audio>
+<audio id="answer" controls hidden aria-label="Yanıt klibi"></audio>
+<p id="video-search" hidden><a id="video-link" target="_blank" rel="noopener noreferrer">YouTube’da ara ↗</a><br>
+<small>Aramayı aracına göre daraltmak için marka, model ve yıl girip tekrar gönder.</small></p>
+<div id="details" hidden><h3>Neden seçildi?</h3><p id="reason"></p>
+<div id="transcript-section"><h3>Transkript</h3><p id="transcript"></p></div><p id="latency" class="tag"></p></div>
+</section>
+</div>
+</main>
+</body>
+</html>
