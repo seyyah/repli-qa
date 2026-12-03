@@ -1,0 +1,294 @@
+[
+  {
+    "id": "AST_01",
+    "title": "Kara deliğe düşersek ne olur?",
+    "category": "astronomi",
+    "transcript": "Bir kara deliğe ayakların önde düştüğünü düşün. Ayakların başından daha güçlü çekilir. Fark yeterince büyürse uzayıp incelirsin. Bunun adı spagettileşme. Sos dahil değil! Küçük bir kara delikte bu daha olay ufkuna varmadan olabilir. Dev bir kara delikteyse o sınırı hemen fark etmeden geçebilirsin. Ama sınırı geçtin mi, dışarıya ışık bile gönderemezsin.",
+    "sources": [
+      {
+        "title": "NASA — What Happens When Something Gets ‘Too Close’ to a Black Hole?",
+        "url": "https://science.nasa.gov/universe/black-holes/what-happens-when-something-gets-too-close-to-a-black-hole/"
+      }
+    ],
+    "terms": {
+      "kara deliğe": 3,
+      "kara delik": 3,
+      "olay ufku": 3,
+      "spagettileşme": 3,
+      "kara deliğin": 3,
+      "karadelik": 3,
+      "çekim": 1
+    },
+    "audio": "AST_01.wav"
+  },
+  {
+    "id": "AST_02",
+    "title": "Uzayda neden ses duyulmaz?",
+    "category": "astronomi",
+    "transcript": "Kaskınla bana bağırdın diyelim. Aramızda boşluk varsa sesin bana gelmez. Ses, titreşimi taşıyacak hava gibi bir ortama ihtiyaç duyar. Kaskının içinde hava var, orada kendi sesini duyabilirsin. Telsiz de sesini radyo sinyaline çevirir. Radyo dalgaları boşlukta yol alabilir. Yani seni duyarım ama telsiz açıkken uzayda bana gizlice söylenme.",
+    "sources": [
+      {
+        "title": "NASA — Anatomy of an Electromagnetic Wave",
+        "url": "https://science.nasa.gov/ems/02_anatomy/"
+      }
+    ],
+    "terms": {
+      "uzayda ses": 3,
+      "uzay boşluğunda": 3,
+      "uzayda neden ses": 3,
+      "uzayda bağırırsam": 3,
+      "uzay boşluğu": 3,
+      "vakumda ses": 3,
+      "astronot telsizi": 3,
+      "uzay gemisi patlarsa": 3,
+      "astronotlar uzayda nasıl konuşuyor": 3,
+      "telsiz": 1,
+      "vakum": 1
+    },
+    "audio": "AST_02.wav"
+  },
+  {
+    "id": "AST_03",
+    "title": "Mars neden kırmızıdır?",
+    "category": "astronomi",
+    "transcript": "Mars’a boya mı dökülmüş? Yok, paslı bir bisiklet düşün. Mars’taki demir oksit içeren ince toz da benzer bir kızıllık veriyor. Rüzgâr bu tozu etrafa yayıyor. Yani kızıl görünmek için bütün kayalarının kırmızı olması gerekmiyor. Benim tezgâhın da tozdan rengini değiştirmesine az kaldı.",
+    "sources": [
+      {
+        "title": "NASA — Mars Facts",
+        "url": "https://science.nasa.gov/mars/facts/"
+      }
+    ],
+    "terms": {
+      "mars": 3,
+      "mars’a": 3,
+      "mars’ın": 3,
+      "kızıl gezegen": 3,
+      "demir oksit": 3,
+      "pas": 1
+    },
+    "audio": "AST_03.wav"
+  },
+  {
+    "id": "AST_04",
+    "title": "Ay’da neden daha hafifiz?",
+    "category": "astronomi",
+    "transcript": "Ay’a gidince valizin içindekiler kaybolmaz. Kütlesi aynı kalır. Ama Ay’ın yüzeyindeki yerçekimi Dünya’dakinin yaklaşık altıda biri. Valizin ağırlığı da Dünya’daki değerinin yaklaşık altıda birine iner ve aynı hızla zıplarsan daha yükseğe çıkarsın. Yani Ay’da valiz taşımak kolay. Yedi çift çorap getirmeyi açıklamak hâlâ zor.",
+    "sources": [
+      {
+        "title": "NASA — Top Moon Questions",
+        "url": "https://science.nasa.gov/moon/top-moon-questions/"
+      }
+    ],
+    "terms": {
+      "ay’da ağırlık": 3,
+      "ay da neden daha hafifiz": 3,
+      "ayda neden daha hafifiz": 3,
+      "ay’da kaç kilo": 3,
+      "ayda kaç kilo": 3,
+      "ay’da neden daha yükseğe": 3,
+      "ay yerçekimi": 3,
+      "ay’da kütlem": 3,
+      "ay da zıplamak": 3,
+      "yerçekimi": 1,
+      "ağırlık": 1,
+      "zıplama": 1
+    },
+    "audio": "AST_04.wav"
+  },
+  {
+    "id": "TAR_01",
+    "title": "Dinozorlar neden yok oldu?",
+    "category": "bilim-tarihi",
+    "transcript": "Yaklaşık 66 milyon yıl önce dev bir asteroit Dünya’ya çarptı. Atmosfere saçılan toz ve parçacıklar Güneş ışığını azalttı. Bitkiler bundan etkilendi ve besin zincirleri çöktü. T. rex menüye bakmaya fırsat bulamadı. Ama bütün dinozorlar yok olmadı. Bugünkü kuşlar hayatta kalan dinozor soyundan. Şu güvercine bir daha bak bakalım.",
+    "sources": [
+      {
+        "title": "Smithsonian National Museum of Natural History — Extinction Over Time",
+        "url": "https://naturalhistory.si.edu/education/teaching-resources/paleontology/extinction-over-time"
+      }
+    ],
+    "terms": {
+      "dinozorlar": 3,
+      "dinozorları": 3,
+      "dinozor": 3,
+      "chicxulub": 3,
+      "göktaşı": 1,
+      "asteroit": 1
+    },
+    "audio": "TAR_01.wav"
+  },
+  {
+    "id": "TAR_02",
+    "title": "Elektrik nasıl keşfedildi?",
+    "category": "bilim-tarihi",
+    "transcript": "Elektriği kim buldu diye soruyorsun ya, tek bir isim vermek zor. İnsanlar önce statik elektrik gibi etkileri gözlemledi. Sonra Franklin’in uçurtma deneyi, fırtına bulutlarının elektrik yükü taşıdığını gösterdi. Uçurtmaya yıldırım isabet etmesi gerekmiyordu. Bizim uçurtma maket tabii. Kronos bile laboratuvarı fırtınada fişe takmaz.",
+    "sources": [
+      {
+        "title": "The Franklin Institute — Benjamin Franklin and the Kite Experiment",
+        "url": "https://fi.edu/en/science-and-education/benjamin-franklin/kite-key-experiment"
+      }
+    ],
+    "terms": {
+      "elektrik": 3,
+      "elektriği": 3,
+      "franklin": 3,
+      "statik elektrik": 3,
+      "franklin’in uçurtması": 3,
+      "yıldırım": 1,
+      "uçurtma": 1
+    },
+    "audio": "TAR_02.wav"
+  },
+  {
+    "id": "TAR_03",
+    "title": "İlk bilgisayar nasıldı?",
+    "category": "bilim-tarihi",
+    "transcript": "Hangisinin ilk olduğu, bilgisayardan ne beklediğine bağlı. 1941’deki Z3, rölelerle çalışan programlanabilir bir makineydi. 1946’da tanıtılan ENIAC ise erken genel amaçlı elektronik bilgisayarlardandı. Binlerce vakum tüpü kullanıyor, bir odayı dolduruyordu. Yeni iş için kablolar ve anahtarlar ayarlanıyordu. Benim şarj kablosunu bulamamam bunların yanında dert bile değil.",
+    "sources": [
+      {
+        "title": "Computer History Museum — Bilgisayar tarihi zaman çizelgesi",
+        "url": "https://www.computerhistory.org/timeline/1941/"
+      },
+      {
+        "title": "Computer History Museum — 1946 ve ENIAC",
+        "url": "https://www.computerhistory.org/timeline/1946/"
+      }
+    ],
+    "terms": {
+      "ilk bilgisayar": 3,
+      "ilk bilgisayarı": 3,
+      "eniac": 3,
+      "z3": 3,
+      "zuse": 3,
+      "röle": 1
+    },
+    "audio": "TAR_03.wav"
+  },
+  {
+    "id": "TAR_04",
+    "title": "İnsanlar Ay’a ilk nasıl ulaştı?",
+    "category": "bilim-tarihi",
+    "transcript": "1969’da Satürn V, Apollo 11’i fırlattı. Ay yörüngesinde Armstrong ve Aldrin, Eagle adlı iniş aracıyla yüzeye indi. İlk adımı Armstrong attı. Collins ana araçla yörüngede kaldı. İşin en ilginç kısmı dönüş bileti. Eagle’ın üst bölümü Ay’dan kalkıp Collins’in aracına yeniden kenetlendi. Ay’da taksi çağırmak biraz zahmetliymiş.",
+    "sources": [
+      {
+        "title": "NASA — Apollo 11 Mission Overview",
+        "url": "https://www.nasa.gov/missions/apollo/apollo-11-mission-overview/"
+      }
+    ],
+    "terms": {
+      "apollo 11": 3,
+      "ay’a ilk": 3,
+      "aya ilk": 3,
+      "ay’a nasıl": 3,
+      "armstrong": 3,
+      "satürn v": 3,
+      "michael collins": 3,
+      "iniş": 1
+    },
+    "audio": "TAR_04.wav"
+  },
+  {
+    "id": "FIZ_01",
+    "title": "Gökkuşağı nasıl oluşur?",
+    "category": "gundelik-fizik",
+    "transcript": "Güneş arkandaysa ve önünde damlalar varsa şanslısın. Güneş ışığı damlaya girerken kırılır, içeriden yansır ve çıkarken bir kez daha kırılır. Renkler farklı miktarda kırıldığı için ayrışır. Üstelik sen yer değiştirince gözüne ışık gönderen damlalar da değişir. Yani gökkuşağının ucuna koşup altın arama. Ben denedim, sadece çoraplarım ıslandı.",
+    "sources": [
+      {
+        "title": "NOAA National Weather Service — How Do Rainbows Form?",
+        "url": "https://www.weather.gov/fgz/Rainbow"
+      }
+    ],
+    "terms": {
+      "gökkuşağı": 3,
+      "gökkuşağının": 3,
+      "gök kuşağı": 3,
+      "damla": 1,
+      "yağmur": 1,
+      "renk": 1
+    },
+    "audio": "FIZ_01.wav"
+  },
+  {
+    "id": "FIZ_02",
+    "title": "Gökyüzü neden mavidir?",
+    "category": "gundelik-fizik",
+    "transcript": "Güneş ışığında birçok renk var. Hava molekülleri kısa dalga boylu mavi ışığı kırmızıya göre daha çok saçıyor. O yüzden göğün farklı yerlerinden gözüne mavi ışık geliyor. Gün batımında ışık havada daha uzun yol alıyor. Güneş’in olduğu yönde kırmızı ve turuncu daha belirgin kalıyor. Gökyüzünün renk ayarı varmış gibi, kumandası da Dünya’nın dönüşü.",
+    "sources": [
+      {
+        "title": "NASA Space Place — Why Is the Sky Blue?",
+        "url": "https://spaceplace.nasa.gov/blue-sky/en/"
+      }
+    ],
+    "terms": {
+      "gökyüzü": 3,
+      "gök neden mavi": 3,
+      "hava niye mavi": 3,
+      "rayleigh saçılması": 3,
+      "gün batımında gökyüzü": 3,
+      "atmosfer": 1,
+      "saçılma": 1,
+      "mavi": 1
+    },
+    "audio": "FIZ_02.wav"
+  },
+  {
+    "id": "FIZ_03",
+    "title": "Uçaklar nasıl uçar?",
+    "category": "gundelik-fizik",
+    "transcript": "Uçak havada asılı duran bir otobüs gibi görünüyor ama kanatları iş başında. Kanat, havayı aşağı yönlendiriyor. Kanadın çevresindeki basınç dağılımı da yukarı doğru bir kuvvet oluşturuyor. Motor ileri itiyor. Sabit hızla ve aynı yükseklikte uçarken kaldırma ağırlığı, itki de hava direncini dengeliyor. O sırada ben hâlâ koltuğumu dik konuma getirmeye çalışıyorum.",
+    "sources": [
+      {
+        "title": "NASA Glenn — Four Forces on an Airplane",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/four-forces-on-an-airplane/"
+      },
+      {
+        "title": "NASA Glenn — Lift",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-3/"
+      }
+    ],
+    "terms": {
+      "uçaklar": 3,
+      "uçak": 3,
+      "uçağı": 3,
+      "kaldırma kuvveti": 3,
+      "kanat": 1,
+      "itki": 1
+    },
+    "audio": "FIZ_03.wav"
+  },
+  {
+    "id": "FIZ_04",
+    "title": "Buz neden batmaz?",
+    "category": "gundelik-fizik",
+    "transcript": "Su donarken moleküller daha açık bir kristal düzeni kuruyor. Aynı miktarda su daha çok yer kaplıyor, yani yoğunluğu azalıyor. O yüzden buz suyun üstünde kalıyor ve göller donmaya başladığında buz yüzeyi kaplıyor. Moleküller araya mesafe koymuş. Ben olsam o boşluğa bir çay bardağı daha sığdırırdım.",
+    "sources": [
+      {
+        "title": "USGS Water Science School — Water Density",
+        "url": "https://www.usgs.gov/water-science-school/science/water-density"
+      }
+    ],
+    "terms": {
+      "buz": 3,
+      "buzun": 3,
+      "buz küpü": 3,
+      "su donunca": 3,
+      "göller neden üstten donar": 3,
+      "donma": 1,
+      "yoğunluk": 1
+    },
+    "audio": "FIZ_04.wav"
+  },
+  {
+    "id": "WAIT_01",
+    "title": "Kronos hazırlanıyor",
+    "category": "waiting",
+    "transcript": "Bir saniye... Bu ibre niye hep dünün üçünde? Hah, tamam. Sorunu bekliyorum.",
+    "audio": "WAIT_01.wav"
+  },
+  {
+    "id": "FALLBACK_01",
+    "title": "Yanlış yüzyıla bağlandım",
+    "category": "fallback",
+    "transcript": "Vak vak! Bu, benim yardımcı pilot. Yanlış yüzyıla bağlandık galiba. Kara delikleri, dinozorları ya da buzun neden yüzdüğünü sorabilirsin.",
+    "audio": "FALLBACK_01.wav"
+  }
+]

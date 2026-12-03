@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b1c">
+  <title>Profesör Kronos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script id="clips" type="application/json">{{ clips | tojson }}</script>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <main>
+    <header class="room-header"><span>KRONOS LABORATUVARI</span><button id="sound" type="button" aria-pressed="false">Sesi aç</button></header>
+    <section class="bench" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">Profesör<br>Kronos</h1>
+        <p>Saatim dünün üçünde kaldı. Neyse, sen neyi merak ediyorsun?</p>
+        <form id="ask">
+          <label for="question">Portalı bir soruyla aç</label>
+          <div class="controls">
+            <input id="question" name="question" type="text" maxlength="300" autocomplete="off" placeholder="Mars neden kırmızı?" required>
+            <button id="submit" type="submit">Kronos’a sor</button>
+          </div>
+        </form>
+        <div class="examples" aria-label="Örnek sorular">
+          <button type="button">Mars neden kırmızı?</button>
+          <button type="button">Damla ve mavi arasında kaldım, gökteki renkli yay nasıl çıkıyor?</button>
+          <button type="button">Pizza nereden sipariş edilir?</button>
+        </div>
+        <p id="status" class="status" role="status">Portal hazır.</p>
+      </div>
+      <div id="portal" class="portal" aria-hidden="true">
+        <div class="rings"><i></i><i></i><i></i></div>
+        <div class="professor"><span class="hair"></span><span class="face"><i></i><i></i><b></b></span><span class="coat"></span></div>
+        <div class="dial"><i></i></div>
+      </div>
+    </section>
+    <section id="result" class="result" aria-labelledby="clip-title" hidden>
+      <div class="result-head"><h2 id="clip-title"></h2><output id="duration"></output></div>
+      <p id="transcript"></p>
+      <details open><summary>Neden seçildi?</summary><p id="reason"></p></details>
+      <ul id="sources"></ul>
+    </section>
+    <audio id="player" preload="metadata"></audio>
+  </main>
+</body>
+</html>
