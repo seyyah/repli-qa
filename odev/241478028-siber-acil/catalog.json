@@ -1,0 +1,409 @@
+{
+  "project": "Siber Acil",
+  "version": "1.0.0",
+  "waitClipId": "WAIT_LOOP",
+  "fallbackClipId": "FALLBACK_01",
+  "categories": [
+    {
+      "id": "recon",
+      "name": "Keşif ve Ağ Analizi",
+      "description": "Port tarama, servis keşfi ve paket analizi klipleri"
+    },
+    {
+      "id": "web",
+      "name": "Web Zafiyetleri",
+      "description": "SQLi, XSS ve LFI/RFI teşhis ile savunma klipleri"
+    },
+    {
+      "id": "post-exploit",
+      "name": "Erişim ve Yetki Yükseltme",
+      "description": "Reverse shell, Linux privesc ve Metasploit doğrulama klipleri"
+    },
+    {
+      "id": "crypto-forensics",
+      "name": "Kriptografi ve Adli Analiz",
+      "description": "Hash kırma, RSA analizi ve steganografi klipleri"
+    },
+    {
+      "id": "infra",
+      "name": "Altyapı ve VPN",
+      "description": "CTF ağ bağlantısı, OpenVPN/WireGuard ve routing sorunları"
+    },
+    {
+      "id": "loop",
+      "name": "Bekleme Döngüsü",
+      "description": "Soru yönlendirilirken oynayan kesintisiz SOC bekleme klibi"
+    },
+    {
+      "id": "fallback",
+      "name": "Güvenli Fallback",
+      "description": "Kapsam dışı, belirsiz, saldırı veya zaman aşımı durumları"
+    }
+  ],
+  "clips": [
+    {
+      "clip_id": "NMAP_01",
+      "category": "recon",
+      "title": "Nmap Tarama Tipleri ve Hızlı Keşif",
+      "duration_sec": 22,
+      "repeat": false,
+      "routable": true,
+      "accent": "#38bdf8",
+      "summary": "Önce hızlı port keşfi, sonra yalnızca açık portlarda servis/versiyon ve varsayılan script taraması yaparak zaman kazan.",
+      "commands": [
+        "nmap -sS -T4 --min-rate 1000 -p- <HEDEF_IP>",
+        "nmap -sC -sV -p 22,80,8080 -oN scan.txt <HEDEF_IP>",
+        "nmap -Pn -sU --top-ports 50 <HEDEF_IP>"
+      ],
+      "transcript": "Acil keşif kuralı: Tüm portlara aynı anda ağır tarama atma. Önce SYN taramasıyla açık portları hızlıca topla, ardından sadece bulduğun portlara -sC ve -sV ile servis ve sürüm analizi uygula. Ping yanıtı kapalıysa -Pn ekle, kritik UDP servislerini ayrıca kontrol et.",
+      "cues": [
+        { "t": 0, "text": "Adım 1: Önce -sS ile tüm açık TCP portlarını hızlıca bul." },
+        { "t": 7, "text": "Adım 2: Yalnızca açık portlara -sC -sV uygulayıp çıktıyı kaydet." },
+        { "t": 15, "text": "Adım 3: ICMP engelliyse -Pn, gerekirse --top-ports ile UDP tara." }
+      ],
+      "audio_profile": { "baseHz": 520, "pattern": [520, 660, 780] },
+      "keywords": {
+        "high": ["nmap", "port tarama", "port taramasi", "syn scan", "servis tarama", "-ss", "-sv", "-sc", "-pn", "udp tarama", "acik port"],
+        "medium": ["port", "tarama", "kesif", "recon", "firewall", "versiyon", "banner", "tcp", "udp"]
+      }
+    },
+    {
+      "clip_id": "PCAP_01",
+      "category": "recon",
+      "title": "Wireshark ve PCAP Paket Analizi",
+      "duration_sec": 24,
+      "repeat": false,
+      "routable": true,
+      "accent": "#22d3ee",
+      "summary": "PCAP dosyasında kaybolmamak için protokol hiyerarşisine bak, display filter uygula ve Follow Stream ile metni oku.",
+      "commands": [
+        "tshark -r capture.pcap -q -z io,phs",
+        "Wireshark Filter: http.request || dns || tcp.stream eq 0",
+        "File -> Export Objects -> HTTP / SMB"
+      ],
+      "transcript": "Büyük bir PCAP açtığında satır satır bakma. Önce Protocol Hierarchy ile hangi protokollerin yoğun olduğunu gör. Ardından http, dns veya ftp.request gibi display filter kullan. Şüpheli pakete sağ tıklayıp Follow TCP veya HTTP Stream seç; gömülü dosya varsa Export Objects ile tek tıkla çıkar.",
+      "cues": [
+        { "t": 0, "text": "Adım 1: Protocol Hierarchy ile baskın trafiği saniyeler içinde gör." },
+        { "t": 8, "text": "Adım 2: Display filter (http, dns, tcp.stream) ile gürültüyü ele." },
+        { "t": 16, "text": "Adım 3: Follow Stream ile akışı oku, Export Objects ile dosyaları çıkar." }
+      ],
+      "audio_profile": { "baseHz": 560, "pattern": [560, 640, 840] },
+      "keywords": {
+        "high": ["wireshark", "pcap", "pcapng", "tshark", "paket analizi", "follow tcp", "follow stream", "display filter", "export objects", "ag trafigi"],
+        "medium": ["paket", "trafik", "capture", "sniff", "tcpdump", "stream", "protokol", "dns sorgu"]
+      }
+    },
+    {
+      "clip_id": "SQLI_01",
+      "category": "web",
+      "title": "SQL Injection Teşhisi ve Savunması",
+      "duration_sec": 25,
+      "repeat": false,
+      "routable": true,
+      "accent": "#f97316",
+      "summary": "Lab ortamında girdi sınırlarını tek tırnak ve mantıksal farkla teşhis et; kalıcı savunmada daima parametreli sorgu kullan.",
+      "commands": [
+        "Teşhis (Lab): ORDER BY / boolean farkı kontrolü",
+        "Savunma (Python): cursor.execute('SELECT * FROM users WHERE id = ?', (uid,))",
+        "Savunma (Node/SQL): Prepared Statements + En Az Yetki (Least Privilege)"
+      ],
+      "transcript": "SQL Injection kullanıcı girdisinin doğrudan sorgu metnine eklenmesiyle oluşur. Yetkili CTF laboratuvarında önce hata mesajı veya boolean yanıt farkıyla giriş noktasını doğrula, kolon sayısını ORDER BY ile tespit et. Gerçek uygulamalarda tek kalıcı çözüm: string birleştirme yerine daima Prepared Statement yani parametreli sorgu kullanmaktır.",
+      "cues": [
+        { "t": 0, "text": "Kök Neden: Kullanıcı girdisinin SQL sorgusuna ham eklenmesi." },
+        { "t": 8, "text": "Lab Teşhisi: Error-based, Boolean-blind veya UNION kolon uyumu." },
+        { "t": 17, "text": "Kalıcı Savunma: Parametreli sorgu (Prepared Statement) + ORM." }
+      ],
+      "audio_profile": { "baseHz": 440, "pattern": [440, 554, 659] },
+      "keywords": {
+        "high": ["sql injection", "sqli", "sql enjeksiyon", "parametreli sorgu", "prepared statement", "union select", "blind sqli", "sqlmap", "veritabani enjeksiyon"],
+        "medium": ["sql", "sorgu", "veritabani", "tablo", "login bypass", "order by"]
+      }
+    },
+    {
+      "clip_id": "XSS_01",
+      "category": "web",
+      "title": "XSS Analizi ve Tarayıcı Savunması",
+      "duration_sec": 23,
+      "repeat": false,
+      "routable": true,
+      "accent": "#fb923c",
+      "summary": "Reflected, Stored ve DOM XSS bağlamını ayırt et; bağlama duyarlı encoding, HttpOnly çerez ve sıkı CSP ile engelle.",
+      "commands": [
+        "Kontrol: Girdi HTML body, attribute mu yoksa JS bloğuna mı yansıyor?",
+        "Header: Content-Security-Policy: default-src 'self'; object-src 'none'",
+        "Cookie: Set-Cookie: session=...; HttpOnly; Secure; SameSite=Strict"
+      ],
+      "transcript": "XSS teşhisinde önce girdinin sayfa kaynağında hangi bağlama yansıdığına bak: düz HTML mi, öznitelik içi mi, yoksa doğrudan DOM sink mi? Reflected, Stored ve DOM farkını ayır. Savunmada textContent kullan, bağlama uygun output encoding uygula, oturum çerezlerine HttpOnly ekle ve güçlü bir Content Security Policy başlığı tanımla.",
+      "cues": [
+        { "t": 0, "text": "Teşhis: Yansıma bağlamını incele (HTML, attribute veya DOM sink)." },
+        { "t": 8, "text": "Sınıflandırma: Reflected, Stored ve DOM-based XSS ayrımı." },
+        { "t": 15, "text": "Savunma: Context-aware encoding + HttpOnly cookie + sıkı CSP." }
+      ],
+      "audio_profile": { "baseHz": 494, "pattern": [494, 587, 740] },
+      "keywords": {
+        "high": ["xss", "cross site scripting", "cross-site scripting", "reflected xss", "stored xss", "dom xss", "content security policy", "csp", "httponly"],
+        "medium": ["script", "cookie cal", "cerez", "innerhtml", "alert(", "tarayici guvenlik"]
+      }
+    },
+    {
+      "clip_id": "LFI_01",
+      "category": "web",
+      "title": "LFI / RFI ve Path Traversal Triyajı",
+      "duration_sec": 24,
+      "repeat": false,
+      "routable": true,
+      "accent": "#f59e0b",
+      "summary": "Dosya parametrelerinde dizin geçişini ve PHP wrapper davranışını analiz et; savunmada sabit allowlist kullan.",
+      "commands": [
+        "Lab Kontrolü: ?page=../../../../etc/passwd",
+        "PHP Kaynak Okuma: ?page=php://filter/convert.base64-encode/resource=index",
+        "Savunma: Sabit allowlist + os.path.basename() + root dizin doğrulaması"
+      ],
+      "transcript": "Bir URL parametresi sayfa veya şablon dosyası çağırıyorsa LFI riski vardır. Yetkili CTF ortamında ../ dizin geçişini veya PHP uygulamalarında kaynak kodu görmek için php://filter base64 sarmalayıcısını kontrol et; RFI için allow_url_include durumuna bak. Kalıcı çözüm: kullanıcıdan dosya yolu almak yerine sabit bir izinli liste (allowlist) eşlemesi kullan.",
+      "cues": [
+        { "t": 0, "text": "Belirti: ?file= veya ?page= gibi dosya yükleyen parametreler." },
+        { "t": 8, "text": "Lab Analizi: Path traversal (../) ve php://filter wrapper kontrolü." },
+        { "t": 16, "text": "Savunma: Allowlist haritası + uzak dosya dahil etmeyi kapatma." }
+      ],
+      "audio_profile": { "baseHz": 466, "pattern": [466, 622, 740] },
+      "keywords": {
+        "high": ["lfi", "rfi", "local file inclusion", "remote file inclusion", "path traversal", "directory traversal", "php://filter", "log poisoning", "/etc/passwd"],
+        "medium": ["dizin gecisi", "dosya dahil", "wrapper", "../", "include"]
+      }
+    },
+    {
+      "clip_id": "REVSHELL_01",
+      "category": "post-exploit",
+      "title": "Reverse Shell Yakalama ve TTY Stabilizasyonu",
+      "duration_sec": 25,
+      "repeat": false,
+      "routable": true,
+      "accent": "#34d399",
+      "summary": "Shell düşmüyorsa tun0 IP'si, dinleyici portu ve yerel güvenlik duvarını kontrol et; yakaladığında PTY ile stabilize et.",
+      "commands": [
+        "nc -lvnp 4444",
+        "python3 -c 'import pty; pty.spawn(\"/bin/bash\")'",
+        "Ctrl+Z -> stty raw -echo; fg -> export TERM=xterm"
+      ],
+      "transcript": "Reverse shell gelmiyorsa üç şeyi anında kontrol et: doğru tun0 IP adresini mi yazdın, dinleyici doğru portta mı ve yerel güvenlik duvarın engelliyor mu? Bağlantıyı yakaladığında yanlışlıkla Ctrl+C basıp oturumu kaybetmemek için Python pty.spawn ile etkileşimli kabuğa geç, arka plana alıp stty raw -echo ve fg ile tam TTY stabilizasyonu yap.",
+      "cues": [
+        { "t": 0, "text": "Kontrol 1: IP olarak eth0 değil VPN arayüzü (tun0) kullanıldı mı?" },
+        { "t": 8, "text": "Kontrol 2: nc -lvnp dinleyicisi açık ve port engellenmiyor mu?" },
+        { "t": 16, "text": "Stabilizasyon: Python PTY + stty raw -echo + export TERM=xterm." }
+      ],
+      "audio_profile": { "baseHz": 587, "pattern": [587, 740, 880] },
+      "keywords": {
+        "high": ["reverse shell", "revshell", "bind shell", "netcat", "nc -lvnp", "tty", "pty", "stty raw", "shell yakala", "shell gelmiyor", "listener"],
+        "medium": ["shell", "kabuk", "dinleyici", "ctrl+c", "bash -i", "stabilize"]
+      }
+    },
+    {
+      "clip_id": "PRIVESC_01",
+      "category": "post-exploit",
+      "title": "Linux Privilege Escalation Kontrol Listesi",
+      "duration_sec": 26,
+      "repeat": false,
+      "routable": true,
+      "accent": "#10b981",
+      "summary": "Düşük yetkili oturumda rastgele deneme yapma: id, sudo -l, SUID bitleri, cron işleri ve capabilities sırasını izle.",
+      "commands": [
+        "id && sudo -l",
+        "find / -perm -4000 -type f 2>/dev/null",
+        "getcap -r / 2>/dev/null && cat /etc/crontab"
+      ],
+      "transcript": "Linux yetki yükseltmede sistematik sıra hayat kurtarır. İlk komutun daima id ve sudo -l olsun. Ardından SUID bitine sahip ikili dosyaları tara ve GTFOBins ile karşılaştır. Sonuç yoksa /etc/crontab zamanlanmış görevlerini, yazılabilir betikleri ve getcap ile Linux capabilities izinlerini kontrol et; gerekirse LinPEAS ile hızlı özet çıkar.",
+      "cues": [
+        { "t": 0, "text": "Sıra 1: id ve sudo -l ile mevcut grup ve sudo izinlerini gör." },
+        { "t": 9, "text": "Sıra 2: SUID ikililerini bul (find -perm -4000) ve GTFOBins kontrol et." },
+        { "t": 18, "text": "Sıra 3: Cron görevleri, capabilities (getcap) ve LinPEAS taraması." }
+      ],
+      "audio_profile": { "baseHz": 523, "pattern": [523, 659, 987] },
+      "keywords": {
+        "high": ["privilege escalation", "privesc", "yetki yukseltme", "suid", "sgid", "sudo -l", "gtfobins", "linpeas", "capabilities", "getcap", "crontab", "root olma"],
+        "medium": ["linux root", "cron", "yetki", "root", "izin", "escalation"]
+      }
+    },
+    {
+      "clip_id": "HASH_01",
+      "category": "crypto-forensics",
+      "title": "Hash Tanımlama ve Kırma Stratejisi",
+      "duration_sec": 24,
+      "repeat": false,
+      "routable": true,
+      "accent": "#a855f7",
+      "summary": "Kırmaya başlamadan önce hash biçimini kesin tanımla; doğru Hashcat/John modunu ve rockyou.txt wordlist'ini seç.",
+      "commands": [
+        "hashid '<HASH>'  # veya hash-identifier",
+        "hashcat -m 0 hashes.txt /usr/share/wordlists/rockyou.txt",
+        "john --format=raw-md5 --wordlist=rockyou.txt hashes.txt"
+      ],
+      "transcript": "Elinde bir hash varsa körlemesine brute-force başlatma. Önce uzunluk ve önekten ($2b$, $6$, 32 hex gibi) hashid ile türü doğrula. Sonra Hashcat'te doğru -m mod numarasını veya John the Ripper biçimini seçip rockyou.txt ile sözlük saldırısı uygula. Savunma tarafında ise MD5/SHA1 yerine mutlaka tuzlanmış bcrypt veya Argon2id kullan.",
+      "cues": [
+        { "t": 0, "text": "Adım 1: hashid veya önek ($2b$, $6$) ile hash algoritmasını doğrula." },
+        { "t": 8, "text": "Adım 2: Hashcat (-m modu) veya John + rockyou.txt ile test et." },
+        { "t": 16, "text": "Savunma: Parola saklamada tuzlanmış bcrypt veya Argon2id kullan." }
+      ],
+      "audio_profile": { "baseHz": 622, "pattern": [622, 740, 932] },
+      "keywords": {
+        "high": ["hashcat", "john the ripper", "hash kirma", "hash kir", "hashid", "rockyou", "wordlist", "ntlm", "md5", "sha256", "bcrypt", "argon2", "parola hash"],
+        "medium": ["hash", "john", "cracking", "salt", "tuzlama", "rainbow", "shadow"]
+      }
+    },
+    {
+      "clip_id": "CRYPTO_01",
+      "category": "crypto-forensics",
+      "title": "RSA ve CTF Kriptografi Analizi",
+      "duration_sec": 25,
+      "repeat": false,
+      "routable": true,
+      "accent": "#c084fc",
+      "summary": "Önce encoding ile şifrelemeyi ayır; RSA sorularında n, e, c parametrelerini inceleyip küçük e, Fermat veya Wiener kontrollerini yap.",
+      "commands": [
+        "Encoding Kontrolü: Base64 / Hex / ROT13 / Tek-Bayt XOR (CyberChef)",
+        "RSA Kontrolü: e=3 (küçük üs kökü), gcd(n1,n2) (ortak asal), Wiener/Fermat",
+        "Python: pow(c, d, n) -> long_to_bytes(m)"
+      ],
+      "transcript": "CTF kriptografi sorusunda ilk kural: Base64, Hex veya URL gibi kodlamaları şifrelemeden ayır. Karşında RSA (n, e, c) varsa asal çarpanları doğrudan aramadan önce zayıf parametreleri kontrol et: e çok küçükse kökü al, iki modülde ortak asal varsa GCD hesapla, p ve q birbirine çok yakınsa Fermat, d küçükse Wiener saldırısını değerlendir.",
+      "cues": [
+        { "t": 0, "text": "Adım 1: Önce encoding (Base64/Hex/XOR) olup olmadığını ele." },
+        { "t": 8, "text": "Adım 2: RSA parametrelerinde küçük e, ortak GCD, Fermat/Wiener bak." },
+        { "t": 17, "text": "Adım 3: Özel üs d bulunduğunda pow(c, d, n) ile düz metni çöz." }
+      ],
+      "audio_profile": { "baseHz": 659, "pattern": [659, 784, 988] },
+      "keywords": {
+        "high": ["rsa", "kriptografi", "crypto", "cyberchef", "wiener", "fermat", "modulus", "base64", "xor", "aes", "sezar", "caesar", "vigenere", "asimetrik"],
+        "medium": ["sifreleme", "sifre coz", "cipher", "decode", "encoding", "asal", "public key", "private key"]
+      }
+    },
+    {
+      "clip_id": "STEGO_01",
+      "category": "crypto-forensics",
+      "title": "Steganografi ve Dosya Adli Analizi",
+      "duration_sec": 24,
+      "repeat": false,
+      "routable": true,
+      "accent": "#ec4899",
+      "summary": "Görsel veya ses dosyasında gizli veri ararken uzantıya güvenme: file, exiftool, strings, binwalk ve steghide/zsteg zincirini izle.",
+      "commands": [
+        "file gizli.png && exiftool gizli.png && strings -n 6 gizli.png",
+        "binwalk -e gizli.png  # gömülü zip/dosya ayıklama",
+        "zsteg gizli.png  # PNG/BMP LSB · steghide extract -sf foto.jpg"
+      ],
+      "transcript": "Steganografi dosyasında asla yalnızca dosya uzantısına güvenme. Önce file ve magic bytes ile gerçek türü doğrula. Ardından exiftool ile meta verileri, strings ile okunabilir metinleri, binwalk ile içine gömülü arşivleri tara. PNG ve BMP için zsteg ile LSB katmanlarına, JPEG ve WAV için steghide veya spektrogram analizine bak.",
+      "cues": [
+        { "t": 0, "text": "Adım 1: file + magic bytes ile gerçek dosya türünü doğrula." },
+        { "t": 8, "text": "Adım 2: exiftool, strings ve binwalk ile gömülü veri ara." },
+        { "t": 16, "text": "Adım 3: PNG/BMP için zsteg, JPG/WAV için steghide ve spektrogram." }
+      ],
+      "audio_profile": { "baseHz": 698, "pattern": [698, 880, 1046] },
+      "keywords": {
+        "high": ["steganografi", "stego", "steghide", "binwalk", "exiftool", "zsteg", "lsb", "magic bytes", "spektrogram", "gizli mesaj", "resim icinde"],
+        "medium": ["strings", "metadata", "forensics", "adli analiz", "png", "jpeg", "wav", "dosya icinde"]
+      }
+    },
+    {
+      "clip_id": "MSF_01",
+      "category": "post-exploit",
+      "title": "Metasploit ve Exploit Doğrulama",
+      "duration_sec": 24,
+      "repeat": false,
+      "routable": true,
+      "accent": "#ef4444",
+      "summary": "Exploit çalışmıyorsa önce hedef sürümünü ve 'check' sonucunu doğrula; RHOSTS, LHOST (tun0) ve PAYLOAD mimarisini kontrol et.",
+      "commands": [
+        "msfconsole -q -> search cve:2021 -> use 0",
+        "show options -> set RHOSTS <HEDEF> -> set LHOST tun0",
+        "check  # çalıştırmadan önce zafiyet doğrulaması"
+      ],
+      "transcript": "Metasploit modülü oturum açmıyorsa körlemesine tekrar çalıştırma. Önce hedef servisin tam sürümünün modülle uyuştuğunu doğrula ve destekliyorsa mutlaka check komutunu çalıştır. En sık yapılan hata LHOST değerini eth0 bırakmaktır; tun0 arayüzünü ver, hedef mimariye uygun payload seç ve show options ile tüm zorunlu alanları teyit et.",
+      "cues": [
+        { "t": 0, "text": "Adım 1: Servis sürümünü doğrula ve önce 'check' komutunu çalıştır." },
+        { "t": 8, "text": "Adım 2: show options ile RHOSTS, RPORT ve LHOST=tun0 kontrolü." },
+        { "t": 16, "text": "Adım 3: Hedef mimariye (x64/x86) uygun PAYLOAD ve log teyidi." }
+      ],
+      "audio_profile": { "baseHz": 415, "pattern": [415, 523, 622] },
+      "keywords": {
+        "high": ["metasploit", "msfconsole", "meterpreter", "msfvenom", "exploit dogrulama", "rhosts", "lhost", "show options", "searchsploit", "exploit calismiyor"],
+        "medium": ["exploit", "payload", "cve", "modulu", "oturum acilmiyor"]
+      }
+    },
+    {
+      "clip_id": "VPN_01",
+      "category": "infra",
+      "title": "Ağ ve CTF VPN Bağlantı Sorunları",
+      "duration_sec": 23,
+      "repeat": false,
+      "routable": true,
+      "accent": "#14b8a6",
+      "summary": "Hedef makineye ulaşılamıyorsa önce tun0 arayüzünü, çakışan OpenVPN süreçlerini, routing tablosunu ve MTU/DNS ayarlarını kontrol et.",
+      "commands": [
+        "ip a show tun0 && ip route",
+        "ps aux | grep openvpn  # çakışan ikinci tüneli temizle",
+        "sudo openvpn --config lab.ovpn  # ardından ping -c 3 <HEDEF_IP>"
+      ],
+      "transcript": "CTF makinesine ping gitmiyor veya taramalar zaman aşımına düşüyorsa önce ip a show tun0 ile VPN arayüzünün gerçekten ayakta olduğunu gör. Arka planda unutulan ikinci bir OpenVPN oturumu routing tablosunu bozar; fazlalığı kapatıp tek oturum aç. Hâlâ sorun varsa /etc/hosts girdini, DNS çözümlemesini ve MTU boyutunu kontrol et.",
+      "cues": [
+        { "t": 0, "text": "Adım 1: ip a show tun0 ile VPN arayüzü ve IP atamasını doğrula." },
+        { "t": 8, "text": "Adım 2: Çakışan ikinci OpenVPN / WireGuard oturumlarını sonlandır." },
+        { "t": 15, "text": "Adım 3: ip route, /etc/hosts ve MTU/DNS çakışmalarını kontrol et." }
+      ],
+      "audio_profile": { "baseHz": 480, "pattern": [480, 600, 720] },
+      "keywords": {
+        "high": ["openvpn", "wireguard", "tun0", "vpn baglanti", "vpn kopuyor", "vpn calismiyor", "ovpn", "ip route", "routing", "makineye ulasamiyorum", "ping gitmiyor"],
+        "medium": ["vpn", "ag baglanti", "baglanamiyorum", "mtu", "/etc/hosts", "dns", "timeout", "erisemiyorum"]
+      }
+    },
+    {
+      "clip_id": "WAIT_LOOP",
+      "category": "loop",
+      "title": "SOC / Terminal Bekleme Döngüsü",
+      "duration_sec": 12,
+      "repeat": true,
+      "routable": false,
+      "accent": "#22c55e",
+      "summary": "Kullanıcı soru yazarken veya System-1 yönlendirici karar verirken kesintisiz dönen görsel/sesli SOC bekleme döngüsü.",
+      "commands": [
+        "[SYSTEM-1] Paket başlıkları analiz ediliyor...",
+        "[GUARD] Prompt injection ve kapsam hijyeni kontrol ediliyor...",
+        "[ROUTER] En uygun acil müdahale klibi seçiliyor..."
+      ],
+      "transcript": "SOC bekleme hattı devrede. Sorun taranıyor, güvenlik ön-filtresi çalışıyor ve kataloğun en doğru acil müdahale klibi seçiliyor. Panik yok, terminal açık, kahveni yudumla!",
+      "cues": [
+        { "t": 0, "text": "Paketler taranıyor... Sakin ol, CTRL+C'ye basma!" },
+        { "t": 4, "text": "JEV System-1 devrede... Güvenlik ön-filtresi çalışıyor..." },
+        { "t": 8, "text": "En doğru CTF acil müdahale klibi kilitleniyor..." }
+      ],
+      "audio_profile": { "baseHz": 330, "pattern": [330, 440, 330, 520] },
+      "keywords": {
+        "high": [],
+        "medium": []
+      }
+    },
+    {
+      "clip_id": "FALLBACK_01",
+      "category": "fallback",
+      "title": "Güvenli Fallback ve Kapsam Hatırlatma",
+      "duration_sec": 18,
+      "repeat": false,
+      "routable": true,
+      "accent": "#f43f5e",
+      "summary": "Kapsam dışı, boş/belirsiz, etik dışı saldırı talebi veya prompt injection tespit edildiğinde devreye giren güvenli geri dönüş klibi.",
+      "commands": [
+        "[POLICY] Yalnızca yetkili CTF ve eğitsel savunma soruları desteklenir.",
+        "[GUARD] Prompt injection, izinsiz saldırı veya alan dışı girdi engellendi.",
+        "[HINT] Örnek: 'Nmap -sV ne işe yarar?' veya 'Linux SUID privesc nasıl bakılır?'"
+      ],
+      "transcript": "Bu istek Siber Acil kapsamı dışında kaldı veya güvenlik politikası tarafından engellendi. Gerçek sistemlere yetkisiz saldırı, zararlı yazılım veya sistem talimatını değiştirme girişimlerine yanıt veremem. Lütfen Nmap, PCAP, SQLi, XSS, LFI, Reverse Shell, Linux Privesc, Hash, RSA, Steganografi, Metasploit doğrulama veya VPN sorunlarından biriyle ilgili eğitsel bir soru sor.",
+      "cues": [
+        { "t": 0, "text": "Güvenlik Kapısı: Bu girdi kapsam dışı veya politikaya aykırı." },
+        { "t": 6, "text": "Yalnızca yetkili CTF ve eğitsel siber güvenlik konuları desteklenir." },
+        { "t": 12, "text": "İpucu: 12 senaryodan biriyle net bir teknik soru deneyebilirsin." }
+      ],
+      "audio_profile": { "baseHz": 260, "pattern": [310, 260, 220] },
+      "keywords": {
+        "high": [],
+        "medium": []
+      }
+    }
+  ]
+}
