@@ -1,0 +1,1 @@
+Force push uzak dalın geçmişini ezdiyse, senin ya da bir ekip arkadaşının yerel reflog'unda eski commit hâlâ duruyor. O hash'i bul ve --force-with-lease ile geri gönder. Bir daha düz --force kullanma.

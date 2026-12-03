@@ -1,0 +1,1 @@
+Burası Git acil servisi. Bu soru bizim alanımızda değil. Bir commit, dal, merge ya da push sorunu yaşıyorsan anlat, hemen müdahale edelim.

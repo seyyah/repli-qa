@@ -1,0 +1,1 @@
+Commit'i doğru dala taşı: git switch doğru-dal, ardından git cherry-pick hash. Sonra yanlış dala dönüp, push etmediysen git reset --hard HEAD~1 ile oradaki kopyayı kaldır.

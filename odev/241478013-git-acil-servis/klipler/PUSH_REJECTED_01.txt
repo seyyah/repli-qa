@@ -1,0 +1,1 @@
+Uzakta senin yerelinde olmayan commit'ler var. Önce git pull --rebase ile onları al ve kendi commit'lerini üstlerine diz, sonra tekrar push et. Ezmek için force kullanma.

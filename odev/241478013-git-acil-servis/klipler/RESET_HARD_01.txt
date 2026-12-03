@@ -1,0 +1,1 @@
+Sakin ol, commit'ler hemen silinmez. git reflog ile HEAD'in gittiği her yeri gör, kaybolan commit'in hash'ini bul ve git reset --hard o-hash ile geri dön. Reflog yaklaşık 90 gün saklanır.

@@ -1,0 +1,1 @@
+Vakayı tam anlayamadım. Hangi komutu çalıştırdığını ve ekranda ne yazdığını söyler misin? Örneğin reset, merge ya da push sonrası mı oldu?

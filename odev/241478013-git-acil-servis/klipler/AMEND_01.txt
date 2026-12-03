@@ -1,0 +1,1 @@
+Son commit'in mesajı yanlışsa ya da bir dosyayı unuttuysan, dosyayı git add ile ekle ve git commit --amend çalıştır. Commit push edildiyse amend geçmişi değiştirir, ekibine haber vermeden yapma.

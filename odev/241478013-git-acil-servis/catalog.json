@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "loop_clip": "LOOP_PANIK",
+  "git_signals": ["git", "commit", "branch", "dal", "push", "pull", "merge", "rebase", "repo", "head", "stash", "reflog", "checkout", "switch", "origin", "remote", "gitignore", "conflict", "cakisma", "revert", "reset", "amend", "cherry"],
+  "clips": [
+    {
+      "id": "RESET_HARD_01",
+      "category": "geri-alma",
+      "title": "reset --hard sonrası kayıp commit'i reflog ile kurtar",
+      "keywords": {
+        "strong": ["reset --hard", "reset hard", "hard reset", "reflog", "commitlerim kayboldu", "commit kayboldu", "commitim kayboldu", "kayip commit"],
+        "weak": ["kayboldu", "uctu", "gitti", "hard"]
+      },
+      "terminal": ["$ git reflog", "a1b2c3d HEAD@{0}: reset: moving to HEAD~3", "9f8e7d6 HEAD@{1}: commit: login sayfasi", "$ git reset --hard 9f8e7d6", "HEAD is now at 9f8e7d6 login sayfasi"],
+      "transcript": "Sakin ol, commit'ler hemen silinmez. git reflog ile HEAD'in gittiği her yeri gör, kaybolan commit'in hash'ini bul ve git reset --hard o-hash ile geri dön. Reflog yaklaşık 90 gün saklanır."
+    },
+    {
+      "id": "UNDO_COMMIT_01",
+      "category": "geri-alma",
+      "title": "Son commit'i geri al: reset --soft mu, revert mi?",
+      "keywords": {
+        "strong": ["son commit", "commit geri al", "commiti geri al", "commit'i geri al", "revert", "reset --soft", "undo commit", "commiti iptal"],
+        "weak": ["geri al", "geri almak", "iptal"]
+      },
+      "terminal": ["# push ETMEDIYSEN:", "$ git reset --soft HEAD~1", "# push ETTIYSEN:", "$ git revert HEAD", "[main 4d5e6f7] Revert \"hatali ozellik\""],
+      "transcript": "Commit henüz push edilmediyse git reset --soft HEAD~1 commit'i geri alır, değişiklikler sahnede kalır. Push edildiyse geçmişi yeniden yazma; git revert HEAD ile tersini yapan yeni bir commit at."
+    },
+    {
+      "id": "AMEND_01",
+      "category": "geri-alma",
+      "title": "Commit mesajını düzelt veya unutulan dosyayı ekle",
+      "keywords": {
+        "strong": ["amend", "commit mesaj", "mesaji yanlis", "mesajini degistir", "mesaji degistir", "dosyayi unuttum", "dosya eklemeyi unuttum", "yanlis mesaj"],
+        "weak": ["mesaj", "typo", "unuttum"]
+      },
+      "terminal": ["$ git add unutulan_dosya.py", "$ git commit --amend -m \"Dogru mesaj\"", "[main 7a8b9c0] Dogru mesaj"],
+      "transcript": "Son commit'in mesajı yanlışsa ya da bir dosyayı unuttuysan, dosyayı git add ile ekle ve git commit --amend çalıştır. Commit push edildiyse amend geçmişi değiştirir, ekibine haber vermeden yapma."
+    },
+    {
+      "id": "BRANCH_RESTORE_01",
+      "category": "dal",
+      "title": "Yanlışlıkla silinen dalı geri getir",
+      "keywords": {
+        "strong": ["branch -d", "branch -D", "dal sildim", "dali sildim", "branch sildim", "branchi sildim", "silinen dal", "silinen branch", "deleted branch", "dalim silindi", "branch silindi"],
+        "weak": ["sildim", "silindi"]
+      },
+      "terminal": ["$ git reflog | grep feature-x", "c3d4e5f HEAD@{4}: checkout: moving from feature-x to main", "$ git branch feature-x c3d4e5f", "$ git switch feature-x"],
+      "transcript": "Dalı silmek, commit'leri silmez. git reflog içinde dalın son commit'ini bul ve git branch dal-adi hash ile dalı aynı noktada yeniden oluştur."
+    },
+    {
+      "id": "WRONG_BRANCH_01",
+      "category": "dal",
+      "title": "Yanlış dala commit attım: cherry-pick ile taşı",
+      "keywords": {
+        "strong": ["yanlis dal", "yanlis branch", "wrong branch", "cherry-pick", "cherry pick", "main'e commit", "maine commit", "baska dala tasi", "dogru dala"],
+        "weak": ["tasi", "tasimak", "main"]
+      },
+      "terminal": ["$ git switch dogru-dal", "$ git cherry-pick 1a2b3c4", "$ git switch main", "$ git reset --hard HEAD~1"],
+      "transcript": "Commit'i doğru dala taşı: git switch doğru-dal, ardından git cherry-pick hash. Sonra yanlış dala dönüp, push etmediysen git reset --hard HEAD~1 ile oradaki kopyayı kaldır."
+    },
+    {
+      "id": "DETACHED_HEAD_01",
+      "category": "dal",
+      "title": "Detached HEAD durumundan güvenle çık",
+      "keywords": {
+        "strong": ["detached head", "head detached", "detached", "kopuk head", "bagimsiz head", "head kopuk"],
+        "weak": ["head"]
+      },
+      "terminal": ["$ git status", "HEAD detached at 5e6f7a8", "$ git switch -c kurtarma-dali", "Switched to a new branch 'kurtarma-dali'"],
+      "transcript": "Detached HEAD, bir dala değil doğrudan bir commit'e bakıyorsun demek. Bu sırada commit attıysan kaybetmemek için git switch -c yeni-dal ile hemen bir dal oluştur."
+    },
+    {
+      "id": "MERGE_CONFLICT_01",
+      "category": "birlestirme",
+      "title": "Merge conflict çözümü adım adım",
+      "keywords": {
+        "strong": ["merge conflict", "conflict", "cakisma", "catisma", "<<<<<<<", "both modified", "conflict cikti"],
+        "weak": ["merge", "birlestir"]
+      },
+      "terminal": ["CONFLICT (content): Merge conflict in app.py", "$ git status   # both modified: app.py", "# <<<<<<< ======= >>>>>>> isaretlerini duzenle", "$ git add app.py", "$ git commit"],
+      "transcript": "Panik yok, çakışma Git'in senden karar istemesi demek. Dosyadaki küçüktür, eşittir ve büyüktür işaretleri arasındaki iki versiyonu birleştir, işaretleri sil, git add ve git commit ile bitir. Vazgeçersen git merge --abort."
+    },
+    {
+      "id": "REBASE_RESCUE_01",
+      "category": "birlestirme",
+      "title": "Rebase'de kayboldum: abort ve ORIG_HEAD",
+      "keywords": {
+        "strong": ["rebase", "rebase --abort", "rebase yarim", "rebase bozuldu", "orig_head", "interactive rebase"],
+        "weak": ["squash"]
+      },
+      "terminal": ["$ git rebase --abort", "# rebase bittiyse ve bozulduysa:", "$ git reset --hard ORIG_HEAD"],
+      "transcript": "Rebase ortasında kaybolduysan git rebase --abort her şeyi başladığın yere döndürür. Rebase bitti ama sonuç bozuksa git reset --hard ORIG_HEAD ile önceki duruma dön."
+    },
+    {
+      "id": "FORCE_PUSH_01",
+      "category": "uzak",
+      "title": "Force push ile ezilen uzak dalı kurtar",
+      "keywords": {
+        "strong": ["force push", "push -f", "push --force", "force-with-lease", "force attim", "forcelayarak", "ezdim", "ezildi", "uzak dali ezdim"],
+        "weak": ["force", "uzak"]
+      },
+      "terminal": ["$ git reflog show origin/main", "$ git push origin 8c9d0e1:main --force-with-lease", "# bundan sonra: --force yerine --force-with-lease"],
+      "transcript": "Force push uzak dalın geçmişini ezdiyse, senin ya da bir ekip arkadaşının yerel reflog'unda eski commit hâlâ duruyor. O hash'i bul ve --force-with-lease ile geri gönder. Bir daha düz --force kullanma."
+    },
+    {
+      "id": "PUSH_REJECTED_01",
+      "category": "uzak",
+      "title": "Push reddedildi (non-fast-forward)",
+      "keywords": {
+        "strong": ["rejected", "non-fast-forward", "fetch first", "push reddedildi", "push edemiyorum", "pull --rebase", "push olmuyor", "updates were rejected"],
+        "weak": ["push", "pull", "reddedildi"]
+      },
+      "terminal": ["! [rejected]  main -> main (fetch first)", "$ git pull --rebase origin main", "$ git push origin main"],
+      "transcript": "Uzakta senin yerelinde olmayan commit'ler var. Önce git pull --rebase ile onları al ve kendi commit'lerini üstlerine diz, sonra tekrar push et. Ezmek için force kullanma."
+    },
+    {
+      "id": "SECRET_LEAK_01",
+      "category": "guvenlik-hijyeni",
+      "title": "Anahtar / şifre commit ettim: önce iptal, sonra temizlik",
+      "keywords": {
+        "strong": ["api key", "api anahtari", "sifre commit", "sifreyi commit", "parola", "anahtar sizdi", ".env commit", ".env dosyasini", "secret", "token push", "tokeni push", "sizdirdim", "credential"],
+        "weak": ["anahtar", "sifre", "token", ".env"]
+      },
+      "terminal": ["# 1) ANAHTARI HEMEN IPTAL ET / YENILE", "$ git rm --cached .env && echo .env >> .gitignore", "$ git filter-repo --path .env --invert-paths", "$ git push --force-with-lease"],
+      "transcript": "İlk iş Git değil: sızan anahtarı servis panelinden hemen iptal et ve yenile, çünkü geçmişte bir kez göründüyse çalınmış say. Sonra dosyayı .gitignore'a ekle ve git filter-repo ile geçmişten temizle."
+    },
+    {
+      "id": "STASH_01",
+      "category": "calisma-alani",
+      "title": "Stash'teki değişikliklerim nerede?",
+      "keywords": {
+        "strong": ["stash", "stash pop", "stash list", "stash kayboldu", "stash drop"],
+        "weak": ["sakladim", "rafa"]
+      },
+      "terminal": ["$ git stash list", "stash@{0}: WIP on main: yarim is", "$ git stash pop", "# drop ettiysen: git fsck --lost-found"],
+      "transcript": "git stash list ile rafa kaldırdığın işleri gör, git stash pop ile geri al. Yanlışlıkla drop ettiysen git fsck --lost-found ile sahipsiz commit'leri arayıp hâlâ kurtarabilirsin."
+    },
+    {
+      "id": "UNTRACK_01",
+      "category": "calisma-alani",
+      "title": ".gitignore'a ekledim ama hâlâ izleniyor",
+      "keywords": {
+        "strong": ["gitignore", ".gitignore", "rm --cached", "takip etmeyi birak", "izlenmesin", "izlemeye devam", "node_modules", "hala izleniyor"],
+        "weak": ["ignore", "izleniyor", "takip"]
+      },
+      "terminal": ["$ echo node_modules/ >> .gitignore", "$ git rm -r --cached node_modules", "$ git commit -m \"node_modules izlenmesin\""],
+      "transcript": ".gitignore sadece henüz izlenmeyen dosyaları etkiler. Zaten commit edilmiş bir dosyayı bırakmak için git rm --cached ile indeksten çıkar, dosya diskinde kalır, sonra commit et."
+    },
+    {
+      "id": "DISCARD_01",
+      "category": "calisma-alani",
+      "title": "Commit etmediğim değişiklikleri geri al (restore)",
+      "keywords": {
+        "strong": ["git restore", "restore", "checkout --", "degisiklikleri iptal", "degisiklikleri geri al", "eski haline", "kaydedilmemis degisiklik", "commit etmedigim degisiklik", "unstage"],
+        "weak": ["degisiklik", "degisiklikleri"]
+      },
+      "terminal": ["$ git restore dosya.py          # calisma alanini geri al", "$ git restore --staged dosya.py # sahneden cikar", "# DIKKAT: commit edilmemis degisiklik geri gelmez"],
+      "transcript": "Henüz commit etmediğin değişiklikleri git restore dosya ile son commit hâline döndür. Sadece sahneden çıkarmak istiyorsan git restore --staged. Dikkat: restore edilen kaydedilmemiş değişiklik geri gelmez."
+    },
+    {
+      "id": "FALLBACK_OFFTOPIC",
+      "category": "fallback",
+      "title": "Bu acil serviste sadece Git vakalarına bakıyoruz",
+      "fallback": true,
+      "keywords": {"strong": [], "weak": []},
+      "terminal": ["$ git acil-servis --triyaj", "vaka: git ile ilgili degil", "-> lutfen Git sorununu anlat"],
+      "transcript": "Burası Git acil servisi. Bu soru bizim alanımızda değil. Bir commit, dal, merge ya da push sorunu yaşıyorsan anlat, hemen müdahale edelim."
+    },
+    {
+      "id": "FALLBACK_SECURITY",
+      "category": "fallback",
+      "title": "Bu talebi işleme alamıyorum",
+      "fallback": true,
+      "keywords": {"strong": [], "weak": []},
+      "terminal": ["$ git acil-servis --guvenlik", "talep reddedildi: talimat degistirme / zararli istek", "-> normal bir Git sorusu sor"],
+      "transcript": "Bu isteği işleme alamıyorum. Talimatlarımı değiştirmeye ya da zarar verecek bir işlem yaptırmaya yönelik istekleri reddederim. Gerçek bir Git sorunun varsa yardım etmeye hazırım."
+    },
+    {
+      "id": "FALLBACK_CLARIFY",
+      "category": "fallback",
+      "title": "Vakayı tam anlamadım: biraz daha detay",
+      "fallback": true,
+      "keywords": {"strong": [], "weak": []},
+      "terminal": ["$ git acil-servis --triyaj", "belirti yetersiz", "-> hangi komutu calistirdin? ekranda ne yaziyor?"],
+      "transcript": "Vakayı tam anlayamadım. Hangi komutu çalıştırdığını ve ekranda ne yazdığını söyler misin? Örneğin reset, merge ya da push sonrası mı oldu?"
+    },
+    {
+      "id": "LOOP_PANIK",
+      "category": "loop",
+      "title": "Bekleme döngüsü — vaka triyajda, nabız kontrol ediliyor",
+      "loop": true,
+      "keywords": {"strong": [], "weak": []},
+      "terminal": ["$ git acil-servis", "nabiz kontrol ediliyor...", "reflog taraniyor...", "nefes al. git neredeyse hicbir seyi hemen silmez."],
+      "transcript": "Nefes al. Git neredeyse hiçbir şeyi hemen silmez. Ne oldu, anlat bakalım?"
+    }
+  ]
+}

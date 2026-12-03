@@ -1,0 +1,1 @@
+Detached HEAD, bir dala değil doğrudan bir commit'e bakıyorsun demek. Bu sırada commit attıysan kaybetmemek için git switch -c yeni-dal ile hemen bir dal oluştur.

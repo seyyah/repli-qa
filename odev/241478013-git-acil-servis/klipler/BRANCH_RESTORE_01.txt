@@ -1,0 +1,1 @@
+Dalı silmek, commit'leri silmez. git reflog içinde dalın son commit'ini bul ve git branch dal-adi hash ile dalı aynı noktada yeniden oluştur.

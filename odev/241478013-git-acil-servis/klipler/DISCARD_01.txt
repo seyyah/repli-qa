@@ -1,0 +1,1 @@
+Henüz commit etmediğin değişiklikleri git restore dosya ile son commit hâline döndür. Sadece sahneden çıkarmak istiyorsan git restore --staged. Dikkat: restore edilen kaydedilmemiş değişiklik geri gelmez.

@@ -1,0 +1,1 @@
+git stash list ile rafa kaldırdığın işleri gör, git stash pop ile geri al. Yanlışlıkla drop ettiysen git fsck --lost-found ile sahipsiz commit'leri arayıp hâlâ kurtarabilirsin.

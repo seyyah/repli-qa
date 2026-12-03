@@ -1,0 +1,1 @@
+Panik yok, çakışma Git'in senden karar istemesi demek. Dosyadaki küçüktür, eşittir ve büyüktür işaretleri arasındaki iki versiyonu birleştir, işaretleri sil, git add ve git commit ile bitir. Vazgeçersen git merge --abort.

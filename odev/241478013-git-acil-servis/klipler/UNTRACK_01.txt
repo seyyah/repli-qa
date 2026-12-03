@@ -1,0 +1,1 @@
+.gitignore sadece henüz izlenmeyen dosyaları etkiler. Zaten commit edilmiş bir dosyayı bırakmak için git rm --cached ile indeksten çıkar, dosya diskinde kalır, sonra commit et.

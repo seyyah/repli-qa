@@ -1,0 +1,1 @@
+Commit henüz push edilmediyse git reset --soft HEAD~1 commit'i geri alır, değişiklikler sahnede kalır. Push edildiyse geçmişi yeniden yazma; git revert HEAD ile tersini yapan yeni bir commit at.

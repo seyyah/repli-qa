@@ -1,0 +1,1 @@
+Rebase ortasında kaybolduysan git rebase --abort her şeyi başladığın yere döndürür. Rebase bitti ama sonuç bozuksa git reset --hard ORIG_HEAD ile önceki duruma dön.
