@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL Dedektifi</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero"><div class="eyebrow">CASE FILE // YZM301</div><h1>SQL <span>Dedektifi</span></h1><p>Doğal dildeki SQL sorunu araştır, doğru eğitim klibini bul.</p></header>
+    <section class="search-card">
+      <label for="question">Soruşturma notun</label>
+      <div class="search-row"><input id="question" placeholder="Örn. Öğrencileri notlarına göre nasıl sıralarım?" maxlength="500"><button id="ask">Soruyu araştır <span>↗</span></button></div>
+      <div class="examples"><button>Notu 70'ten yüksek öğrencileri filtrele</button><button>İki tabloyu JOIN ile birleştir</button><button>Ortalama notu hesapla</button></div>
+    </section>
+    <section class="result-grid">
+      <article class="media-card"><div class="media-top"><span id="status" class="status">HAZIR</span><span id="latency">0 ms</span></div><div class="terminal"><div class="terminal-bar"><i></i><i></i><i></i><b>sql-dedektifi / player</b></div><div id="visual" class="visual"><div class="crosshair">⌖</div><strong>KLİP BEKLEMEDE</strong><small>Bir soru girerek soruşturmayı başlat.</small></div></div><div class="player-controls"><button id="play" aria-label="Oynat">▶</button><div class="progress"><span></span></div><small>00:00 / 00:30</small></div><audio id="audio" controls preload="none"></audio></article>
+      <article class="details"><div class="tag" id="category">SYSTEM</div><h2 id="title">Dedektif notları hazırlanıyor</h2><p id="reason">Sonucun burada görünecek.</p><div class="confidence"><div><small>GÜVEN SKORU</small><strong id="confidence">—</strong></div><div class="meter"><span id="meter"></span></div></div><div class="transcript"><small>TRANSKRİPT</small><p id="transcript">Soruşturmayı başlatmak için yukarıdaki alana bir SQL sorusu yaz.</p></div><div class="sql-box"><div><small>ÖRNEK SQL</small><button id="copy">Kopyala</button></div><pre id="sql">-- SQL sorgusu bekleniyor</pre></div></article>
+    </section>
+    <footer>SQL Dedektifi · Güvenli, deterministik ön-katman · API anahtarı tarayıcıya gönderilmez</footer>
+  </main>
+  <script src="app.js"></script>
+  <script src="media.js"></script>
+</body>
+</html>

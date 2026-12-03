@@ -1,0 +1,13 @@
+.env
+.env.local
+__pycache__/
+*.pyc
+.pytest_cache/
+eval_results.json
+SQL_Dedektifi_demo*.mp4
+video/
+video_frames/
+.venv/
+.venv-1/
+*.tmp
+*.temp
