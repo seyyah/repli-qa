@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1ea">
+  <title>İstaBot · Yazılım Testi Koçu</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="head-inner">
+      <a class="brand" href="/" aria-label="İstaBot ana sayfası">
+        <span class="brand-icon" aria-hidden="true">✓</span> İstaBot
+      </a>
+      <span class="course">YZM301 · Yazılım Testi</span>
+    </div>
+  </header>
+  <main class="workspace">
+    <div class="intro">
+      <h1>Yazılım Testi Koçu</h1>
+      <p>Test etmek istediğin davranışı yaz. İstaBot bir klip ve deneyebileceğin bir test vakası seçsin.</p>
+    </div>
+    <div class="desk">
+      <section class="card composer" aria-labelledby="question-title">
+        <form id="question-form">
+          <label id="question-title" for="query">Test sorun</label>
+          <textarea id="query" name="query" maxlength="500" rows="4" placeholder="Örn. Parola en az 8 karakter olmalı. Hangi uzunlukları denemeliyim?" required></textarea>
+          <div class="form-actions">
+            <label class="audio"><input type="checkbox" id="audio"> Klip sesi</label>
+            <button type="submit" id="submit" disabled>İstaBot’a sor <span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+        <div class="examples">
+          <h2>Örnek sorular</h2>
+          <div class="chips" id="examples">
+            <button type="button" data-question="8–16 karakterli parola için sınır değer analizi nasıl yapılır?">Sınır değer</button>
+            <button type="button" data-question="18–65 yaş aralığında eşdeğer bölgeleme nasıl yapılır?">Eşdeğer bölgeleme</button>
+            <button type="button" data-question="Adres ekranı değişince hangi regresyon testlerini çalıştırayım?">Regresyon</button>
+            <button type="button" data-question="Giriş ekranına nasıl negatif test yazarım?">Negatif test</button>
+            <button type="button" data-question="Üyelik ve kupon için karar tablosu nasıl kurulur?">Karar tablosu</button>
+            <button type="button" data-question="Kargoda durum geçişi testlerini nasıl tasarlarım?">Durum geçişi</button>
+          </div>
+        </div>
+        <div class="stage" id="stage" data-state="idle">
+          <video id="wait" playsinline loop preload="metadata" muted aria-label="Bekleme klibi"></video>
+          <video id="answer" playsinline controls preload="none" aria-label="Yanıt klibi" hidden></video>
+          <div class="stage-caption" id="stage-caption">Klip burada oynayacak</div>
+          <button type="button" class="play" id="play" hidden>Klibi oynat</button>
+        </div>
+        <p class="attribution">Klip arşivi · <a href="https://seyyah.github.io/repli-qa/">Recep Abiye Sor</a></p>
+      </section>
+      <section class="card panel" aria-labelledby="result-title">
+        <div class="panel-heading">
+          <h2 id="result-title">Klip ve test önerisi</h2>
+          <span id="latency" class="latency" hidden></span>
+        </div>
+        <p id="status" class="status" role="status">Sonucu görmek için bir soru gönder.</p>
+        <div id="result" hidden>
+          <div class="result-intent">
+            <span id="clip-id" class="clip-id"></span>
+            <h3 id="topic"></h3>
+          </div>
+          <div class="explanation">
+            <h4>Neden seçildi?</h4>
+            <p id="reason"></p>
+          </div>
+          <section class="case" id="test-case" aria-labelledby="case-title">
+            <h4 id="case-title">Şunu test et</h4>
+            <dl>
+              <div><dt>Girdi</dt><dd id="case-input"></dd></div>
+              <div><dt>Beklenen davranış</dt><dd id="case-expected"></dd></div>
+              <div><dt>Sonraki adım</dt><dd id="case-next"></dd></div>
+            </dl>
+          </section>
+          <p id="clarification" class="case clarification" hidden></p>
+          <details id="transcript-box" open>
+            <summary>Transkript</summary>
+            <p id="transcript"></p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
