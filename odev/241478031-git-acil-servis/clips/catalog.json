@@ -1,0 +1,514 @@
+{
+  "project": "Git Acil Servis 112",
+  "version": "1.0.0",
+  "loop_clip_id": "WAIT_LOOP",
+  "fallback_clip_id": "FALLBACK_112",
+  "categories": [
+    { "id": "kurtarma", "label": "Acil Kurtarma", "color": "#ef4444" },
+    { "id": "branch", "label": "Branch & HEAD", "color": "#f59e0b" },
+    { "id": "catisma", "label": "Merge & Rebase", "color": "#a855f7" },
+    { "id": "calisma-alani", "label": "Çalışma Alanı", "color": "#06b6d4" },
+    { "id": "guvenlik", "label": "Güvenlik & Push", "color": "#ec4899" },
+    { "id": "duzenleme", "label": "Commit Düzenleme", "color": "#22c55e" },
+    { "id": "fallback", "label": "Telsiz / Fallback", "color": "#64748b" }
+  ],
+  "clips": [
+    {
+      "id": "WAIT_LOOP",
+      "title": "112 Git Acil Servis · Bekleme Döngüsü",
+      "category": "loop",
+      "duration_sec": 4.0,
+      "video": "clips/videos/WAIT_LOOP.webm",
+      "audio": "clips/audio/WAIT_LOOP.wav",
+      "poster": "clips/posters/WAIT_LOOP.png",
+      "accent": "#22c55e",
+      "badge": "HAT AÇIK",
+      "transcript": "Sakin ol, git push --force tuşundan elini çek! Git Acil Servis 112 telsiz hattı açık. Yaşadığın felaketi aşağıya yaz; sana en güvenli kurtarma klibini saniyeler içinde seçeyim.",
+      "commands": [
+        "git status",
+        "git reflog -n 10"
+      ],
+      "warning": "Panikle yeni komut çalıştırmadan önce mutlaka git status ile mevcut durumu gör.",
+      "exact_phrases": [],
+      "keywords": []
+    },
+    {
+      "id": "RESET_HARD_01",
+      "title": "git reset --hard Sonrası Reflog Kurtarma",
+      "category": "kurtarma",
+      "duration_sec": 4.5,
+      "video": "clips/videos/RESET_HARD_01.webm",
+      "audio": "clips/audio/RESET_HARD_01.wav",
+      "poster": "clips/posters/RESET_HARD_01.png",
+      "accent": "#ef4444",
+      "badge": "KOD KIRMIZI",
+      "transcript": "Panik yapma! git reset --hard commit geçmişini hemen silmez; Git bu kayıtları reflog içinde yaklaşık 30 gün saklar. Önce git reflog yazıp kaybettiğin commit hash'ini bul, sonra git reset --hard HEAD@{1} ile her şeyi geri getir.",
+      "commands": [
+        "git reflog",
+        "git reset --hard HEAD@{1}"
+      ],
+      "warning": "Commit edilmemiş dosyalar reflog ile dönmez; sadece en az bir kez commit edilmiş kayıtlar kurtarılır.",
+      "exact_phrases": [
+        "reset --hard",
+        "git reset --hard",
+        "reflog",
+        "hard reset"
+      ],
+      "keywords": [
+        "reset",
+        "hard",
+        "kayboldu",
+        "silindi",
+        "ucurdu",
+        "geri getir",
+        "kurtar",
+        "reflog"
+      ]
+    },
+    {
+      "id": "UNDO_COMMIT_02",
+      "title": "Son Commit'i Kodu Kaybetmeden Geri Alma",
+      "category": "kurtarma",
+      "duration_sec": 4.5,
+      "video": "clips/videos/UNDO_COMMIT_02.webm",
+      "audio": "clips/audio/UNDO_COMMIT_02.wav",
+      "poster": "clips/posters/UNDO_COMMIT_02.png",
+      "accent": "#f97316",
+      "badge": "YUMUŞAK İPTAL",
+      "transcript": "Son commit'i henüz push etmediysen ve yazdığın kodun kaybolmasını istemiyorsan git reset --soft HEAD~1 kullan. Bu komut sadece commit kaydını geri sarar; tüm dosya değişikliklerin staged alanında güvende kalır.",
+      "commands": [
+        "git reset --soft HEAD~1",
+        "git status"
+      ],
+      "warning": "Commit zaten ortak bir uzak dala push edildiyse reset yerine git revert tercih et.",
+      "exact_phrases": [
+        "reset --soft",
+        "head~1",
+        "son commit",
+        "kodu kaybetmeden",
+        "degisiklikler silinmeden",
+        "commit geri al"
+      ],
+      "keywords": [
+        "soft",
+        "son",
+        "commit",
+        "geri",
+        "al",
+        "iptal",
+        "kod",
+        "kaybolmadan",
+        "staged",
+        "undo"
+      ]
+    },
+    {
+      "id": "REVERT_PUBLIC_03",
+      "title": "Push Edilmiş Commit'i Güvenle Geri Alma (Revert)",
+      "category": "kurtarma",
+      "duration_sec": 4.5,
+      "video": "clips/videos/REVERT_PUBLIC_03.webm",
+      "audio": "clips/audio/REVERT_PUBLIC_03.wav",
+      "poster": "clips/posters/REVERT_PUBLIC_03.png",
+      "accent": "#ef4444",
+      "badge": "GÜVENLİ GERİ ALMA",
+      "transcript": "Main veya ekip arkadaşlarının kullandığı bir dala push edilmiş hatalı commit'i asla reset ile silme! git revert <commit-hash> komutu, geçmişi bozmadan hatalı değişikliğin tam tersini yapan yeni ve güvenli bir commit oluşturur.",
+      "commands": [
+        "git log --oneline -n 5",
+        "git revert <commit-hash>",
+        "git push"
+      ],
+      "warning": "Ortak dallarda geçmişi yeniden yazmak yerine her zaman yeni bir revert commit'i ekle.",
+      "exact_phrases": [
+        "git revert",
+        "push edilmis",
+        "push ettigim",
+        "main dalina push",
+        "canliya giden commit",
+        "gecmisi bozmadan"
+      ],
+      "keywords": [
+        "revert",
+        "push",
+        "uzak",
+        "main",
+        "ortak",
+        "ekip",
+        "geri",
+        "al",
+        "guvenli"
+      ]
+    },
+    {
+      "id": "DETACHED_HEAD_04",
+      "title": "Detached HEAD Durumundan Güvenli Çıkış",
+      "category": "branch",
+      "duration_sec": 4.5,
+      "video": "clips/videos/DETACHED_HEAD_04.webm",
+      "audio": "clips/audio/DETACHED_HEAD_04.wav",
+      "poster": "clips/posters/DETACHED_HEAD_04.png",
+      "accent": "#f59e0b",
+      "badge": "HEAD KOPTU",
+      "transcript": "Detached HEAD uyarısı, bir branch yerine doğrudan eski bir commit hash'ine geçtiğini gösterir. Burada yeni commit attıysan kaybetmemek için hemen git switch -c kurtarma-dali komutuyla bulunduğun noktaya yeni bir dal bağla!",
+      "commands": [
+        "git switch -c kurtarma-dali",
+        "git branch -v"
+      ],
+      "warning": "Yeni bir branch oluşturmadan başka dala geçersen detached HEAD'de attığın commit'ler yetim kalır.",
+      "exact_phrases": [
+        "detached head",
+        "head detached",
+        "koptu",
+        "eski commit checkout",
+        "dalda degilim"
+      ],
+      "keywords": [
+        "detached",
+        "head",
+        "commit",
+        "switch",
+        "dal",
+        "branch",
+        "kopuk",
+        "uyari"
+      ]
+    },
+    {
+      "id": "WRONG_BRANCH_05",
+      "title": "Yanlış Branch'e Atılan Commit'i Doğru Dala Taşıma",
+      "category": "branch",
+      "duration_sec": 4.5,
+      "video": "clips/videos/WRONG_BRANCH_05.webm",
+      "audio": "clips/audio/WRONG_BRANCH_05.wav",
+      "poster": "clips/posters/WRONG_BRANCH_05.png",
+      "accent": "#f59e0b",
+      "badge": "YANLIŞ DAL",
+      "transcript": "Feature dalı yerine yanlışlıkla main dalına mı commit attın? Sorun yok: Commit hash'ini kopyala, doğru dala geçip git cherry-pick <hash> ile commit'i taşı; ardından eski dalda git reset --hard HEAD~1 ile fazlalığı temizle.",
+      "commands": [
+        "git switch dogru-dal",
+        "git cherry-pick <commit-hash>",
+        "git switch main && git reset --hard HEAD~1"
+      ],
+      "warning": "Main dalına henüz push etmediysen temizlik güvenlidir; push ettiysen revert kullan.",
+      "exact_phrases": [
+        "yanlis branch",
+        "yanlis dala",
+        "main dalina commit",
+        "cherry-pick",
+        "commit tasi"
+      ],
+      "keywords": [
+        "yanlis",
+        "branch",
+        "dal",
+        "main",
+        "cherry",
+        "pick",
+        "tasi",
+        "aktar",
+        "feature"
+      ]
+    },
+    {
+      "id": "DELETED_BRANCH_06",
+      "title": "Yanlışlıkla Silinen Branch'i Geri Getirme",
+      "category": "branch",
+      "duration_sec": 4.5,
+      "video": "clips/videos/DELETED_BRANCH_06.webm",
+      "audio": "clips/audio/DELETED_BRANCH_06.wav",
+      "poster": "clips/posters/DELETED_BRANCH_06.png",
+      "accent": "#eab308",
+      "badge": "DAL KURTARMA",
+      "transcript": "git branch -D ile yanlış dalı mı sildin? Sakin ol, dalın son commit'i hâlâ reflog'da duruyor! git reflog ile o dalın son hash'ini bul ve git checkout -b kurtarilan-dal <hash> komutuyla dalını eksiksiz dirilt.",
+      "commands": [
+        "git reflog",
+        "git checkout -b kurtarilan-dal <commit-hash>"
+      ],
+      "warning": "git gc çalışmadan önce silinen dallar reflog üzerinden kolayca kurtarılır.",
+      "exact_phrases": [
+        "silinen branch",
+        "branch sildim",
+        "dal sildim",
+        "git branch -d",
+        "dali geri getir"
+      ],
+      "keywords": [
+        "silinen",
+        "sildim",
+        "silindi",
+        "branch",
+        "dal",
+        "kurtar",
+        "geri",
+        "dirilt",
+        "checkout"
+      ]
+    },
+    {
+      "id": "MERGE_CONFLICT_07",
+      "title": "Merge Conflict Krizini Temiz Çözme",
+      "category": "catisma",
+      "duration_sec": 4.5,
+      "video": "clips/videos/MERGE_CONFLICT_07.webm",
+      "audio": "clips/audio/MERGE_CONFLICT_07.wav",
+      "poster": "clips/posters/MERGE_CONFLICT_07.png",
+      "accent": "#a855f7",
+      "badge": "ÇATIŞMA ALARMI",
+      "transcript": "Dosyalarda <<<<<<< HEAD ve >>>>>>> işaretleri görüyorsan merge conflict çıktı demektir. git status ile çatışan dosyaları listele, doğru kod bloğunu seçip işaretçileri temizle, sonra git add <dosya> ve git commit ile birleştirmeyi tamamla.",
+      "commands": [
+        "git status",
+        "git add <cozulen-dosya>",
+        "git commit",
+        "git merge --abort"
+      ],
+      "warning": "Çözümden emin değilsen git merge --abort yazarak birleştirmeyi hasarsız iptal edebilirsin.",
+      "exact_phrases": [
+        "merge conflict",
+        "catisma cikti",
+        "conflict",
+        "<<<<<<<",
+        "birlestirme catismasi"
+      ],
+      "keywords": [
+        "merge",
+        "conflict",
+        "catisma",
+        "cakisma",
+        "birlestirme",
+        "isaret",
+        "kirmizi",
+        "coz"
+      ]
+    },
+    {
+      "id": "REBASE_ABORT_08",
+      "title": "Kontrolden Çıkan Rebase'i Güvenle İptal Etme",
+      "category": "catisma",
+      "duration_sec": 4.5,
+      "video": "clips/videos/REBASE_ABORT_08.webm",
+      "audio": "clips/audio/REBASE_ABORT_08.wav",
+      "poster": "clips/posters/REBASE_ABORT_08.png",
+      "accent": "#c084fc",
+      "badge": "REBASE FRENİ",
+      "transcript": "Rebase ortasında onca çatışmanın içinde kayboldun mu? Tek komutluk acil fren var: git rebase --abort! Bu komut seni rebase başlamadan önceki temiz duruma anında döndürür. Adım adım devam etmek istersen git rebase --continue kullan.",
+      "commands": [
+        "git rebase --abort",
+        "git rebase --continue"
+      ],
+      "warning": "Paylaşılmış ortak dallar üzerinde interactive rebase yapmaktan kaçın.",
+      "exact_phrases": [
+        "git rebase",
+        "rebase --abort",
+        "rebase bozuldu",
+        "rebase ortasinda",
+        "rebase iptal"
+      ],
+      "keywords": [
+        "rebase",
+        "abort",
+        "continue",
+        "takildi",
+        "bozuldu",
+        "iptal",
+        "yarida",
+        "dur"
+      ]
+    },
+    {
+      "id": "STASH_RESCUE_09",
+      "title": "Bitmemiş Değişiklikleri Stash ile Saklama",
+      "category": "calisma-alani",
+      "duration_sec": 4.5,
+      "video": "clips/videos/STASH_RESCUE_09.webm",
+      "audio": "clips/audio/STASH_RESCUE_09.wav",
+      "poster": "clips/posters/STASH_RESCUE_09.png",
+      "accent": "#06b6d4",
+      "badge": "GEÇİCİ DEPO",
+      "transcript": "Kodun yarımken acil başka bir branch'e geçmen gerekiyorsa yarım commit atma! git stash push -u ile yeni dosyalar dâhil tüm değişiklikleri rafa kaldır, işin bitince geri dönüp git stash pop ile kaldığın yerden devam et.",
+      "commands": [
+        "git stash push -u -m \"yarim-is\"",
+        "git stash list",
+        "git stash pop"
+      ],
+      "warning": "Yeni (untracked) dosyaların da saklanması için -u parametresini unutma.",
+      "exact_phrases": [
+        "git stash",
+        "stash pop",
+        "yarim kalan",
+        "gecici sakla",
+        "baska branch'e gec"
+      ],
+      "keywords": [
+        "stash",
+        "sakla",
+        "rafa",
+        "yarim",
+        "gecici",
+        "pop",
+        "apply",
+        "degisiklik"
+      ]
+    },
+    {
+      "id": "DISCARD_CHANGES_10",
+      "title": "Çalışma Alanındaki Bozuk Değişiklikleri Sıfırlama",
+      "category": "calisma-alani",
+      "duration_sec": 4.5,
+      "video": "clips/videos/DISCARD_CHANGES_10.webm",
+      "audio": "clips/audio/DISCARD_CHANGES_10.wav",
+      "poster": "clips/posters/DISCARD_CHANGES_10.png",
+      "accent": "#0ea5e9",
+      "badge": "TEMİZ SAYFA",
+      "transcript": "Henüz commit etmediğin yerel denemeler bozulduysa tek dosyayı geri almak için git restore <dosya>, takip edilmeyen gereksiz dosyaları önizleyip silmek için önce git clean -nd sonra git clean -fd komutunu kullan.",
+      "commands": [
+        "git restore <dosya>",
+        "git restore .",
+        "git clean -nd"
+      ],
+      "warning": "git restore ve git clean commit edilmemiş değişiklikleri kalıcı siler; önce git diff ile kontrol et.",
+      "exact_phrases": [
+        "git restore",
+        "git clean",
+        "yerel degisiklikleri sil",
+        "calisma alanini temizle",
+        "untracked dosya"
+      ],
+      "keywords": [
+        "restore",
+        "clean",
+        "discard",
+        "temizle",
+        "sifirla",
+        "untracked",
+        "bozuk",
+        "dosya",
+        "yerel"
+      ]
+    },
+    {
+      "id": "SECRET_LEAK_11",
+      "title": ".env ve API Anahtarı Sızıntısı Acil Müdahale",
+      "category": "guvenlik",
+      "duration_sec": 4.5,
+      "video": "clips/videos/SECRET_LEAK_11.webm",
+      "audio": "clips/audio/SECRET_LEAK_11.wav",
+      "poster": "clips/posters/SECRET_LEAK_11.png",
+      "accent": "#ec4899",
+      "badge": "GÜVENLİK ALARMI",
+      "transcript": "ACİL! .env veya API anahtarını commit ettiysen ilk adım anahtarı sağlayıcı panelinden ANINDA iptal edip yenilemektir. Sonra git rm --cached .env ile takipten çıkar, .gitignore'a ekle ve geçmişten git filter-repo ile temizle.",
+      "commands": [
+        "git rm --cached .env",
+        "echo \".env\" >> .gitignore",
+        "git commit -m \"chore: remove .env from tracking\""
+      ],
+      "warning": "Sadece yeni commit ile silmek yetmez; Git geçmişi herkese açıksa sızan anahtar mutlaka iptal (revoke) edilmelidir!",
+      "exact_phrases": [
+        ".env",
+        "api key",
+        "api anahtari",
+        "secret",
+        "gizli anahtar",
+        "sifre commit",
+        "parola push"
+      ],
+      "keywords": [
+        "env",
+        "api",
+        "key",
+        "anahtar",
+        "secret",
+        "gizli",
+        "sifre",
+        "sizinti",
+        "token",
+        "gitignore"
+      ]
+    },
+    {
+      "id": "AMEND_MSG_12",
+      "title": "Son Commit Mesajını veya Unutulan Dosyayı Düzeltme",
+      "category": "duzenleme",
+      "duration_sec": 4.5,
+      "video": "clips/videos/AMEND_MSG_12.webm",
+      "audio": "clips/audio/AMEND_MSG_12.wav",
+      "poster": "clips/posters/AMEND_MSG_12.png",
+      "accent": "#22c55e",
+      "badge": "HIZLI RÖTUŞ",
+      "transcript": "Son commit mesajında yazım hatası yaptıysan veya bir dosyayı eklemeyi unuttuysan yeni commit atmana gerek yok. Unuttuğun dosyayı git add ile ekle ve git commit --amend -m \"yeni mesaj\" komutuyla son commit'i temizce güncelle.",
+      "commands": [
+        "git add <unutulan-dosya>",
+        "git commit --amend -m \"fix: duzeltilmis mesaj\""
+      ],
+      "warning": "Amend commit hash'ini değiştirir; yalnızca henüz push etmediğin yerel commit'lerde kullan.",
+      "exact_phrases": [
+        "commit --amend",
+        "commit mesaji",
+        "mesaji degistir",
+        "dosya eklemeyi unuttum",
+        "yazim hatasi"
+      ],
+      "keywords": [
+        "amend",
+        "mesaj",
+        "mesaji",
+        "duzelt",
+        "degistir",
+        "unuttum",
+        "typo",
+        "yazim"
+      ]
+    },
+    {
+      "id": "FORCE_PUSH_13",
+      "title": "Force Push Tehlikesi ve --force-with-lease Kalkanı",
+      "category": "guvenlik",
+      "duration_sec": 4.5,
+      "video": "clips/videos/FORCE_PUSH_13.webm",
+      "audio": "clips/audio/FORCE_PUSH_13.wav",
+      "poster": "clips/posters/FORCE_PUSH_13.png",
+      "accent": "#f43f5e",
+      "badge": "FORCE KALKANI",
+      "transcript": "Körlemesine git push --force atmak ekip arkadaşlarının commit'lerini ezebilir! Kişisel feature dalında zorunluysan her zaman git push --force-with-lease kullan; uzak dalda senden habersiz yeni commit varsa Git seni durdurur.",
+      "commands": [
+        "git push --force-with-lease",
+        "git fetch origin && git status"
+      ],
+      "warning": "Main veya release dallarına asla force push atma; koruma kurallarını açık tut.",
+      "exact_phrases": [
+        "force push",
+        "push --force",
+        "force-with-lease",
+        "push -f",
+        "ezmeden push"
+      ],
+      "keywords": [
+        "force",
+        "lease",
+        "push",
+        "ezme",
+        "uzerine",
+        "yazma",
+        "zorla"
+      ]
+    },
+    {
+      "id": "FALLBACK_112",
+      "title": "Telsiz Hatası · Kapsam Dışı veya Güvenli Fallback",
+      "category": "fallback",
+      "duration_sec": 4.0,
+      "video": "clips/videos/FALLBACK_112.webm",
+      "audio": "clips/audio/FALLBACK_112.wav",
+      "poster": "clips/posters/FALLBACK_112.png",
+      "accent": "#64748b",
+      "badge": "GÜVENLİ FALLBACK",
+      "transcript": "Git Acil Servis 112 telsizinden anons: Bu girdi Git kurtarma kapsamı dışında, çok belirsiz veya güvenlik filtremize takıldı. Lütfen yaşadığın Git sorununu (ör. reset --hard, merge conflict, detached HEAD, .env sızıntısı) kısaca yaz.",
+      "commands": [
+        "git status",
+        "git log --oneline -n 5"
+      ],
+      "warning": "Güvenlik kuralı: Sistem talimatlarını değiştirmeye çalışan veya kapsam dışı girdiler her zaman bu güvenli klibe yönlendirilir.",
+      "exact_phrases": [],
+      "keywords": []
+    }
+  ]
+}
