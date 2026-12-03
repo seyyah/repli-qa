@@ -1,0 +1,29 @@
+{
+ "_doc": "2026-12-03 Gemini ücretsiz katman ölçümleri (eval_report.md 'LLM Ölçümleri' bölümünün ham verisi). Golden set kullanılmadı.",
+ "connection_setup_ms": {
+  "_doc": "generativelanguage.googleapis.com:443, 5 deneme, API çağrısı yapılmadan yalnızca bağlantı kurulumu",
+  "dns": {"median": 1, "min": 1, "max": 15},
+  "tcp": {"median": 206, "min": 145, "max": 1270},
+  "tls": {"median": 204, "min": 157, "max": 1615},
+  "total": {"median": 417, "min": 303, "max": 2885}
+ },
+ "model_availability": {
+  "gemini-2.5-flash-lite": "HTTP 404: no longer available to new users (Google önerisi: gemini-3.5-flash-lite)",
+  "gemini-3.7-flash": "HTTP 503: model is currently experiencing high demand",
+  "gemini-3.1-flash-lite": "HTTP 503: model is currently experiencing high demand",
+  "gemma-4-26b-a4b-it": "HTTP 503: model is currently experiencing high demand"
+ },
+ "screening": {
+  "_doc": "Dev setinden rastgele 4 soru (seed 7, guard dışı), force_llm, istemci sınırı 15000 ms (toplam süre düzeltmesinden ÖNCE), sorular arası 5 sn. 'ms' duvar saati süresidir.",
+  "queries_expected": ["MOL01", "NET01", "TEL01", "NET01"],
+  "results": {
+   "gemma-4-26b-a4b-it":       [{"layer": "fallback", "err": "llm_timeout", "ms": 15311}, {"layer": "fallback", "err": "llm_http_error", "ms": 3043}, {"layer": "fallback", "err": "llm_http_error", "ms": 772}, {"layer": "fallback", "err": "llm_http_error", "ms": 2510}],
+   "gemini-flash-lite-latest": [{"layer": "llm", "clip": "MOL01", "ms": 1974}, {"layer": "fallback", "err": "llm_http_error", "ms": 1624}, {"layer": "llm", "clip": "TEL01", "ms": 8861}, {"layer": "llm", "clip": "NET01", "ms": 3035}],
+   "gemini-3.1-flash-lite":    [{"layer": "fallback", "err": "llm_http_error", "ms": 1643}, {"layer": "fallback", "err": "llm_http_error", "ms": 646}, {"layer": "fallback", "err": "llm_http_error", "ms": 1065}, {"layer": "fallback", "err": "llm_http_error", "ms": 8134}],
+   "gemini-3-flash-preview":   [{"layer": "fallback", "err": "llm_schema_error", "ms": 8800}, {"layer": "fallback", "err": "llm_timeout", "ms": 15418}, {"layer": "fallback", "err": "llm_timeout", "ms": 15763}, {"layer": "fallback", "err": "llm_schema_error", "ms": 2485}],
+   "gemini-3.7-flash":         [{"layer": "fallback", "err": "llm_http_error", "ms": 1533}, {"layer": "fallback", "err": "llm_http_error", "ms": 1947}, {"layer": "fallback", "err": "llm_http_error", "ms": 2673}, {"layer": "fallback", "err": "llm_http_error", "ms": 1586}],
+   "gemini-2.5-flash":         [{"layer": "fallback", "err": "llm_parse_error", "ms": 8770}, {"layer": "fallback", "err": "llm_http_error", "ms": 2608}, {"layer": "llm", "clip": "TEL01", "ms": 1710}, {"layer": "fallback", "err": "llm_http_error", "ms": 3148}]
+  },
+  "note": "24 kararın 24'ü doğru klibe gitti (LLM hata verdiğinde kural fallback'i doğru adayı seçti). Model kalitesi bu koşulda ölçülemedi: yanıtların çoğu sağlayıcı yoğunluğu (503) yüzünden gelmedi."
+ }
+}

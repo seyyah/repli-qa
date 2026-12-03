@@ -1,0 +1,7 @@
+{
+ "algorithm": "sha256 over canonical JSON (sort_keys, compact separators, UTF-8); satır sonundan bağımsız",
+ "sha256": "c6ca9fb0efbaa9be9372e69db114005daca65455e212f1e93a596d3463470896",
+ "items": 39,
+ "created": "2026-12-01",
+ "rule": "Golden değişirse bu kilit güncellenir ve gerekçe eval_report.md 'Golden değişiklik günlüğü' bölümüne yazılır (SPEC §6.1)."
+}
