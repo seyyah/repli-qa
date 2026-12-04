@@ -118,14 +118,14 @@ LLM koşuları ücretsiz modellerle (OpenRouter: Gemma, Nemotron; Groq: Qwen) ve
 
 ## Demo Video
 
-DEMO_VIDEO_LINKI_BURAYA
+https://youtu.be/-kuKHDIeW8o
 
 ## AI Ajan Beyanı
 
 **Kullandığım araçlar:** Claude Code (kodlama, test ve eval koşuları) ve Claude sohbet (prompt yazımı ve ara review).
 
 1. **SPEC çelişkisi:** Claude sohbet ile hazırladığım prompt taslağında uzun girdi kuralı SPEC ile çelişiyordu (2000 karakterde kırpma / 800 karakterde offtopic). Prompt'u ajana göndermeden review'da fark ettim ve "SPEC tek doğru kaynaktır" kuralını ekledim.
-2. **TTS okunuş sözlüğü:** Sesleri o an dinleyemediğim için Claude sohbet ile TTS'e giden metni okuyarak review ettik; "force with lease", "cached", "show" gibi kelimelerin çevrilmeden gittiğini bu şekilde yakaladık, regresyon testi ekledik. Okunuşları kulakla son kontrolü demo videosunu çekerken yaptım. <!-- YASEMIN: dinleyince doğrula -->
+2. **TTS okunuş sözlüğü:** Sesleri o an dinleyemediğim için Claude sohbet ile TTS'e giden metni okuyarak review ettik; "force with lease", "cached", "show" gibi kelimelerin çevrilmeden gittiğini bu şekilde yakaladık, regresyon testi ekledik. Okunuşların kulakla sistematik kontrolünü yapamadım; bu, bilinen bir sınırlama olarak kaldı.
 3. **Eval'in yakaladığı hata (Nemotron):** LLM eval'inde Nemotron'un bütün yanıtları "geçersiz JSON" çıktı; hibrit sistem kurallardan farksız kaldı. Ajanın attığı tek tanı isteğiyle modelin `max_tokens` bütçesini düşünme adımına harcayıp boş yanıt döndürdüğünü gördük. Router'da reasoning'i kapattık, `max_tokens`'ı artırdık, `finish_reason=length` için fallback ve birim testi ekledik. Hibrit Top-1 %80'den %93,3'e çıktı; eski sonuçları raporda "v1 (düzeltme öncesi)" olarak tuttum.
 4. **İçerik review'u:** GA05 transkriptindeki `--force-with-lease` açıklaması son fetch'e bağlı olduğunu söylemiyordu; review'da fark edip düzelttirdim. Ajan da klip karelerinde tek başına bayrakların (`--soft`, `--force-with-lease`) önüne yanlışlıkla `$` koyduğunu üretilen kareyi incelerken kendisi fark edip düzeltti.
 5. **Golden set ve metrik kararları:** Ajan B04'ün etiketinin tartışmalı olduğunu önerdi; kararı ben verdim. Rules sonuçlarını gördükten sonra alan bilgisine dayanarak GA02 yaptım ve `tests/golden_changelog.md`'ye yazdım. Ajanın raporu ayrıca R03'ün "tutarlı ama yanlış" olduğunu göstererek tekrar tutarlılığı metriğinin yalnızca kararlılığı ölçtüğünü ortaya çıkardı.
