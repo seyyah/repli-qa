@@ -28,6 +28,17 @@ CATALOG_PATH = ROOT / "clips" / "catalog.json"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 DEFAULT_MODEL = "google/gemma-4-26b-a4b-it:free"  # eski varsayılan qwen-2.5-7b OpenRouter listesinde yok
 DEFAULT_TIMEOUT_S = 2.0
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_DEFAULT_MODEL = "qwen/qwen3.8-27b"
+
+# OpenAI uyumlu sağlayıcılar. Seçim: LLM_PROVIDER=openrouter|groq (varsayılan openrouter).
+# Model: LLM_MODEL (genel) > sağlayıcıya özel değişken > varsayılan.
+PROVIDERS = {
+    "openrouter": {"url": OPENROUTER_URL, "key_env": "OPENROUTER_API_KEY", "model_env": "OPENROUTER_MODEL",
+                   "default_model": DEFAULT_MODEL},
+    "groq": {"url": GROQ_URL, "key_env": "GROQ_API_KEY", "model_env": "GROQ_MODEL",
+             "default_model": GROQ_DEFAULT_MODEL},
+}
 
 MAX_INPUT_CHARS = 800          # V3
 MIN_CONFIDENCE = 0.55          # V7
@@ -194,11 +205,30 @@ def _config() -> dict:
         timeout = float(os.getenv("ROUTER_TIMEOUT_S", DEFAULT_TIMEOUT_S))
     except ValueError:
         timeout = DEFAULT_TIMEOUT_S
-    return {
-        "api_key": os.getenv("OPENROUTER_API_KEY", "").strip(),
-        "model": os.getenv("OPENROUTER_MODEL", "").strip() or DEFAULT_MODEL,
-        "timeout": timeout,
+    provider = (os.getenv("LLM_PROVIDER") or "openrouter").strip().lower()
+    p = PROVIDERS.get(provider)
+    if p is None:
+        return {"provider": provider, "url": "", "api_key": "", "model": "", "key_env": "",
+                "timeout": timeout, "error": f"bilinmeyen LLM_PROVIDER ({provider[:20]})"}
+    model = (os.getenv("LLM_MODEL") or os.getenv(p["model_env"]) or "").strip() or p["default_model"]
+    return {"provider": provider, "url": p["url"], "api_key": os.getenv(p["key_env"], "").strip(),
+            "model": model, "key_env": p["key_env"], "timeout": timeout}
+
+
+def request_body(question: str, cfg: dict) -> dict:
+    """Sağlayıcıya göre istek gövdesi. Reasoning yapan modellerde düşünme adımı kapatılır (v2)."""
+    body = {
+        "model": cfg["model"],
+        "messages": build_messages(question),
+        "temperature": 0,
+        "max_tokens": MAX_TOKENS,
+        "response_format": {"type": "json_object"},
     }
+    if cfg["provider"] == "openrouter":
+        body["reasoning"] = {"enabled": False, "exclude": True}
+    elif cfg["provider"] == "groq" and "qwen" in cfg["model"].lower():
+        body["reasoning_effort"] = "none"  # Groq Qwen3: düşünme modunu kapat (bilinmeyen alanı Groq reddeder)
+    return body
 
 
 # --------------------------------------------------------------------------- Katman 2
@@ -236,16 +266,9 @@ def call_llm(question: str, cfg: dict) -> str:
     finish_reason == "length" ise yanıt kesik sayılır ve parse edilmez (SPEC §3 V6)."""
     STATS["llm_calls"] += 1
     resp = requests.post(
-        OPENROUTER_URL,
+        cfg["url"],
         headers={"Authorization": f"Bearer {cfg['api_key']}", "Content-Type": "application/json"},
-        json={
-            "model": cfg["model"],
-            "messages": build_messages(question),
-            "temperature": 0,
-            "max_tokens": MAX_TOKENS,
-            "response_format": {"type": "json_object"},
-            "reasoning": {"enabled": False, "exclude": True},
-        },
+        json=request_body(question, cfg),
         timeout=cfg["timeout"],
     )
     resp.raise_for_status()
@@ -336,8 +359,10 @@ def _route_uncached(question: str, use_llm: bool, skip_keywords: bool = False) -
     if not use_llm:
         return _unsure("Katman 1 karar veremedi; LLM devre dışı (rules modu)."), True
     cfg = _config()
+    if cfg.get("error"):
+        return _unsure(f"Katman 1 karar veremedi; {cfg['error']}, deterministik mod."), True
     if not cfg["api_key"]:
-        return _unsure("Katman 1 karar veremedi; OPENROUTER_API_KEY yok, deterministik mod."), True
+        return _unsure(f"Katman 1 karar veremedi; {cfg['key_env']} yok, deterministik mod."), True
     try:
         raw = call_llm(question, cfg)
     except TruncatedResponse:
@@ -367,7 +392,8 @@ def route(question: str, *, use_llm: bool = True, skip_keywords: bool = False) -
     try:
         if not isinstance(question, str):
             question = "" if question is None else str(question)
-        key = (cache_key(question), use_llm, skip_keywords, _config()["model"] if use_llm else "")
+        cfg = _config()
+        key = (cache_key(question), use_llm, skip_keywords, f"{cfg['provider']}:{cfg['model']}" if use_llm else "")
         if key[0] and key in _CACHE:
             _CACHE.move_to_end(key)
             result = dict(_CACHE[key])

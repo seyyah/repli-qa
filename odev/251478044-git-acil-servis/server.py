@@ -290,7 +290,9 @@ def main(argv=None) -> int:
         ap.error("port 0-65535 aralığında olmalı")
     router.load_env(args.env_file)  # yalnızca yol loglanır, içerik asla
     srv = make_server(args.port)
-    llm = "acik" if os.getenv("OPENROUTER_API_KEY", "").strip() else "kapali (OPENROUTER_API_KEY yok, kural modu)"
+    cfg = router._config()
+    llm = (f"acik ({cfg['provider']}: {cfg['model']})" if cfg["api_key"] and not cfg.get("error")
+           else f"kapali ({cfg.get('error') or cfg['key_env'] + ' yok'}, kural modu)")
     print(f"Git Acil Servis: http://{HOST}:{srv.server_address[1]}  | LLM: {llm}  | Ctrl+C ile durdur", flush=True)
     try:
         srv.serve_forever()

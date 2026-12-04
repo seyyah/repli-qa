@@ -76,10 +76,11 @@ def slug(model: str) -> str:
     return re.sub(r"[^A-Za-z0-9]+", "-", model).strip("-").lower()
 
 
-def results_path(mode: str, model: str | None) -> Path:
+def results_path(mode: str, model: str | None, provider: str = "openrouter") -> Path:
     if mode == "rules":
         return ROOT / "eval_results_rules.json"
-    return ROOT / f"eval_results_{mode}_{slug(model)}.json"
+    prefix = "" if provider == "openrouter" else f"{provider}-"
+    return ROOT / f"eval_results_{mode}_{prefix}{slug(model)}.json"
 
 
 def load_golden() -> list[dict]:
@@ -123,7 +124,8 @@ def _record(item: dict, out: dict | None, why: str | None = None, llm_called: bo
 
 def run(mode: str, model: str | None, golden: list[dict], min_interval: float, fresh: bool) -> dict:
     import router
-    path = results_path(mode, model)
+    provider = router._config()["provider"]
+    path = results_path(mode, model, provider)
     data = None
     if path.exists() and not fresh:
         with open(path, encoding="utf-8") as f:
@@ -134,7 +136,8 @@ def run(mode: str, model: str | None, golden: list[dict], min_interval: float, f
     if data is not None:
         say(f"devam: {path.name} ({sum(r['status'] == 'measured' for r in data['results'].values())} soru zaten olculmus)")
     if data is None:
-        data = {"mode": mode, "model": model, "variant": router.ROUTER_REV if mode != "rules" else None,
+        data = {"mode": mode, "model": model, "provider": provider if mode != "rules" else None,
+                "variant": router.ROUTER_REV if mode != "rules" else None,
                 "started": datetime.now().isoformat(timespec="seconds"),
                 "timeout_s": router._config()["timeout"] if mode != "rules" else None,
                 "estimated_requests": estimate_requests(golden, mode),
@@ -252,7 +255,9 @@ def md_cell(text, limit: int = 90) -> str:
 def run_label(d: dict) -> str:
     if d["mode"] == "rules":
         return d["mode"]
-    return f"{d['mode']} · `{d['model']}`" + (f" · {d['variant']}" if d.get("variant") else "")
+    prov = d.get("provider") or "openrouter"
+    model = d["model"] if prov == "openrouter" else f"{prov}:{d['model']}"
+    return f"{d['mode']} · `{model}`" + (f" · {d['variant']}" if d.get("variant") else "")
 
 
 def load_runs() -> list[dict]:
@@ -263,7 +268,8 @@ def load_runs() -> list[dict]:
         if "results" in d and isinstance(d["results"], dict) and d.get("mode") in MODES:
             d["_file"] = p.name
             runs.append(d)
-    runs.sort(key=lambda d: (MODES.index(d["mode"]), d.get("model") or "", d.get("variant") or ""))
+    runs.sort(key=lambda d: (MODES.index(d["mode"]), d.get("provider") or "", d.get("model") or "",
+                             d.get("variant") or ""))
     return runs
 
 
@@ -310,13 +316,12 @@ def summary_table(runs: list[dict], golden: list[dict]) -> list[str]:
 
 
 def differential(runs: list[dict], mode: str, golden: list[dict]) -> list[str]:
-    latest = {}  # model başına en güncel sürüm (v2 > v1)
-    for d in runs:
-        if d["mode"] == mode and (d["model"] not in latest or (d.get("variant") or "") > (latest[d["model"]].get("variant") or "")):
-            latest[d["model"]] = d
-    group = sorted(latest.values(), key=lambda d: d["model"])
+    import router
+    # Yalnızca güncel router sürümüyle (ROUTER_REV) koşmuş modeller kıyaslanır.
+    group = sorted([d for d in runs if d["mode"] == mode and d.get("variant") == router.ROUTER_REV],
+                   key=lambda d: ((d.get("provider") or ""), d["model"]))
     if len(group) < 2:
-        return [f"*`{mode}` modunda iki model sonucu yok; kıyas yapılamadı.*", ""]
+        return [f"*`{mode}` modunda `{router.ROUTER_REV}` ile koşmuş iki model yok; kıyas yapılamadı.*", ""]
     a, b = group[0], group[1]
     ra, rb = a["results"], b["results"]
     both = [it for it in golden if ra.get(it["id"], {}).get("status") == "measured"
@@ -331,8 +336,10 @@ def differential(runs: list[dict], mode: str, golden: list[dict]) -> list[str]:
         if x["output"]["clip_id"] != y["output"]["clip_id"]:
             diff.append((it, x, y))
     both_llm = sum(bool(ra[it["id"]].get("llm_called")) and bool(rb[it["id"]].get("llm_called")) for it in both)
-    out = [f"**A** = `{a['model']}` · **B** = `{b['model']}` · her ikisinde ölçülen soru: {len(both)}/{len(golden)} · "
-           f"bunlardan iki modelin de LLM'den yanıt aldığı: **{both_llm}**", ""]
+    name = lambda d: f"`{d['model']}`" if (d.get("provider") or "openrouter") == "openrouter" else f"`{d['provider']}:{d['model']}`"
+    out = [f"Router sürümü: **{a['variant']}** — iki koşu da aynı sürümle yapıldı.", "",
+           f"**A** = {name(a)} · **B** = {name(b)} · her ikisinde ölçülen soru: {len(both)}/{len(golden)} · "
+           f"bunlardan iki model için de LLM'e çağrı yapıldığı: **{both_llm}**", ""]
     if both_llm == 0:
         out += ["> **Gerçek model kıyası yapılamadı:** ortak ölçülen sorular yalnızca kural katmanının (V1–V3"
                 + ("" if mode == "llm-only" else ", V4, anahtar kelime") + ") karar verdiği sorulardır; bu sorularda "
@@ -408,6 +415,10 @@ def render(runs: list[dict], golden: list[dict]) -> str:
             "hesaplandığı için eşik kararı verilmez.*"]
     for d in runs:
         m = metrics(d, golden)
+        if d["mode"] != "rules" and m["unmeasured"] and m["llm_called"] == 0:
+            out.append(f"- **{run_label(d)}: modele başarılı bir LLM çağrısı hiç gitmedi.** Ölçülen {m['n']} sorunun "
+                       f"hepsine kural katmanı cevap verdi; LLM'e gitmesi gereken {m['unmeasured']} soru HTTP 429 "
+                       "nedeniyle ölçülemedi. Bu satırın yüzdeleri modeli değil kural katmanını yansıtır.")
         if (d.get("variant") or "").startswith("v2") and m["unmeasured"]:
             out.append(f"- **{run_label(d)}: düzeltme yapıldı, tam ölçülemedi** ({m['n']}/{m['total']} soru; "
                        f"kalan {m['unmeasured']} soru HTTP 429 nedeniyle ölçülemedi).")
@@ -480,7 +491,9 @@ def write_report(out_path: Path, golden: list[dict]) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Git Acil Servis eval koşucusu")
     ap.add_argument("--mode", choices=MODES, default="rules")
-    ap.add_argument("--model", help="OpenRouter model id (llm / llm-only için zorunlu)")
+    ap.add_argument("--model", help="model id (llm / llm-only için zorunlu)")
+    ap.add_argument("--provider", choices=("openrouter", "groq"),
+                    help="LLM sağlayıcısı (varsayılan: LLM_PROVIDER, yoksa openrouter)")
     ap.add_argument("--env-file", help="ortam dosyası (varsayılan: .env, yoksa %%USERPROFILE%%\\repli-qa.env)")
     ap.add_argument("--timeout", type=float, help="LLM zaman aşımı (sn); verilmezse ROUTER_TIMEOUT_S / SPEC 2.0")
     ap.add_argument("--min-interval", type=float, default=3.5, help="LLM çağrıları arası en az bekleme (sn)")
@@ -501,15 +514,19 @@ def main() -> int:
         if not args.model:
             ap.error("--mode llm / llm-only için --model gerekli")
         router.load_env(args.env_file)  # yalnızca yol loglanır
-        os.environ["OPENROUTER_MODEL"] = args.model
+        if args.provider:
+            os.environ["LLM_PROVIDER"] = args.provider
+        os.environ["LLM_MODEL"] = args.model
         if args.timeout:
             os.environ["ROUTER_TIMEOUT_S"] = str(args.timeout)
-        if not router._config()["api_key"]:
-            say("HATA: OPENROUTER_API_KEY bulunamadi (--env-file, .env veya %USERPROFILE%\\repli-qa.env).")
+        cfg = router._config()
+        if cfg.get("error") or not cfg["api_key"]:
+            say(f"HATA: {cfg.get('error') or cfg['key_env'] + ' bulunamadi'} (--env-file, .env veya %USERPROFILE%\\repli-qa.env).")
             return 2
 
     est = estimate_requests(golden, args.mode)
-    say(f"mod={args.mode} model={args.model or '-'} tahmini LLM istegi={est} "
+    say(f"mod={args.mode} provider={os.environ.get('LLM_PROVIDER', 'openrouter') if args.mode != 'rules' else '-'} "
+        f"model={args.model or '-'} tahmini LLM istegi={est} "
         f"(429 olursa soru basina en fazla {len(RETRY_WAITS_S)} yeniden deneme -> en fazla {est * (1 + len(RETRY_WAITS_S))})")
     if args.estimate:
         return 0

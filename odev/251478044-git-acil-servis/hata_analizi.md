@@ -9,7 +9,9 @@ Bu bölüm yalnızca ölçülmüş yanlış tahminlerden ve doğrudan gözlemler
 - **llm · Nemotron · v2** — 2 hata (B01, B04). Top-1 %80'den %93,3'e çıktı; SPEC 2 sn simülasyonunda 6 eşiğin 6'sı geçti.
 - **llm-only · Nemotron · v1** — 21 hata, hepsi geçersiz JSON.
 - **llm-only · Nemotron · v2** — ölçülen 21 sorunun 2'si hatalı (N11, N14). **Düzeltme yapıldı, tam ölçülemedi:** B02'den sonraki 9 soru HTTP 429 nedeniyle ölçülemedi.
-- **Gemma (v1, llm ve llm-only)** — LLM'e giden soruların hiçbiri ölçülemedi (HTTP 429). Düzeltmeden sonra yeniden koşulmadı.
+- **llm · Groq Qwen (`qwen/qwen3.8-27b`) · v2** — 1 hata (B04). Top-1 %96,7, p95 1360 ms; 8 LLM çağrısının hiçbiri 429 almadı, zaman aşımına düşmedi ya da kesilmedi.
+- **llm-only · Groq Qwen · v2** — 30/30 ölçüldü, 2 hata (N02, B04). Top-1 %93,3, p95 1248 ms.
+- **Gemma (v1, llm ve llm-only)** — modele başarılı bir LLM çağrısı hiç gitmedi. Ölçülen 21 sorunun (llm) hepsine kural katmanı cevap verdi; LLM'e gitmesi gereken 9 soru (llm-only'de 24) HTTP 429 nedeniyle ölçülemedi. Düzeltmeden sonra yeniden koşulmadı; bu yüzden diferansiyel kıyasa alınmadı.
 
 ## Olay: Nemotron'un bütün yanıtları boş geliyordu (eval'in yakaladığı hata)
 
@@ -31,8 +33,8 @@ Bu bölüm yalnızca ölçülmüş yanlış tahminlerden ve doğrudan gözlemler
 
 | id | beklenen | tahmin (katman) | model gerekçesi (özet) | değerlendirme |
 |---|---|---|---|---|
-| B01 "commitimi geri almak istiyorum" | SYS-UNSURE | GA10 (llm, conf ≥ 0,55) | "commit'i geri alma → amend" | Golden set bu soruyu bilerek belirsiz sayıyor (GA02/GA10/GA01). Model soru sormak yerine bir klip seçti. **Hipotez:** prompt'taki "emin değilsen SYS-UNSURE seç" kuralı, düşük güven eşiği (0,55) aşıldığında yetersiz kalıyor. |
-| B04 "yanlış branch'e commit attım ve pushladım" | GA02 (v2 etiketi) | GA04 (llm) | "yanlış branch + push; cherry-pick veya reset" | Model golden v1 etiketini (GA04) seçti. Push bilgisini gördü ama revert'e (GA02) yönelmedi. Soru tasarım gereği iki klip arasında. |
+| B01 "commitimi geri almak istiyorum" | SYS-UNSURE | Nemotron: GA10 (llm, conf ≥ 0,55) | "commit'i geri alma → amend" | Golden set bu soruyu bilerek belirsiz sayıyor (GA02/GA10/GA01). Nemotron soru sormak yerine bir klip seçti. Groq Qwen aynı soruda düşük güven (0,40) verdi ve V7 kuralı cevabı `SYS-UNSURE`'a çevirdi. **Hipotez:** "emin değilsen SYS-UNSURE seç" kuralı, modelin kendi güveni 0,55'i aştığında yetersiz kalıyor. |
+| B04 "yanlış branch'e commit attım ve pushladım" | GA02 (v2 etiketi) | Nemotron ve Groq Qwen: GA04 (llm) | "yanlış branch + push; cherry-pick veya reset" | **İki model de** golden v1 etiketini (GA04) seçti. Push bilgisini gördüler ama revert'e (GA02) yönelmediler. Soru tasarım gereği iki klip arasında; iki farklı ailenin aynı cevabı vermesi, v2 etiketinin modeller için sezgisel olmadığını gösteriyor. |
 
 ### Model yanlış sınıflandırdı (llm-only: N11)
 
@@ -41,17 +43,40 @@ Bu bölüm yalnızca ölçülmüş yanlış tahminlerden ve doğrudan gözlemler
 - **Hipotez:** sorudaki "yanlış branch" ifadesi GA04'ün başlığıyla birebir örtüşüyor. Prompt'ta yalnızca `clip_id | category | title` olduğu için model başlık eşleşmesine kapılıyor.
 - Hibrit sistemde bu soruyu kural katmanı doğru çözüyor (GA11).
 
-### Ağ hatası (llm-only: N14, B01)
+### Ağ hatası (Nemotron llm-only: N14, B01)
 
 - İki çağrı `V6: LLM ağ/HTTP hatası (ConnectionError)` ile fallback'e düştü (N14 18,2 sn sonra, B01 hemen).
 - Bu, modelin değil bağlantının hatası. Sistem SPEC'e uygun davrandı.
-- B01'in beklenen cevabı zaten `SYS-UNSURE` olduğu için doğru sayıldı; bu doğruluk tesadüfi.
+
+### Şans eseri doğruluk: Nemotron llm-only v2'de B01
+
+- B01'in llm-only v2 koşusunda Nemotron'a giden çağrı `ConnectionError` aldı ve fallback `SYS-UNSURE` döndürdü.
+- Beklenen cevap da `SYS-UNSURE` olduğu için **doğru sayıldı**. Bu şans eseri bir doğruluk: model soruyu hiç görmedi.
+- Aynı soru **hibrit koşuda Nemotron'a ulaştığında GA10 dönüyor, yani yanlış**. Modelin gerçek davranışı yanlış cevap.
+- Karşılaştırma için Groq Qwen'deki B01 doğruluğu da fallback'ten geliyor (V7 düşük güven), ama orada model düşük güvenini kendisi bildirdi ve SPEC'in tasarlanmış mekanizması devreye girdi. Bu tasarlanmış bir doğruluk; Nemotron'unki tesadüf.
+
+### Groq Qwen'in hataları
+
+- **N02 (llm-only)** "dünkü bütün işim gitti, terminale bir şey yazdım": beklenen GA01, tahmin `SYS-UNSURE` (V7: güven 0,40). Komut adı geçmeyen panik sorusunda model emin olamadı. Nemotron bu soruyu doğru (GA01) cevapladı. Hibrit sistemde bu soruyu kural katmanı doğru çözüyor (`bütün işim gitti` → GA01).
+- **B04:** yukarıdaki belirsiz soru tablosunda.
 
 ### Ölçülemedi (HTTP 429)
 
 - **llm-only · Nemotron · v2:** B02'de dört denemenin dördü de 429 aldı; B02–B06, A04 ve R01–R03 ölçülemedi.
 - **Gemma (v1):** 16 isteğin 16'sı 429. Tanı isteğine göre neden, Google AI Studio sağlayıcısındaki geçici hız sınırı (*temporarily rate-limited upstream*).
-- **Sonuç:** İki modelin de LLM'den yanıt aldığı ortak soru sayısı 0; gerçek bir diferansiyel kıyas yapılamadı.
+- **Sonuç:** Gemma ile gerçek bir kıyas yapılamadı. Diferansiyel eval bu yüzden aynı router sürümüyle (v2) koşmuş Nemotron ve Groq Qwen arasında yapıldı.
+
+## Diferansiyel eval bulguları (Nemotron v2 ve Groq Qwen v2)
+
+- **llm-only:** İkisinde de ölçülen 21 soru var; bunların 15'inde iki model için de LLM'e çağrı yapıldı.
+  - 18 soruda ikisi de doğru.
+  - Yalnız Nemotron doğru: N02.
+  - Yalnız Qwen doğru: N11 ve N14. N11'de Nemotron başlık karışmasıyla GA04 seçti. N14'te Nemotron'un çağrısı ağ hatası aldı, yani bu bir model hatası değil.
+- **Hibrit:** 30 sorunun 28'inde iki sistem aynı ve doğru.
+  - Tek fark B01: Qwen V7 ile `SYS-UNSURE`, Nemotron GA10.
+  - B04'te ikisi de yanlış (GA04).
+- **Gecikme:** Groq Qwen belirgin şekilde daha hızlı. llm-only p50/p95 772/1248 ms; Nemotron v2'de 1159/2097 ms.
+- **Kayıt:** Ölçüm kayıplarında Groq'ta hiç 429 yok; Nemotron llm-only v2'de 9 soru ölçülemedi.
 
 ## Gecikme (SPEC 2 sn)
 
@@ -63,8 +88,8 @@ Bu bölüm yalnızca ölçülmüş yanlış tahminlerden ve doğrudan gözlemler
 
 ## Bundan sonra ne yapardım
 
-1. **llm-only v2'yi tamamlamak:** Kota yenilendiğinde kalan 9 soruyu koşmak. Koşucu kaldığı yerden devam eder.
-2. **Gerçek diferansiyel eval:** Gemma'yı v2 router'la yeniden denemek ya da kredi yükleyip planlanan Qwen ve Mistral/Llama çiftini aynı gün koşmak.
+1. **Fallback'ten gelen cevapları doğruluk hesabında ayrı tutmak:** Top-1'i "model cevabıyla doğru" ve "fallback ile doğru" olarak ikiye ayırmak; ConnectionError/429/timeout kaynaklı doğruları ayrıca işaretlemek. Nemotron llm-only v2'deki B01 gibi şans eseri doğrular metriği şişirmemeli.
+2. **Nemotron llm-only v2'yi tamamlamak:** Kota yenilendiğinde kalan 9 soruyu koşmak. Koşucu kaldığı yerden devam eder. Ardından diferansiyel kıyası 30/30 ortak soruyla tekrarlamak.
 3. **Belirsiz sorularda soru sorma:** Prompt'a "birden çok klip makulse SYS-UNSURE" örnekleri eklemek ya da LLM için güven eşiğini (V7) belirsiz kategorilerde yükseltmek. Bunu ayrı bir doğrulama setiyle ölçmek (B01 tipi hatalar).
 4. **Prompt'a kısa açıklamalar:** Katalog satırlarına bir cümlelik ayırt edici ipucu eklemek (ör. GA04 "commit yanlış dalda" / GA11 "dal silindi"). Hipotez: N11 tipi başlık karışmasını azaltır.
 5. **K1 anahtar kelime boşlukları:** GA07 ve GA09'a panik dili ifadeleri eklemek (rules modundaki N07, N09, N14). Golden set'e bakarak eklemek aşırı uyum riski taşır; ayrı bir setle ölçmek gerekir.

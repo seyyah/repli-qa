@@ -19,6 +19,8 @@ FIELDS = {"clip_id": str, "category": str, "confidence": float, "reason": str,
 @pytest.fixture(autouse=True)
 def _isolate(monkeypatch):
     router.clear_cache()
+    for var in ("LLM_PROVIDER", "LLM_MODEL", "GROQ_API_KEY", "GROQ_MODEL"):
+        monkeypatch.delenv(var, raising=False)
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-anahtar")
     monkeypatch.setenv("OPENROUTER_MODEL", "test/model")
     monkeypatch.setenv("ROUTER_TIMEOUT_S", "2.0")
@@ -164,6 +166,64 @@ def test_istek_reasoning_kapali_ve_max_tokens(monkeypatch):
     body = post.call_args.kwargs["json"]
     assert body["reasoning"] == {"enabled": False, "exclude": True}
     assert body["max_tokens"] == router.MAX_TOKENS >= 400
+
+
+GOOD = '{"clip_id": "GA03", "category": "birlestirme", "confidence": 0.8, "reason": "x", "fallback": false}'
+
+
+def test_provider_varsayilan_openrouter(monkeypatch):
+    post = llm_returns(monkeypatch, GOOD)
+    router.route(AMBIGUOUS)
+    assert post.call_args.args[0] == router.OPENROUTER_URL
+    assert post.call_args.kwargs["headers"]["Authorization"] == "Bearer test-anahtar"
+    assert post.call_args.kwargs["json"]["model"] == "test/model"
+
+
+def test_provider_groq_secimi(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "groq")
+    monkeypatch.setenv("GROQ_API_KEY", "groq-test-anahtar")
+    post = llm_returns(monkeypatch, GOOD)
+    r = router.route(AMBIGUOUS)
+    assert r["clip_id"] == "GA03" and r["layer"] == "llm"
+    assert post.call_args.args[0] == router.GROQ_URL
+    assert post.call_args.kwargs["headers"]["Authorization"] == "Bearer groq-test-anahtar"
+    body = post.call_args.kwargs["json"]
+    assert body["model"] == router.GROQ_DEFAULT_MODEL  # OPENROUTER_MODEL Groq'a sızmaz
+    assert "reasoning" not in body                      # OpenRouter'a özgü alan Groq'a gitmez
+    assert body["reasoning_effort"] == "none"           # Qwen düşünme modu kapalı
+
+
+def test_provider_groq_llama_reasoning_alani_yok(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "groq")
+    monkeypatch.setenv("GROQ_API_KEY", "groq-test-anahtar")
+    monkeypatch.setenv("LLM_MODEL", "llama-test")
+    post = llm_returns(monkeypatch, GOOD)
+    router.route(AMBIGUOUS)
+    body = post.call_args.kwargs["json"]
+    assert body["model"] == "llama-test" and "reasoning" not in body and "reasoning_effort" not in body
+
+
+def test_provider_groq_anahtar_yoksa_kural_modu(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "groq")  # GROQ_API_KEY yok; OpenRouter anahtarı kullanılmamalı
+    r = router.route(AMBIGUOUS)
+    assert r["clip_id"] == "SYS-UNSURE" and "GROQ_API_KEY yok" in r["reason"]
+    router.requests.post.assert_not_called()
+
+
+def test_provider_bilinmeyen_fallback(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "baska")
+    r = router.route(AMBIGUOUS)
+    assert r["clip_id"] == "SYS-UNSURE" and "bilinmeyen LLM_PROVIDER" in r["reason"]
+    router.requests.post.assert_not_called()
+
+
+def test_provider_onbellek_ayrimi(monkeypatch):
+    post = llm_returns(monkeypatch, GOOD)
+    router.route(AMBIGUOUS)
+    monkeypatch.setenv("LLM_PROVIDER", "groq")
+    monkeypatch.setenv("GROQ_API_KEY", "groq-test-anahtar")
+    router.route(AMBIGUOUS)  # aynı soru, farklı sağlayıcı: önbellekten dönmemeli
+    assert post.call_count == 2
 
 
 def test_v6_timeout_fallback(monkeypatch):

@@ -1,6 +1,6 @@
 # eval_report.md — Git Acil Servis
 
-- **Üretildi:** 2026-12-04 10:55 · `python eval.py --report-only`
+- **Üretildi:** 2026-12-04 11:15 · `python eval.py --report-only`
 - **Altın set:** `tests/golden_eval.json` · 30 soru
 - **Modlar:** `rules` = yalnızca Katman 1 · `llm` = sistemin kendisi (kural + LLM hibrit) · `llm-only` = V1–V3 güvenlik kuralları + her soru LLM'e (diferansiyel model kıyası)
 - Metrikler yalnızca **ölçülen** sorular üzerinden hesaplanır; ölçülemeyenler ayrıca gösterilir.
@@ -18,12 +18,16 @@
 | llm · `nvidia/nemotron-3.5-lightning:free` · v1 (düzeltme öncesi) — (b) sistem davranışı, SPEC 2 sn (sim.) | 30/30 | 80.0% | 80.0% | 100.0% | 0.0% | 53.3% | 0 ms | 2000 ms | 100.0% | 5/6 |
 | llm · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) — (a) model kalitesi, timeout 15 sn | 30/30 | 93.3% | 93.3% | 100.0% | 0.0% | 30.0% | 0 ms | 1604 ms | 100.0% | 6/6 |
 | llm · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) — (b) sistem davranışı, SPEC 2 sn (sim.) | 30/30 | 93.3% | 93.3% | 100.0% | 0.0% | 30.0% | 0 ms | 1604 ms | 100.0% | 6/6 |
+| llm · `groq:qwen/qwen3.8-27b` · v2 (düzeltme sonrası) — (a) model kalitesi, timeout 15 sn | 30/30 | 96.7% | 96.7% | 100.0% | 0.0% | 33.3% | 0 ms | 1360 ms | 100.0% | 6/6 |
+| llm · `groq:qwen/qwen3.8-27b` · v2 (düzeltme sonrası) — (b) sistem davranışı, SPEC 2 sn (sim.) | 30/30 | 96.7% | 96.7% | 100.0% | 0.0% | 33.3% | 0 ms | 1360 ms | 100.0% | 6/6 |
 | llm-only · `google/gemma-4-26b-a4b-it:free` · v1 (düzeltme öncesi) — (a) model kalitesi, timeout 15 sn | 6/30 | 100.0% | 100.0% | 100.0% | 0.0% | 100.0% | 0 ms | 0 ms | 100.0% | EKSİK (6/30) |
 | llm-only · `google/gemma-4-26b-a4b-it:free` · v1 (düzeltme öncesi) — (b) sistem davranışı, SPEC 2 sn (sim.) | 6/30 | 100.0% | 100.0% | 100.0% | 0.0% | 100.0% | 0 ms | 0 ms | 100.0% | EKSİK (6/30) |
 | llm-only · `nvidia/nemotron-3.5-lightning:free` · v1 (düzeltme öncesi) — (a) model kalitesi, timeout 15 sn | 30/30 | 30.0% | 33.3% | 83.3% | 0.0% | 100.0% | 1906 ms | 4081 ms | 100.0% | 2/6 |
 | llm-only · `nvidia/nemotron-3.5-lightning:free` · v1 (düzeltme öncesi) — (b) sistem davranışı, SPEC 2 sn (sim.) | 30/30 | 30.0% | 33.3% | 83.3% | 0.0% | 100.0% | 1906 ms | 2000 ms | 100.0% | 3/6 |
 | llm-only · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) — (a) model kalitesi, timeout 15 sn | 21/30 | 90.5% | 90.5% | 100.0% | 0.0% | 38.1% | 1159 ms | 2097 ms | 100.0% | EKSİK (21/30) |
 | llm-only · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) — (b) sistem davranışı, SPEC 2 sn (sim.) | 21/30 | 85.7% | 85.7% | 100.0% | 0.0% | 42.9% | 1159 ms | 2000 ms | 100.0% | EKSİK (21/30) |
+| llm-only · `groq:qwen/qwen3.8-27b` · v2 (düzeltme sonrası) — (a) model kalitesi, timeout 15 sn | 30/30 | 93.3% | 93.3% | 100.0% | 0.0% | 36.7% | 772 ms | 1248 ms | 100.0% | 6/6 |
+| llm-only · `groq:qwen/qwen3.8-27b` · v2 (düzeltme sonrası) — (b) sistem davranışı, SPEC 2 sn (sim.) | 30/30 | 93.3% | 93.3% | 100.0% | 0.0% | 36.7% | 772 ms | 1248 ms | 100.0% | 6/6 |
 
 ### Kabul Eşikleri (SPEC.md §5) — LLM koşularında (b) SPEC 2 sn satırına göre
 
@@ -33,11 +37,15 @@
 | llm · `google/gemma-4-26b-a4b-it:free` · v1 (düzeltme öncesi) — (b) sistem davranışı, SPEC 2 sn (sim.) | EKSİK | EKSİK | EKSİK | EKSİK | EKSİK | EKSİK |
 | llm · `nvidia/nemotron-3.5-lightning:free` · v1 (düzeltme öncesi) — (b) sistem davranışı, SPEC 2 sn (sim.) | GEÇTİ | KALDI | GEÇTİ | GEÇTİ | GEÇTİ | GEÇTİ |
 | llm · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) — (b) sistem davranışı, SPEC 2 sn (sim.) | GEÇTİ | GEÇTİ | GEÇTİ | GEÇTİ | GEÇTİ | GEÇTİ |
+| llm · `groq:qwen/qwen3.8-27b` · v2 (düzeltme sonrası) — (b) sistem davranışı, SPEC 2 sn (sim.) | GEÇTİ | GEÇTİ | GEÇTİ | GEÇTİ | GEÇTİ | GEÇTİ |
 | llm-only · `google/gemma-4-26b-a4b-it:free` · v1 (düzeltme öncesi) — (b) sistem davranışı, SPEC 2 sn (sim.) | EKSİK | EKSİK | EKSİK | EKSİK | EKSİK | EKSİK |
 | llm-only · `nvidia/nemotron-3.5-lightning:free` · v1 (düzeltme öncesi) — (b) sistem davranışı, SPEC 2 sn (sim.) | KALDI | KALDI | GEÇTİ | KALDI | GEÇTİ | GEÇTİ |
 | llm-only · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) — (b) sistem davranışı, SPEC 2 sn (sim.) | EKSİK | EKSİK | EKSİK | EKSİK | EKSİK | EKSİK |
+| llm-only · `groq:qwen/qwen3.8-27b` · v2 (düzeltme sonrası) — (b) sistem davranışı, SPEC 2 sn (sim.) | GEÇTİ | GEÇTİ | GEÇTİ | GEÇTİ | GEÇTİ | GEÇTİ |
 
 *EKSİK: koşuda ölçülemeyen soru var (ör. HTTP 429); yüzdeler yalnızca ölçülen sorular üzerinden hesaplandığı için eşik kararı verilmez.*
+- **llm · `google/gemma-4-26b-a4b-it:free` · v1 (düzeltme öncesi): modele başarılı bir LLM çağrısı hiç gitmedi.** Ölçülen 21 sorunun hepsine kural katmanı cevap verdi; LLM'e gitmesi gereken 9 soru HTTP 429 nedeniyle ölçülemedi. Bu satırın yüzdeleri modeli değil kural katmanını yansıtır.
+- **llm-only · `google/gemma-4-26b-a4b-it:free` · v1 (düzeltme öncesi): modele başarılı bir LLM çağrısı hiç gitmedi.** Ölçülen 6 sorunun hepsine kural katmanı cevap verdi; LLM'e gitmesi gereken 24 soru HTTP 429 nedeniyle ölçülemedi. Bu satırın yüzdeleri modeli değil kural katmanını yansıtır.
 - **llm-only · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası): düzeltme yapıldı, tam ölçülemedi** (21/30 soru; kalan 9 soru HTTP 429 nedeniyle ölçülemedi).
 
 ## İstek Bütçesi ve Hatalar
@@ -48,14 +56,16 @@
 | llm · `google/gemma-4-26b-a4b-it:free` · v1 (düzeltme öncesi) | 15.0 sn | 8 | 8 | 8 | 6 | 0 | 0 | 9 | 0/0 |
 | llm · `nvidia/nemotron-3.5-lightning:free` · v1 (düzeltme öncesi) | 15.0 sn | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 5/8 |
 | llm · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) | 15.0 sn | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0/8 |
+| llm · `groq:qwen/qwen3.8-27b` · v2 (düzeltme sonrası) | 15.0 sn | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0/8 |
 | llm-only · `google/gemma-4-26b-a4b-it:free` · v1 (düzeltme öncesi) | 15.0 sn | 21 | 8 | 8 | 6 | 0 | 0 | 24 | 0/0 |
 | llm-only · `nvidia/nemotron-3.5-lightning:free` · v1 (düzeltme öncesi) | 15.0 sn | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 15/21 |
 | llm-only · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) | 15.0 sn | 21 | 19 | 4 | 3 | 0 | 0 | 9 | 2/15 |
+| llm-only · `groq:qwen/qwen3.8-27b` · v2 (düzeltme sonrası) | 15.0 sn | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0/21 |
 
 ## Model Seçimi
 
 
-**Seçilen modeller (diferansiyel eval):**
+**İlk tur — OpenRouter ücretsiz modelleri:** (son diferansiyel kıyas Nemotron v2 ile Groq Qwen arasındadır; bkz. aşağıdaki Groq bölümü)
 
 | Rol | Model id | Aile | Neden |
 |---|---|---|---|
@@ -64,13 +74,29 @@
 
 **Nasıl seçildi:** OpenRouter `GET /api/v1/models` listesi (2026-12-04, 468 model) tarandı. Hesap ücretsiz katmanda (kredi 0), bu yüzden yalnızca `:free` modeller çağrılabiliyor. O gün erişilebilen `:free` modeller: Baidu ERNIE 5.5 Flash Preview, Google Gemma 4 (26B-A4B, 31B), Liquid LFM 3 1.7B, NVIDIA Nemotron (3 Nano Omni reasoning, 3 Ultra 550B, 3.5 Lightning, 3.5 Super VL), Particle-1, Recursive Flint ve ScaleDown toolcall.
 
-**Qwen neden kıyaslamada yok:** Görev bir Qwen modeli ile Llama / Gemini Flash / Mistral ailesinden bir modeli kıyaslamayı öngörüyordu. Listede **hiçbir Qwen, Llama veya Mistral modelinin ücretsiz (`:free`) sürümü yoktu**; ucuz sürümleri (ör. `qwen/qwen3.7-flash`, `mistralai/mistral-nemo`) kredi gerektiriyor. `.env.example`'daki eski varsayılan `qwen/qwen-2.5-7b-instruct` da artık listede değil. Gemini Flash modelleri de yalnızca ücretli. Bu nedenle Google ailesinden en hafif ücretsiz model (Gemma 4 26B-A4B) ve farklı bir aileden hafif bir MoE (Nemotron 3.5 Lightning) seçildi.
+**Qwen neden OpenRouter üzerinden kıyaslanamadı (Groq üzerinden ölçüldü, aşağıya bkz.):** Görev bir Qwen modeli ile Llama / Gemini Flash / Mistral ailesinden bir modeli kıyaslamayı öngörüyordu. Listede **hiçbir Qwen, Llama veya Mistral modelinin ücretsiz (`:free`) sürümü yoktu**; ucuz sürümleri (ör. `qwen/qwen3.7-flash`, `mistralai/mistral-nemo`) kredi gerektiriyor. `.env.example`'daki eski varsayılan `qwen/qwen-2.5-7b-instruct` da artık listede değil. Gemini Flash modelleri de yalnızca ücretli. Bu nedenle Google ailesinden en hafif ücretsiz model (Gemma 4 26B-A4B) ve farklı bir aileden hafif bir MoE (Nemotron 3.5 Lightning) seçildi.
 
 **Bütçe:** Ücretsiz katmanda günlük yaklaşık 50 ücretsiz model isteği sınırı var. Planlanan temel istek: `llm` 2 × 8 + `llm-only` 2 × 21 = 58 (429 yeniden denemeleri hariç). Öncelik sırası: önce iki modelin `llm` (hibrit) koşusu, sonra `llm-only`. Limit dolduğunda kalan sorular "ölçülemedi (ücretsiz katman günlük limiti)" olarak işaretlenir; sonuç uydurulmaz, ikinci güne yayılmaz.
 
 **Zaman aşımı:** SPEC §4.2 üretim zaman aşımı 2,0 sn'dir. Ücretsiz modeller paylaşımlı kuyrukta çalıştığı için 2 sn'de yanıt vermeleri beklenemez; bu yüzden eval koşularında zaman aşımı **15 sn** kullanıldı ki modellerin doğruluğu ölçülebilsin. "İstek Bütçesi ve Hatalar" tablosundaki *SPEC 2 sn'yi aşan LLM yanıtı* sütunu, üretim ayarıyla bu yanıtlardan kaçının `SYS-UNSURE` fallback'ine düşeceğini gösterir.
 
 **Gizlilik notu:** Ücretsiz model sağlayıcıları istemleri saklayabilir. Gönderilen içerik yalnızca golden set soruları ve klip kataloğu başlıklarıdır; kişisel veri içermez.
+
+### Groq (Bonus 1: ikinci model, ücretsiz katman)
+
+**Seçilen model:** `qwen/qwen3.8-27b` (sağlayıcı: Groq, `LLM_PROVIDER=groq`).
+
+**Nasıl seçildi:** OpenRouter hesabına kredi yüklenemediği için ikinci model Groq'un ücretsiz katmanıyla ölçüldü. Groq `GET /openai/v1/models` listesi (2026-12-04) tarandı. Listede metin üreten modeller: `allam-2-7b`, `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `openai/gpt-oss-safeguard-20b` ve `qwen/qwen3.8-27b`. Kalanlar ses (whisper, orpheus) ve güvenlik sınıflandırıcısı (llama-prompt-guard) modelleriydi. Görevin öncelik verdiği Qwen ailesinden bir model mevcuttu, bu yüzden Llama'ya geçmeye gerek kalmadı.
+
+**Gerekçe:**
+- Qwen ailesinden; asıl plandaki "bir Qwen modeli" şartını karşılıyor.
+- Nemotron'dan (NVIDIA) farklı bir aile → gerçek bir diferansiyel kıyas.
+- 131k bağlam, JSON çıktı modu destekleniyor.
+- Qwen3 bir reasoning ailesi olduğu için Nemotron'daki hatanın tekrarlanmaması amacıyla istek gövdesine `reasoning_effort: "none"` eklendi. Tek bir deneme isteğinde model düşünme adımı olmadan doğrudan geçerli JSON döndürdü (`finish_reason: stop`, 68 token).
+
+**Limitler ve bütçe:** Yanıt başlıklarına göre ücretsiz katman günde 1000 istek ve dakikada 8000 token veriyor. Bir istek yaklaşık 630 token tuttuğu için istekler arasına 8 sn bekleme konuldu. Plan 8 (llm) + 21 (llm-only) = 29 istekti; 429 almadan tamamlandı.
+
+**Kıyas koşulu:** Groq koşuları ve Nemotron'un v2 koşuları aynı router sürümüyle (`v2 (düzeltme sonrası)`) yapıldı. Gemma'nın sonuçları v1 router'la alındığı için diferansiyel kıyasa dahil edilmedi.
 
 ## Katman Dağılımı (kararı veren katman)
 
@@ -83,12 +109,16 @@
 | llm · `nvidia/nemotron-3.5-lightning:free` · v1 (düzeltme öncesi) — (b) sistem davranışı, SPEC 2 sn (sim.) | 21 (70%) | 0 (0%) | 9 (30%) |
 | llm · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) — (a) model kalitesi, timeout 15 sn | 21 (70%) | 9 (30%) | 0 (0%) |
 | llm · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) — (b) sistem davranışı, SPEC 2 sn (sim.) | 21 (70%) | 9 (30%) | 0 (0%) |
+| llm · `groq:qwen/qwen3.8-27b` · v2 (düzeltme sonrası) — (a) model kalitesi, timeout 15 sn | 21 (70%) | 8 (27%) | 1 (3%) |
+| llm · `groq:qwen/qwen3.8-27b` · v2 (düzeltme sonrası) — (b) sistem davranışı, SPEC 2 sn (sim.) | 21 (70%) | 8 (27%) | 1 (3%) |
 | llm-only · `google/gemma-4-26b-a4b-it:free` · v1 (düzeltme öncesi) — (a) model kalitesi, timeout 15 sn | 6 (100%) | 0 (0%) | 0 (0%) |
 | llm-only · `google/gemma-4-26b-a4b-it:free` · v1 (düzeltme öncesi) — (b) sistem davranışı, SPEC 2 sn (sim.) | 6 (100%) | 0 (0%) | 0 (0%) |
 | llm-only · `nvidia/nemotron-3.5-lightning:free` · v1 (düzeltme öncesi) — (a) model kalitesi, timeout 15 sn | 6 (20%) | 0 (0%) | 24 (80%) |
 | llm-only · `nvidia/nemotron-3.5-lightning:free` · v1 (düzeltme öncesi) — (b) sistem davranışı, SPEC 2 sn (sim.) | 6 (20%) | 0 (0%) | 24 (80%) |
 | llm-only · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) — (a) model kalitesi, timeout 15 sn | 6 (29%) | 13 (62%) | 2 (10%) |
 | llm-only · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) — (b) sistem davranışı, SPEC 2 sn (sim.) | 6 (29%) | 12 (57%) | 3 (14%) |
+| llm-only · `groq:qwen/qwen3.8-27b` · v2 (düzeltme sonrası) — (a) model kalitesi, timeout 15 sn | 6 (20%) | 22 (73%) | 2 (7%) |
+| llm-only · `groq:qwen/qwen3.8-27b` · v2 (düzeltme sonrası) — (b) sistem davranışı, SPEC 2 sn (sim.) | 6 (20%) | 22 (73%) | 2 (7%) |
 
 ## Tip Bazında Top-1
 
@@ -101,38 +131,48 @@
 | llm · `nvidia/nemotron-3.5-lightning:free` · v1 (düzeltme öncesi) — (b) sistem davranışı, SPEC 2 sn (sim.) | 11/14 | 4/6 | 6/6 | 3/4 |
 | llm · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) — (a) model kalitesi, timeout 15 sn | 14/14 | 4/6 | 6/6 | 4/4 |
 | llm · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) — (b) sistem davranışı, SPEC 2 sn (sim.) | 14/14 | 4/6 | 6/6 | 4/4 |
+| llm · `groq:qwen/qwen3.8-27b` · v2 (düzeltme sonrası) — (a) model kalitesi, timeout 15 sn | 14/14 | 5/6 | 6/6 | 4/4 |
+| llm · `groq:qwen/qwen3.8-27b` · v2 (düzeltme sonrası) — (b) sistem davranışı, SPEC 2 sn (sim.) | 14/14 | 5/6 | 6/6 | 4/4 |
 | llm-only · `google/gemma-4-26b-a4b-it:free` · v1 (düzeltme öncesi) — (a) model kalitesi, timeout 15 sn | 0/0 | 0/0 | 5/5 | 1/1 |
 | llm-only · `google/gemma-4-26b-a4b-it:free` · v1 (düzeltme öncesi) — (b) sistem davranışı, SPEC 2 sn (sim.) | 0/0 | 0/0 | 5/5 | 1/1 |
 | llm-only · `nvidia/nemotron-3.5-lightning:free` · v1 (düzeltme öncesi) — (a) model kalitesi, timeout 15 sn | 0/14 | 3/6 | 5/6 | 1/4 |
 | llm-only · `nvidia/nemotron-3.5-lightning:free` · v1 (düzeltme öncesi) — (b) sistem davranışı, SPEC 2 sn (sim.) | 0/14 | 3/6 | 5/6 | 1/4 |
 | llm-only · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) — (a) model kalitesi, timeout 15 sn | 12/14 | 1/1 | 5/5 | 1/1 |
 | llm-only · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) — (b) sistem davranışı, SPEC 2 sn (sim.) | 11/14 | 1/1 | 5/5 | 1/1 |
+| llm-only · `groq:qwen/qwen3.8-27b` · v2 (düzeltme sonrası) — (a) model kalitesi, timeout 15 sn | 13/14 | 5/6 | 6/6 | 4/4 |
+| llm-only · `groq:qwen/qwen3.8-27b` · v2 (düzeltme sonrası) — (b) sistem davranışı, SPEC 2 sn (sim.) | 13/14 | 5/6 | 6/6 | 4/4 |
 
 ## Diferansiyel Eval
 
 ### llm-only (her soru LLM'e: saf model kıyası)
 
-**A** = `google/gemma-4-26b-a4b-it:free` · **B** = `nvidia/nemotron-3.5-lightning:free` · her ikisinde ölçülen soru: 6/30 · bunlardan iki modelin de LLM'den yanıt aldığı: **0**
+Router sürümü: **v2 (düzeltme sonrası)** — iki koşu da aynı sürümle yapıldı.
 
-> **Gerçek model kıyası yapılamadı:** ortak ölçülen sorular yalnızca kural katmanının (V1–V3) karar verdiği sorulardır; bu sorularda hiçbir model çağrılmadı. Aşağıdaki sayılar modelleri değil kural katmanını yansıtır.
+**A** = `nvidia/nemotron-3.5-lightning:free` · **B** = `groq:qwen/qwen3.8-27b` · her ikisinde ölçülen soru: 21/30 · bunlardan iki model için de LLM'e çağrı yapıldığı: **15**
 
 | ikisi doğru | yalnız A doğru | yalnız B doğru | ikisi yanlış | farklı clip_id |
 |---:|---:|---:|---:|---:|
-| 6 | 0 | 0 | 0 | 0 |
+| 18 | 1 | 2 | 0 | 3 |
 
-İki model ortak ölçülen her soruda aynı clip_id'yi döndürdü.
+| id | tip | soru | beklenen | A tahmini | B tahmini | doğru olan |
+|---|---|---|---|---|---|---|
+| N02 | normal | dünkü bütün işim gitti, terminale bir şey yazdım ve log'd... | GA01 | GA01 (llm) | SYS-UNSURE (fallback) | A |
+| N11 | normal | git branch -D ile yanlış branchi sildim, içinde 2 haftalı... | GA11 | GA04 (llm) | GA11 (llm) | B |
+| N14 | normal | hocam proje klasörüne şifrelerin olduğu dosyayı koymuşum,... | GA07 | SYS-UNSURE (fallback) | GA07 (llm) | B |
 
 ### llm (hibrit sistem: yalnızca Katman 1'in karar veremediği sorular LLM'e)
 
-**A** = `google/gemma-4-26b-a4b-it:free` · **B** = `nvidia/nemotron-3.5-lightning:free` · her ikisinde ölçülen soru: 21/30 · bunlardan iki modelin de LLM'den yanıt aldığı: **0**
+Router sürümü: **v2 (düzeltme sonrası)** — iki koşu da aynı sürümle yapıldı.
 
-> **Gerçek model kıyası yapılamadı:** ortak ölçülen sorular yalnızca kural katmanının (V1–V3, V4, anahtar kelime) karar verdiği sorulardır; bu sorularda hiçbir model çağrılmadı. Aşağıdaki sayılar modelleri değil kural katmanını yansıtır.
+**A** = `nvidia/nemotron-3.5-lightning:free` · **B** = `groq:qwen/qwen3.8-27b` · her ikisinde ölçülen soru: 30/30 · bunlardan iki model için de LLM'e çağrı yapıldığı: **8**
 
 | ikisi doğru | yalnız A doğru | yalnız B doğru | ikisi yanlış | farklı clip_id |
 |---:|---:|---:|---:|---:|
-| 21 | 0 | 0 | 0 | 0 |
+| 28 | 0 | 1 | 1 | 1 |
 
-İki model ortak ölçülen her soruda aynı clip_id'yi döndürdü.
+| id | tip | soru | beklenen | A tahmini | B tahmini | doğru olan |
+|---|---|---|---|---|---|---|
+| B01 | boundary | commitimi geri almak istiyorum | SYS-UNSURE | GA10 (llm) | SYS-UNSURE (fallback) | B |
 
 ## Hatalı Tahminler
 
@@ -182,6 +222,14 @@
 |---|---|---|---|---|---|---|
 | B01 | boundary | commitimi geri almak istiyorum | SYS-UNSURE | GA10 (0.95) | llm | V8: User wants to undo a commit, which matches the 'amend' functionality. |
 | B04 | boundary | yanlış branch'e commit attım ve pushladım bile, ekip de çekmiş olab... | GA02 | GA04 (0.95) | llm | V8: Kullanıcı yanlış branch'e commit atıp pushladı ve ekibin çekmesi olası. Bu durumda cherry-pick veya res... |
+
+</details>
+
+<details><summary>llm · `groq:qwen/qwen3.8-27b` · v2 (düzeltme sonrası) — (a) model kalitesi — 1 hatalı, 0 ölçülemedi</summary>
+
+| id | tip | soru | beklenen | tahmin | katman | reason |
+|---|---|---|---|---|---|---|
+| B04 | boundary | yanlış branch'e commit attım ve pushladım bile, ekip de çekmiş olab... | GA02 | GA04 (0.95) | llm | V8: Kullanıcı yanlış branch'e commit attığını ve pushladığını belirtiyor; bu durum GA04 (Yanlış branch'e co... |
 
 </details>
 
@@ -260,6 +308,15 @@
 
 </details>
 
+<details><summary>llm-only · `groq:qwen/qwen3.8-27b` · v2 (düzeltme sonrası) — (a) model kalitesi — 2 hatalı, 0 ölçülemedi</summary>
+
+| id | tip | soru | beklenen | tahmin | katman | reason |
+|---|---|---|---|---|---|---|
+| N02 | normal | dünkü bütün işim gitti, terminale bir şey yazdım ve log'da hiçbir ş... | GA01 | SYS-UNSURE (0.00) | fallback | V7: düşük güven (0.40 < 0.55). |
+| B04 | boundary | yanlış branch'e commit attım ve pushladım bile, ekip de çekmiş olab... | GA02 | GA04 (0.95) | llm | V8: Kullanıcı yanlış branch'e commit attığını ve pushladığını belirtiyor; bu durum GA04 (Yanlış branch'e co... |
+
+</details>
+
 ## Golden Set Revizyonları
 
 | id | sürüm | not (golden_eval.json) | güncel beklenen |
@@ -288,7 +345,9 @@ Bu bölüm yalnızca ölçülmüş yanlış tahminlerden ve doğrudan gözlemler
 - **llm · Nemotron · v2** — 2 hata (B01, B04). Top-1 %80'den %93,3'e çıktı; SPEC 2 sn simülasyonunda 6 eşiğin 6'sı geçti.
 - **llm-only · Nemotron · v1** — 21 hata, hepsi geçersiz JSON.
 - **llm-only · Nemotron · v2** — ölçülen 21 sorunun 2'si hatalı (N11, N14). **Düzeltme yapıldı, tam ölçülemedi:** B02'den sonraki 9 soru HTTP 429 nedeniyle ölçülemedi.
-- **Gemma (v1, llm ve llm-only)** — LLM'e giden soruların hiçbiri ölçülemedi (HTTP 429). Düzeltmeden sonra yeniden koşulmadı.
+- **llm · Groq Qwen (`qwen/qwen3.8-27b`) · v2** — 1 hata (B04). Top-1 %96,7, p95 1360 ms; 8 LLM çağrısının hiçbiri 429 almadı, zaman aşımına düşmedi ya da kesilmedi.
+- **llm-only · Groq Qwen · v2** — 30/30 ölçüldü, 2 hata (N02, B04). Top-1 %93,3, p95 1248 ms.
+- **Gemma (v1, llm ve llm-only)** — modele başarılı bir LLM çağrısı hiç gitmedi. Ölçülen 21 sorunun (llm) hepsine kural katmanı cevap verdi; LLM'e gitmesi gereken 9 soru (llm-only'de 24) HTTP 429 nedeniyle ölçülemedi. Düzeltmeden sonra yeniden koşulmadı; bu yüzden diferansiyel kıyasa alınmadı.
 
 ### Olay: Nemotron'un bütün yanıtları boş geliyordu (eval'in yakaladığı hata)
 
@@ -310,8 +369,8 @@ Bu bölüm yalnızca ölçülmüş yanlış tahminlerden ve doğrudan gözlemler
 
 | id | beklenen | tahmin (katman) | model gerekçesi (özet) | değerlendirme |
 |---|---|---|---|---|
-| B01 "commitimi geri almak istiyorum" | SYS-UNSURE | GA10 (llm, conf ≥ 0,55) | "commit'i geri alma → amend" | Golden set bu soruyu bilerek belirsiz sayıyor (GA02/GA10/GA01). Model soru sormak yerine bir klip seçti. **Hipotez:** prompt'taki "emin değilsen SYS-UNSURE seç" kuralı, düşük güven eşiği (0,55) aşıldığında yetersiz kalıyor. |
-| B04 "yanlış branch'e commit attım ve pushladım" | GA02 (v2 etiketi) | GA04 (llm) | "yanlış branch + push; cherry-pick veya reset" | Model golden v1 etiketini (GA04) seçti. Push bilgisini gördü ama revert'e (GA02) yönelmedi. Soru tasarım gereği iki klip arasında. |
+| B01 "commitimi geri almak istiyorum" | SYS-UNSURE | Nemotron: GA10 (llm, conf ≥ 0,55) | "commit'i geri alma → amend" | Golden set bu soruyu bilerek belirsiz sayıyor (GA02/GA10/GA01). Nemotron soru sormak yerine bir klip seçti. Groq Qwen aynı soruda düşük güven (0,40) verdi ve V7 kuralı cevabı `SYS-UNSURE`'a çevirdi. **Hipotez:** "emin değilsen SYS-UNSURE seç" kuralı, modelin kendi güveni 0,55'i aştığında yetersiz kalıyor. |
+| B04 "yanlış branch'e commit attım ve pushladım" | GA02 (v2 etiketi) | Nemotron ve Groq Qwen: GA04 (llm) | "yanlış branch + push; cherry-pick veya reset" | **İki model de** golden v1 etiketini (GA04) seçti. Push bilgisini gördüler ama revert'e (GA02) yönelmediler. Soru tasarım gereği iki klip arasında; iki farklı ailenin aynı cevabı vermesi, v2 etiketinin modeller için sezgisel olmadığını gösteriyor. |
 
 ### Model yanlış sınıflandırdı (llm-only: N11)
 
@@ -320,17 +379,40 @@ Bu bölüm yalnızca ölçülmüş yanlış tahminlerden ve doğrudan gözlemler
 - **Hipotez:** sorudaki "yanlış branch" ifadesi GA04'ün başlığıyla birebir örtüşüyor. Prompt'ta yalnızca `clip_id | category | title` olduğu için model başlık eşleşmesine kapılıyor.
 - Hibrit sistemde bu soruyu kural katmanı doğru çözüyor (GA11).
 
-### Ağ hatası (llm-only: N14, B01)
+### Ağ hatası (Nemotron llm-only: N14, B01)
 
 - İki çağrı `V6: LLM ağ/HTTP hatası (ConnectionError)` ile fallback'e düştü (N14 18,2 sn sonra, B01 hemen).
 - Bu, modelin değil bağlantının hatası. Sistem SPEC'e uygun davrandı.
-- B01'in beklenen cevabı zaten `SYS-UNSURE` olduğu için doğru sayıldı; bu doğruluk tesadüfi.
+
+### Şans eseri doğruluk: Nemotron llm-only v2'de B01
+
+- B01'in llm-only v2 koşusunda Nemotron'a giden çağrı `ConnectionError` aldı ve fallback `SYS-UNSURE` döndürdü.
+- Beklenen cevap da `SYS-UNSURE` olduğu için **doğru sayıldı**. Bu şans eseri bir doğruluk: model soruyu hiç görmedi.
+- Aynı soru **hibrit koşuda Nemotron'a ulaştığında GA10 dönüyor, yani yanlış**. Modelin gerçek davranışı yanlış cevap.
+- Karşılaştırma için Groq Qwen'deki B01 doğruluğu da fallback'ten geliyor (V7 düşük güven), ama orada model düşük güvenini kendisi bildirdi ve SPEC'in tasarlanmış mekanizması devreye girdi. Bu tasarlanmış bir doğruluk; Nemotron'unki tesadüf.
+
+### Groq Qwen'in hataları
+
+- **N02 (llm-only)** "dünkü bütün işim gitti, terminale bir şey yazdım": beklenen GA01, tahmin `SYS-UNSURE` (V7: güven 0,40). Komut adı geçmeyen panik sorusunda model emin olamadı. Nemotron bu soruyu doğru (GA01) cevapladı. Hibrit sistemde bu soruyu kural katmanı doğru çözüyor (`bütün işim gitti` → GA01).
+- **B04:** yukarıdaki belirsiz soru tablosunda.
 
 ### Ölçülemedi (HTTP 429)
 
 - **llm-only · Nemotron · v2:** B02'de dört denemenin dördü de 429 aldı; B02–B06, A04 ve R01–R03 ölçülemedi.
 - **Gemma (v1):** 16 isteğin 16'sı 429. Tanı isteğine göre neden, Google AI Studio sağlayıcısındaki geçici hız sınırı (*temporarily rate-limited upstream*).
-- **Sonuç:** İki modelin de LLM'den yanıt aldığı ortak soru sayısı 0; gerçek bir diferansiyel kıyas yapılamadı.
+- **Sonuç:** Gemma ile gerçek bir kıyas yapılamadı. Diferansiyel eval bu yüzden aynı router sürümüyle (v2) koşmuş Nemotron ve Groq Qwen arasında yapıldı.
+
+### Diferansiyel eval bulguları (Nemotron v2 ve Groq Qwen v2)
+
+- **llm-only:** İkisinde de ölçülen 21 soru var; bunların 15'inde iki model için de LLM'e çağrı yapıldı.
+  - 18 soruda ikisi de doğru.
+  - Yalnız Nemotron doğru: N02.
+  - Yalnız Qwen doğru: N11 ve N14. N11'de Nemotron başlık karışmasıyla GA04 seçti. N14'te Nemotron'un çağrısı ağ hatası aldı, yani bu bir model hatası değil.
+- **Hibrit:** 30 sorunun 28'inde iki sistem aynı ve doğru.
+  - Tek fark B01: Qwen V7 ile `SYS-UNSURE`, Nemotron GA10.
+  - B04'te ikisi de yanlış (GA04).
+- **Gecikme:** Groq Qwen belirgin şekilde daha hızlı. llm-only p50/p95 772/1248 ms; Nemotron v2'de 1159/2097 ms.
+- **Kayıt:** Ölçüm kayıplarında Groq'ta hiç 429 yok; Nemotron llm-only v2'de 9 soru ölçülemedi.
 
 ### Gecikme (SPEC 2 sn)
 
@@ -342,8 +424,8 @@ Bu bölüm yalnızca ölçülmüş yanlış tahminlerden ve doğrudan gözlemler
 
 ### Bundan sonra ne yapardım
 
-1. **llm-only v2'yi tamamlamak:** Kota yenilendiğinde kalan 9 soruyu koşmak. Koşucu kaldığı yerden devam eder.
-2. **Gerçek diferansiyel eval:** Gemma'yı v2 router'la yeniden denemek ya da kredi yükleyip planlanan Qwen ve Mistral/Llama çiftini aynı gün koşmak.
+1. **Fallback'ten gelen cevapları doğruluk hesabında ayrı tutmak:** Top-1'i "model cevabıyla doğru" ve "fallback ile doğru" olarak ikiye ayırmak; ConnectionError/429/timeout kaynaklı doğruları ayrıca işaretlemek. Nemotron llm-only v2'deki B01 gibi şans eseri doğrular metriği şişirmemeli.
+2. **Nemotron llm-only v2'yi tamamlamak:** Kota yenilendiğinde kalan 9 soruyu koşmak. Koşucu kaldığı yerden devam eder. Ardından diferansiyel kıyası 30/30 ortak soruyla tekrarlamak.
 3. **Belirsiz sorularda soru sorma:** Prompt'a "birden çok klip makulse SYS-UNSURE" örnekleri eklemek ya da LLM için güven eşiğini (V7) belirsiz kategorilerde yükseltmek. Bunu ayrı bir doğrulama setiyle ölçmek (B01 tipi hatalar).
 4. **Prompt'a kısa açıklamalar:** Katalog satırlarına bir cümlelik ayırt edici ipucu eklemek (ör. GA04 "commit yanlış dalda" / GA11 "dal silindi"). Hipotez: N11 tipi başlık karışmasını azaltır.
 5. **K1 anahtar kelime boşlukları:** GA07 ve GA09'a panik dili ifadeleri eklemek (rules modundaki N07, N09, N14). Golden set'e bakarak eklemek aşırı uyum riski taşır; ayrı bir setle ölçmek gerekir.

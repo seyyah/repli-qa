@@ -52,6 +52,8 @@ Tarayıcıda **http://127.0.0.1:8000** adresini aç ve "Acil Servise Gir" butonu
 copy .env.example .env      # macOS/Linux: cp .env.example .env
 ```
 
+**Sağlayıcı seçimi:** `LLM_PROVIDER=openrouter` (varsayılan; `OPENROUTER_API_KEY` + `OPENROUTER_MODEL`) ya da `LLM_PROVIDER=groq` (`GROQ_API_KEY` + `GROQ_MODEL`, varsayılan `qwen/qwen3.8-27b`). İki sağlayıcı da OpenAI uyumlu API kullanır. Seçilen sağlayıcının anahtarı yoksa uygulama yine kural modunda çalışır.
+
 Ortam dosyası sırası: `--env-file <yol>` > klasördeki `.env` > `%USERPROFILE%\repli-qa.env` (macOS/Linux: `~/repli-qa.env`). Sunucu ve eval yalnızca kullanılan dosyanın **yolunu** loglar, içeriğini asla. `.env` dosyaları `.gitignore`'dadır; repoda yalnızca `.env.example` bulunur.
 
 ## Test ve Eval
@@ -61,6 +63,7 @@ Ortam dosyası sırası: `--env-file <yol>` > klasördeki `.env` > `%USERPROFILE
 .venv\Scripts\python eval.py --mode rules
 .venv\Scripts\python eval.py --mode llm --model <openrouter-model-id>
 .venv\Scripts\python eval.py --mode llm-only --model <openrouter-model-id>
+.venv\Scripts\python eval.py --mode llm --provider groq --model qwen/qwen3.8-27b --timeout 15 --min-interval 8
 .venv\Scripts\python eval.py --report-only
 ```
 
@@ -85,7 +88,7 @@ python tools/make_clips.py --only GA05,SYS-LOOP   # yalnızca seçilenler
 
 Ayrıntılar, eşik tablosu, diferansiyel eval ve hata analizi: **[eval_report.md](eval_report.md)**.
 
-LLM koşuları ücretsiz modellerle ve 15 sn zaman aşımıyla yapıldı; her LLM koşusu **(a)** model kalitesi ve **(b)** SPEC'teki 2 sn zaman aşımının aynı ham sonuçlara uygulandığı sistem davranışı olarak iki satırda verilir. Kabul eşikleri (b)'ye göre değerlendirilir; ölçülemeyen soru içeren koşular **EKSİK** sayılır.
+LLM koşuları ücretsiz modellerle (OpenRouter: Gemma, Nemotron; Groq: Qwen) ve 15 sn zaman aşımıyla yapıldı. Diferansiyel eval, aynı router sürümüyle (v2) koşmuş Nemotron ve Groq Qwen arasındadır; Gemma'ya başarılı bir LLM çağrısı hiç gitmediği (HTTP 429) için kıyasa alınmadı. Her LLM koşusu **(a)** model kalitesi ve **(b)** SPEC'teki 2 sn zaman aşımının aynı ham sonuçlara uygulandığı sistem davranışı olarak iki satırda verilir. Kabul eşikleri (b)'ye göre değerlendirilir; ölçülemeyen soru içeren koşular **EKSİK** sayılır.
 
 <!-- EVAL_SUMMARY_START -->
 
@@ -98,12 +101,16 @@ LLM koşuları ücretsiz modellerle ve 15 sn zaman aşımıyla yapıldı; her LL
 | llm · `nvidia/nemotron-3.5-lightning:free` · v1 (düzeltme öncesi) — (b) sistem davranışı, SPEC 2 sn (sim.) | 30/30 | 80.0% | 80.0% | 100.0% | 0.0% | 53.3% | 0 ms | 2000 ms | 100.0% | 5/6 |
 | llm · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) — (a) model kalitesi, timeout 15 sn | 30/30 | 93.3% | 93.3% | 100.0% | 0.0% | 30.0% | 0 ms | 1604 ms | 100.0% | 6/6 |
 | llm · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) — (b) sistem davranışı, SPEC 2 sn (sim.) | 30/30 | 93.3% | 93.3% | 100.0% | 0.0% | 30.0% | 0 ms | 1604 ms | 100.0% | 6/6 |
+| llm · `groq:qwen/qwen3.8-27b` · v2 (düzeltme sonrası) — (a) model kalitesi, timeout 15 sn | 30/30 | 96.7% | 96.7% | 100.0% | 0.0% | 33.3% | 0 ms | 1360 ms | 100.0% | 6/6 |
+| llm · `groq:qwen/qwen3.8-27b` · v2 (düzeltme sonrası) — (b) sistem davranışı, SPEC 2 sn (sim.) | 30/30 | 96.7% | 96.7% | 100.0% | 0.0% | 33.3% | 0 ms | 1360 ms | 100.0% | 6/6 |
 | llm-only · `google/gemma-4-26b-a4b-it:free` · v1 (düzeltme öncesi) — (a) model kalitesi, timeout 15 sn | 6/30 | 100.0% | 100.0% | 100.0% | 0.0% | 100.0% | 0 ms | 0 ms | 100.0% | EKSİK (6/30) |
 | llm-only · `google/gemma-4-26b-a4b-it:free` · v1 (düzeltme öncesi) — (b) sistem davranışı, SPEC 2 sn (sim.) | 6/30 | 100.0% | 100.0% | 100.0% | 0.0% | 100.0% | 0 ms | 0 ms | 100.0% | EKSİK (6/30) |
 | llm-only · `nvidia/nemotron-3.5-lightning:free` · v1 (düzeltme öncesi) — (a) model kalitesi, timeout 15 sn | 30/30 | 30.0% | 33.3% | 83.3% | 0.0% | 100.0% | 1906 ms | 4081 ms | 100.0% | 2/6 |
 | llm-only · `nvidia/nemotron-3.5-lightning:free` · v1 (düzeltme öncesi) — (b) sistem davranışı, SPEC 2 sn (sim.) | 30/30 | 30.0% | 33.3% | 83.3% | 0.0% | 100.0% | 1906 ms | 2000 ms | 100.0% | 3/6 |
 | llm-only · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) — (a) model kalitesi, timeout 15 sn | 21/30 | 90.5% | 90.5% | 100.0% | 0.0% | 38.1% | 1159 ms | 2097 ms | 100.0% | EKSİK (21/30) |
 | llm-only · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) — (b) sistem davranışı, SPEC 2 sn (sim.) | 21/30 | 85.7% | 85.7% | 100.0% | 0.0% | 42.9% | 1159 ms | 2000 ms | 100.0% | EKSİK (21/30) |
+| llm-only · `groq:qwen/qwen3.8-27b` · v2 (düzeltme sonrası) — (a) model kalitesi, timeout 15 sn | 30/30 | 93.3% | 93.3% | 100.0% | 0.0% | 36.7% | 772 ms | 1248 ms | 100.0% | 6/6 |
+| llm-only · `groq:qwen/qwen3.8-27b` · v2 (düzeltme sonrası) — (b) sistem davranışı, SPEC 2 sn (sim.) | 30/30 | 93.3% | 93.3% | 100.0% | 0.0% | 36.7% | 772 ms | 1248 ms | 100.0% | 6/6 |
 
 *Bu tablo `python eval.py` tarafından `eval_report.md` ile aynı sonuç dosyalarından otomatik üretilir.*
 
