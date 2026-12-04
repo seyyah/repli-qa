@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/route.py": {
+      "includeFiles": "src/**",
+      "maxDuration": 10
+    }
+  }
+}
