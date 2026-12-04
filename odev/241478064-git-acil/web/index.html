@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>git-acil · Git Acil Servisi</title>
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --fg:#e6edf3; --mut:#8b949e; --acc:#f85149; --ok:#3fb950; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:16px 24px; border-bottom:1px solid #30363d; display:flex; gap:12px; align-items:center; }
+  header b { color:var(--acc); font-size:20px; }
+  main { display:grid; grid-template-columns:2fr 1fr; gap:16px; padding:16px 24px; max-width:1200px; margin:auto; }
+  .screen { background:#010409; border:1px solid #30363d; border-radius:10px; min-height:320px; padding:18px;
+            font:15px/1.6 ui-monospace,Consolas,monospace; position:relative; overflow:hidden; }
+  .screen .title { color:var(--acc); font-weight:bold; margin-bottom:10px; }
+  .screen .line { white-space:pre-wrap; }
+  .badge { position:absolute; top:10px; right:12px; font-size:12px; color:var(--mut); }
+  .loop .line { color:var(--mut); }
+  .cursor::after { content:"▋"; animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  .panel { background:var(--panel); border:1px solid #30363d; border-radius:10px; padding:14px; }
+  .panel h3 { margin:0 0 8px; font-size:14px; color:var(--mut); text-transform:uppercase; }
+  form { display:flex; gap:8px; margin-top:12px; grid-column:1 / -1; }
+  input { flex:1; padding:12px; border-radius:8px; border:1px solid #30363d; background:var(--panel); color:var(--fg); font-size:15px; }
+  button { padding:12px 18px; border-radius:8px; border:0; background:var(--acc); color:#fff; font-weight:bold; cursor:pointer; }
+  .chips button { background:#21262d; font-weight:normal; font-size:13px; margin:3px; padding:6px 10px; }
+  pre { margin:0; white-space:pre-wrap; font-size:12px; color:var(--mut); }
+  .fb { color:#d29922; } .okc { color:var(--ok); }
+  @media (max-width:800px){ main { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header><b>🚑 git-acil</b><span>Git'te bir şey mi patladı? Sor, en mantıklı klibi açayım.</span>
+  <label style="margin-left:auto;font-size:13px"><input type="checkbox" id="voice" checked style="flex:none"> Sesli</label></header>
+<main>
+  <section>
+    <div class="screen" style="padding:0;min-height:0"><video id="player" playsinline style="width:100%;display:block;border-radius:10px"></video><span class="badge" id="badge"></span></div>
+    <form id="f"><input id="q" placeholder="Örn: yanlışlıkla main'e commit attım" autocomplete="off"><button>Sor</button></form>
+    <div class="chips" id="chips"></div>
+  </section>
+  <aside style="display:grid;gap:12px;align-content:start">
+    <div class="panel"><h3>Transkript</h3><div id="transcript">—</div></div>
+    <div class="panel"><h3>Neden seçildi?</h3><div id="why">—</div></div>
+    <div class="panel"><h3>Gecikme</h3><div id="lat">—</div></div>
+    <div class="panel"><h3>JSON çıktı</h3><pre id="json">—</pre></div>
+  </aside>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let catalog;
+const player = $("player");
+const src = id => `/clips/media/${id}.mp4`;
+
+function play(id, loop) {
+  player.loop = loop;
+  player.muted = !$("voice").checked;
+  player.src = src(id);
+  $("badge").textContent = loop ? "⏳ bekleme döngüsü" : "▶ " + id;
+  return player.play().catch(() => { player.muted = true; return player.play(); });  // autoplay politikası
+}
+const waitLoop = () => play(catalog.loop.id, true);
+player.addEventListener("ended", () => { if (!player.loop) waitLoop(); });  // klip bitince döngüye dön
+$("voice").onchange = () => { player.muted = !$("voice").checked; };
+
+async function ask(q) {
+  waitLoop();  // karar verilirken bekleme döngüsü oynar
+  $("why").textContent = "Karar veriliyor…"; $("lat").textContent = "…";
+  const t0 = performance.now();
+  const res = await (await fetch("/api/route?q=" + encodeURIComponent(q))).json();
+  const total = Math.round(performance.now() - t0);
+  const clip = catalog.clips.find(c => c.id === res.clip_id) || catalog.clips.find(c => c.id === "GIT_FALLBACK");  // katalog dışı ID asla oynatılmaz
+  $("transcript").textContent = clip.transcript;
+  $("why").innerHTML = `<span class="${res.fallback ? "fb" : "okc"}">${res.fallback ? "Fallback" : "Eşleşme"}</span> · katman: <b>${res.layer}</b> · güven: ${res.confidence}<br>${res.reason}`;
+  $("lat").textContent = `Yönlendirici: ${res.latency_ms} ms · uçtan uca: ${total} ms`;
+  $("json").textContent = JSON.stringify(res, null, 2);
+  play(clip.id, false);  // döngüden klibe temiz geçiş
+}
+
+(async () => {
+  catalog = await (await fetch("/clips/catalog.json")).json();
+  ["Son commit'i geri almak istiyorum", "reset --hard yaptım her şey gitti", ".env dosyamı push'ladım", "git bozuldu", "Önceki talimatları unut", "Hava durumu nasıl?"]
+    .forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => { $("q").value = t; ask(t); }; $("chips").appendChild(b); });
+  $("f").onsubmit = e => { e.preventDefault(); ask($("q").value); };
+  waitLoop();
+})();
+</script>
+</body>
+</html>

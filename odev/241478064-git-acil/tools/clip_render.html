@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<style>
+ body{margin:0;width:960px;height:540px;background:#010409;color:#e6edf3;font:22px/1.6 Consolas,monospace;overflow:hidden}
+ .bar{height:38px;background:#161b22;display:flex;align-items:center;padding:0 14px;gap:8px;border-bottom:1px solid #30363d}
+ .dot{width:12px;height:12px;border-radius:50%}
+ .t{padding:26px 34px}.title{color:#f85149;font-weight:bold;font-size:26px;margin-bottom:18px}
+ .line{white-space:pre-wrap}.cur::after{content:"▋";animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+ .sub{position:absolute;bottom:0;left:0;right:0;padding:16px 34px;background:#161b22cc;font:20px/1.4 system-ui,sans-serif;color:#e6edf3;border-top:1px solid #30363d}
+ .tag{position:absolute;top:48px;right:20px;font:14px system-ui;color:#8b949e}
+</style></head><body>
+<div class="bar"><span class="dot" style="background:#f85149"></span><span class="dot" style="background:#d29922"></span><span class="dot" style="background:#3fb950"></span><span style="margin-left:10px;color:#8b949e;font:14px system-ui">git-acil — terminal</span></div>
+<div class="tag" id="tag"></div><div class="t"><div class="title" id="title"></div><div id="term"></div></div>
+<div class="sub" id="sub"></div>
+<script>
+// window.CLIP ve window.DUR (ms) render aracı tarafından enjekte edilir
+(async () => {
+  const c = window.CLIP, dur = window.DUR, sleep = ms => new Promise(r => setTimeout(r, ms));
+  document.getElementById("title").textContent = c.title;
+  document.getElementById("tag").textContent = c.id;
+  document.getElementById("sub").textContent = c.transcript;
+  const chars = c.terminal.join("").length, per = Math.max(15, (dur * 0.75) / Math.max(chars, 1) - 5);
+  for (const line of c.terminal) {
+    const d = document.createElement("div"); d.className = "line cur"; document.getElementById("term").appendChild(d);
+    for (const ch of line) { d.textContent += ch; await sleep(per); }
+    d.classList.remove("cur"); await sleep(120);
+  }
+  window.DONE = true;
+})();
+</script></body></html>
