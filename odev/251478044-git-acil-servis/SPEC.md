@@ -135,3 +135,12 @@ Golden set etiketleri yalnızca alan bilgisine dayanan gerekçeyle değiştirili
 `media` alanı, dosya `clips/media/` altında henüz yoksa `null` döner; istemci bu durumda dosyayı istemeden doğrudan metin kartına (U4) geçer ve tarayıcı konsolunda 404 kaydı oluşmaz.
 
 Hatalar her zaman JSON (`{"error": ...}`) döner, stack trace sızmaz: bozuk JSON veya `question` yok / string değil → **400**, gövde > 10 KB → **413**, bulunamayan / izin verilmeyen yol (path traversal, `.env`, `.py`, `.json` vb.) → **404**. API anahtarı hiçbir yanıtta veya log satırında yer almaz.
+
+## 8. Klip Üretim Hattı (Yol B)
+
+- **Tek komut:** `python tools/make_clips.py [--only GA01,SYS-LOOP] [--voice tr-TR-AhmetNeural] [--rate +10%] [--crf 28] [--width 1280]`. Üretim bağımlılıkları uygulamadan ayrıdır: `tools/requirements-media.txt` (edge-tts, Pillow) + PATH'te ffmpeg/ffprobe.
+- **Ses:** `clips/voice_src/<clip_id>.(wav|mp3|m4a)` varsa öğrencinin kendi kaydı kullanılır (bu klasör commit edilmez); yoksa transkript `tools/pronunciation.json` okunuş sözlüğünden geçirilip edge-tts ile seslendirilir. Sözlük yalnızca TTS metnine uygulanır, katalogdaki transkript değişmez.
+- **Görüntü:** 1280x720, 10 fps. Üst bant (clip_id, başlık, kategori rengi), terminal kutusu (`screen_commands`), altta cümle bazlı altyazı (süre karakter sayısıyla orantılı). H.264 `veryfast` CRF 28, yuv420p, AAC 64k, `+faststart`.
+- **`screen_commands`:** Her içerik klibinde 2–4 komut; her biri transkriptte **birebir** geçmek zorundadır (`tests/test_media.py`).
+- **SYS-LOOP:** 6–10 sn; ses örnek düzeyinde video uzunluğuna eşitlenir (|ses − video| < 50 ms), konuşma sonrası ≥ 1 sn sessizlik döngü dikişini sessizliğe denk getirir; nefes alan daire animasyonunun ilk ve son karesi aynı fazdadır.
+- **`duration_s`:** Üretilen her klibin ffprobe ile ölçülen süresi kataloğa yazılır. Toplam medya boyutu hedefi < 25 MB.

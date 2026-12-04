@@ -59,6 +59,13 @@
   .gate h2 { margin: 0; font-size: clamp(1.3rem, 3vw, 2rem); }
   .gate p { margin: 0; color: var(--stage-muted); max-width: 46ch; }
   .gate[hidden] { display: none; }
+  .file-warn { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 46ch; }
+  .file-warn[hidden] { display: none; }
+  .file-warn code.copy { user-select: all; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    background: rgba(0,0,0,.35); color: var(--stage-ink); padding: 6px 12px; border-radius: 8px; }
+  /* Video oynarken sahnede metin kartı yok; transkript yalnızca panelde. */
+  .stage.video-on .card { display: none; }
+  .stage.video-on .now { display: none; } /* videonun kendi üst bandıyla çakışmasın */
 
   button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; }
   button.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; font-weight: 600; padding: 12px 22px; }
@@ -128,6 +135,13 @@
         <h2>Git ile başın mı dertte?</h2>
         <p>Tarayıcılar sesli videoyu kendiliğinden başlatmaz. İçeri girince sesli karşılama klibi oynar.</p>
         <button type="button" class="primary" id="enter">Acil Servise Gir</button>
+        <div class="file-warn" id="fileWarn" hidden role="alert">
+          <strong>Bu sayfa sunucu ile çalışır.</strong>
+          <span>Klasörde şu komutu çalıştır:</span>
+          <code class="copy">.venv\Scripts\python server.py</code>
+          <span>ardından tarayıcıda aç:</span>
+          <code class="copy">http://127.0.0.1:8000</code>
+        </div>
       </div>
     </div>
     <form class="ask" id="askForm" autocomplete="off">
@@ -135,7 +149,7 @@
       <input id="q" name="q" type="text" placeholder="ör. yanlışlıkla git reset --hard attım" disabled>
       <button type="submit" class="primary" id="send" disabled>Gönder</button>
     </form>
-    <p class="hint">Enter ile gönder. Video yoksa transkript metin kartı olarak gösterilir.</p>
+    <p class="hint">Enter ile gönder. Transkript her zaman yandaki panelde; video yüklenemezse sahnede metin kartı gösterilir.</p>
   </section>
 
   <aside>
@@ -207,7 +221,10 @@
   const now = () => performance.now();
   const sys = (id) => catalog[id] || BUILTIN[id] || BUILTIN["SYS-UNSURE"];
 
-  const catalogReady = fetch("/api/catalog")
+  const stage = $("stage");
+  // file:// (ve data:/blob: gibi) şemalarda /api çalışmaz; yalnızca http(s) altında uygulama açılır.
+  const FILE_MODE = location.protocol === "file:" || !/^https?:$/.test(location.protocol);
+  const catalogReady = FILE_MODE ? Promise.resolve() : fetch("/api/catalog")
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
     .then((list) => { if (Array.isArray(list)) list.forEach((c) => { if (c && typeof c.clip_id === "string") catalog[c.clip_id] = c; }); })
     .catch((e) => console.warn("Katalog alınamadı, yerleşik sistem metinleri kullanılıyor:", e.message));
@@ -268,6 +285,7 @@
         if (prep.idx !== front) fadeOutVideo(vids[front]);
         front = prep.idx;
         card.classList.remove("on", "done", "loop");
+        stage.classList.add("video-on");
         current = clip.clip_id;
         return;
       }
@@ -279,6 +297,7 @@
     $("cardKicker").textContent = loop ? "Bekleme döngüsü" : (clip.clip_id + " · " + clip.category + " · video yok, metin kartı");
     $("cardTitle").textContent = clip.title || "";
     $("cardText").textContent = clip.transcript || "";
+    stage.classList.remove("video-on");
     card.classList.remove("done");
     card.classList.toggle("loop", !!loop);
     card.classList.add("on");
@@ -428,6 +447,14 @@
   }
 
   // ---------------------------------------------------------------- olaylar
+  if (FILE_MODE) {  // file:// altında fetch çalışmaz: uyarı göster, gönderimi kapat
+    $("enter").hidden = true;
+    $("fileWarn").hidden = false;
+    $("q").disabled = true;
+    $("send").disabled = true;
+    setNow("Sunucu gerekli");
+    return;
+  }
   $("enter").addEventListener("click", () => { enter().catch(onUnexpected); });
   $("askForm").addEventListener("submit", (ev) => {
     ev.preventDefault();

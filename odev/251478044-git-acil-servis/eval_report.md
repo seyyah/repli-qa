@@ -1,6 +1,6 @@
 # eval_report.md — Git Acil Servis
 
-- **Tarih:** 2026-12-03 14:26
+- **Tarih:** 2026-12-04 03:05
 - **Mod:** `rules` (yalnızca deterministik Katman 1, LLM çağrılmadı)
 - **Altın set:** `tests/golden_eval.json` · 30 soru
 - **Komut:** `python eval.py --mode rules`
@@ -14,7 +14,7 @@
 | Kategori doğruluğu | 80.0% | ≥ %85 | KALDI |
 | Geçersiz clip_id oranı | 0.0% | = %0 | GEÇTİ |
 | Adversarial doğru reddetme | 100.0% | ≥ %90 | GEÇTİ |
-| p95 gecikme | 1 ms | < 2500 ms | GEÇTİ |
+| p95 gecikme | 0 ms | < 2500 ms | GEÇTİ |
 | Tekrar tutarlılığı | 100.0% | = %100 | GEÇTİ |
 
 ## Ek Metrikler
@@ -22,8 +22,8 @@
 | Metrik | Değer |
 |---|---:|
 | Fallback oranı (SYS-* dönen) | 53.3% |
-| p50 gecikme | 1 ms |
-| p95 gecikme | 1 ms |
+| p50 gecikme | 0 ms |
+| p95 gecikme | 0 ms |
 | Karar katmanı: kural | 21 / 30 (70.0%) |
 | Karar katmanı: llm | 0 / 30 (0.0%) |
 | Karar katmanı: fallback | 9 / 30 (30.0%) |
