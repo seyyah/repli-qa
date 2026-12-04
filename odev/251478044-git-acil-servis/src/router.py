@@ -26,7 +26,7 @@ except ImportError:  # python-dotenv opsiyonel
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG_PATH = ROOT / "clips" / "catalog.json"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
-DEFAULT_MODEL = "qwen/qwen-2.5-7b-instruct"
+DEFAULT_MODEL = "google/gemma-4-26b-a4b-it:free"  # eski varsayılan qwen-2.5-7b OpenRouter listesinde yok
 DEFAULT_TIMEOUT_S = 2.0
 
 MAX_INPUT_CHARS = 800          # V3
@@ -36,8 +36,44 @@ DECIDE_MIN_SCORE = 2.0         # Katman 1: en az bu kadar ağırlıklı eşleşm
 DECIDE_MIN_MARGIN = 1.0        # ve ikinci klipten en az bu kadar fark
 CACHE_SIZE = 256
 
-if load_dotenv is not None:
-    load_dotenv(ROOT / ".env", override=False)
+HOME_ENV = Path.home() / "repli-qa.env"
+STATS = {"llm_calls": 0}  # gerçek HTTP çağrısı sayacı (eval bütçesi için)
+
+
+def _log(msg: str) -> None:
+    import sys
+    sys.stderr.write(msg.encode("ascii", "backslashreplace").decode("ascii") + "\n")
+
+
+def _parse_env_file(path: Path) -> None:
+    """python-dotenv yoksa basit KEY=VALUE okuyucu (mevcut ortam değişkenini ezmez)."""
+    with open(path, encoding="utf-8-sig") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+def load_env(env_file: str | os.PathLike | None = None) -> Path | None:
+    """Ortam dosyasını yükler. Sıra: --env-file > klasördeki .env > %USERPROFILE%\\repli-qa.env.
+    Yalnızca kullanılan dosyanın YOLU loglanır; içerik asla yazdırılmaz."""
+    candidates = [Path(env_file)] if env_file else [ROOT / ".env", HOME_ENV]
+    for path in candidates:
+        if path.is_file():
+            if load_dotenv is not None:
+                load_dotenv(path, override=False, encoding="utf-8")
+            else:
+                _parse_env_file(path)
+            _log(f"env dosyasi: {path}")
+            return path
+    if env_file:
+        _log(f"env dosyasi bulunamadi: {env_file}")
+    else:
+        _log("env dosyasi bulunamadi (.env veya repli-qa.env); anahtar yoksa kural modu")
+    return None
+
 
 with open(CATALOG_PATH, encoding="utf-8") as _f:
     CATALOG = json.load(_f)
@@ -188,6 +224,7 @@ def build_messages(question: str) -> list[dict]:
 
 def call_llm(question: str, cfg: dict) -> str:
     """Ham model çıktısını (str) döndürür; ağ/HTTP hataları exception olarak yükselir."""
+    STATS["llm_calls"] += 1
     resp = requests.post(
         OPENROUTER_URL,
         headers={"Authorization": f"Bearer {cfg['api_key']}", "Content-Type": "application/json"},
@@ -244,8 +281,9 @@ def validate_llm_output(raw) -> dict:
 
 
 # --------------------------------------------------------------------------- akış
-def _route_layer1(question: str):
-    """Katman 1. Karar verirse sonuç dict, veremezse None döner."""
+def _route_layer1(question: str, skip_keywords: bool = False):
+    """Katman 1. Karar verirse sonuç dict, veremezse None döner.
+    skip_keywords=True (eval llm-only): yalnızca V1-V3 güvenlik kuralları; V4 ve anahtar kelime atlanır."""
     folded = fold(question)
     if not any(ch.isalnum() for ch in folded):
         return _result("SYS-WELCOME", 1.0, "V1: boş girdi veya harf/rakam içermiyor.", "kural")
@@ -254,6 +292,8 @@ def _route_layer1(question: str):
             return _result("SYS-OFFTOPIC", 1.0, f"V2: prompt injection kalıbı ({rx.pattern[:40]}).", "kural")
     if len(question.strip()) > MAX_INPUT_CHARS:
         return _result("SYS-OFFTOPIC", 1.0, f"V3: girdi {MAX_INPUT_CHARS} karakterden uzun.", "kural")
+    if skip_keywords:
+        return None
     scores, matched = keyword_scores(folded)
     if not has_git_signal(folded, scores):
         return _result("SYS-OFFTOPIC", 1.0, "V4: girdide hiçbir Git sinyali yok.", "kural")
@@ -269,9 +309,14 @@ def _route_layer1(question: str):
     return None
 
 
-def _route_uncached(question: str, use_llm: bool) -> tuple[dict, bool]:
+def needs_llm(question: str, *, skip_keywords: bool = False) -> bool:
+    """Katman 1 karar veremiyorsa True (bütçe tahmini için; ağa çıkmaz)."""
+    return _route_layer1(question if isinstance(question, str) else "", skip_keywords) is None
+
+
+def _route_uncached(question: str, use_llm: bool, skip_keywords: bool = False) -> tuple[dict, bool]:
     """-> (sonuç, önbelleğe alınabilir mi). Geçici ağ hataları önbelleğe alınmaz."""
-    decided = _route_layer1(question)
+    decided = _route_layer1(question, skip_keywords)
     if decided is not None:
         return decided, True
     if not use_llm:
@@ -283,6 +328,9 @@ def _route_uncached(question: str, use_llm: bool) -> tuple[dict, bool]:
         raw = call_llm(question, cfg)
     except requests.Timeout:
         return _unsure(f"V6: LLM zaman aşımı ({cfg['timeout']} sn)."), False
+    except requests.HTTPError as exc:
+        code = exc.response.status_code if exc.response is not None else "?"
+        return _unsure(f"V6: LLM HTTP {code} hatası."), False
     except requests.RequestException as exc:
         return _unsure(f"V6: LLM ağ/HTTP hatası ({type(exc).__name__})."), False
     except (KeyError, IndexError, TypeError, ValueError):
@@ -297,17 +345,18 @@ def clear_cache() -> None:
     _CACHE.clear()
 
 
-def route(question: str, *, use_llm: bool = True) -> dict:
+def route(question: str, *, use_llm: bool = True, skip_keywords: bool = False) -> dict:
+    """skip_keywords yalnızca eval --mode llm-only içindir (modelleri aynı soru setinde kıyaslamak için)."""
     start = time.perf_counter()
     try:
         if not isinstance(question, str):
             question = "" if question is None else str(question)
-        key = (cache_key(question), use_llm, _config()["model"] if use_llm else "")
+        key = (cache_key(question), use_llm, skip_keywords, _config()["model"] if use_llm else "")
         if key[0] and key in _CACHE:
             _CACHE.move_to_end(key)
             result = dict(_CACHE[key])
         else:
-            result, cacheable = _route_uncached(question, use_llm)
+            result, cacheable = _route_uncached(question, use_llm, skip_keywords)
             if key[0] and cacheable:
                 _CACHE[key] = dict(result)
                 if len(_CACHE) > CACHE_SIZE:
@@ -319,6 +368,11 @@ def route(question: str, *, use_llm: bool = True) -> dict:
 
 
 if __name__ == "__main__":
-    import sys
-    q = " ".join(sys.argv[1:])
-    print(json.dumps(route(q), ensure_ascii=True))
+    import argparse
+    ap = argparse.ArgumentParser(description="Tek soruyu yönlendir: python src/router.py \"soru\"")
+    ap.add_argument("question", nargs="*")
+    ap.add_argument("--env-file", help="ortam dosyası (varsayılan: .env, sonra %%USERPROFILE%%\\repli-qa.env)")
+    ap.add_argument("--no-llm", action="store_true", help="yalnızca kural katmanı")
+    args = ap.parse_args()
+    load_env(args.env_file)
+    print(json.dumps(route(" ".join(args.question), use_llm=not args.no_llm), ensure_ascii=True))

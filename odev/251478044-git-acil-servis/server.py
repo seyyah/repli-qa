@@ -1,6 +1,6 @@
 """Git Acil Servis yerel sunucusu (SPEC.md §7). Yalnızca Python standart kütüphanesi.
 
-Kullanım:  python server.py [--port 8000]      -> http://127.0.0.1:8000
+Kullanım:  python server.py [--port 8000] [--env-file YOL]      -> http://127.0.0.1:8000
 Uçlar:     GET /  ·  GET /api/catalog  ·  POST /api/route  ·  GET /clips/media/<dosya>
 """
 from __future__ import annotations
@@ -284,9 +284,11 @@ def make_server(port: int = 8000) -> Server:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Git Acil Servis yerel sunucusu (yalnızca 127.0.0.1)")
     ap.add_argument("--port", type=int, default=8000)
+    ap.add_argument("--env-file", help="ortam dosyası (varsayılan: .env, yoksa %%USERPROFILE%%\\repli-qa.env)")
     args = ap.parse_args(argv)
     if not 0 <= args.port <= 65535:
         ap.error("port 0-65535 aralığında olmalı")
+    router.load_env(args.env_file)  # yalnızca yol loglanır, içerik asla
     srv = make_server(args.port)
     llm = "acik" if os.getenv("OPENROUTER_API_KEY", "").strip() else "kapali (OPENROUTER_API_KEY yok, kural modu)"
     print(f"Git Acil Servis: http://{HOST}:{srv.server_address[1]}  | LLM: {llm}  | Ctrl+C ile durdur", flush=True)
