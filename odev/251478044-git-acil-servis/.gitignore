@@ -1,0 +1,12 @@
+# Gizli anahtarlar asla commit edilmez
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Ham ses kayitlari (yalnizca uretim girdisi, commit edilmez)
+clips/voice_src/
