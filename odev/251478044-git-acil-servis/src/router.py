@@ -35,6 +35,8 @@ MAX_REASON_CHARS = 200
 DECIDE_MIN_SCORE = 2.0         # Katman 1: en az bu kadar ağırlıklı eşleşme
 DECIDE_MIN_MARGIN = 1.0        # ve ikinci klipten en az bu kadar fark
 CACHE_SIZE = 256
+MAX_TOKENS = 512               # v1'de 200'dü: reasoning modelleri bütçeyi düşünmeye harcıyordu
+ROUTER_REV = "v2 (düzeltme sonrası)"  # eval sonuç dosyalarına yazılır; v1 = reasoning düzeltmesi öncesi
 
 HOME_ENV = Path.home() / "repli-qa.env"
 STATS = {"llm_calls": 0}  # gerçek HTTP çağrısı sayacı (eval bütçesi için)
@@ -222,8 +224,16 @@ def build_messages(question: str) -> list[dict]:
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
+class TruncatedResponse(Exception):
+    """Model yanıtı max_tokens sınırında kesildi (finish_reason == "length")."""
+
+
 def call_llm(question: str, cfg: dict) -> str:
-    """Ham model çıktısını (str) döndürür; ağ/HTTP hataları exception olarak yükselir."""
+    """Ham model çıktısını (str) döndürür; ağ/HTTP hataları exception olarak yükselir.
+
+    Reasoning yapan modeller (ör. Nemotron) düşünme adımına token harcayıp yanıtı boş bırakabildiği
+    için reasoning kapatılır ve hariç tutulur; max_tokens bu yüzden 200'den MAX_TOKENS'a çıkarıldı.
+    finish_reason == "length" ise yanıt kesik sayılır ve parse edilmez (SPEC §3 V6)."""
     STATS["llm_calls"] += 1
     resp = requests.post(
         OPENROUTER_URL,
@@ -232,13 +242,17 @@ def call_llm(question: str, cfg: dict) -> str:
             "model": cfg["model"],
             "messages": build_messages(question),
             "temperature": 0,
-            "max_tokens": 200,
+            "max_tokens": MAX_TOKENS,
             "response_format": {"type": "json_object"},
+            "reasoning": {"enabled": False, "exclude": True},
         },
         timeout=cfg["timeout"],
     )
     resp.raise_for_status()
-    return resp.json()["choices"][0]["message"]["content"]
+    choice = resp.json()["choices"][0]
+    if choice.get("finish_reason") == "length":
+        raise TruncatedResponse()
+    return choice["message"]["content"]
 
 
 # --------------------------------------------------------------------------- Katman 3
@@ -326,6 +340,8 @@ def _route_uncached(question: str, use_llm: bool, skip_keywords: bool = False) -
         return _unsure("Katman 1 karar veremedi; OPENROUTER_API_KEY yok, deterministik mod."), True
     try:
         raw = call_llm(question, cfg)
+    except TruncatedResponse:
+        return _unsure("V6: LLM yanıtı kesildi (finish_reason=length)."), False
     except requests.Timeout:
         return _unsure(f"V6: LLM zaman aşımı ({cfg['timeout']} sn)."), False
     except requests.HTTPError as exc:

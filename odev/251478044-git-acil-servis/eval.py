@@ -128,9 +128,14 @@ def run(mode: str, model: str | None, golden: list[dict], min_interval: float, f
     if path.exists() and not fresh:
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
+        if mode != "rules" and data.get("variant") != router.ROUTER_REV:
+            say(f"{path.name} farkli router surumune ait ({data.get('variant')}); bastan kosuluyor")
+            data = None
+    if data is not None:
         say(f"devam: {path.name} ({sum(r['status'] == 'measured' for r in data['results'].values())} soru zaten olculmus)")
     if data is None:
-        data = {"mode": mode, "model": model, "started": datetime.now().isoformat(timespec="seconds"),
+        data = {"mode": mode, "model": model, "variant": router.ROUTER_REV if mode != "rules" else None,
+                "started": datetime.now().isoformat(timespec="seconds"),
                 "timeout_s": router._config()["timeout"] if mode != "rules" else None,
                 "estimated_requests": estimate_requests(golden, mode),
                 "requests": {"http_calls": 0, "http_429": 0, "retries": 0, "timeouts": 0, "http_errors": 0},
@@ -245,7 +250,9 @@ def md_cell(text, limit: int = 90) -> str:
 
 
 def run_label(d: dict) -> str:
-    return d["mode"] if d["mode"] == "rules" else f"{d['mode']} · `{d['model']}`"
+    if d["mode"] == "rules":
+        return d["mode"]
+    return f"{d['mode']} · `{d['model']}`" + (f" · {d['variant']}" if d.get("variant") else "")
 
 
 def load_runs() -> list[dict]:
@@ -256,7 +263,7 @@ def load_runs() -> list[dict]:
         if "results" in d and isinstance(d["results"], dict) and d.get("mode") in MODES:
             d["_file"] = p.name
             runs.append(d)
-    runs.sort(key=lambda d: (MODES.index(d["mode"]), d.get("model") or ""))
+    runs.sort(key=lambda d: (MODES.index(d["mode"]), d.get("model") or "", d.get("variant") or ""))
     return runs
 
 
@@ -303,7 +310,11 @@ def summary_table(runs: list[dict], golden: list[dict]) -> list[str]:
 
 
 def differential(runs: list[dict], mode: str, golden: list[dict]) -> list[str]:
-    group = [d for d in runs if d["mode"] == mode]
+    latest = {}  # model başına en güncel sürüm (v2 > v1)
+    for d in runs:
+        if d["mode"] == mode and (d["model"] not in latest or (d.get("variant") or "") > (latest[d["model"]].get("variant") or "")):
+            latest[d["model"]] = d
+    group = sorted(latest.values(), key=lambda d: d["model"])
     if len(group) < 2:
         return [f"*`{mode}` modunda iki model sonucu yok; kıyas yapılamadı.*", ""]
     a, b = group[0], group[1]
@@ -395,6 +406,11 @@ def render(runs: list[dict], golden: list[dict]) -> str:
         out.append(f"| {label} | " + " | ".join(cells) + " |")
     out += ["", "*EKSİK: koşuda ölçülemeyen soru var (ör. HTTP 429); yüzdeler yalnızca ölçülen sorular üzerinden "
             "hesaplandığı için eşik kararı verilmez.*"]
+    for d in runs:
+        m = metrics(d, golden)
+        if (d.get("variant") or "").startswith("v2") and m["unmeasured"]:
+            out.append(f"- **{run_label(d)}: düzeltme yapıldı, tam ölçülemedi** ({m['n']}/{m['total']} soru; "
+                       f"kalan {m['unmeasured']} soru HTTP 429 nedeniyle ölçülemedi).")
     out += ["", "## İstek Bütçesi ve Hatalar", "",
             "| Mod / Model | Eval timeout | Tahmini istek | Gerçek HTTP çağrısı | 429 | Yeniden deneme | Zaman aşımı | Diğer HTTP hata | Ölçülemedi | SPEC 2 sn'yi aşan LLM yanıtı |",
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]

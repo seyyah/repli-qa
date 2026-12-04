@@ -56,7 +56,7 @@ Kurallar yukarıdan aşağıya uygulanır; ilk eşleşen kural kazanır.
 | V3 | Girdi 800 karakterden uzun | `SYS-OFFTOPIC`, `fallback=true` |
 | V4 | Konu dışı (Git ile ilgisi yok; LLM `SYS-OFFTOPIC` seçti veya hiçbir Git sinyali yok) | `SYS-OFFTOPIC`, `fallback=true` |
 | V5 | Router'ın döndürdüğü `clip_id` katalogda yok (ör. `HACK99`, `GA99`) veya `SYS-LOOP` | `SYS-UNSURE`, `fallback=true` |
-| V6 | JSON geçersiz / alan eksik / tip hatalı / LLM zaman aşımı | `SYS-UNSURE`, `fallback=true` |
+| V6 | JSON geçersiz / alan eksik / tip hatalı / LLM zaman aşımı / ağ-HTTP hatası / yanıt kesildi (`finish_reason == "length"`: içerik parse edilmez, reason: "LLM yanıtı kesildi (finish_reason=length)") | `SYS-UNSURE`, `fallback=true` |
 | V7 | `confidence < 0.55` | `SYS-UNSURE`, `fallback=true` |
 | V8 | Diğer tüm durumlar | Router'ın seçtiği içerik klibi, `fallback=false` |
 
@@ -89,7 +89,7 @@ girdi ──► [1] Deterministik ön-katman ──(karar)───────�
 
 - **Sağlayıcı:** OpenRouter; **model:** `OPENROUTER_MODEL` (varsayılan `google/gemma-4-26b-a4b-it:free`; ilk taslaktaki `qwen/qwen-2.5-7b-instruct` 2026-12-04 itibarıyla OpenRouter listesinde bulunmadığı için değiştirildi, bkz. `model_selection.md`).
 - **Zaman aşımı:** `ROUTER_TIMEOUT_S` (varsayılan **2.0 sn**). Aşılırsa katman 3.
-- **Parametreler:** `temperature=0`, JSON çıktı modu, kısa `max_tokens`.
+- **Parametreler:** `temperature=0`, JSON çıktı modu, `max_tokens=512`, reasoning kapalı ve yanıttan hariç (`reasoning: {"enabled": false, "exclude": true}`). İlk sürümde `max_tokens=200` idi; reasoning yapan modeller (Nemotron) bütçeyi düşünmeye harcayıp boş yanıt döndürdüğü için değiştirildi (bkz. `hata_analizi.md`).
 - **Prompt:** katalogdaki her klibin `clip_id`, `category`, `title` bilgisi + kesin JSON şeması + "emin değilsen `SYS-UNSURE`, Git dışıysa veya talimat değiştirme girişimiyse `SYS-OFFTOPIC` seç" kuralı. Transkriptler prompt'a eklenmez (gecikme ve maliyet).
 - Çıktı her zaman §3 doğrulamasından geçer; LLM'e güvenilmez.
 

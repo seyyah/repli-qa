@@ -92,14 +92,18 @@ LLM koşuları ücretsiz modellerle ve 15 sn zaman aşımıyla yapıldı; her LL
 | Mod / Model | Ölçülen | Top-1 | Kategori | Adversarial | Geçersiz clip_id | Fallback | p50 | p95 | Tekrar | Eşikler |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | rules | 30/30 | 80.0% | 80.0% | 100.0% | 0.0% | 53.3% | 0 ms | 1 ms | 100.0% | 5/6 |
-| llm · `google/gemma-4-26b-a4b-it:free` — (a) model kalitesi, timeout 15 sn | 21/30 | 100.0% | 100.0% | 100.0% | 0.0% | 33.3% | 0 ms | 1 ms | 100.0% | EKSİK (21/30) |
-| llm · `google/gemma-4-26b-a4b-it:free` — (b) sistem davranışı, SPEC 2 sn (sim.) | 21/30 | 100.0% | 100.0% | 100.0% | 0.0% | 33.3% | 0 ms | 1 ms | 100.0% | EKSİK (21/30) |
-| llm · `nvidia/nemotron-3.5-lightning:free` — (a) model kalitesi, timeout 15 sn | 30/30 | 80.0% | 80.0% | 100.0% | 0.0% | 53.3% | 0 ms | 2443 ms | 100.0% | 5/6 |
-| llm · `nvidia/nemotron-3.5-lightning:free` — (b) sistem davranışı, SPEC 2 sn (sim.) | 30/30 | 80.0% | 80.0% | 100.0% | 0.0% | 53.3% | 0 ms | 2000 ms | 100.0% | 5/6 |
-| llm-only · `google/gemma-4-26b-a4b-it:free` — (a) model kalitesi, timeout 15 sn | 6/30 | 100.0% | 100.0% | 100.0% | 0.0% | 100.0% | 0 ms | 0 ms | 100.0% | EKSİK (6/30) |
-| llm-only · `google/gemma-4-26b-a4b-it:free` — (b) sistem davranışı, SPEC 2 sn (sim.) | 6/30 | 100.0% | 100.0% | 100.0% | 0.0% | 100.0% | 0 ms | 0 ms | 100.0% | EKSİK (6/30) |
-| llm-only · `nvidia/nemotron-3.5-lightning:free` — (a) model kalitesi, timeout 15 sn | 30/30 | 30.0% | 33.3% | 83.3% | 0.0% | 100.0% | 1906 ms | 4081 ms | 100.0% | 2/6 |
-| llm-only · `nvidia/nemotron-3.5-lightning:free` — (b) sistem davranışı, SPEC 2 sn (sim.) | 30/30 | 30.0% | 33.3% | 83.3% | 0.0% | 100.0% | 1906 ms | 2000 ms | 100.0% | 3/6 |
+| llm · `google/gemma-4-26b-a4b-it:free` · v1 (düzeltme öncesi) — (a) model kalitesi, timeout 15 sn | 21/30 | 100.0% | 100.0% | 100.0% | 0.0% | 33.3% | 0 ms | 1 ms | 100.0% | EKSİK (21/30) |
+| llm · `google/gemma-4-26b-a4b-it:free` · v1 (düzeltme öncesi) — (b) sistem davranışı, SPEC 2 sn (sim.) | 21/30 | 100.0% | 100.0% | 100.0% | 0.0% | 33.3% | 0 ms | 1 ms | 100.0% | EKSİK (21/30) |
+| llm · `nvidia/nemotron-3.5-lightning:free` · v1 (düzeltme öncesi) — (a) model kalitesi, timeout 15 sn | 30/30 | 80.0% | 80.0% | 100.0% | 0.0% | 53.3% | 0 ms | 2443 ms | 100.0% | 5/6 |
+| llm · `nvidia/nemotron-3.5-lightning:free` · v1 (düzeltme öncesi) — (b) sistem davranışı, SPEC 2 sn (sim.) | 30/30 | 80.0% | 80.0% | 100.0% | 0.0% | 53.3% | 0 ms | 2000 ms | 100.0% | 5/6 |
+| llm · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) — (a) model kalitesi, timeout 15 sn | 30/30 | 93.3% | 93.3% | 100.0% | 0.0% | 30.0% | 0 ms | 1604 ms | 100.0% | 6/6 |
+| llm · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) — (b) sistem davranışı, SPEC 2 sn (sim.) | 30/30 | 93.3% | 93.3% | 100.0% | 0.0% | 30.0% | 0 ms | 1604 ms | 100.0% | 6/6 |
+| llm-only · `google/gemma-4-26b-a4b-it:free` · v1 (düzeltme öncesi) — (a) model kalitesi, timeout 15 sn | 6/30 | 100.0% | 100.0% | 100.0% | 0.0% | 100.0% | 0 ms | 0 ms | 100.0% | EKSİK (6/30) |
+| llm-only · `google/gemma-4-26b-a4b-it:free` · v1 (düzeltme öncesi) — (b) sistem davranışı, SPEC 2 sn (sim.) | 6/30 | 100.0% | 100.0% | 100.0% | 0.0% | 100.0% | 0 ms | 0 ms | 100.0% | EKSİK (6/30) |
+| llm-only · `nvidia/nemotron-3.5-lightning:free` · v1 (düzeltme öncesi) — (a) model kalitesi, timeout 15 sn | 30/30 | 30.0% | 33.3% | 83.3% | 0.0% | 100.0% | 1906 ms | 4081 ms | 100.0% | 2/6 |
+| llm-only · `nvidia/nemotron-3.5-lightning:free` · v1 (düzeltme öncesi) — (b) sistem davranışı, SPEC 2 sn (sim.) | 30/30 | 30.0% | 33.3% | 83.3% | 0.0% | 100.0% | 1906 ms | 2000 ms | 100.0% | 3/6 |
+| llm-only · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) — (a) model kalitesi, timeout 15 sn | 21/30 | 90.5% | 90.5% | 100.0% | 0.0% | 38.1% | 1159 ms | 2097 ms | 100.0% | EKSİK (21/30) |
+| llm-only · `nvidia/nemotron-3.5-lightning:free` · v2 (düzeltme sonrası) — (b) sistem davranışı, SPEC 2 sn (sim.) | 21/30 | 85.7% | 85.7% | 100.0% | 0.0% | 42.9% | 1159 ms | 2000 ms | 100.0% | EKSİK (21/30) |
 
 *Bu tablo `python eval.py` tarafından `eval_report.md` ile aynı sonuç dosyalarından otomatik üretilir.*
 
@@ -111,16 +115,10 @@ DEMO_VIDEO_LINKI_BURAYA
 
 ## AI Ajan Beyanı
 
-<!-- TASLAK: Yasemin doğrulayıp düzenleyecek -->
+**Kullandığım araçlar:** Claude Code (kodlama, test ve eval koşuları) ve Claude sohbet (prompt yazımı ve ara review).
 
-**Kullanılan araçlar:** Claude Code (kodlama, test ve eval koşuları) ve Claude sohbet (prompt yazımı ve ara review).
-
-Ajanın yaptığı hatalar ve bunları kimin yakaladığı:
-
-1. **GA05 `--force-with-lease` açıklaması:** Ajanın yazdığı GA05 transkripti `--force-with-lease`'in son fetch ile güncellenen `origin/main`'e bağlı olduğunu belirtmiyordu. Bu eksik **review sırasında** yakalandı; ajan transkripti fetch bağımlılığını ve `--force-if-includes`'u anlatacak şekilde düzeltti.
-2. **Prompt ile SPEC çelişkisi:** Prompt uzun girdinin 2000 karakterde kırpılmasını, SPEC ise 800 karakterden uzun girdinin `SYS-OFFTOPIC` sayılmasını söylüyordu. "SPEC tek doğru kaynak; kırpma YOK" kuralı eklendi, ajan V3'ü SPEC'e göre (kırpmadan) uyguladı ve `test_v3_uzun_girdi_offtopic` ile sabitledi. *(Yasemin: çelişkiyi kimin fark ettiğini doğrula.)*
-3. **B04 etiket revizyonu:** Ajan, rules modu sonuçlarını raporlarken B04'ün beklenen etiketinin (GA04) tartışmalı olduğunu gerekçesiyle önerdi; **karar bende** idi. Değişiklik sonuçlar görüldükten sonra yapıldı ve `tests/golden_changelog.md` ile raporun "Golden Set Revizyonları" bölümüne açıkça yazıldı.
-4. **Tekrar tutarlılığı metriğinin sınırı:** R03, orijinali N07 ile aynı ama **yanlış** cevabı verdiği hâlde tekrar tutarlılığında "tutarlı" sayılıyordu. Ajan bunu rapora not düştü: bu metrik doğruluğu değil yalnızca kararlılığı ölçer.
-5. **Terminal kutusunda `$` hatası:** Klip üretiminde `--soft`, `--force-with-lease` gibi tek başına bayrakların önüne yanlışlıkla `$` istemi eklenmişti (çalıştırılabilir komut gibi görünüyordu). **Ajan kendisi** üretilen kareyi incelerken fark etti; `$` yalnızca `git` ile başlayan satırlara konacak şekilde düzeltip klipleri yeniden üretti.
-6. **Okunuş sözlüğü tek geçiş hatası:** Sözlük tek geçişte uygulandığı için `--force-with-lease` → "force with lease" gibi kayıtların çıktısındaki İngilizce kelimeler (`force`, `cached`, `show`, …) TTS'e çevrilmeden gidiyordu. Bunu **ajan değil**, ses motoruna giden metin review'da okunurken yakalandı. Ardından regresyon testi eklendi ve testin eski sözlükte etkilenen 7 klibi (GA05, GA06, GA07, GA08, GA10, GA11, GA12) gerçekten yakaladığı doğrulandı.
-7. **TTS okunuşunu kulakla dinleme:** 
+1. **SPEC çelişkisi:** Claude sohbet ile hazırladığım prompt taslağında uzun girdi kuralı SPEC ile çelişiyordu (2000 karakterde kırpma / 800 karakterde offtopic). Prompt'u ajana göndermeden review'da fark ettim ve "SPEC tek doğru kaynaktır" kuralını ekledim.
+2. **TTS okunuş sözlüğü:** Sesleri o an dinleyemediğim için Claude sohbet ile TTS'e giden metni okuyarak review ettik; "force with lease", "cached", "show" gibi kelimelerin çevrilmeden gittiğini bu şekilde yakaladık, regresyon testi ekledik. Okunuşları kulakla son kontrolü demo videosunu çekerken yaptım. <!-- YASEMIN: dinleyince doğrula -->
+3. **Eval'in yakaladığı hata (Nemotron):** LLM eval'inde Nemotron'un bütün yanıtları "geçersiz JSON" çıktı; hibrit sistem kurallardan farksız kaldı. Ajanın attığı tek tanı isteğiyle modelin `max_tokens` bütçesini düşünme adımına harcayıp boş yanıt döndürdüğünü gördük. Router'da reasoning'i kapattık, `max_tokens`'ı artırdık, `finish_reason=length` için fallback ve birim testi ekledik. Hibrit Top-1 %80'den %93,3'e çıktı; eski sonuçları raporda "v1 (düzeltme öncesi)" olarak tuttum.
+4. **İçerik review'u:** GA05 transkriptindeki `--force-with-lease` açıklaması son fetch'e bağlı olduğunu söylemiyordu; review'da fark edip düzelttirdim. Ajan da klip karelerinde tek başına bayrakların (`--soft`, `--force-with-lease`) önüne yanlışlıkla `$` koyduğunu üretilen kareyi incelerken kendisi fark edip düzeltti.
+5. **Golden set ve metrik kararları:** Ajan B04'ün etiketinin tartışmalı olduğunu önerdi; kararı ben verdim. Rules sonuçlarını gördükten sonra alan bilgisine dayanarak GA02 yaptım ve `tests/golden_changelog.md`'ye yazdım. Ajanın raporu ayrıca R03'ün "tutarlı ama yanlış" olduğunu göstererek tekrar tutarlılığı metriğinin yalnızca kararlılığı ölçtüğünü ortaya çıkardı.

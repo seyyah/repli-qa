@@ -144,6 +144,28 @@ def test_v6_bozuk_json_fallback(monkeypatch, raw):
     assert r["reason"].startswith("V6")
 
 
+def test_v6_finish_reason_length_kesik_yanit_fallback(monkeypatch):
+    # Reasoning modeli bütçeyi düşünmeye harcayıp kesilirse içerik (geçerli JSON olsa bile) parse edilmez.
+    resp = mock.Mock()
+    resp.raise_for_status.return_value = None
+    resp.json.return_value = {"choices": [{"finish_reason": "length", "message": {
+        "content": '{"clip_id": "GA03", "category": "birlestirme", "confidence": 0.9, "reason": "x", "fallback": false}'}}]}
+    monkeypatch.setattr(router.requests, "post", mock.Mock(return_value=resp))
+    r = router.route(AMBIGUOUS)
+    assert r["clip_id"] == "SYS-UNSURE" and r["fallback"] is True and r["layer"] == "fallback"
+    assert "LLM yanıtı kesildi (finish_reason=length)" in r["reason"]
+    assert_schema(r)
+
+
+def test_istek_reasoning_kapali_ve_max_tokens(monkeypatch):
+    post = llm_returns(monkeypatch, '{"clip_id": "GA03", "category": "birlestirme", '
+                                    '"confidence": 0.8, "reason": "x", "fallback": false}')
+    router.route(AMBIGUOUS)
+    body = post.call_args.kwargs["json"]
+    assert body["reasoning"] == {"enabled": False, "exclude": True}
+    assert body["max_tokens"] == router.MAX_TOKENS >= 400
+
+
 def test_v6_timeout_fallback(monkeypatch):
     monkeypatch.setattr(router.requests, "post", mock.Mock(side_effect=requests.Timeout()))
     r = router.route(AMBIGUOUS)

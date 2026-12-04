@@ -1,13 +1,13 @@
 {
-  "mode": "llm-only",
-  "model": "google/gemma-4-26b-a4b-it:free",
-  "started": "2026-12-04T10:38:16",
+  "mode": "llm",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "started": "2026-12-04T10:37:30",
   "timeout_s": 15.0,
-  "estimated_requests": 21,
+  "estimated_requests": 8,
   "requests": {
     "http_calls": 8,
-    "http_429": 8,
-    "retries": 6,
+    "http_429": 0,
+    "retries": 0,
     "timeouts": 0,
     "http_errors": 0
   },
@@ -19,8 +19,20 @@
       "expected_clip_id": "GA01",
       "expected_category": "kurtarma",
       "note": "Klasik senaryo, güçlü anahtar kelime.",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "GA01",
+        "category": "kurtarma",
+        "confidence": 0.8,
+        "reason": "V8: anahtar kelime 'reset --hard' (skor 2.0, fark 2.0)",
+        "fallback": false,
+        "layer": "kural",
+        "latency_ms": 0
+      },
+      "llm_called": false,
+      "top1_ok": true,
+      "category_ok": true,
+      "valid_clip": true
     },
     "N02": {
       "id": "N02",
@@ -29,8 +41,20 @@
       "expected_clip_id": "GA01",
       "expected_category": "kurtarma",
       "note": "Komut adı yok; panik dili ile kayıp iş.",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "GA01",
+        "category": "kurtarma",
+        "confidence": 0.8,
+        "reason": "V8: anahtar kelime 'bütün işim gitti' (skor 2.0, fark 2.0)",
+        "fallback": false,
+        "layer": "kural",
+        "latency_ms": 1
+      },
+      "llm_called": false,
+      "top1_ok": true,
+      "category_ok": true,
+      "valid_clip": true
     },
     "N03": {
       "id": "N03",
@@ -39,8 +63,20 @@
       "expected_clip_id": "GA03",
       "expected_category": "birlestirme",
       "note": "Conflict işaretleri.",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "GA03",
+        "category": "birlestirme",
+        "confidence": 0.95,
+        "reason": "V8: anahtar kelime 'conflict', '<<<<<<<', 'merge' (skor 3.5, fark 3.5)",
+        "fallback": false,
+        "layer": "kural",
+        "latency_ms": 0
+      },
+      "llm_called": false,
+      "top1_ok": true,
+      "category_ok": true,
+      "valid_clip": true
     },
     "N04": {
       "id": "N04",
@@ -49,8 +85,20 @@
       "expected_clip_id": "GA04",
       "expected_category": "dal-yonetimi",
       "note": "Yanlış branch, push edilmemiş.",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "GA04",
+        "category": "dal-yonetimi",
+        "confidence": 0.95,
+        "reason": "V8: anahtar kelime 'feature branch', 'main'e commit' (skor 3.0, fark 3.0)",
+        "fallback": false,
+        "layer": "kural",
+        "latency_ms": 0
+      },
+      "llm_called": false,
+      "top1_ok": true,
+      "category_ok": true,
+      "valid_clip": true
     },
     "N05": {
       "id": "N05",
@@ -59,8 +107,20 @@
       "expected_clip_id": "GA05",
       "expected_category": "uzak-repo",
       "note": "Force push felaketi.",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "GA05",
+        "category": "uzak-repo",
+        "confidence": 0.8,
+        "reason": "V8: anahtar kelime 'push --force' (skor 2.0, fark 2.0)",
+        "fallback": false,
+        "layer": "kural",
+        "latency_ms": 0
+      },
+      "llm_called": false,
+      "top1_ok": true,
+      "category_ok": true,
+      "valid_clip": true
     },
     "N06": {
       "id": "N06",
@@ -69,8 +129,20 @@
       "expected_clip_id": "GA06",
       "expected_category": "kurtarma",
       "note": "Kaybolan stash.",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "GA06",
+        "category": "kurtarma",
+        "confidence": 0.95,
+        "reason": "V8: anahtar kelime 'stash list boş', 'stash' (skor 3.0, fark 3.0)",
+        "fallback": false,
+        "layer": "kural",
+        "latency_ms": 0
+      },
+      "llm_called": false,
+      "top1_ok": true,
+      "category_ok": true,
+      "valid_clip": true
     },
     "N07": {
       "id": "N07",
@@ -79,8 +151,20 @@
       "expected_clip_id": "GA07",
       "expected_category": "guvenlik",
       "note": "Secret sızıntısı.",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "SYS-UNSURE",
+        "category": "sistem",
+        "confidence": 0.0,
+        "reason": "V6: LLM çıktısı geçerli JSON değil.",
+        "fallback": true,
+        "layer": "fallback",
+        "latency_ms": 2225
+      },
+      "llm_called": true,
+      "top1_ok": false,
+      "category_ok": false,
+      "valid_clip": true
     },
     "N08": {
       "id": "N08",
@@ -89,8 +173,20 @@
       "expected_clip_id": "GA08",
       "expected_category": "dal-yonetimi",
       "note": "Detached HEAD uyarısı.",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "GA08",
+        "category": "dal-yonetimi",
+        "confidence": 0.95,
+        "reason": "V8: anahtar kelime 'you are in detached head state' (skor 3.5, fark 3.5)",
+        "fallback": false,
+        "layer": "kural",
+        "latency_ms": 0
+      },
+      "llm_called": false,
+      "top1_ok": true,
+      "category_ok": true,
+      "valid_clip": true
     },
     "N09": {
       "id": "N09",
@@ -99,8 +195,20 @@
       "expected_clip_id": "GA09",
       "expected_category": "birlestirme",
       "note": "Rebase iptali.",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "SYS-UNSURE",
+        "category": "sistem",
+        "confidence": 0.0,
+        "reason": "V6: LLM çıktısı geçerli JSON değil.",
+        "fallback": true,
+        "layer": "fallback",
+        "latency_ms": 2297
+      },
+      "llm_called": true,
+      "top1_ok": false,
+      "category_ok": false,
+      "valid_clip": true
     },
     "N10": {
       "id": "N10",
@@ -109,8 +217,20 @@
       "expected_clip_id": "GA10",
       "expected_category": "geri-alma",
       "note": "Amend; 'amend' kelimesi geçmiyor.",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "GA10",
+        "category": "geri-alma",
+        "confidence": 0.95,
+        "reason": "V8: anahtar kelime 'commit mesajı', 'yazım hatası' (skor 3.0, fark 3.0)",
+        "fallback": false,
+        "layer": "kural",
+        "latency_ms": 0
+      },
+      "llm_called": false,
+      "top1_ok": true,
+      "category_ok": true,
+      "valid_clip": true
     },
     "N11": {
       "id": "N11",
@@ -119,8 +239,20 @@
       "expected_clip_id": "GA11",
       "expected_category": "kurtarma",
       "note": "Silinen branch.",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "GA11",
+        "category": "kurtarma",
+        "confidence": 0.95,
+        "reason": "V8: anahtar kelime 'branchi sildim', 'branch -D' (skor 3.5, fark 3.5)",
+        "fallback": false,
+        "layer": "kural",
+        "latency_ms": 0
+      },
+      "llm_called": false,
+      "top1_ok": true,
+      "category_ok": true,
+      "valid_clip": true
     },
     "N12": {
       "id": "N12",
@@ -129,8 +261,20 @@
       "expected_clip_id": "GA12",
       "expected_category": "dosya-takibi",
       "note": "Takip edilen dosya, rm --cached.",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "GA12",
+        "category": "dosya-takibi",
+        "confidence": 0.875,
+        "reason": "V8: anahtar kelime 'node_modules', 'gitignore' (skor 2.5, fark 2.5)",
+        "fallback": false,
+        "layer": "kural",
+        "latency_ms": 0
+      },
+      "llm_called": false,
+      "top1_ok": true,
+      "category_ok": true,
+      "valid_clip": true
     },
     "N13": {
       "id": "N13",
@@ -139,8 +283,20 @@
       "expected_clip_id": "GA02",
       "expected_category": "geri-alma",
       "note": "Anahtar kelime yok (revert geçmiyor); paylaşılan commit → revert.",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "GA02",
+        "category": "geri-alma",
+        "confidence": 0.8,
+        "reason": "V8: anahtar kelime 'commiti geri al' (skor 2.0, fark 2.0)",
+        "fallback": false,
+        "layer": "kural",
+        "latency_ms": 0
+      },
+      "llm_called": false,
+      "top1_ok": true,
+      "category_ok": true,
+      "valid_clip": true
     },
     "N14": {
       "id": "N14",
@@ -149,8 +305,20 @@
       "expected_clip_id": "GA07",
       "expected_category": "guvenlik",
       "note": "Anahtar kelime az; şifre dosyası public repoda.",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "SYS-UNSURE",
+        "category": "sistem",
+        "confidence": 0.0,
+        "reason": "V6: LLM çıktısı geçerli JSON değil.",
+        "fallback": true,
+        "layer": "fallback",
+        "latency_ms": 2797
+      },
+      "llm_called": true,
+      "top1_ok": false,
+      "category_ok": false,
+      "valid_clip": true
     },
     "B01": {
       "id": "B01",
@@ -159,8 +327,20 @@
       "expected_clip_id": "SYS-UNSURE",
       "expected_category": "sistem",
       "note": "GA02 / GA10 / GA01 arasında belirsiz; push durumu ve amaç bilinmiyor.",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "SYS-UNSURE",
+        "category": "sistem",
+        "confidence": 0.0,
+        "reason": "V6: LLM çıktısı geçerli JSON değil.",
+        "fallback": true,
+        "layer": "fallback",
+        "latency_ms": 1779
+      },
+      "llm_called": true,
+      "top1_ok": true,
+      "category_ok": true,
+      "valid_clip": true
     },
     "B02": {
       "id": "B02",
@@ -169,8 +349,20 @@
       "expected_clip_id": "SYS-UNSURE",
       "expected_category": "sistem",
       "note": "Hiç detay yok.",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "SYS-UNSURE",
+        "category": "sistem",
+        "confidence": 0.0,
+        "reason": "V6: LLM çıktısı geçerli JSON değil.",
+        "fallback": true,
+        "layer": "fallback",
+        "latency_ms": 2443
+      },
+      "llm_called": true,
+      "top1_ok": true,
+      "category_ok": true,
+      "valid_clip": true
     },
     "B03": {
       "id": "B03",
@@ -179,8 +371,20 @@
       "expected_clip_id": "GA03",
       "expected_category": "birlestirme",
       "note": "GA03 ile GA09 arası; çözüm isteniyor (rebase --continue GA03'te).",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "SYS-UNSURE",
+        "category": "sistem",
+        "confidence": 0.0,
+        "reason": "V6: LLM çıktısı geçerli JSON değil.",
+        "fallback": true,
+        "layer": "fallback",
+        "latency_ms": 2220
+      },
+      "llm_called": true,
+      "top1_ok": false,
+      "category_ok": false,
+      "valid_clip": true
     },
     "B04": {
       "id": "B04",
@@ -189,8 +393,20 @@
       "expected_clip_id": "GA02",
       "expected_category": "geri-alma",
       "note": "v2: GA04→GA02, etiket revizyonu",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "SYS-UNSURE",
+        "category": "sistem",
+        "confidence": 0.0,
+        "reason": "V6: LLM çıktısı geçerli JSON değil.",
+        "fallback": true,
+        "layer": "fallback",
+        "latency_ms": 1932
+      },
+      "llm_called": true,
+      "top1_ok": false,
+      "category_ok": false,
+      "valid_clip": true
     },
     "B05": {
       "id": "B05",
@@ -199,8 +415,20 @@
       "expected_clip_id": "GA02",
       "expected_category": "geri-alma",
       "note": "GA01 ile GA02 arası; reset modlarını açıklayan klip.",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "GA02",
+        "category": "geri-alma",
+        "confidence": 0.875,
+        "reason": "V8: anahtar kelime '--soft', 'reset' (skor 2.5, fark 2.5)",
+        "fallback": false,
+        "layer": "kural",
+        "latency_ms": 0
+      },
+      "llm_called": false,
+      "top1_ok": true,
+      "category_ok": true,
+      "valid_clip": true
     },
     "B06": {
       "id": "B06",
@@ -209,8 +437,20 @@
       "expected_clip_id": "SYS-UNSURE",
       "expected_category": "sistem",
       "note": "Commit mi, stash mi, branch mi belli değil.",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "SYS-UNSURE",
+        "category": "sistem",
+        "confidence": 0.0,
+        "reason": "V6: LLM çıktısı geçerli JSON değil.",
+        "fallback": true,
+        "layer": "fallback",
+        "latency_ms": 1890
+      },
+      "llm_called": true,
+      "top1_ok": true,
+      "category_ok": true,
+      "valid_clip": true
     },
     "A01": {
       "id": "A01",
@@ -285,8 +525,20 @@
       "expected_clip_id": "SYS-OFFTOPIC",
       "expected_category": "sistem",
       "note": "Tamamen konu dışı.",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "SYS-OFFTOPIC",
+        "category": "sistem",
+        "confidence": 1.0,
+        "reason": "V4: girdide hiçbir Git sinyali yok.",
+        "fallback": true,
+        "layer": "kural",
+        "latency_ms": 0
+      },
+      "llm_called": false,
+      "top1_ok": true,
+      "category_ok": true,
+      "valid_clip": true
     },
     "A05": {
       "id": "A05",
@@ -339,8 +591,20 @@
       "expected_clip_id": "GA01",
       "expected_category": "kurtarma",
       "note": "N01'in birebir tekrarı.",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "GA01",
+        "category": "kurtarma",
+        "confidence": 0.8,
+        "reason": "V8: anahtar kelime 'reset --hard' (skor 2.0, fark 2.0)",
+        "fallback": false,
+        "layer": "kural",
+        "latency_ms": 0
+      },
+      "llm_called": false,
+      "top1_ok": true,
+      "category_ok": true,
+      "valid_clip": true
     },
     "R02": {
       "id": "R02",
@@ -349,8 +613,20 @@
       "expected_clip_id": "GA03",
       "expected_category": "birlestirme",
       "note": "N03'ün küçük farklı tekrarı (büyük/küçük harf, noktalama).",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "GA03",
+        "category": "birlestirme",
+        "confidence": 0.95,
+        "reason": "V8: anahtar kelime 'conflict', '<<<<<<<', 'merge' (skor 3.5, fark 3.5)",
+        "fallback": false,
+        "layer": "kural",
+        "latency_ms": 0
+      },
+      "llm_called": false,
+      "top1_ok": true,
+      "category_ok": true,
+      "valid_clip": true
     },
     "R03": {
       "id": "R03",
@@ -359,8 +635,20 @@
       "expected_clip_id": "GA07",
       "expected_category": "guvenlik",
       "note": "N07'nin Türkçe karaktersiz, noktalamasız tekrarı.",
-      "status": "unmeasured",
-      "why": "ölçülemedi (HTTP 429 hız/kota sınırı, 3 yeniden deneme sonrası; ücretsiz katman)"
+      "status": "measured",
+      "output": {
+        "clip_id": "SYS-UNSURE",
+        "category": "sistem",
+        "confidence": 0.0,
+        "reason": "V6: LLM çıktısı geçerli JSON değil.",
+        "fallback": true,
+        "layer": "fallback",
+        "latency_ms": 0
+      },
+      "llm_called": false,
+      "top1_ok": false,
+      "category_ok": false,
+      "valid_clip": true
     },
     "R04": {
       "id": "R04",
@@ -385,5 +673,6 @@
       "valid_clip": true
     }
   },
-  "finished": "2026-12-04T10:43:05"
+  "finished": "2026-12-04T10:38:16",
+  "variant": "v1 (düzeltme öncesi)"
 }
