@@ -27,11 +27,13 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pronunciation import apply_pronunciation, compile_pronunciation, load_pronunciation  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "clips" / "catalog.json"
 MEDIA_DIR = ROOT / "clips" / "media"
 VOICE_DIR = ROOT / "clips" / "voice_src"
-PRONUNCIATION = ROOT / "tools" / "pronunciation.json"
 
 FPS = 10
 SAMPLE_RATE = 24000
@@ -74,32 +76,6 @@ def font(kind: str, size: int):
         if Path(path).exists():
             return ImageFont.truetype(path, size)
     return ImageFont.load_default(size=size)
-
-
-# ----------------------------------------------------------------------------- okunuş sözlüğü
-_WORD = "0-9A-Za-zÇĞİÖŞÜçğıöşü"
-
-
-def load_pronunciation(path: Path = PRONUNCIATION) -> dict:
-    with open(path, encoding="utf-8") as f:
-        data = json.load(f)
-    return {k: v for k, v in data.items() if not k.startswith("_")}
-
-
-def compile_pronunciation(table: dict):
-    keys = sorted(table, key=len, reverse=True)  # aynı konumda en uzun anahtar kazanır
-    parts = []
-    for k in keys:
-        pre = f"(?<![{_WORD}])" if k[0].isalnum() else ""
-        post = f"(?![{_WORD}])" if k[-1].isalnum() else ""
-        parts.append(pre + re.escape(k) + post)
-    lookup = {k.lower(): v for k, v in table.items()}
-    return re.compile("|".join(parts), re.IGNORECASE), lookup
-
-
-def apply_pronunciation(text: str, compiled) -> str:
-    rx, lookup = compiled
-    return rx.sub(lambda m: lookup.get(m.group(0).lower(), m.group(0)), text)
 
 
 # ----------------------------------------------------------------------------- ses

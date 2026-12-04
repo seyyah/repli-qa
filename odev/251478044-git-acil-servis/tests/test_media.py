@@ -1,7 +1,9 @@
 """Klip medyası testleri. Ağa çıkmaz; ffmpeg gerektirmez (ffprobe testleri yoksa atlanır)."""
 import json
+import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -47,6 +49,29 @@ def test_pronunciation_gecerli_json():
     assert isinstance(data, dict) and data
     for k, v in data.items():
         assert isinstance(k, str) and k and isinstance(v, str)
+
+
+sys.path.insert(0, str(ROOT / "tools"))
+from pronunciation import apply_pronunciation, compile_pronunciation, load_pronunciation  # noqa: E402
+
+# Sözlük tek geçişte uygulanır: bir kaydın çıktısında İngilizce kelime kalırsa bir daha çevrilmez.
+LEFTOVER_WORDS = ["with", "lease", "cached", "show", "heads", "clear", "detached", "was",
+                  "force", "push", "commit", "merge", "branch"]
+LEFTOVER_RX = re.compile(r"(?<![0-9A-Za-zÇĞİÖŞÜçğıöşü])(" + "|".join(LEFTOVER_WORDS) +
+                         r")(?![0-9A-Za-zÇĞİÖŞÜçğıöşü])", re.IGNORECASE)
+
+
+@pytest.mark.parametrize("cid", IDS)
+def test_sozluk_sonrasi_ingilizce_kelime_kalmaz(cid):
+    spoken = apply_pronunciation(BY_ID[cid]["transcript"], compile_pronunciation(load_pronunciation()))
+    left = sorted({m.group(1).lower() for m in LEFTOVER_RX.finditer(spoken)})
+    assert not left, f"{cid}: TTS metninde çevrilmemiş kelime(ler) {left}"
+
+
+def test_sozluk_tek_gecis_cikti_dogrudan_kontrol():
+    # Her sözlük değeri de kendi başına bu kelimeleri içermemeli (tek geçiş nedeniyle düzeltilmez).
+    for key, value in load_pronunciation().items():
+        assert not LEFTOVER_RX.search(value), f"{key!r} -> {value!r}"
 
 
 def test_toplam_boyut_25mb_alti():

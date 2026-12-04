@@ -190,7 +190,7 @@
         "--force-if-includes"
       ],
       "media": "clips/media/GA05.mp4",
-      "duration_s": 46.4
+      "duration_s": 46.8
     },
     {
       "clip_id": "GA06",
@@ -265,7 +265,7 @@
         "git push --force-with-lease"
       ],
       "media": "clips/media/GA07.mp4",
-      "duration_s": 38.2
+      "duration_s": 39.0
     },
     {
       "clip_id": "GA08",
@@ -296,7 +296,7 @@
         "git branch kurtarilan <hash>"
       ],
       "media": "clips/media/GA08.mp4",
-      "duration_s": 34.7
+      "duration_s": 34.6
     },
     {
       "clip_id": "GA09",
@@ -362,7 +362,7 @@
         "git push --force-with-lease"
       ],
       "media": "clips/media/GA10.mp4",
-      "duration_s": 40.1
+      "duration_s": 40.5
     },
     {
       "clip_id": "GA11",
@@ -431,7 +431,7 @@
         "git check-ignore -v dosya"
       ],
       "media": "clips/media/GA12.mp4",
-      "duration_s": 38.8
+      "duration_s": 39.7
     },
     {
       "clip_id": "SYS-LOOP",
