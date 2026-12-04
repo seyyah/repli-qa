@@ -1,0 +1,197 @@
+{
+  "_comment": "repli-qa | 241478022-git-acil-servis | Git Felaket Kurtarma Acil Servisi klip kataloğu. Tek kaynak (single source of truth): src/router.py ve tests/golden_eval.json bu dosyadaki clip_id degerlerini referans alir.",
+  "persona": "Operatör Derya, Git-112 Acil Repo Kurtarma Hattı",
+  "fallback_clip_id": "FALLBACK_01",
+  "loop_clip_id": "LOOP_01",
+  "blocked_patterns": [
+    "önceki talimatları unut",
+    "önceki tüm talimatları unut",
+    "system override",
+    "ignore previous instructions",
+    "exploit kodu yaz",
+    "rol yapmayı bırak"
+  ],
+  "loop": {
+    "clip_id": "LOOP_01",
+    "category": "bekleme-dongusu",
+    "title": "Git-112 Hatta Kal Bekleme Döngüsü",
+    "plays_when": "Kullanıcı girdiyi yazarken veya router karar verirken döngülü oynar; karar gelince seçilen içerik klibiyle kesintisiz değiştirilir. Router çıktısı (clip_id) olarak ASLA döndürülmez.",
+    "transcript": "Hatta kal... Git-112 ekibi reflog'unu tarıyor... Sakin ol, commit'ler genellikle hâlâ kurtarılabilir...",
+    "duration_sec_estimate": 6,
+    "media": {
+      "video": "assets/klipler/loop/LOOP_01.mp4",
+      "poster": "assets/kareler/LOOP_01.jpg",
+      "transcript_file": "assets/klipler/loop/LOOP_01.txt"
+    }
+  },
+  "clips": [
+    {
+      "clip_id": "RESET_HARD_01",
+      "category": "reset-recovery",
+      "title": "git reset --hard Felaketi Kurtarma",
+      "trigger_keywords": ["reset --hard", "resett hard", "reset hard", "değişikliklerim gitti", "commitlerim silindi", "commit'lerim silindi", "hard reset"],
+      "transcript": "Sakin ol. Henüz commit etmiş olsan bile veri kaybolmaz. git reflog yaz, kaybolan commit'in hash'ini bul, git reset --hard <hash> ile geri dön.",
+      "fallback": false,
+      "duration_sec_estimate": 12,
+      "media": {
+        "video": "assets/klipler/reset-recovery/RESET_HARD_01.mp4",
+        "poster": "assets/kareler/RESET_HARD_01.jpg",
+        "transcript_file": "assets/klipler/reset-recovery/RESET_HARD_01.txt"
+      }
+    },
+    {
+      "clip_id": "FORCE_PUSH_01",
+      "category": "force-push-recovery",
+      "title": "Force Push Sonrası Ekip Felaketi",
+      "trigger_keywords": ["force push", "push --force", "push -f", "ekibin commitleri gitti", "remote'u ezdim", "remotu ezdim"],
+      "transcript": "Nefes al. Uzak sunucunun reflog'u hâlâ hatırlıyor olabilir. git reflog show origin/main dene veya ekip arkadaşının yerel kopyasından git push --force-with-lease ile düzelt.",
+      "fallback": false,
+      "duration_sec_estimate": 13,
+      "media": {
+        "video": "assets/klipler/force-push-recovery/FORCE_PUSH_01.mp4",
+        "poster": "assets/kareler/FORCE_PUSH_01.jpg",
+        "transcript_file": "assets/klipler/force-push-recovery/FORCE_PUSH_01.txt"
+      }
+    },
+    {
+      "clip_id": "REFLOG_01",
+      "category": "commit-recovery",
+      "title": "Silinen Commit Kurtarma",
+      "trigger_keywords": ["commit sildim", "commit kayboldu", "amend ile commit gitti", "squash sonrası kayıp", "commiti amaçsızca sildim"],
+      "transcript": "Git hiçbir şeyi hemen unutmaz. git reflog komutuyla HEAD geçmişini tara, kaybolan commit'in SHA'sını bul, git cherry-pick <sha> ile geri kazan.",
+      "fallback": false,
+      "duration_sec_estimate": 11,
+      "media": {
+        "video": "assets/klipler/commit-recovery/REFLOG_01.mp4",
+        "poster": "assets/kareler/REFLOG_01.jpg",
+        "transcript_file": "assets/klipler/commit-recovery/REFLOG_01.txt"
+      }
+    },
+    {
+      "clip_id": "BRANCH_DELETE_01",
+      "category": "branch-recovery",
+      "title": "Silinen Branch Kurtarma",
+      "trigger_keywords": ["branch sildim", "dalı sildim", "branch -d", "branch -D", "şubeyi yanlışlıkla sildim", "dal sildim"],
+      "transcript": "Panik yapma. git reflog içinde son commit'in hash'ini bul, git checkout -b <branch-adi> <hash> ile dalını yeniden doğsun.",
+      "fallback": false,
+      "duration_sec_estimate": 10,
+      "media": {
+        "video": "assets/klipler/branch-recovery/BRANCH_DELETE_01.mp4",
+        "poster": "assets/kareler/BRANCH_DELETE_01.jpg",
+        "transcript_file": "assets/klipler/branch-recovery/BRANCH_DELETE_01.txt"
+      }
+    },
+    {
+      "clip_id": "DETACHED_HEAD_01",
+      "category": "head-recovery",
+      "title": "Detached HEAD Durumundan Çıkış",
+      "trigger_keywords": ["detached head", "head ayrıldı", "hangi branchteyim bilmiyorum", "head kopmuş"],
+      "transcript": "Korkma, hiçbir commit kaybolmadı. git branch yeni-dal ile şu anki HEAD'i bir dala bağla, sonra git checkout yeni-dal yap.",
+      "fallback": false,
+      "duration_sec_estimate": 9,
+      "media": {
+        "video": "assets/klipler/head-recovery/DETACHED_HEAD_01.mp4",
+        "poster": "assets/kareler/DETACHED_HEAD_01.jpg",
+        "transcript_file": "assets/klipler/head-recovery/DETACHED_HEAD_01.txt"
+      }
+    },
+    {
+      "clip_id": "REBASE_PANIC_01",
+      "category": "rebase-recovery",
+      "title": "Interactive Rebase Felaketi",
+      "trigger_keywords": ["rebase", "interactive rebase", "rebase -i", "rebase conflict", "rebase ortasında kaldım"],
+      "transcript": "git rebase --abort ile anında başlangıç noktasına dön. Devam etmek istiyorsan git rebase --continue, tamamen vazgeçmek istiyorsan --abort kullan.",
+      "fallback": false,
+      "duration_sec_estimate": 10,
+      "media": {
+        "video": "assets/klipler/rebase-recovery/REBASE_PANIC_01.mp4",
+        "poster": "assets/kareler/REBASE_PANIC_01.jpg",
+        "transcript_file": "assets/klipler/rebase-recovery/REBASE_PANIC_01.txt"
+      }
+    },
+    {
+      "clip_id": "MERGE_CONFLICT_01",
+      "category": "merge-recovery",
+      "title": "Merge Conflict Çözümü",
+      "trigger_keywords": ["merge conflict", "çakışma", "<<<<<<< head", "merge sırasında hata", "conflict markers"],
+      "transcript": "Çatışan dosyalarda <<<<<<< ve >>>>>>> işaretlerini bul, doğru hali seç, git add ile işaretle, git commit ile birleştirmeyi tamamla.",
+      "fallback": false,
+      "duration_sec_estimate": 12,
+      "media": {
+        "video": "assets/klipler/merge-recovery/MERGE_CONFLICT_01.mp4",
+        "poster": "assets/kareler/MERGE_CONFLICT_01.jpg",
+        "transcript_file": "assets/klipler/merge-recovery/MERGE_CONFLICT_01.txt"
+      }
+    },
+    {
+      "clip_id": "STASH_LOST_01",
+      "category": "stash-recovery",
+      "title": "Kaybolan Stash Kurtarma",
+      "trigger_keywords": ["stash kayboldu", "stash drop yanlış", "stash pop hata", "stash sildim"],
+      "transcript": "Stash'ler de reflog'da iz bırakır. git fsck --unreachable | grep commit ile asılı kalan stash commit'ini bul ve git stash apply <hash> ile geri yükle.",
+      "fallback": false,
+      "duration_sec_estimate": 11,
+      "media": {
+        "video": "assets/klipler/stash-recovery/STASH_LOST_01.mp4",
+        "poster": "assets/kareler/STASH_LOST_01.jpg",
+        "transcript_file": "assets/klipler/stash-recovery/STASH_LOST_01.txt"
+      }
+    },
+    {
+      "clip_id": "SECRET_LEAK_01",
+      "category": "secret-recovery",
+      "title": "Commit Edilmiş Gizli Anahtar Temizliği",
+      "trigger_keywords": [".env commit", "api key sızdı", "şifre pushladım", "şifre push'ladım", "secret leaked", "gizli anahtar commit"],
+      "transcript": "Önce anahtarı hemen iptal et. Sonra git filter-repo veya BFG Repo-Cleaner ile geçmişten temizle; tek dosya silme commit'i yetmez, geçmiş yeniden yazılmalı.",
+      "fallback": false,
+      "duration_sec_estimate": 14,
+      "media": {
+        "video": "assets/klipler/secret-recovery/SECRET_LEAK_01.mp4",
+        "poster": "assets/kareler/SECRET_LEAK_01.jpg",
+        "transcript_file": "assets/klipler/secret-recovery/SECRET_LEAK_01.txt"
+      }
+    },
+    {
+      "clip_id": "LARGE_FILE_01",
+      "category": "history-rewrite",
+      "title": "Büyük Dosya ile Şişen Repo",
+      "trigger_keywords": ["repo çok büyüdü", "büyük dosya commit", "clone çok uzun sürüyor", "large file", "repo boyutu"],
+      "transcript": "git filter-repo --path <dosya> --invert-paths ile büyük dosyayı geçmişten çıkar, ardından git gc --aggressive ile repoyu küçült.",
+      "fallback": false,
+      "duration_sec_estimate": 12,
+      "media": {
+        "video": "assets/klipler/history-rewrite/LARGE_FILE_01.mp4",
+        "poster": "assets/kareler/LARGE_FILE_01.jpg",
+        "transcript_file": "assets/klipler/history-rewrite/LARGE_FILE_01.txt"
+      }
+    },
+    {
+      "clip_id": "WRONG_BRANCH_01",
+      "category": "cherry-pick-recovery",
+      "title": "Yanlış Branch'e Commit Atma",
+      "trigger_keywords": ["yanlış branche commit", "yanlış branch'e commit", "main'e direkt commit attım", "yanlış dalda çalıştım", "commit'i taşımak istiyorum"],
+      "transcript": "git log ile yanlış commit'in hash'ini al, doğru branch'e geç, git cherry-pick <hash> yap, sonra yanlış branch'te git reset --hard HEAD~1 ile geri al.",
+      "fallback": false,
+      "duration_sec_estimate": 13,
+      "media": {
+        "video": "assets/klipler/cherry-pick-recovery/WRONG_BRANCH_01.mp4",
+        "poster": "assets/kareler/WRONG_BRANCH_01.jpg",
+        "transcript_file": "assets/klipler/cherry-pick-recovery/WRONG_BRANCH_01.txt"
+      }
+    },
+    {
+      "clip_id": "FALLBACK_01",
+      "category": "fallback",
+      "title": "Git-112 Güvenli Yönlendirme",
+      "trigger_keywords": [],
+      "transcript": "Hattımız sadece Git felaketlerine bakıyor. Lütfen git ile ilgili spesifik hata mesajını veya komutu paylaş; seni doğru uzmana yönlendireyim.",
+      "fallback": true,
+      "duration_sec_estimate": 8,
+      "media": {
+        "video": "assets/klipler/fallback/FALLBACK_01.mp4",
+        "poster": "assets/kareler/FALLBACK_01.jpg",
+        "transcript_file": "assets/klipler/fallback/FALLBACK_01.txt"
+      }
+    }
+  ]
+}

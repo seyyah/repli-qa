@@ -1,0 +1,1 @@
+git filter-repo --path <dosya> --invert-paths ile büyük dosyayı geçmişten çıkar, ardından git gc --aggressive ile repoyu küçült.

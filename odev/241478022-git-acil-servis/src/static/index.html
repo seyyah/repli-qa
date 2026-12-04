@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Git-112 · Acil Repo Kurtarma Hattı</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <span class="siren" aria-hidden="true">🚨</span>
+      <div>
+        <h1>Git-112 Acil Repo Kurtarma Hattı</h1>
+        <p class="persona">Operatör Derya · <code>repli-qa</code> JEV System One Yönlendirici</p>
+      </div>
+    </div>
+    <div class="status" id="connStatus">● bağlanıyor…</div>
+  </header>
+
+  <main class="shell">
+    <section class="stage-panel">
+      <div class="frame">
+        <video id="stage" autoplay muted playsinline></video>
+        <button id="unmuteBtn" class="unmute" type="button" title="Sesi aç">🔇</button>
+        <span class="clip-badge" id="clipBadge">LOOP_01 · bekleme-dongusu</span>
+      </div>
+      <p class="transcript" id="transcript">Hatta kal, Git-112 sana bağlanıyor…</p>
+    </section>
+
+    <section class="side-panel">
+      <form id="queryForm">
+        <label for="queryInput">Git felaketini anlat:</label>
+        <textarea id="queryInput" rows="3" placeholder="örn. yanlışlıkla git reset --hard attım, commit'lerim gitti!" required></textarea>
+        <button type="submit" id="sendBtn">🚨 Yardım İste</button>
+      </form>
+
+      <div class="decision-card" id="decisionCard" hidden>
+        <h2>Neden bu klip seçildi?</h2>
+        <dl>
+          <dt>Klip</dt><dd id="decClip">—</dd>
+          <dt>Kategori</dt><dd id="decCategory">—</dd>
+          <dt>Karar Katmanı</dt><dd id="decLayer">—</dd>
+          <dt>Güven</dt><dd id="decConfidence">—</dd>
+          <dt>Gecikme</dt><dd id="decLatency">—</dd>
+          <dt>Gerekçe</dt><dd id="decReason">—</dd>
+        </dl>
+      </div>
+
+      <div class="error-card" id="errorCard" hidden></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Yalnızca <code>odev/241478022-git-acil-servis/</code> içinde çalışır · YZM301 — repli-qa</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Panik yapma. git reflog içinde son commit'in hash'ini bul, git checkout -b <branch-adi> <hash> ile dalını yeniden doğsun.

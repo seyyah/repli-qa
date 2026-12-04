@@ -1,0 +1,1 @@
+Git hiçbir şeyi hemen unutmaz. git reflog komutuyla HEAD geçmişini tara, kaybolan commit'in SHA'sını bul, git cherry-pick <sha> ile geri kazan.

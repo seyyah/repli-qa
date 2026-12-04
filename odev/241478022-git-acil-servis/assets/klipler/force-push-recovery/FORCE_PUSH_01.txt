@@ -1,0 +1,1 @@
+Nefes al. Uzak sunucunun reflog'u hâlâ hatırlıyor olabilir. git reflog show origin/main dene veya ekip arkadaşının yerel kopyasından git push --force-with-lease ile düzelt.

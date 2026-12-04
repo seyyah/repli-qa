@@ -1,0 +1,1 @@
+Stash'ler de reflog'da iz bırakır. git fsck --unreachable | grep commit ile asılı kalan stash commit'ini bul ve git stash apply <hash> ile geri yükle.

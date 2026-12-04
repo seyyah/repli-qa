@@ -1,0 +1,1 @@
+git log ile yanlış commit'in hash'ini al, doğru branch'e geç, git cherry-pick <hash> yap, sonra yanlış branch'te git reset --hard HEAD~1 ile geri al.

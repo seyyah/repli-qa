@@ -1,0 +1,16 @@
+# repli-qa | 241478022-git-acil-servis
+#
+# `src/router.py` ve `src/server.py` SADECE Python standart kütüphanesini kullanır
+# (Karpathy Kural 2 - Basitlik); çalıştırmak için hiçbir bağımlılık kurmanıza gerek yoktur.
+#
+# Aşağıdaki paketler SADECE `src/generate_media.py` (klip videolarını / sesini yeniden
+# üretmek) için gereklidir. Klipler zaten `assets/` altında üretilmiş halde teslim
+# edildiğinden, bu dosyayı kurmak isteğe bağlıdır.
+gTTS==2.5.4
+pyttsx3==2.99
+pywin32==312 ; sys_platform == "win32"
+imageio-ffmpeg==0.8.2
+pillow==13.0.0
+
+# `tests/` altındaki birim testlerini ve eval koşucusunu çalıştırmak için.
+pytest==9.2.0

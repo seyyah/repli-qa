@@ -1,0 +1,1 @@
+Korkma, hiçbir commit kaybolmadı. git branch yeni-dal ile şu anki HEAD'i bir dala bağla, sonra git checkout yeni-dal yap.

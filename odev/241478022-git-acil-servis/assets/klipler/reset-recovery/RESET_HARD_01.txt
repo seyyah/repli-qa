@@ -1,0 +1,1 @@
+Sakin ol. Henüz commit etmiş olsan bile veri kaybolmaz. git reflog yaz, kaybolan commit'in hash'ini bul, git reset --hard <hash> ile geri dön.

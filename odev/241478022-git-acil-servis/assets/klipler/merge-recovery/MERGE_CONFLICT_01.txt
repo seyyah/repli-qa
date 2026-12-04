@@ -1,0 +1,1 @@
+Çatışan dosyalarda <<<<<<< ve >>>>>>> işaretlerini bul, doğru hali seç, git add ile işaretle, git commit ile birleştirmeyi tamamla.

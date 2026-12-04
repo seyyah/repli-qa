@@ -1,0 +1,1 @@
+Hattımız sadece Git felaketlerine bakıyor. Lütfen git ile ilgili spesifik hata mesajını veya komutu paylaş; seni doğru uzmana yönlendireyim.
