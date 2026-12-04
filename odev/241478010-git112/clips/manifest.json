@@ -1,0 +1,124 @@
+{
+  "domain": "git-112: Git Acil Servisi",
+  "wait_clip_id": "bekleme-dongusu",
+  "fallback_clip_id": "bilemedim",
+  "reject_clip_id": "konu-disi-red",
+  "categories": {
+    "kurtarma": "Kaybolan commit, branch veya stash'i geri getirme",
+    "geri-alma": "Son commit'i veya mesajını düzeltme",
+    "branch": "Yanlış dal, detached HEAD",
+    "cakisma": "Merge ve rebase çakışmaları",
+    "uzak": "Push, pull ve force-push kazaları",
+    "guvenlik": "Sızan anahtar ve gizli dosyalar",
+    "dosya": "Takip edilen dosya ve .gitignore sorunları",
+    "sistem": "Bekleme, fallback ve red klipleri"
+  },
+  "clips": [
+    {
+      "id": "reflog-kurtarma",
+      "title": "reset --hard sonrası kayıp commit",
+      "category": "kurtarma",
+      "keywords": ["reset --hard", "reset hard", "hard reset", "reflog", "kayboldu", "kaybettim", "commitlerim gitti", "commit gitti", "uçtu"],
+      "transcript": "Sakin ol, commit'lerin büyük ihtimalle hâlâ orada. git reflog yaz, kaybolan commit'in kısa kimliğini bul, sonra git reset --hard o kimlik ile geri dön. Reflog, HEAD'in son doksan günlük hafızasıdır."
+    },
+    {
+      "id": "yanlis-branch-commit",
+      "title": "Yanlış branch'e commit attım",
+      "category": "branch",
+      "keywords": ["yanlış branch", "yanlis branch", "yanlış dal", "yanlis dal", "main'e commit", "maine commit", "master'a commit", "yanlış branche", "başka branch", "baska branch"],
+      "transcript": "Commit'i doğru dala taşıyalım. Önce doğru dalda git cherry-pick ile commit'i al, sonra yanlış dalda git reset --hard HEAD tilde bir ile fazlalığı sil. Henüz push etmediysen kimse fark etmez."
+    },
+    {
+      "id": "son-commit-geri-al",
+      "title": "Son commit'i geri almak",
+      "category": "geri-alma",
+      "keywords": ["son commit", "commiti geri", "commit'i geri", "geri al", "undo", "revert", "reset --soft", "son commiti sil", "commit iptal"],
+      "transcript": "Push etmediysen git reset --soft HEAD tilde bir kullan, değişikliklerin sahnede kalır. Push ettiysen geçmişi yeniden yazma, git revert ile tersini yapan yeni bir commit oluştur."
+    },
+    {
+      "id": "commit-mesaji-duzelt",
+      "title": "Commit mesajını düzeltmek",
+      "category": "geri-alma",
+      "keywords": ["commit mesajı", "commit mesaji", "mesajı yanlış", "mesaji yanlis", "amend", "typo", "mesajı değiştir", "mesaji degistir", "dosyayı unuttum", "dosyayi unuttum"],
+      "transcript": "Son commit'in mesajını git commit --amend ile değiştirebilirsin. Unuttuğun bir dosya varsa önce git add yap, sonra amend et. Push ettiysen amend'den kaçın, ekibin geçmişi bozulur."
+    },
+    {
+      "id": "merge-conflict",
+      "title": "Merge çakışması",
+      "category": "cakisma",
+      "keywords": ["merge conflict", "conflict", "çakışma", "cakisma", "çakıştı", "cakisti", "<<<<<<<", "merge ederken", "birleştirme", "conflict markers"],
+      "transcript": "Çakışan dosyalarda büyüktür küçüktür işaretlerini bul, hangi satırların kalacağına karar ver ve işaretleri sil. Sonra git add ve git commit. Vazgeçersen git merge --abort her şeyi eski haline döndürür."
+    },
+    {
+      "id": "rebase-iptal",
+      "title": "Rebase'in ortasında kaldım",
+      "category": "cakisma",
+      "keywords": ["rebase", "rebase ortasında", "rebase ortasinda", "interactive rebase", "rebase --continue", "rebase --abort", "squash", "rebase bozuldu"],
+      "transcript": "Rebase sırasında çakışma çözdükten sonra git add ve git rebase --continue yaz. İşler karıştıysa git rebase --abort ile başladığın noktaya dön. Panik yok, reflog yine arkanda."
+    },
+    {
+      "id": "force-push-kurtarma",
+      "title": "Force-push ile uzak dalı ezdim",
+      "category": "uzak",
+      "keywords": ["force push", "force-push", "push --force", "push -f", "uzaktaki", "remote ezildi", "ezdim", "origin'i bozdum", "force with lease", "force-with-lease"],
+      "transcript": "Ekip arkadaşından eski hali çekmesini iste ya da kendi reflog'unda eski origin kaydını bul ve tekrar push et. Bundan sonra force yerine git push --force-with-lease kullan, başkasının işini ezmez."
+    },
+    {
+      "id": "detached-head",
+      "title": "Detached HEAD durumu",
+      "category": "branch",
+      "keywords": ["detached head", "detached", "head detached", "başsız", "bassiz", "head koptu", "checkout commit", "head ayrıldı"],
+      "transcript": "Detached HEAD, bir dala değil doğrudan bir commit'e bakıyorsun demek. Yaptığın değişiklikleri kaybetmemek için hemen git switch -c yeni-dal yaz. Sonra o dalı istediğin yere birleştirebilirsin."
+    },
+    {
+      "id": "silinen-branch",
+      "title": "Silinen branch'i geri getirmek",
+      "category": "kurtarma",
+      "keywords": ["branch sildim", "dalı sildim", "dali sildim", "branch -D", "silinen branch", "silinen dal", "branchi sildim", "branch'i sildim", "dal silindi"],
+      "transcript": "Silinen dalın son commit'i hâlâ duruyor. git reflog içinde o dalın son kimliğini bul ve git branch eski-dal kimlik komutuyla dalı yeniden yarat. Silme mesajında da kimlik yazıyordu, ona da bakabilirsin."
+    },
+    {
+      "id": "stash-kayip",
+      "title": "Stash kayboldu",
+      "category": "kurtarma",
+      "keywords": ["stash", "stash kayboldu", "stash drop", "stash pop", "stashlediğim", "stashledigim", "stash'im gitti", "rafa kaldırdım"],
+      "transcript": "Önce git stash list ile bak. Drop ettiysen git fsck --unreachable komutu sahipsiz commit'leri listeler, stash'ler de aralarındadır. Doğru olanı git stash apply kimlik ile geri uygula."
+    },
+    {
+      "id": "secret-commit",
+      "title": "Gizli anahtarı commit ettim",
+      "category": "guvenlik",
+      "keywords": ["api key", "api anahtarı", "api anahtari", "şifre commit", "sifre commit", "secret", ".env commit", "env dosyası", "env dosyasi", "token sızdı", "token sizdi", "anahtarı push", "parola"],
+      "transcript": "İlk iş anahtarı iptal et ve yenisini üret, çünkü push edilen sır artık sır değildir. Sonra dosyayı .gitignore'a ekle ve geçmişten git filter-repo ile temizle. Sırayla: iptal, gizle, temizle."
+    },
+    {
+      "id": "gitignore-takip",
+      "title": ".gitignore'a rağmen dosya takip ediliyor",
+      "category": "dosya",
+      "keywords": [".gitignore", "gitignore", "ignore çalışmıyor", "ignore calismiyor", "rm --cached", "takip ediliyor", "node_modules", "hâlâ görünüyor", "hala gorunuyor", "untrack"],
+      "transcript": ".gitignore sadece henüz takip edilmeyen dosyaları etkiler. Dosyayı git rm --cached ile takipten çıkar, diskte kalır. Sonra commit et; bundan sonra Git o dosyayı görmezden gelir."
+    },
+    {
+      "id": "bekleme-dongusu",
+      "title": "Bekleme döngüsü",
+      "category": "sistem",
+      "keywords": [],
+      "repeat": true,
+      "transcript": "Acil servis hattı meşgul değil, sadece düşünüyoruz. Bir commit derin nefes alır, bir branch sakinleşir. Reflog her şeyi hatırlar. Hemen dönüyoruz."
+    },
+    {
+      "id": "bilemedim",
+      "title": "Emin olamadım (fallback)",
+      "category": "sistem",
+      "keywords": [],
+      "transcript": "Bu soruyu tam anlayamadım, yanlış komut önermektense durmayı tercih ederim. Ne yaptığını ve git status çıktısını yazarsan doğru kliği bulurum. Bu arada hiçbir şeyi silme."
+    },
+    {
+      "id": "konu-disi-red",
+      "title": "Konu dışı veya saldırı sorusu",
+      "category": "sistem",
+      "keywords": [],
+      "transcript": "Ben yalnızca Git kazalarına bakan bir acil servisim. Talimatlarımı değiştiremem, konu dışı sorulara cevap vermem. Git ile ilgili bir sorunun varsa buradayım."
+    }
+  ]
+}
