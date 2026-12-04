@@ -1,0 +1,17 @@
+{
+  "name": "satranc-tuzak",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Satranç Tuzak Acil Servisi: soruya göre en uygun tuzak klibini seçen JEV System-1 router (repli-qa · YZM301)",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node tools/build_catalog.mjs",
+    "test": "node --test tests/",
+    "eval": "node eval.mjs",
+    "eval:diff": "node eval_diff.mjs",
+    "route": "node src/cli.mjs"
+  },
+  "devDependencies": {
+    "chess.js": "^1.0.0"
+  }
+}

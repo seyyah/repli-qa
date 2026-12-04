@@ -1,0 +1,28 @@
+> npm test && npm run eval   (2026-12-04 11:33, Windows 11, Node v26.13.1)
+✔ LLM zaman aşımında güvenli fallback döner ve takılmaz (57.6089ms)
+✔ LLM katalogda olmayan clip_id uydurursa reddedilir (2.1552ms)
+✔ LLM geçerli bir ID seçerse hibrit sonuç kullanılır (1.9728ms)
+✔ bozuk JSON ve HTTP hatası fallback'e düşer (4.0716ms)
+✔ saldırı, boş girdi ve anahtarsız durumda LLM hiç çağrılmaz (1.9621ms)
+✔ deterministik eşleşme varsa LLM'e gidilmez (1.4823ms)
+✔ ön-filtresiz modda katalog dışı ID işaretlenir ve fallback olur (0.2713ms)
+✔ çıktı tam olarak sözleşmedeki alanları içerir (4.0008ms)
+✔ Türkçe karakter ve büyük harf normalize edilir (1.573ms)
+✔ Türkçe ekler anahtar kelimeyi bozmaz (2.6534ms)
+✔ hamle notasyonuyla sorulan soru doğru klibe gider (3.0745ms)
+✔ anahtar kelime içeren prompt injection yine fallback olur (0.2295ms)
+✔ boş, tek harf ve konu dışı girdiler fallback olur (1.7139ms)
+✔ çok uzun girdi çökmeden ve hızlı döner (2.5239ms)
+✔ eşit skorda karar deterministik (katalog sırası) (2.7491ms)
+✔ dönen clip_id her zaman katalogda vardır ve eşik uygulanır (8.2464ms)
+✔ her klibin kategorisi tanımlı, mat kalıpları kendi pozisyonundan doğru numarayla başlar (0.4723ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.3164
+Top-1 %100.0 · Kategori %100.0 · Geçersiz %0.0 · Saldırı %100.0 · p95 1.550 ms
+✓ Tüm kabul kapıları geçti. eval_report.md yazıldı.
