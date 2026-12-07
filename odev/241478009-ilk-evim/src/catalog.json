@@ -1,0 +1,130 @@
+{
+  "domain": "İlk Evim — Ev Acil Servisi",
+  "wait_loop": {
+    "id": "BEKLEME_LOOP",
+    "video": "klipler/BEKLEME_LOOP.mp4",
+    "transcript": "Hmm... Dur bir sigorta kutusuna bakayım... Kombi mi, musluk mu... Tamam tamam, buldum galiba!"
+  },
+  "clips": [
+    {
+      "id": "ACIL_GAZ_01",
+      "title": "Gaz kokusu: dokunma, çık, 187'yi ara",
+      "category": "acil",
+      "critical": true,
+      "keywords": [["gaz koku", 3], ["dogalgaz koku", 3], ["gaz kacag", 3], ["gaz sizinti", 3], ["gaz kaciyor", 3], ["gaz geliyor", 3], ["gaz sizdiriyor", 3], ["koku gaz", 3], ["karbonmonoksit", 3], ["karbon monoksit", 3]],
+      "transcript": "Gaz kokusu alıyorsan hiçbir elektrik düğmesine dokunma: ışık, priz, zil dahil. Çakmak yakma. Ocağın ve kombinin gaz vanasını kapat, pencereleri aç, evden çık. Dışarıdan 187 Doğalgaz Acil'i ara."
+    },
+    {
+      "id": "ACIL_ELEKTRIK_01",
+      "title": "Kıvılcım / duman / çarpılma: önce elektriği kes",
+      "category": "acil",
+      "critical": true,
+      "keywords": [["kivilcim", 3], ["yanik koku", 3], ["duman", 3], ["carpti", 3], ["carpildi", 3], ["carpildim", 3], ["elektrik carp", 3], ["kablo eri", 3], ["priz yan", 3], ["yangin", 3], ["alev", 3]],
+      "transcript": "Kıvılcım, duman ya da yanık kokusu varsa güvenliyse sigorta kutusundaki ana şalteri indir. Islak elle hiçbir şeye dokunma. Biri çarpıldıysa ona çıplak elle dokunma, önce elektriği kes. Alev ya da yaralı varsa hemen 112."
+    },
+    {
+      "id": "SIGORTA_01",
+      "title": "Sigorta attı",
+      "category": "elektrik",
+      "critical": false,
+      "keywords": [["sigorta", 2], ["salter", 2], ["kacak akim", 2], ["elektrik gitti", 1.5], ["elektrik kesildi", 1.5], ["elektrik yok", 1.5], ["isiklar yanmiyor", 1.5], ["isik yanmiyor", 1.5], ["priz calismiyor", 1.5]],
+      "transcript": "Önce sigorta kutusuna bak. Aşağı inmiş bir şalter varsa evdeki fişleri çek, sonra şalteri kaldır. Fişleri tek tek tak; tekrar attıran cihaz suçludur. Kaçak akım rölesi sürekli atıyorsa elektrikçi çağır."
+    },
+    {
+      "id": "KOMBI_BASINC_01",
+      "title": "Kombi basıncı düştü",
+      "category": "isitma",
+      "critical": false,
+      "keywords": [["basinc", 2], ["bar", 1], ["kombiye su", 2], ["kombi su doldur", 2.5], ["kombiye su bas", 2.5], ["ibre", 1], ["gosterge", 1]],
+      "transcript": "Kombinin göstergesi 1 barın altındaysa altındaki doldurma musluğunu yavaşça aç, 1,5 bar civarına gelince kapat. Fazla doldurma. Basınç sık sık düşüyorsa bir yerde kaçak vardır, servis çağır."
+    },
+    {
+      "id": "KOMBI_ARIZA_01",
+      "title": "Kombi çalışmıyor / sıcak su yok",
+      "category": "isitma",
+      "critical": false,
+      "keywords": [["kombi", 1], ["sicak su yok", 2.5], ["sicak su gelmiyor", 2.5], ["su isinmiyor", 2], ["ariza kodu", 2.5], ["hata kodu", 2.5], ["reset", 1.5], ["kombi calismiyor", 2.5], ["kombi yanmiyor", 2.5], ["kombi kapandi", 2.5], ["kombi acilmiyor", 2.5]],
+      "transcript": "Ekranda arıza kodu varsa not al, reset tuşuna bir kez bas. Gaz vanasının açık, basıncın 1 ile 1,5 bar arasında olduğunu kontrol et. Düzelmezse kodu söyleyerek yetkili servisi ara; kombinin kapağını kendin açma."
+    },
+    {
+      "id": "PETEK_01",
+      "title": "Petek ısınmıyor: havasını al",
+      "category": "isitma",
+      "critical": false,
+      "keywords": [["petek", 2], ["kalorifer", 1.5], ["radyator", 2], ["hava al", 2], ["ustu soguk", 1.5], ["isinmiyor", 0.5], ["oda soguk", 1], ["ev soguk", 1]],
+      "transcript": "Peteğin üstü soğuksa içinde hava var. Kombi çalışırken peteğin üst köşesindeki hava alma vidasını bir bezle tutarak yavaşça aç. Tıslama bitip su gelince kapat. Sonra kombinin basıncına bak, düştüyse tamamla."
+    },
+    {
+      "id": "LAVABO_01",
+      "title": "Lavabo / gider tıkandı",
+      "category": "tesisat",
+      "critical": false,
+      "keywords": [["lavabo", 2], ["gider", 1.5], ["tikandi", 1.5], ["tikanik", 1.5], ["su gitmiyor", 2], ["su akmiyor gider", 2], ["vantuz", 1.5], ["evye", 2], ["banyo gideri", 2], ["dus gideri", 2], ["kotu koku lavabo", 2]],
+      "transcript": "Önce vantuzla dene. Olmazsa altına kova koyup sifonu sök, içini temizle. Çamaşır suyuyla lavabo açıcıyı asla karıştırma, zehirli gaz çıkar. Yine açılmazsa tesisatçı çağır."
+    },
+    {
+      "id": "KLOZET_01",
+      "title": "Klozet taşıyor / rezervuar su kaçırıyor",
+      "category": "tesisat",
+      "critical": false,
+      "keywords": [["klozet", 2], ["tuvalet", 1.5], ["rezervuar", 2.5], ["sifon cek", 2], ["sifonu cek", 2], ["samandira", 2.5], ["tuvalet tasiyor", 3], ["klozet tasiyor", 3], ["sifon surekli", 2.5]],
+      "transcript": "Rezervuar sürekli su akıtıyorsa kapağını aç, şamandıraya ve contaya bak. Taşma varsa klozetin arkasındaki ara musluğu saat yönünde kapat. Tıkanıklıkta vantuz kullan, sifonu üst üste çekme."
+    },
+    {
+      "id": "SU_KACAK_01",
+      "title": "Su kaçağı: ana vanayı kapat",
+      "category": "tesisat",
+      "critical": false,
+      "keywords": [["su kacag", 2.5], ["su kaciyor", 2.5], ["su siziyor", 2.5], ["su sizintisi", 2.5], ["alt kat", 2], ["alt komsu", 2], ["tavandan su", 2.5], ["boru patladi", 3], ["boru patlak", 3], ["ana vana", 2], ["su basti", 2.5], ["yerler su", 2]],
+      "transcript": "Suyun nereden geldiğini bilmiyorsan önce ana vanayı kapat, genelde sayacın yanındadır. Su prizlere yakınsa sigortayı da indir. Alt komşuna haber ver, fotoğraf çek, sonra tesisatçı çağır."
+    },
+    {
+      "id": "RUTUBET_01",
+      "title": "Rutubet ve küf",
+      "category": "ev-bakimi",
+      "critical": false,
+      "keywords": [["rutubet", 2.5], ["kuf", 2.5], ["nem", 1.5], ["cam terl", 2], ["camlar terl", 2], ["duvar karar", 2], ["duvarda leke", 1.5], ["kufle", 2.5]],
+      "transcript": "Günde iki kez beş-on dakika karşılıklı pencereleri açıp havalandır, çamaşırı mümkünse içeride kurutma. Küfü eldiven ve maskeyle sil. Sürekli geri geliyorsa ev sahibine yazılı bildir, yalıtım sorunu olabilir."
+    },
+    {
+      "id": "FATURA_01",
+      "title": "Fatura çok yüksek geldi",
+      "category": "idari",
+      "critical": false,
+      "keywords": [["fatura", 2], ["endeks", 2], ["sayac", 1.5], ["tahmini okuma", 2.5], ["cok para geldi", 1.5], ["yuksek geldi", 1.5]],
+      "transcript": "Faturadaki son endeksi sayacındaki rakamla karşılaştır. Tahmini okuma yazıyorsa sayacın fotoğrafını çekip kurumu ara. Gerçekten yüksekse elektrikli ısıtıcı, termosifon gibi çok çeken cihazlara bak."
+    },
+    {
+      "id": "ABONELIK_01",
+      "title": "Taşındım: abonelikleri açtırma",
+      "category": "idari",
+      "critical": false,
+      "keywords": [["abonelik", 2.5], ["abone", 2], ["tasindim", 1.5], ["yeni eve", 1], ["kendi adima", 2], ["e-devlet", 1.5], ["edevlet", 1.5], ["sayac acti", 2], ["elektrigi actir", 2.5], ["suyu actir", 2.5], ["dogalgazi actir", 2.5], ["isim degisikligi", 1.5]],
+      "transcript": "Taşındığında elektrik, su ve doğalgaz aboneliklerini kendi adına açtırmalısın. Birçok ilde bunu e-Devlet'ten yapabilirsin; olmazsa kira sözleşmesi ve kimlikle kurumun ofisine git. Taşındığın gün sayaçların fotoğrafını çek."
+    },
+    {
+      "id": "DEPOZITO_01",
+      "title": "Depozito ve evi teslim etme",
+      "category": "idari",
+      "critical": false,
+      "keywords": [["depozito", 3], ["teminat", 2], ["ev sahibi", 1.5], ["kira sozlesme", 2], ["evden cikiyorum", 1.5], ["teslim tutanag", 2.5], ["tasinirken", 1]],
+      "transcript": "Taşınırken evin her yerinin tarihli fotoğrafını çek, teslim tutanağı imzalat. Depozito sözleşmendeki şartlara göre iade edilir; kesinti yapılırsa gerekçesini yazılı iste. Anlaşamazsan bir avukata ya da baronun adli yardım bürosuna danış."
+    },
+    {
+      "id": "ANAHTAR_01",
+      "title": "Kapıda kaldım",
+      "category": "ev-bakimi",
+      "critical": false,
+      "keywords": [["anahtar", 2], ["kapida kaldim", 3], ["disarida kaldim", 3], ["kapi kilitli", 2], ["cilingir", 2.5], ["kapi acilmiyor", 2], ["kilit", 1.5]],
+      "transcript": "Önce yedek anahtar kimde, ev sahibine ya da apartman yöneticisine sor. Çilingir çağıracaksan fiyatı telefonda baştan sor. İçeride ocak açık kaldıysa ya da içeride biri varsa bekleme, 112'yi ara."
+    },
+    {
+      "id": "FALLBACK_01",
+      "title": "Bunu bilmiyorum, ev konularını sor",
+      "category": "fallback",
+      "critical": false,
+      "keywords": [],
+      "transcript": "Bu konuda sana klip veremem. Ben ilk evinin elektrik, su, kombi ve kira işlerine bakıyorum. Sorunu biraz daha anlatır mısın? Mesela 'kombi basıncı düştü' gibi."
+    }
+  ]
+}
