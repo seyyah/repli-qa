@@ -1,0 +1,24 @@
+# Ortam ve gizli anahtarlar
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Yerel SQLite veritabanı dosyaları
+data/*.db
+data/*.db-journal
+data/*.db-wal
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# İşletim sistemi & Editör
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

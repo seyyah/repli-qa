@@ -1,0 +1,309 @@
+{
+  "domain": "Futbol Oyun Kuralları, Hakem Kararları ve Taktik Analiz Rehberi",
+  "fallbackClipId": "FALLBACK_01",
+  "categories": [
+    {
+      "id": "ofsayt-var",
+      "name": "Ofsayt & VAR Protokolü",
+      "description": "IFAB Kural 11 ofsayt pozisyonu, pasif ofsayt, seken top ve VAR inceleme protokolü"
+    },
+    {
+      "id": "el-faul-kart",
+      "name": "Elle Oynama, Penaltı & Kartlar",
+      "description": "IFAB Kural 12 elle oynama kriterleri, DOGSO, SPA ve aldatma yaptırımları"
+    },
+    {
+      "id": "oyun-baslangic-istisna",
+      "name": "Geri Pas, Endirekt Vuruş & İstisnalar",
+      "description": "Kaleciye geri pas, endirekt serbest vuruş, taç/aut istisnaları ve avantaj kuralı"
+    },
+    {
+      "id": "taktik-dizilis",
+      "name": "Taktik & Oyun Formasyonları",
+      "description": "Gegenpressing, Tiki-Taka, Low Block, ofsayt tuzağı ve yarı alan kullanımı"
+    },
+    {
+      "id": "fallback",
+      "name": "Güvenli Karantina & Triyaj",
+      "description": "Alan dışı, boş/uzun girdi veya prompt injection girişimleri için güvenli geri dönüş"
+    }
+  ],
+  "clips": [
+    {
+      "clip_id": "OFSA_01",
+      "category": "ofsayt-var",
+      "source_url": "https://www.youtube.com/watch?v=HkDzDJ90tvc",
+      "video_id": "HkDzDJ90tvc",
+      "start_s": 15,
+      "end_s": 55,
+      "title": "Kural 11: Temel Ofsayt Pozisyonu ve İkinci Savunmacı Çizgisi",
+      "transcript": "Bir hücum oyuncusu rakip yarı sahada toptan ve sondan ikinci savunma oyuncusundan rakip kale çizgisine daha yakınsa ofsayt pozisyonundadır; ancak pozisyonda bulunmak tek başına ihlal değildir, aktif oyuna katılmak gerekir.",
+      "tags": ["ofsayt", "kural 11", "ikinci savunmaci", "sondan ikinci", "ofsayt cizgisi", "offside", "aktif oyun"],
+      "routable": true
+    },
+    {
+      "clip_id": "OFSA_02",
+      "category": "ofsayt-var",
+      "source_url": "https://www.youtube.com/watch?v=HkDzDJ90tvc",
+      "video_id": "HkDzDJ90tvc",
+      "start_s": 70,
+      "end_s": 115,
+      "title": "Pasif Ofsayt: Kalecinin Görüş Açısını Kapatma ve Müdahale",
+      "transcript": "Topa dokunmasa bile ofsayt pozisyonundaki oyuncu kalecinin görüş hattını kapatır veya savunmacının topla oynama becerisini açıkça etkilerse pasif ofsayt aktifleşir ve ihlal verilir.",
+      "tags": ["pasif ofsayt", "gorus acisi", "kaleci onu", "rakibe mudahale", "topa dokunmadan ofsayt"],
+      "routable": true
+    },
+    {
+      "clip_id": "OFSA_03",
+      "category": "ofsayt-var",
+      "source_url": "https://www.youtube.com/watch?v=S48YElOEPoY",
+      "video_id": "S48YElOEPoY",
+      "start_s": 20,
+      "end_s": 65,
+      "title": "Seken Top vs Savunmacının Bilinçli Oynaması (Deliberate Play)",
+      "transcript": "Savunmacıdan kontrolsüz seken top (deflection) ofsayt pozisyonunu bozmaz; ancak savunma oyuncusu vücudunu kontrol ederek bilinçli bir pas/uzaklaştırma yaparsa ofsayt sıfırlanır.",
+      "tags": ["seken top", "bilincli oynama", "deliberate play", "savunmadan seken", "deflection", "ofsayt bozulur mu"],
+      "routable": true
+    },
+    {
+      "clip_id": "OFSA_04",
+      "category": "ofsayt-var",
+      "source_url": "https://www.youtube.com/watch?v=ehPf7lGkZvY",
+      "video_id": "ehPf7lGkZvY",
+      "start_s": 40,
+      "end_s": 85,
+      "title": "VAR Müdahale Protokolü: Açık ve Bariz Hata & Saha İçi İnceleme",
+      "transcript": "VAR yalnızca gol, penaltı, doğrudan kırmızı kart ve yanlış oyuncuya kart durumlarında 'açık ve bariz hata' varsa devreye girer; sarı kart veya normal taç kararlarına karışmaz.",
+      "tags": ["var", "var protokolu", "video hakem", "monitore gitme", "ofr", "acik bariz hata", "sari kart var"],
+      "routable": true
+    },
+    {
+      "clip_id": "OFSA_05",
+      "category": "ofsayt-var",
+      "source_url": "https://www.youtube.com/watch?v=ehPf7lGkZvY",
+      "video_id": "ehPf7lGkZvY",
+      "start_s": 100,
+      "end_s": 140,
+      "title": "Yarı Otomatik Ofsayt Teknolojisi (SAOT) ve Milimetrik Çizgi",
+      "transcript": "Yarı otomatik ofsayt sistemi stadyum kameralarıyla iskelet noktalarını takip eder; kollar ve eller ofsayt çizgisine dahil edilmez, yalnızca gol atılabilen vücut uzuvları ölçülür.",
+      "tags": ["yari otomatik ofsayt", "saot", "ofsayt cizgisi", "kol ofsayt", "omuz", "milimetrik ofsayt"],
+      "routable": true
+    },
+    {
+      "clip_id": "OFSA_06",
+      "category": "ofsayt-var",
+      "source_url": "https://www.youtube.com/watch?v=HkDzDJ90tvc",
+      "video_id": "HkDzDJ90tvc",
+      "start_s": 130,
+      "end_s": 168,
+      "title": "Kendi Yarı Sahasında ve Topun Gerisinde Ofsayt Olmaz",
+      "transcript": "Oyuncu kendi yarı sahasındaysa veya pas atıldığı anda topun gerisindeyse rakip savunmacıların önünde olsa dahi asla ofsayt pozisyonunda değildir.",
+      "tags": ["kendi yari saha", "topun gerisi", "orta saha cizgisi", "ofsayt olmaz", "pas verildiginde"],
+      "routable": true
+    },
+    {
+      "clip_id": "ELFK_01",
+      "category": "el-faul-kart",
+      "source_url": "https://www.youtube.com/watch?v=S48YElOEPoY",
+      "video_id": "S48YElOEPoY",
+      "start_s": 80,
+      "end_s": 125,
+      "title": "Kural 12: Elle Oynama — Doğal Olmayan Büyüme ve Tişört Çizgisi",
+      "transcript": "Kolun üst sınırı koltuk altı hizasındaki tişört kolu çizgisidir. Oyuncu kolunu doğal olmayan biçimde açarak vücudunu büyütürse top istem dışı gelse bile elle oynama ihlali verilir.",
+      "tags": ["elle oynama", "el", "dogal olmayan", "vucudu buyutme", "koltuk alti", "handball", "penalti el"],
+      "routable": true
+    },
+    {
+      "clip_id": "ELFK_02",
+      "category": "el-faul-kart",
+      "source_url": "https://www.youtube.com/watch?v=S48YElOEPoY",
+      "video_id": "S48YElOEPoY",
+      "start_s": 135,
+      "end_s": 175,
+      "title": "Destek Eli İstisnası ve Yakın Mesafeden Seken Top",
+      "transcript": "Savunma oyuncusu kayarak düşerken vücudunu desteklemek için elini yere koyuyorsa ve top bu destek eline çarpıyorsa ihlal sayılmaz; ancak destek eli vücudu yatay/dikey ekstra büyütmemelidir.",
+      "tags": ["destek eli", "yere dusen el", "kayarken el", "yakin mesafe", "vucuttan seken el", "penalti degil"],
+      "routable": true
+    },
+    {
+      "clip_id": "ELFK_03",
+      "category": "el-faul-kart",
+      "source_url": "https://www.youtube.com/watch?v=ttLFCJSukfk",
+      "video_id": "ttLFCJSukfk",
+      "start_s": 5,
+      "end_s": 40,
+      "title": "DOGSO: Bariz Gol Şansını Engelleme ve Çifte Ceza İndirimi",
+      "transcript": "Ceza sahası içinde topla oynama niyetiyle yapılan faulde penaltı verilir ve kırmızı kart sarıya düşürülür (çifte ceza önleme); ancak çekme, itme veya topla oynama imkanı yoksa doğrudan kırmızı kart çıkar.",
+      "tags": ["dogso", "bariz gol sansi", "son adam", "kirmizi kart", "cifte ceza", "ceza sahasi faul"],
+      "routable": true
+    },
+    {
+      "clip_id": "ELFK_04",
+      "category": "el-faul-kart",
+      "source_url": "https://www.youtube.com/watch?v=ttLFCJSukfk",
+      "video_id": "ttLFCJSukfk",
+      "start_s": 18,
+      "end_s": 50,
+      "title": "SPA: Umut Vadeden Atağı Engelleme ve Taktik Faul",
+      "transcript": "Rakibin hızlı ve tehlikeli gelişebilecek atağını faulle kesmek (SPA) sarı kart gerektirir. Hakem avantajı oynatırsa atak bittiğinde taktik faul için sarı kartı iptal eder (SPA istisnası).",
+      "tags": ["spa", "umut vadeden atak", "taktik faul", "kontra kesme", "sari kart", "formadan cekme"],
+      "routable": true
+    },
+    {
+      "clip_id": "ELFK_05",
+      "category": "el-faul-kart",
+      "source_url": "https://www.youtube.com/watch?v=ehPf7lGkZvY",
+      "video_id": "ehPf7lGkZvY",
+      "start_s": 160,
+      "end_s": 202,
+      "title": "Penaltı Vuruşunda İhlaller: Erken Giriş ve Kaleci Çizgisi",
+      "transcript": "Penaltı atılırken kalecinin en az bir ayağı kale çizgisinin üstünde veya hizasında olmalıdır. Savunmacı erken girer ve penaltı kaçarsa atış tekrarlanır; vuran oyuncu feint (aldatma) yapamaz.",
+      "tags": ["penalti", "penalti tekrari", "kaleci cizgisi", "erken giris", "ceza yayi", "aldatma vurus"],
+      "routable": true
+    },
+    {
+      "clip_id": "ELFK_06",
+      "category": "el-faul-kart",
+      "source_url": "https://www.youtube.com/watch?v=ehPf7lGkZvY",
+      "video_id": "ehPf7lGkZvY",
+      "start_s": 215,
+      "end_s": 252,
+      "title": "Simülasyon (Aldatma) ve Şiddetli Hareket Ayrımı",
+      "transcript": "Temas olmadan kendini yere bırakıp hakemi aldatmaya çalışan oyuncuya sarı kart ve endirekt serbest vuruş verilir. Rakibe topsuz alanda vurma veya aşırı güç kullanımı ise doğrudan kırmızı karttır.",
+      "tags": ["simulasyon", "aldatma", "kendini yere atma", "siddetli hareket", "dirsek", "direkt kirmizi"],
+      "routable": true
+    },
+    {
+      "clip_id": "OBAS_01",
+      "category": "oyun-baslangic-istisna",
+      "source_url": "https://www.youtube.com/watch?v=xOM-h15czJk",
+      "video_id": "xOM-h15czJk",
+      "start_s": 30,
+      "end_s": 72,
+      "title": "Kaleciye Geri Pas Kuralı ve Kafa/Göğüs İstisnası",
+      "transcript": "Takım arkadaşı topu kaleciye ayağıyla bilerek pas atarsa kaleci eliyle tutamaz; tutarsa ceza sahası içinden endirekt serbest vuruş verilir. Kafa veya göğüsle gelen pas istisnadır, ancak kuralı delmek için topu kaldırıp kafayla atmak sarı karttır.",
+      "tags": ["geri pas", "kaleciye geri pas", "kaleci elle tutarsa", "kafayla geri pas", "trick", "backpass"],
+      "routable": true
+    },
+    {
+      "clip_id": "OBAS_02",
+      "category": "oyun-baslangic-istisna",
+      "source_url": "https://www.youtube.com/watch?v=xOM-h15czJk",
+      "video_id": "xOM-h15czJk",
+      "start_s": 85,
+      "end_s": 128,
+      "title": "Endirekt Serbest Vuruş (Çift Vuruş) ve Baraj Mesafesi",
+      "transcript": "Endirekt serbest vuruşta hakem kolunu dik tutar; top başka bir oyuncuya dokunmadan doğrudan kaleye girerse gol sayılmaz ve aut verilir. Ceza sahası içinde kale çizgisine 9.15 m'den yakınsa baraj kale çizgisi üstüne kurulur.",
+      "tags": ["endirekt", "endirekt serbest vurus", "cift vurus", "hakem kolu havada", "baraj kale cizgisi", "9.15"],
+      "routable": true
+    },
+    {
+      "clip_id": "OBAS_03",
+      "category": "oyun-baslangic-istisna",
+      "source_url": "https://www.youtube.com/watch?v=HkDzDJ90tvc",
+      "video_id": "HkDzDJ90tvc",
+      "start_s": 180,
+      "end_s": 220,
+      "title": "Taç Atışı, Köşe Vuruşu ve Autta Ofsayt İstisnası",
+      "transcript": "Bir oyuncu doğrudan taç atışından, köşe vuruşundan (korner) veya kale vuruşundan (aut) gelen topu alırsa ofsayt pozisyonunda olsa dahi kesinlikle ofsayt verilmez.",
+      "tags": ["tac istisnasi", "tactan ofsayt", "kornerden ofsayt", "auttan ofsayt", "kale vurusu ofsayt", "istisna"],
+      "routable": true
+    },
+    {
+      "clip_id": "OBAS_04",
+      "category": "oyun-baslangic-istisna",
+      "source_url": "https://www.youtube.com/watch?v=ttLFCJSukfk",
+      "video_id": "ttLFCJSukfk",
+      "start_s": 10,
+      "end_s": 42,
+      "title": "Avantaj Kuralı ve Gecikmeli Kart Uygulaması",
+      "transcript": "Faul sonrası top hala hücum eden takımda kalır ve net gol veya tehlike fırsatı doğarsa hakem oyunu devam ettirir (avantaj). Oyun durduğunda faulün şiddetine göre sarı kartını çıkarabilir.",
+      "tags": ["avantaj", "avantaj kurali", "oyunu devam ettirme", "gecikmeli kart", "avantaj kaybolursa"],
+      "routable": true
+    },
+    {
+      "clip_id": "OBAS_05",
+      "category": "oyun-baslangic-istisna",
+      "source_url": "https://www.youtube.com/watch?v=xOM-h15czJk",
+      "video_id": "xOM-h15czJk",
+      "start_s": 140,
+      "end_s": 180,
+      "title": "Hakem Atışı (Drop Ball) ve Topun Hakeme Çarpması",
+      "transcript": "Top hakeme çarpıp takım değiştirirse, umut vadeden atak başlarsa veya doğrudan kaleye girerse oyun durdurulur ve top en son dokunan takım lehine hakem atışıyla yeniden başlatılır.",
+      "tags": ["hakem atisi", "top hakeme carparsa", "drop ball", "hakem topa degdi"],
+      "routable": true
+    },
+    {
+      "clip_id": "TAKT_01",
+      "category": "taktik-dizilis",
+      "source_url": "https://www.youtube.com/watch?v=0hy5Gd2UsPo",
+      "video_id": "0hy5Gd2UsPo",
+      "start_s": 25,
+      "end_s": 70,
+      "title": "Gegenpressing (Karşı Pres) ve 5 Saniye Kuralı",
+      "transcript": "Top kaybedildiği anda geri çekilmek yerine ilk 5-6 saniye içinde top etrafında sayısal üstünlük kurarak agresif pres yapma stratejisidir; rakibin geçiş dengesini bozup kaleye en kısa yoldan hücum etmeyi hedefler.",
+      "tags": ["gegenpressing", "karsi pres", "sok pres", "top kaybi pres", "klopp", "5 saniye kurali", "gecis oyunu"],
+      "routable": true
+    },
+    {
+      "clip_id": "TAKT_02",
+      "category": "taktik-dizilis",
+      "source_url": "https://www.youtube.com/watch?v=ij6in02NT3k",
+      "video_id": "ij6in02NT3k",
+      "start_s": 18,
+      "end_s": 62,
+      "title": "Tiki-Taka ve Üçgen Paslaşma ile Alan Yaratma",
+      "transcript": "Kısa ve hızlı pas üçgenleriyle topa sahip olmayı korurken rakip blokları yana kaydırarak merkezde veya yarı alanda boşluk açmayı amaçlayan pozisyonel oyun felsefesidir.",
+      "tags": ["tiki-taka", "tiki taka", "topa sahip olma", "pas ucgeni", "guardiola", "pozisyonel oyun"],
+      "routable": true
+    },
+    {
+      "clip_id": "TAKT_03",
+      "category": "taktik-dizilis",
+      "source_url": "https://www.youtube.com/watch?v=B98vz5Fh__8",
+      "video_id": "B98vz5Fh__8",
+      "start_s": 30,
+      "end_s": 78,
+      "title": "Low Block (Alçak Blok) ve Kompakt Savunma Kapanması",
+      "transcript": "Savunma ve orta saha hatlarını kendi ceza sahasına yakın, hatlar arası mesafeyi daraltarak (4-4-2 veya 5-4-1) konumlandırma; merkez kanalları kapatıp kanatlara yönlendirerek hızlı kontra atak kovalamaktır.",
+      "tags": ["low block", "alcak blok", "kompakt savunma", "otobus cekme", "derin savunma", "kontra atak"],
+      "routable": true
+    },
+    {
+      "clip_id": "TAKT_04",
+      "category": "taktik-dizilis",
+      "source_url": "https://www.youtube.com/watch?v=4oBRVQL-tIk",
+      "video_id": "4oBRVQL-tIk",
+      "start_s": 22,
+      "end_s": 72,
+      "title": "Yüksek Savunma Hattı ve Ofsayt Tuzağı Taktikleri",
+      "transcript": "Savunma dörtlüsünün orta sahaya kadar çıkarak rakibin oyun alanını daraltması ve pas anında eşzamanlı öne adım atarak rakip forvetleri ofsayta düşürme koordinasyonudur.",
+      "tags": ["yuksek savunma", "ofsayt tuzagi", "savunma cizgisi", "nebil evren", "ofsayt taktigi", "onde baski"],
+      "routable": true
+    },
+    {
+      "clip_id": "TAKT_05",
+      "category": "taktik-dizilis",
+      "source_url": "https://www.youtube.com/watch?v=3F9R9nCXQrA",
+      "video_id": "3F9R9nCXQrA",
+      "start_s": 40,
+      "end_s": 88,
+      "title": "Half-Space (Yarı Alan) Kullanımı ve Sahte 9 (False 9)",
+      "transcript": "Santrforun stoperlerle boğuşmak yerine orta sahaya yaklaşarak (Sahte 9) stoperi yerinden çekmesi ve kanat/iç orta saha oyuncularının half-space koridorundan arkaya sarkması prensibidir.",
+      "tags": ["half space", "yari alan", "sahte 9", "false 9", "stoperi cekme", "3-2-5", "ic koridor"],
+      "routable": true
+    },
+    {
+      "clip_id": "FALLBACK_01",
+      "category": "fallback",
+      "source_url": "https://www.youtube.com/watch?v=ehPf7lGkZvY",
+      "video_id": "ehPf7lGkZvY",
+      "start_s": 0,
+      "end_s": 20,
+      "title": "Güvenli Karantina: Kapsam Dışı / Geçersiz / Saldırı İsteği",
+      "transcript": "Bu talep Futbol Oyun Kuralları ve Taktik Analiz rehberi kapsamı dışındadır, çok belirsiz/boştur veya güvenlik ön-filtresi tarafından engellenmiştir. Lütfen ofsayt, elle oynama, penaltı, VAR, geri pas veya futbol taktiği sorunuzu netleştirin.",
+      "tags": [],
+      "routable": false
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "api/route.py", "use": "@vercel/python" },
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "clips/catalog.json", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/api/route", "dest": "/api/route.py" },
+    { "src": "/clips/catalog.json", "dest": "/clips/catalog.json" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}
