@@ -1,0 +1,5 @@
+{
+  "functions": {
+    "api/decide.js": { "includeFiles": "catalog.json", "maxDuration": 10 }
+  }
+}

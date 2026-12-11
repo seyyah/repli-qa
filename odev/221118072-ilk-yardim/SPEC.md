@@ -114,3 +114,9 @@ alanı **yoktur**. Oynatılan şey, istemcinin `clip_id` ile `catalog.json`dan b
 2. Boş girdi LLM çağrılmadan `fallback`e düşer (LLM sahte fonksiyonu hiç çağrılmaz).
 3. Üretim yasağı: cevap nesnesinin anahtarları sözleşmedekilerle **birebir** aynıdır ve `clip_id` her zaman katalogda vardır.
 4. (ek) Zaman aşımı / API hatası → fallback, prompt injection → LLM'e gitmeden fallback, uzun girdi → fallback.
+
+## 8. Değişiklik notu (kod sonrası, 11 Aralık 2026)
+
+Kabul eşikleri (§6) değiştirilmedi. Yalnızca §5'teki varsayılan model değişti: `qwen/qwen3.5-flash-02-23`,
+JSON şemalı (`response_format: json_schema`) isteklerde OpenRouter'dan **HTTP 400** döndürdü. Yerine aynı aileden,
+yapılandırılmış çıktıyı destekleyen `qwen/qwen4-35b-a3b` seçildi. Kıyas modeli: `google/gemini-3.1-flash-lite`.
