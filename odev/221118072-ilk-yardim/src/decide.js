@@ -1,5 +1,6 @@
 // JEV System One karar motoru: soru → katalogdaki bir clip_id. Hiçbir içerik üretmez, yalnızca seçer.
 // Tarayıcıda ve Node'da (Vercel fonksiyonu, testler, eval) aynı kod çalışır.
+import { prefilter } from './prefilter.js';
 
 export const MIN_LLM_CONFIDENCE = 0.5;
 
@@ -29,6 +30,9 @@ export async function decide(query, options) {
   const ids = new Set(catalog.clips.map(c => c.clip_id));
   const fallback = (reason, usage) =>
     contract(catalog.fallback_clip_id, { confidence: 1, reason, layer: 'fallback', catalog, usage, t0, now });
+
+  const pre = prefilter(query);
+  if (pre.verdict === 'fallback') return fallback(pre.reason);
 
   const answer = await llm(String(query), catalog.clips);
   const clipId = String(answer?.clip_id ?? '');
