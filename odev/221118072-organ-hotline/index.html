@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organ Şikâyet Hattı</title>
+<meta name="description" content="Vücuduna ne yaptığını itiraf et; ilgili organ seni arayıp şikâyet etsin. JEV System One hibrit klip yönlendiricisi (repli-qa · YZM301).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%AB%80%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#query">Soruya geç</a>
+
+<header class="masthead">
+  <div class="shell masthead-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">☎</span>
+      <div>
+        <h1>Organ Şikâyet Hattı</h1>
+        <p class="tagline">Vücudun sana söyleyemediklerini organların söylesin.</p>
+      </div>
+    </div>
+    <div class="status">
+      <span class="hotline">444 ORGAN</span>
+      <span id="llm-status" class="badge">Hat kontrol ediliyor…</span>
+    </div>
+  </div>
+</header>
+
+<main class="shell layout">
+  <section class="stage-card" aria-labelledby="stage-name">
+    <div id="stage" class="stage" data-state="idle">
+      <div class="stage-top">
+        <span class="live"><span class="dot"></span><span id="stage-state">HAT AÇIK</span></span>
+        <span id="jev-badge" class="jev" hidden></span>
+      </div>
+      <div class="stage-body">
+        <div id="stage-figure" class="figure"></div>
+        <div class="stage-caption">
+          <p id="stage-name" class="stage-name">Santral</p>
+          <p id="stage-role" class="stage-role">Hat operatörü</p>
+        </div>
+      </div>
+      <div class="switchboard" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p id="subtitle" class="subtitle" aria-live="polite">Vücuduna bugün ne yaptın? Aşağıya yaz, ilgili organ seni arasın.</p>
+      <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+    </div>
+
+    <form id="ask-form" class="ask" autocomplete="off">
+      <label for="query">İtiraf et: vücuduna ne yaptın?</label>
+      <div class="ask-row">
+        <input id="query" name="query" maxlength="500" placeholder="ör. Dün gece sabaha kadar dizi izledim…" required>
+        <button id="ask-button" type="submit">Hatta bağla</button>
+      </div>
+    </form>
+    <div id="chips" class="chips" aria-label="Örnek itiraflar"></div>
+    <div class="controls">
+      <button id="replay" type="button" class="ghost" disabled>↻ Tekrar dinle</button>
+      <button id="hangup" type="button" class="ghost" disabled>✕ Kapat</button>
+      <button id="mute" type="button" class="ghost" aria-pressed="false">♪ Bekleme müziği açık</button>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="panel" aria-labelledby="why-title">
+      <h2 id="why-title">Neden seçildi?</h2>
+      <dl id="why" class="why">
+        <div><dt>Katman</dt><dd id="why-layer">—</dd></div>
+        <div><dt>Güven</dt><dd id="why-confidence">—</dd></div>
+        <div><dt>Gecikme</dt><dd id="why-latency">—</dd></div>
+        <div><dt>Fallback</dt><dd id="why-fallback">—</dd></div>
+      </dl>
+      <p id="why-reason" class="reason">Bir itiraf gönderdiğinde yönlendiricinin kararı burada görünür.</p>
+      <details>
+        <summary>Ham JSON sözleşmesi</summary>
+        <pre id="json">{}</pre>
+      </details>
+    </section>
+
+    <section class="panel" aria-labelledby="transcript-title">
+      <h2 id="transcript-title">Transkript</h2>
+      <p id="transcript-clip" class="clip-meta">—</p>
+      <p id="transcript" class="transcript">Henüz arama yok.</p>
+      <div class="note">
+        <strong>🔬 Bilim notu</strong>
+        <p id="note">—</p>
+        <small id="source"></small>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<section class="shell directory" aria-labelledby="directory-title">
+  <h2 id="directory-title">Organ Rehberi</h2>
+  <p class="directory-lead">Tüm klipler: her organın üç şikâyeti ve santralin güvenli yanıtları. Bir klibe tıklayıp doğrudan dinleyebilirsin.</p>
+  <div id="organ-grid" class="organ-grid"></div>
+</section>
+
+<footer class="shell footer">
+  <p><strong>Eğitim amaçlıdır.</strong> Bu hat teşhis koymaz, tedavi ya da ilaç dozu önermez. Acil bir durumda <strong>112</strong>'yi arayın.</p>
+  <p>repli-qa · YZM301 Yazılım Gerçekleme ve Test · JEV System One hibrit yönlendirici (kural + hafif LLM + güvenli fallback)</p>
+</footer>
+
+<div id="start-overlay" class="start-overlay">
+  <div class="start-card">
+    <div id="start-figure" class="start-figure"></div>
+    <h2>Organ Şikâyet Hattı</h2>
+    <p>Organlarının sana söyleyecekleri var. Sesi açık tut.</p>
+    <button id="start" type="button">☎ Hatta bağlan</button>
+  </div>
+</div>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
