@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f4f1">
+  <title>Temel İlk Yardım Rehberi — Panik yok, doğru kesit var.</title>
+  <style>
+    :root{--paper:#f4f4f1;--ink:#171a19;--muted:#6e746f;--line:#dfe1dc;--green:#c9f36a;--alert:#d93829;--card:#fff;--mono:"SFMono-Regular",Consolas,monospace;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+    button,input{font:inherit}
+    .shell{max-width:1160px;margin:auto;padding:26px 32px 60px}
+    .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:4px 0 20px;gap:12px}
+    .brand{font-size:14px;font-weight:800;letter-spacing:-.04em}
+    .brand span{font-family:var(--mono);font-size:12px;background:var(--green);padding:5px 8px;border-radius:4px;margin-right:8px}
+    .status{font:11px var(--mono);color:#52624a}
+    .status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:99px;background:#76ba37;margin-right:8px}
+    .hero{display:grid;grid-template-columns:1fr auto;align-items:end;padding:44px 0 28px;gap:30px}
+    .eyebrow{font:11px var(--mono);text-transform:uppercase;color:var(--muted);letter-spacing:.12em}
+    .hero h1{font-size:clamp(36px,5.6vw,64px);letter-spacing:-.07em;line-height:.98;margin:14px 0 12px;max-width:740px}
+    .hero p{max-width:560px;color:#5f6561;line-height:1.55;margin:0}
+    .hero-mark{width:132px;height:132px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:48px;font-weight:800;color:var(--alert)}
+    .hero-mark span{background:var(--green);width:94px;height:94px;display:grid;place-items:center;border-radius:50%}
+    .workspace{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,.8fr);gap:16px;align-items:stretch}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:13px}
+    .ask{padding:24px}
+    .panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+    .label{font:11px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+    .shortcut{font:11px var(--mono);color:#8e938e}
+    .query-wrap{border:1px solid #d9ddd7;border-radius:9px;padding:7px;display:flex;gap:8px;box-shadow:0 4px 14px #1b24100a}
+    .query-wrap:focus-within{border-color:#7ea837;box-shadow:0 0 0 3px #c9f36644}
+    .query-wrap input{border:0;background:transparent;outline:0;flex:1;min-width:0;padding:10px;font-size:15px}
+    .query-wrap button{border:0;border-radius:6px;background:var(--ink);color:#fff;padding:0 17px;font-weight:700;cursor:pointer}
+    .query-wrap button:hover{background:#34442a}
+    .examples{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+    .chip{border:1px solid var(--line);background:transparent;border-radius:99px;color:#4f5651;font-size:11px;padding:7px 10px;cursor:pointer}
+    .chip:hover{background:#f2f5eb;border-color:#bbd28c}
+    .player{margin-top:20px;background:#171b19;min-height:310px;border-radius:10px;color:#fff;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:22px}
+    .player:before,.player:after{content:"";position:absolute;border:1px solid #ffffff12;border-radius:50%;width:320px;height:320px;pointer-events:none}
+    .player:after{width:460px;height:460px}
+    .player-inner{z-index:1;text-align:center;width:100%}
+    .screen-tag{font:10px var(--mono);color:#a3c36b;letter-spacing:.1em;text-transform:uppercase}
+    .player h2{font-size:21px;letter-spacing:-.03em;margin:10px 0 8px}
+    .player p{color:#c6cbc7;line-height:1.5;margin:0 auto;max-width:560px;font-size:13px}
+    .spinner{display:none;width:34px;height:34px;border:2px solid #ffffff30;border-top-color:var(--green);border-radius:50%;margin:0 auto 14px;animation:spin .85s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.12);opacity:.72}}
+    .idle .clip-icon{display:inline-block;animation:pulse 2.2s ease-in-out infinite}
+    .loading .spinner{display:block}
+    .loading .clip-icon,.loading .video-frame{display:none}
+    .clip-icon{font-size:27px;color:var(--green)}
+    .video-frame{display:none;margin-top:12px}
+    .video-frame.active{display:block}
+    .video-frame iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000}
+    .clip-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;text-align:left}
+    .clip-bar a{color:var(--green);font:11px var(--mono);text-decoration:none;border:1px solid #ffffff33;padding:6px 10px;border-radius:6px}
+    .clip-bar a:hover{background:#ffffff12}
+    .time-badge{font:11px var(--mono);color:#d7ddd7;background:#ffffff14;padding:5px 9px;border-radius:6px}
+    .transcript-box{margin-top:10px;text-align:left;background:#ffffff0d;border:1px solid #ffffff1c;border-radius:7px;padding:10px 12px;font-size:12px;line-height:1.45;color:#dfe5df}
+    .result-meta{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px;border:1px solid var(--line);border-radius:8px}
+    .metric{padding:11px 12px}
+    .metric+.metric{border-left:1px solid var(--line)}
+    .metric b{display:block;font:12px var(--mono);margin-top:5px}
+    .metric small{font:9px var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+    .reason{margin:12px 0 0;color:#5a615c;font-size:12px;line-height:1.45}
+    .side{padding:22px;display:flex;flex-direction:column}
+    .side h3{font-size:17px;letter-spacing:-.04em;margin:11px 0 6px}
+    .side>p{margin:0;color:#686e6a;font-size:12px;line-height:1.45}
+    .lesson-list{margin-top:17px;display:grid;gap:8px}
+    .lesson{display:grid;grid-template-columns:26px 1fr;gap:9px;align-items:start;padding:10px 0;border-top:1px solid #ebede9}
+    .lesson i{font:10px var(--mono);font-style:normal;color:#8b9389;padding-top:2px}
+    .lesson span{font-size:12px;line-height:1.4}
+    .side-foot{margin-top:auto;padding-top:20px;font:10px var(--mono);color:#7b817b}
+    .catalog{margin-top:34px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:13px}
+    .section-head h2{font-size:22px;letter-spacing:-.05em;margin:6px 0 0}
+    .section-head small{font:10px var(--mono);color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+    .tile{background:#fff;border:1px solid var(--line);border-radius:9px;padding:14px;min-height:96px;cursor:pointer;text-align:left;color:var(--ink);transition:transform .16s,border-color .16s}
+    .tile:hover{transform:translateY(-2px);border-color:#9db66b}
+    .tile code{font:10px var(--mono);color:#708354}
+    .tile b{font-size:12px;display:block;margin-top:8px;line-height:1.3}
+    .tile small{font-size:10px;color:#858a85;display:block;margin-top:6px;font-family:var(--mono)}
+    .footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:34px;padding-top:15px;color:#828782;font:10px var(--mono);gap:12px}
+    @media(max-width:840px){.shell{padding:20px 18px 45px}.workspace{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.result-meta{grid-template-columns:repeat(2,1fr)}.metric:nth-child(3){border-left:0;border-top:1px solid var(--line)}.metric:nth-child(4){border-top:1px solid var(--line)}}
+    @media(max-width:480px){.hero-mark{display:none}.hero h1{font-size:40px}.ask{padding:16px}.footer{flex-direction:column}}
+  </style>
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <div class="brand"><span>112//</span> İLK YARDIM REHBERİ</div>
+    <div class="status">DECISION MODE · ÜRETİM YOK · SADECE KLİP SEÇİMİ</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">TEMEL İLK YARDIM · REPLI-QA V2 (DECISION, NOT GENERATE)</div>
+      <h1>Panik yok,<br>doğru kesit var.</h1>
+      <p>Acil bir durumu veya ilk yardım sorusunu yaz. Sistem cevap uydurmaz; doğrulanmış YouTube ilk yardım arşivinden yalnızca en uygun video kesitini seçer ve tam aralığında oynatır.</p>
+    </div>
+    <div class="hero-mark" aria-hidden="true"><span>+</span></div>
+  </section>
+
+  <section class="workspace">
+    <div class="panel ask">
+      <div class="panel-head">
+        <span class="label">01 / Acil durumu yaz</span>
+        <span class="shortcut">ENTER ↵</span>
+      </div>
+      <form class="query-wrap" id="ask-form">
+        <input id="query" maxlength="320" autocomplete="off" placeholder="Örn. yemek yerken boğazı tıkandı ne yapmalıyım?" aria-label="İlk yardım sorusu">
+        <button type="submit">Kesiti seç ↗</button>
+      </form>
+      <div class="examples">
+        <button class="chip" type="button">Yemek yerken boğazı tıkandı</button>
+        <button class="chip" type="button">Kaynar su döküldü el yandı</button>
+        <button class="chip" type="button">Burun kanamasında ne yapılır?</button>
+        <button class="chip" type="button">Elektrik çarpmasında ilk yardım</button>
+      </div>
+
+      <div class="player idle" id="player" aria-live="polite">
+        <div class="player-inner">
+          <div class="spinner"></div>
+          <div class="clip-icon" id="clip-icon">▶</div>
+          <div class="screen-tag" id="screen-tag">BEKLEME DÖNGÜSÜ · İLK YARDIM ARŞİVİ HAZIR</div>
+          <h2 id="clip-title">Durumu yaz, doğru YouTube kesitini seçelim.</h2>
+          <p id="clip-text">Bu sistem yapay zekâya tıbbi cevap ürettirmez; yalnızca doğrulanmış eğitim kesitlerinden seçim yapar.</p>
+          <div class="video-frame" id="video-frame">
+            <iframe id="yt-embed" title="İlk Yardım Video Kesiti" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <div class="clip-bar">
+              <span class="time-badge" id="time-badge">0s – 0s</span>
+              <a id="source-link" href="#" target="_blank" rel="noopener noreferrer">YouTube kaynağını aç ↗</a>
+            </div>
+            <div class="transcript-box" id="transcript-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-meta">
+        <div class="metric"><small>SEÇİLEN KLİP</small><b id="clip-id">—</b></div>
+        <div class="metric"><small>KARAR KATMANI</small><b id="layer">—</b></div>
+        <div class="metric"><small>GÜVEN</small><b id="confidence">—</b></div>
+        <div class="metric"><small>GECİKME</small><b id="latency">—</b></div>
+      </div>
+      <p class="reason" id="reason">Neden bu klip seçildi? Karar gerekçesi burada görünecek.</p>
+    </div>
+
+    <aside class="panel side">
+      <div class="label">02 / KBK Güvenlik İlkeleri</div>
+      <h3>Acil durumda önce 112.</h3>
+      <p>Bu arayüz yalnızca eğitim amaçlı doğrulanmış video kesitlerini yönlendirir; tanı veya tedavi yerine geçmez.</p>
+      <div class="lesson-list">
+        <div class="lesson"><i>01</i><span><strong>Koruma:</strong> Olay yerini güvenli hâle getir (elektrik, trafik, gaz).</span></div>
+        <div class="lesson"><i>02</i><span><strong>Bildirme:</strong> Derhal <code>112</code> Acil Çağrı Merkezi'ni ara ve açık konum ver.</span></div>
+        <div class="lesson"><i>03</i><span><strong>Kurtarma:</strong> Bilinçsiz müdahaleden kaçın; kesitteki güvenli adımları izle.</span></div>
+      </div>
+      <div class="side-foot">ZERO-GENERATION · API ANAHTARI SUNUCUDA</div>
+    </aside>
+  </section>
+
+  <section class="catalog">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">03 / DAMITILMIŞ YOUTUBE KESİTLERİ</div>
+        <h2>İlk yardım arşivinden seç</h2>
+      </div>
+      <small id="catalog-count">24 KLİP</small>
+    </div>
+    <div class="grid" id="catalog"></div>
+  </section>
+
+  <footer class="footer">
+    <span>REPLI-QA V2 · DECISION, NOT GENERATE</span>
+    <span>2 AŞAMALI KARAR MOTORU · KEYWORD + STRUCTURED LLM</span>
+  </footer>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+let catalog = [], byId = {}, idleTimer = null, idleStep = 0, hasResult = false;
+const player = $('#player'), input = $('#query'), form = $('#ask-form');
+
+const idleFrames = [
+  ['BEKLEME DÖNGÜSÜ · İLK YARDIM ARŞİVİ HAZIR', 'Durumu yaz, doğru YouTube kesitini seçelim.', 'Bu sistem yapay zekâya tıbbi cevap ürettirmez; yalnızca doğrulanmış eğitim kesitlerinden seçim yapar.'],
+  ['BEKLEME DÖNGÜSÜ · KBK PROTOKOLÜ', 'Koruma · Bildirme (112) · Kurtarma', 'Heimlich, yanık, kanama veya bayılma gibi durumları kısaca yazabilirsin.'],
+  ['BEKLEME DÖNGÜSÜ · DETERMINİSTİK ÖN FİLTRE', 'Milisaniyeler içinde doğru kesit.', 'Belirsiz sorularda yalnızca katalog ID listesi üzerinden güvenli seçim yapılır.']
+];
+
+function stopIdleLoop() {
+  if (idleTimer) { clearInterval(idleTimer); idleTimer = null; }
+  player.classList.remove('idle');
+}
+
+function startIdleLoop() {
+  stopIdleLoop();
+  player.classList.add('idle');
+  idleTimer = setInterval(() => {
+    if (hasResult || player.classList.contains('loading')) return;
+    idleStep = (idleStep + 1) % idleFrames.length;
+    const [tag, title, text] = idleFrames[idleStep];
+    $('#screen-tag').textContent = tag;
+    $('#clip-title').textContent = title;
+    $('#clip-text').textContent = text;
+  }, 3400);
+}
+
+function youtubeId(url) {
+  const m = String(url || '').match(/[?&]v=([A-Za-z0-9_-]{11})|youtu\.be\/([A-Za-z0-9_-]{11})/);
+  return m ? (m[1] || m[2]) : '';
+}
+
+async function loadCatalog() {
+  try {
+    let r = await fetch('/api/catalog');
+    if (!r.ok) r = await fetch('./catalog.json');
+    if (!r.ok) throw new Error('Katalog yüklenemedi');
+    catalog = await r.json();
+  } catch {
+    catalog = [];
+  }
+  byId = Object.fromEntries(catalog.map(c => [c.clip_id, c]));
+  const items = catalog.filter(c => c.clip_id !== 'FALLBACK_01');
+  $('#catalog-count').textContent = `${items.length} KLİP`;
+  const grid = $('#catalog');
+  grid.textContent = '';
+  items.forEach(item => {
+    const btn = document.createElement('button');
+    btn.className = 'tile';
+    btn.type = 'button';
+    const code = document.createElement('code');
+    code.textContent = item.clip_id;
+    const title = document.createElement('b');
+    title.textContent = item.title;
+    const dur = document.createElement('small');
+    dur.textContent = `${item.start_s}s – ${item.end_s}s (${item.end_s - item.start_s} sn)`;
+    btn.append(code, title, dur);
+    btn.onclick = () => ask(item.tags?.[0] || item.title);
+    grid.appendChild(btn);
+  });
+}
+
+function setLoading(v) {
+  player.classList.toggle('loading', v);
+}
+
+async function ask(query) {
+  input.value = query;
+  stopIdleLoop();
+  hasResult = true;
+  setLoading(true);
+  $('#video-frame').classList.remove('active');
+  $('#screen-tag').textContent = 'BEKLEME DÖNGÜSÜ · KARAR MOTORU ÇALIŞIYOR';
+  $('#clip-title').textContent = 'En uygun YouTube kesiti seçiliyor…';
+  $('#clip-text').textContent = 'Önce deterministik kurallar kontrol ediliyor; yeni metin üretilmiyor.';
+
+  try {
+    const r = await fetch('/api/route', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query })
+    });
+    if (!r.ok) throw new Error('Sunucu yanıt vermedi');
+    const decision = await r.json();
+    showDecision(decision);
+  } catch {
+    showDecision({
+      clip_id: 'FALLBACK_01',
+      confidence: 1,
+      reason: 'API erişilemiyor; güvenli yerel başlangıç yönlendirmesi gösteriliyor.',
+      fallback: true,
+      layer: 'fallback',
+      latency_ms: 0
+    });
+  } finally {
+    setLoading(false);
+  }
+}
+
+function showDecision(d) {
+  const clip = byId[d.clip_id] || byId['FALLBACK_01'];
+  $('#screen-tag').textContent = d.fallback
+    ? `GÜVENLİ FALLBACK · KATMAN: ${String(d.layer).toUpperCase()}`
+    : `KESİT SEÇİLDİ · KATMAN: ${String(d.layer).toUpperCase()}`;
+  $('#clip-title').textContent = clip ? clip.title : d.clip_id;
+  $('#clip-text').textContent = clip ? 'Seçilen YouTube kesiti aşağıda belirtilen saniye aralığında oynatılır:' : '';
+
+  const vid = clip ? youtubeId(clip.source_url) : '';
+  if (clip && vid) {
+    $('#yt-embed').src = `https://www.youtube.com/embed/${vid}?start=${clip.start_s}&end=${clip.end_s}&rel=0`;
+    $('#time-badge').textContent = `${clip.start_s}s – ${clip.end_s}s (${clip.end_s - clip.start_s} sn)`;
+    $('#source-link').href = `${clip.source_url}&t=${clip.start_s}s`;
+    $('#transcript-box').textContent = `Damıtılmış özet: ${clip.transcript}`;
+    $('#video-frame').classList.add('active');
+  } else {
+    $('#yt-embed').removeAttribute('src');
+    $('#video-frame').classList.remove('active');
+  }
+
+  $('#clip-id').textContent = d.clip_id;
+  $('#layer').textContent = d.layer;
+  $('#confidence').textContent = `${Math.round((d.confidence || 0) * 100)}%`;
+  $('#latency').textContent = `${d.latency_ms} ms`;
+  $('#reason').textContent = `Neden bu klip? ${d.reason}`;
+  $('#clip-icon').textContent = d.fallback ? '↺' : '▶';
+}
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  ask(input.value);
+});
+document.querySelectorAll('.chip').forEach(btn => {
+  btn.onclick = () => ask(btn.textContent);
+});
+loadCatalog().then(startIdleLoop);
+</script>
+</body>
+</html>

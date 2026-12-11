@@ -1,0 +1,227 @@
+[
+  {
+    "clip_id": "CPR_ADULT",
+    "source_url": "https://www.youtube.com/watch?v=JhM3SGKMJxw",
+    "start_s": 10,
+    "end_s": 45,
+    "title": "Yetişkinlerde Kalp Masajı ve Suni Solunum (TYD)",
+    "transcript": "Bilinç ve solunum kontrolü sonrası 112 aranır. Göğüs kemiğinin alt yarısına iki el üst üste konur; dakikada 100-120 bası hızıyla 30 kalp masajı, ardından 2 kurtarıcı nefes uygulanır.",
+    "tags": ["kalp masajı", "cpr", "temel yaşam desteği", "kalp durması", "suni solunum", "nefes almıyor", "nabız yok", "30 kalp masajı"]
+  },
+  {
+    "clip_id": "BLS_ASSESS",
+    "source_url": "https://www.youtube.com/watch?v=aMQzLXpyxZY",
+    "start_s": 5,
+    "end_s": 40,
+    "title": "Yetişkinde Bilinç ve Solunum Kontrolü (Bak-Dinle-Hisset)",
+    "transcript": "Olay yeri güvenliği sağlandıktan sonra omuzlarına hafifçe dokunup iyi misiniz diye sorarak bilinç kontrolü yapılır. Baş geri çene yukarı pozisyonu verilerek 10 saniye boyunca bak-dinle-hisset ile solunum kontrol edilir.",
+    "tags": ["bilinç kontrolü", "bak dinle hisset", "solunum kontrolü", "baş geri çene yukarı", "nefes kontrolü", "yanıt vermiyor"]
+  },
+  {
+    "clip_id": "HEIMLICH_ADULT",
+    "source_url": "https://www.youtube.com/watch?v=M9titLeWRMg",
+    "start_s": 10,
+    "end_s": 45,
+    "title": "Yetişkinde Heimlich Manevrası (Tam Tıkanma)",
+    "transcript": "Kişi öksüremiyor, konuşamıyor ve nefes alamıyorsa tam tıkanma vardır. Arkasına geçilip bir el yumruk yapılarak göbek deliğinin hemen üstüne yerleştirilir, diğer elle kavranıp içe ve yukarı doğru 5 kez bası uygulanır.",
+    "tags": ["heimlich", "boğazda cisim", "nefes borusu tıkanması", "tam tıkanma", "yemek kaçtı", "öksüremiyor", "boğuluyor"]
+  },
+  {
+    "clip_id": "HEIMLICH_CPR_STEP",
+    "source_url": "https://www.youtube.com/watch?v=47M5Wnpn5T8",
+    "start_s": 15,
+    "end_s": 50,
+    "title": "Tıkanma Sonrası Bilinç Kaybında Müdahale",
+    "transcript": "Heimlich manevrası sırasında veya tam tıkanıklık sonucu kazazedenin bilinci kapanırsa hasta sert zemine yatırılır, 112 aranır ve ağız içi kontrol edilerek temel yaşam desteğine başlanır.",
+    "tags": ["tıkanma bilinç kaybı", "heimlich sonrası bayıldı", "soluk borusu tıkandı bayıldı", "yutkunamıyor bayıldı"]
+  },
+  {
+    "clip_id": "HEIMLICH_INFANT",
+    "source_url": "https://www.youtube.com/watch?v=0U52jS_6kMI",
+    "start_s": 0,
+    "end_s": 30,
+    "title": "Bebeklerde Heimlich Manevrası (Sırt ve Göğüs Basısı)",
+    "transcript": "0-1 yaş bebeklerde soluk borusu tıkanırsa bebek yüzüstü ön kol üzerine başı aşağıda olacak şekilde yatırılır; iki kürek kemiği arasına 5 kez vurulur, ardından sırtüstü çevrilip iki parmakla 5 göğüs basısı uygulanır.",
+    "tags": ["bebek boğulma", "bebekte heimlich", "bebek tıkanma", "bebek nefes alamıyor", "süt çocuğu tıkanma"]
+  },
+  {
+    "clip_id": "NOSEBLEED",
+    "source_url": "https://www.youtube.com/watch?v=L-u2EbmDxn8",
+    "start_s": 10,
+    "end_s": 40,
+    "title": "Burun ve Kulak Kanamalarında İlk Yardım",
+    "transcript": "Burun kanamasında hasta oturtulur ve başı hafifçe öne eğilir. Burun kanatlarına 5-10 dakika kesintisiz baskı uygulanır; baş kesinlikle geriye yaslanmaz ve burun içi pamukla tıkanmaz.",
+    "tags": ["burun kanaması", "burnu kanıyor", "burun kanı", "kulak kanaması", "öne eğme"]
+  },
+  {
+    "clip_id": "BLEEDING_PRESSURE",
+    "source_url": "https://www.youtube.com/watch?v=pwgkzOFRZlk",
+    "start_s": 10,
+    "end_s": 45,
+    "title": "Dış Kanamalarda Baskı ve Bandaj Uygulaması",
+    "transcript": "Kesik veya açık yarada kanayan bölge üzerine temiz bir bez veya gazlı bezle doğrudan ve sabit baskı uygulanır. Kanama durmazsa ilk bez kaldırılmadan üzerine ikinci bez eklenir ve yaralı uzuv kalp seviyesinin üstünde tutulur.",
+    "tags": ["dış kanama", "kesik", "kanama durdurma", "yara kanıyor", "baskı uygulama", "el kesildi", "kan kaybı"]
+  },
+  {
+    "clip_id": "TOURNIQUET",
+    "source_url": "https://www.youtube.com/watch?v=PXWe_Wz4hFE",
+    "start_s": 10,
+    "end_s": 45,
+    "title": "Durdurulamayan Kanamalarda Turnike Uygulaması",
+    "transcript": "Uzuv kopması veya doğrudan baskıyla durdurulamayan şiddetli arteriyel kanamalarda yaranın 5-7 cm üstüne, tek kemik üzerine turnike uygulanır ve uygulama saati mutlaka not edilir.",
+    "tags": ["turnike", "uzuv kopması", "fışkırır tarzda kanama", "şiddetli kanama", "bacak koptu", "kol kanaması durmuyor"]
+  },
+  {
+    "clip_id": "BURN_COOLING",
+    "source_url": "https://www.youtube.com/watch?v=VVV0aZyAYzs",
+    "start_s": 5,
+    "end_s": 35,
+    "title": "Yanıklarda İlk Yardım (Türk Kızılay)",
+    "transcript": "Isı yanıklarında yanık bölge en az 15-20 dakika akan serin su altında tutulur. Su kabarcıkları patlatılmaz; diş macunu, yoğurt, salça gibi maddeler kesinlikle sürülmez ve takılar şişme öncesi çıkarılır.",
+    "tags": ["yanık", "el yandı", "kaynar su", "su topladı", "yanığa ne sürülür", "yanık soğutma"]
+  },
+  {
+    "clip_id": "BURN_TYPES",
+    "source_url": "https://www.youtube.com/watch?v=iOwpym2Phi4",
+    "start_s": 10,
+    "end_s": 45,
+    "title": "Kimyasal ve Termal Yanıklarda Acil Müdahale",
+    "transcript": "Kimyasal madde yanıklarında toz madde önce fırçalanarak uzaklaştırılır, ardından bölge bol tazyiksiz suyla yıkanır. Yanığa yapışmış giysiler çekilip çıkarılmaz, etrafından kesilir.",
+    "tags": ["kimyasal yanık", "asit yanığı", "kıyafet yapıştı", "yanık derece", "derece yanık"]
+  },
+  {
+    "clip_id": "FROSTBITE",
+    "source_url": "https://www.youtube.com/watch?v=kx0v0VXIvxA",
+    "start_s": 15,
+    "end_s": 50,
+    "title": "Donma ve Soğuk Çarpmasında İlk Yardım",
+    "transcript": "Donmuş kişi ılık bir ortama alınır, ıslak giysiler çıkarılır ve kuru giysiler giydirilir. Donmuş bölge kesinlikle ovulmaz veya doğrudan sıcak suya/sobaya tutulmaz; ılık ortamda yavaşça ısınması sağlanır.",
+    "tags": ["donma", "hipotermi", "soğuk yanığı", "parmak dondu", "aşırı üşüme", "buzlanma"]
+  },
+  {
+    "clip_id": "HEATSTROKE",
+    "source_url": "https://www.youtube.com/watch?v=jUmMBleTMWU",
+    "start_s": 5,
+    "end_s": 35,
+    "title": "Sıcak ve Güneş Çarpmasında İlk Yardım",
+    "transcript": "Hasta hemen serin ve gölge bir yere alınır, sıkan giysiler gevşetilir. Baş, boyun, koltuk altı ve kasık bölgelerine soğuk ıslak kompres uygulanır; bilinci açıksa ve kusmuyorsa yudum yudum su verilir.",
+    "tags": ["güneş çarpması", "sıcak çarpması", "yüksek ateş güneş", "sıcakta bayıldı", "terleyemiyor"]
+  },
+  {
+    "clip_id": "HEAT_SYMPTOMS",
+    "source_url": "https://www.youtube.com/watch?v=Z6aXYTrPnp0",
+    "start_s": 10,
+    "end_s": 40,
+    "title": "Sıcak Acillerinde Şok ve Bilinç Takibi",
+    "transcript": "Sıcak çarpmasında bilinç bulanıklığı veya kusma varsa ağızdan sıvı verilmez, 112 aranır ve hasta yan yatış veya uygun pozisyona alınarak aktif serinletme sürdürülür.",
+    "tags": ["sıcak bitkinliği", "sıcak acili", "güneş altında kusma", "sıcaktan baş dönmesi"]
+  },
+  {
+    "clip_id": "FRACTURE_SPLINT",
+    "source_url": "https://www.youtube.com/watch?v=zPizGkqD1JI",
+    "start_s": 5,
+    "end_s": 35,
+    "title": "Kırık Anında İlk Yardım (Türk Kızılay)",
+    "transcript": "Kırık şüphesinde yaralı bölge kesinlikle hareket ettirilmez ve düzeltilmeye çalışılmaz. Kırık kemik alt ve üst eklemleri de içine alacak şekilde karton veya tahta atel ile bulunduğu pozisyonda sabitlenir.",
+    "tags": ["kırık", "kol kırıldı", "bacak kırığı", "atel", "kemik kırılması", "açık kırık", "sabitleme"]
+  },
+  {
+    "clip_id": "SPRAIN_RICE",
+    "source_url": "https://www.youtube.com/watch?v=xAq32PPoQzI",
+    "start_s": 10,
+    "end_s": 45,
+    "title": "Burkulma ve Çıkıklarda Sabitleme ve Soğuk Uygulama",
+    "transcript": "Burkulmada eklem dinlendirilir, havluya sarılı buzla soğuk uygulama yapılır ve sıkıştırıcı bandajla sabitlenerek yukarı kaldırılır. Çıkık eklem kesinlikle yerine oturtulmaya çalışılmaz.",
+    "tags": ["burkulma", "ayak burkuldu", "bilek burkulması", "çıkık", "omuz çıktı", "şişlik burkulma"]
+  },
+  {
+    "clip_id": "FAINTING_COMA",
+    "source_url": "https://www.youtube.com/watch?v=J3PpB6NwfaQ",
+    "start_s": 10,
+    "end_s": 45,
+    "title": "Bayılma ve Koma (Kurtarma) Pozisyonu",
+    "transcript": "Kısa süreli bayılmada kişi sırtüstü yatırılıp bacakları 30 cm yukarı kaldırılır. Bilinci kapalı ancak solunumu düzenli ise dilin geriye düşmesini ve kusmuğun kaçmasını önlemek için yan yatış koma pozisyonu verilir.",
+    "tags": ["bayılma", "bayıldı", "koma pozisyonu", "kurtarma pozisyonu", "bilinci kapalı nefes alıyor", "başı döndü yere düştü"]
+  },
+  {
+    "clip_id": "SHOCK_POSITION",
+    "source_url": "https://www.youtube.com/watch?v=lu7MF0LPTkY",
+    "start_s": 10,
+    "end_s": 40,
+    "title": "Şok Durumunda İlk Yardım ve Şok Pozisyonu",
+    "transcript": "Cilt soğuk ve nemli, nabız hızlı, tansiyon düşükse şok belirtisi vardır. Baş ve göğüs yaralanması yoksa hasta sırtüstü yatırılır, ayakları 30 cm yukarı kaldırılır ve üzeri battaniye ile örtülerek 112 beklenir.",
+    "tags": ["şok", "şok pozisyonu", "tansiyon düştü", "soğuk terleme", "ayakları 30 cm", "dolaşım yetmezliği"]
+  },
+  {
+    "clip_id": "ELECTRIC_SHOCK",
+    "source_url": "https://www.youtube.com/watch?v=eXBbvCklWN4",
+    "start_s": 5,
+    "end_s": 40,
+    "title": "Elektrik Çarpmasında İlk Yardım",
+    "transcript": "Kazazedeye kesinlikle çıplak elle dokunulmaz. Önce şalterden veya sigortadan elektrik akımı kesilir; akım kesilemiyorsa kuru tahta veya plastik gibi yalıtkan bir cisimle temas kesildikten sonra bilinç ve solunum kontrol edilir.",
+    "tags": ["elektrik çarpması", "elektrik tuttu", "priz çarptı", "akım kesme", "yalıtkan", "yüksek gerilim"]
+  },
+  {
+    "clip_id": "SEIZURE_EPILEPSY",
+    "source_url": "https://www.youtube.com/watch?v=NxF_R5yCBDM",
+    "start_s": 5,
+    "end_s": 40,
+    "title": "Epilepsi (Sara) Nöbetinde İlk Yardım",
+    "transcript": "Nöbet geçiren kişinin hareketleri zorla durdurulmaz, ağzı açılmaya çalışılmaz ve soğan/kolonya koklatılmaz. Başının altına yumuşak bir destek konur, etraftaki sert cisimler uzaklaştırılır ve nöbet bitince yan yatırılır.",
+    "tags": ["epilepsi", "sara krizi", "sara nöbeti", "kasılma nöbeti", "nöbet geçiriyor", "çene kilitlendi"]
+  },
+  {
+    "clip_id": "POISONING",
+    "source_url": "https://www.youtube.com/watch?v=Fo1Tqj1K96A",
+    "start_s": 10,
+    "end_s": 45,
+    "title": "Zehirlenmelerde İlk Yardım (Sindirim ve Solunum)",
+    "transcript": "Çamaşır suyu, asit veya yakıcı madde içen kişi kesinlikle kusturulmaz. Gaz veya karbonmonoksit zehirlenmesinde ortam havalandırılır, kişi temiz havaya çıkarılır ve 112 / 114 Zehir Danışma aranır.",
+    "tags": ["zehirlenme", "çamaşır suyu içti", "ilaç içti", "doğalgaz zehirlenmesi", "karbonmonoksit", "kusturulur mu", "114"]
+  },
+  {
+    "clip_id": "DROWNING_WATER",
+    "source_url": "https://www.youtube.com/watch?v=fLv8D6NH1oU",
+    "start_s": 5,
+    "end_s": 35,
+    "title": "Suda Boğulmalarda İlk Yardım (Türk Kızılay)",
+    "transcript": "Kazazede sudan güvenli biçimde çıkarıldıktan sonra midesindeki suyu çıkarmak için karnına bastırılmaz. Bilinç ve solunum yoksa baş-çene pozisyonu verilip hemen temel yaşam desteğine başlanır.",
+    "tags": ["suda boğulma", "denizde boğulma", "havuzda boğuldu", "su yuttu", "sudan çıkarılan kişi"]
+  },
+  {
+    "clip_id": "BEE_STING",
+    "source_url": "https://www.youtube.com/watch?v=g8WaHEZz4E8",
+    "start_s": 5,
+    "end_s": 35,
+    "title": "Arı Sokmasında İlk Müdahale ve Anafilaksi Uyarısı",
+    "transcript": "Arı iğnesi sıkılmadan tırnak veya kart kenarıyla kazınarak çıkarılır, bölge yıkanır ve soğuk kompres yapılır. Nefes darlığı, dil/boğaz şişmesi veya yaygın kızarıklık varsa alerjik şok (anafilaksi) nedeniyle derhal 112 aranır.",
+    "tags": ["arı sokması", "arı soktu", "iğne çıkarma", "alerjik şok", "anafilaksi", "boğaz şişmesi"]
+  },
+  {
+    "clip_id": "INSECT_BITE",
+    "source_url": "https://www.youtube.com/watch?v=2adaAXHjiiY",
+    "start_s": 5,
+    "end_s": 35,
+    "title": "Böcek Sokması ve Isırıklarda İlk Yardım",
+    "transcript": "Sokulan veya ısırılan bölge sabunlu soğuk suyla yıkanır, kaşınmaz ve üzerine havluya sarılı soğuk kompres uygulanır. Kene tutunmasında üzerine kimyasal dökülmez, uygun şekilde sağlık kuruluşunda çıkarılması sağlanır.",
+    "tags": ["böcek sokması", "böcek ısırdı", "akrep", "kene", "örümcek ısırması", "akrep sokması"]
+  },
+  {
+    "clip_id": "HYPOGLYCEMIA",
+    "source_url": "https://www.youtube.com/watch?v=D3fUQdFBpTg",
+    "start_s": 10,
+    "end_s": 40,
+    "title": "Kan Şekeri Düşüklüğünde (Hipoglisemi) İlk Yardım",
+    "transcript": "Titreme, soğuk terleme ve halsizlikte kişinin bilinci açık ve yutkunabiliyorsa kesme şeker, meyve suyu veya şekerli su verilir. Bilinci kapalıysa ağızdan kesinlikle yiyecek/içecek verilmez ve 112 aranır.",
+    "tags": ["kan şekeri düşmesi", "hipoglisemi", "şekeri düştü", "diyabet krizi", "şekerli su"]
+  },
+  {
+    "clip_id": "FALLBACK_01",
+    "source_url": "https://www.youtube.com/watch?v=RyKlYEXgjlI",
+    "start_s": 0,
+    "end_s": 30,
+    "title": "Temel İlk Yardım İlkeleri (KBK: Koruma, Bildirme, Kurtarma)",
+    "transcript": "Bu soru için kesin bir kesit eşleştirilemedi veya girdi güvenlik filtresine takıldı. İlk yardımın temel adımları olan Koruma (olay yeri güvenliği), Bildirme (112 Acil'i arama) ve Kurtarma ilkelerini izleyin.",
+    "tags": ["fallback", "112", "koruma bildirme kurtarma", "temel ilk yardım", "güvenli yönlendirme"]
+  }
+]
