@@ -1,0 +1,1750 @@
+
+:root {
+    --background: #fff8ef;
+    --card: #ffffff;
+    --primary: #ad7951;
+    --primary-dark: #865433;
+    --text: #60432f;
+    --muted: #927b69;
+    --border: #e8d8c7;
+    --soft: #f5e9dc;
+
+    --purple: #9570ae;
+    --purple-dark: #694873;
+    --purple-light: #f0e4f6;
+
+    --shadow: 0 8px 30px rgba(96, 67, 47, 0.07);
+}
+
+
+/* =================================
+   GENEL SAYFA AYARLARI
+   ================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    background-image:
+        radial-gradient(
+            circle at 5% 20%,
+            #f3dfc655,
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 95% 70%,
+            #e9d6f333,
+            transparent 30%
+        );
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    transition:
+        background 0.2s,
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+}
+
+button:not(:disabled):active {
+    transform: scale(0.97);
+}
+
+
+/* =================================
+   HEADER
+   ================================= */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 20px 7%;
+
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 32px;
+    background: var(--soft);
+    padding: 12px;
+    border-radius: 18px;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 27px;
+    letter-spacing: -0.6px;
+}
+
+.brand p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.status {
+    color: #368456;
+    font-size: 13px;
+    background: #e5f3e9;
+    padding: 9px 15px;
+    border-radius: 30px;
+    white-space: nowrap;
+}
+
+
+/* =================================
+   ANA SAYFA YERLEŞİMİ
+   ================================= */
+
+main.dashboard {
+    max-width: 1320px;
+    margin: 45px auto;
+    padding: 0 30px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.welcome-label {
+    display: inline-block;
+    background: #f1e2d1;
+    color: var(--primary-dark);
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.intro h2 {
+    font-size: 42px;
+    letter-spacing: -1.5px;
+    margin: 18px 0 10px;
+}
+
+.intro p {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 28px;
+    align-items: stretch;
+}
+
+.main-decoder {
+    min-width: 0;
+}
+
+.discover-sidebar {
+    min-width: 0;
+    display: flex;
+}
+
+
+/* =================================
+   ANA CATDECODER KARTI
+   ================================= */
+
+.player-card,
+.result-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+}
+
+.video-container {
+    position: relative;
+    background: #241c17;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    display: block;
+    background: #241c17;
+}
+
+.video-status {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #00000099;
+    color: white;
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    pointer-events: none;
+}
+
+
+/* =================================
+   SORU SORMA ALANI
+   ================================= */
+
+#questionForm {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#questionInput {
+    flex: 1;
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--background);
+    outline: none;
+}
+
+#questionInput::placeholder {
+    color: #a58e7b;
+}
+
+#questionInput:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #ad795122;
+}
+
+#askButton {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 30px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#askButton:hover:not(:disabled) {
+    background: var(--primary-dark);
+    box-shadow: 0 5px 14px #ad795133;
+}
+
+#message {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 0;
+    line-height: 1.6;
+}
+
+#message:empty {
+    display: none;
+}
+
+
+/* =================================
+   ANALİZ SONUCU
+   ================================= */
+
+.result-card {
+    animation: cat-reveal 0.4s ease;
+}
+
+.result-card h2 {
+    margin-top: 0;
+    font-size: 26px;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.metric {
+    background: var(--soft);
+    border: 1px solid #ecddcc;
+    border-radius: 16px;
+    padding: 18px;
+}
+
+.metric span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.metric strong {
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.explanation {
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    margin-top: 18px;
+}
+
+.explanation h3 {
+    font-size: 16px;
+}
+
+.explanation p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+#fallbackNotice {
+    background: #fff0d5;
+    color: #90601f;
+    padding: 16px;
+    border-radius: 12px;
+    margin-top: 18px;
+    line-height: 1.7;
+}
+
+
+/* =================================
+   ÖRNEK SORULAR
+   ================================= */
+
+.examples {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.examples h3 {
+    margin: 0 0 18px;
+    font-size: 17px;
+}
+
+.example-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.example {
+    background: var(--background);
+    border: 1px solid var(--border);
+    padding: 11px 16px;
+    border-radius: 25px;
+    color: var(--text);
+    font-size: 13px;
+    text-align: left;
+}
+
+.example:hover {
+    background: var(--soft);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+
+/* =================================
+   SOL PANEL - DAVRANIŞ KEŞFİ
+   ================================= */
+
+.discover-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    min-height: 570px;
+
+    background:
+        linear-gradient(
+            155deg,
+            #fffaf2,
+            #f3dfc5
+        );
+
+    border: 1px solid #efdbc3;
+    border-radius: 26px;
+
+    padding: 28px 22px;
+
+    color: #69452f;
+    text-align: center;
+    box-shadow: var(--shadow);
+
+    overflow: hidden;
+}
+
+.extra-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 16px;
+    opacity: 0.8;
+}
+
+.extra-emoji {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 88px;
+    height: 88px;
+
+    font-size: 44px;
+
+    background: #ffffff80;
+    border: 1px solid #ecd7bd;
+    border-radius: 28px;
+
+    margin: 12px 0;
+
+    animation: cat-float 4s ease-in-out infinite;
+}
+
+.discover-card h2 {
+    font-size: 27px;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    margin: 14px 0;
+}
+
+.discover-card p {
+    font-size: 14px;
+    color: #92745b;
+    line-height: 1.8;
+    margin: 8px 0;
+}
+
+#discoverBtn {
+    width: 100%;
+    background: #b97848;
+    color: white;
+    border: none;
+    border-radius: 14px;
+
+    padding: 15px 12px;
+    margin-top: 18px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#discoverBtn:hover:not(:disabled) {
+    background: #a56639;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px #b9784833;
+}
+
+
+/* =================================
+   KEŞFEDİLEN DAVRANIŞ
+   ================================= */
+
+#discoveryResult {
+    width: 100%;
+    margin-top: 22px;
+    padding: 12px;
+
+    background: #ffffff80;
+    border: 1px solid #ead7bf;
+    border-radius: 18px;
+
+    animation: cat-reveal 0.5s ease;
+}
+
+#discoveryVideo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background: #382c25;
+    border-radius: 12px;
+}
+
+#discoveryCategory {
+    display: inline-block;
+    background: #eed9bf;
+    color: #8a5e38;
+    border-radius: 20px;
+    font-size: 11px;
+    padding: 6px 13px;
+    margin-top: 14px;
+}
+
+#discoveryCategory:empty {
+    display: none;
+}
+
+#discoveryTitle {
+    margin: 12px 0;
+    font-size: 20px;
+}
+
+#discoveryTranscript {
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+
+/* =================================
+   KEŞİF PANELİ ALT BİLGİLER
+   ================================= */
+
+.discovery-info {
+    margin-top: auto;
+    padding-top: 30px;
+    width: 100%;
+}
+
+.discovery-info > span {
+    font-size: 35px;
+}
+
+.discovery-info p {
+    font-size: 13px;
+}
+
+.discovery-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    width: 100%;
+    gap: 12px;
+
+    margin-top: 18px;
+    padding-top: 20px;
+    border-top: 1px solid #dec6a9;
+}
+
+.discovery-stats div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    background: #ffffff65;
+    border-radius: 15px;
+    padding: 13px;
+}
+
+.discovery-stats strong {
+    font-size: 25px;
+    color: #9b633c;
+}
+
+.discovery-stats span {
+    font-size: 11px;
+    color: #92745b;
+}
+
+
+/* =================================
+   ALT PANEL - ŞANSLI KEDİ
+   ================================= */
+
+.fortune-section {
+    margin-top: 30px;
+}
+
+.lucky-cat-card {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 0.85fr 1.6fr;
+    align-items: center;
+    gap: 32px;
+
+    padding: 34px;
+
+    background:
+        radial-gradient(
+            circle at 0% 0%,
+            #ffffff99,
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #fcf2ff,
+            #e6d5f3
+        );
+
+    border: 1px solid #dfccec;
+    border-radius: 26px;
+
+    color: var(--purple-dark);
+    box-shadow: 0 8px 30px #6948730c;
+    overflow: hidden;
+}
+
+.fortune-identity {
+    text-align: center;
+
+    padding: 15px;
+    border-right: 1px solid #dcc9e8;
+}
+
+.fortune-identity .extra-label {
+    color: #9876ab;
+}
+
+.lucky-cat-decoration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    font-size: 24px;
+    color: #b18ac9;
+}
+
+.lucky-cat-emoji {
+    font-size: 60px;
+    display: inline-block;
+    animation: cat-float 3s ease-in-out infinite;
+}
+
+.fortune-identity h2 {
+    font-size: 32px;
+    letter-spacing: -0.7px;
+    margin: 15px 0 5px;
+}
+
+.fortune-intro {
+    font-size: 14px;
+    font-style: italic;
+    color: #9477a1;
+    margin: 8px 0;
+}
+
+.fortune-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.fortune-message {
+    width: 100%;
+    min-height: 110px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid #f9f3ff;
+    border-radius: 20px;
+    padding: 24px;
+
+    text-align: center;
+}
+
+#catFortune {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.7;
+    color: var(--purple-dark);
+    margin: 0;
+}
+
+#fortuneBtn {
+    background: var(--purple);
+    color: white;
+
+    border: none;
+    border-radius: 14px;
+
+    padding: 14px 30px;
+    margin-top: 18px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#fortuneBtn:hover:not(:disabled) {
+    background: #805b99;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px #9570ae44;
+}
+
+#fortuneBtn:focus-visible {
+    outline-color: var(--purple-dark);
+}
+
+.fortune-note {
+    display: block;
+    color: #9477a1;
+    font-size: 11px;
+    margin-top: 14px;
+    text-align: center;
+}
+
+.fortune-animation {
+    animation: cat-reveal 0.5s ease;
+}
+
+
+/* =================================
+   FOOTER
+   ================================= */
+
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--muted);
+    font-size: 13px;
+
+    background: #ffffff80;
+    border-top: 1px solid var(--border);
+}
+
+footer p {
+    margin: 8px 0;
+    line-height: 1.6;
+}
+
+footer p:first-child {
+    font-weight: 600;
+    color: var(--text);
+}
+
+
+/* =================================
+   ANİMASYONLAR
+   ================================= */
+
+@keyframes cat-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes cat-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =================================
+   TABLET GÖRÜNÜMÜ
+   ================================= */
+
+@media (max-width: 1050px) {
+
+    main.dashboard {
+        padding: 0 20px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .discover-card {
+        padding: 24px 16px;
+    }
+
+    .metric {
+        padding: 13px;
+    }
+
+    .metric strong {
+        font-size: 16px;
+    }
+}
+
+
+/* =================================
+   MOBİL GÖRÜNÜM
+   ================================= */
+
+@media (max-width: 800px) {
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .main-decoder {
+        grid-row: 1;
+    }
+
+    .discover-sidebar {
+        grid-row: 2;
+    }
+
+    .discover-card {
+        min-height: auto;
+        padding: 28px;
+    }
+
+    .discovery-info {
+        margin-top: 15px;
+    }
+
+    #discoveryVideo {
+        aspect-ratio: 16 / 9;
+    }
+
+    .lucky-cat-card {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 24px;
+    }
+
+    .fortune-identity {
+        border-right: none;
+        border-bottom: 1px solid #dcc9e8;
+        padding-bottom: 20px;
+    }
+
+    .intro h2 {
+        font-size: 34px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    header {
+        padding: 15px;
+    }
+
+    .brand {
+        gap: 8px;
+    }
+
+    .logo {
+        font-size: 23px;
+        padding: 9px;
+        border-radius: 12px;
+    }
+
+    .brand h1 {
+        font-size: 21px;
+    }
+
+    .brand p {
+        font-size: 10px;
+    }
+
+    .status {
+        font-size: 10px;
+        padding: 7px 10px;
+    }
+
+    main.dashboard {
+        margin: 25px auto;
+        padding: 0 12px;
+    }
+
+    .intro h2 {
+        font-size: 29px;
+    }
+
+    .intro p {
+        font-size: 14px;
+    }
+
+    .welcome-label {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .player-card,
+    .result-card,
+    .examples {
+        padding: 14px;
+        border-radius: 18px;
+    }
+
+    .metrics {
+        grid-template-columns: 1fr;
+    }
+
+    #questionForm {
+        gap: 7px;
+    }
+
+    #questionInput {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    #askButton {
+        padding: 12px 16px;
+    }
+
+    .example {
+        font-size: 12px;
+        padding: 10px 12px;
+    }
+
+    .discover-card {
+        padding: 20px;
+    }
+
+    .fortune-message {
+        padding: 18px;
+    }
+
+    #catFortune {
+        font-size: 16px;
+    }
+
+    .fortune-identity h2 {
+        font-size: 27px;
+    }
+}
+
+
+/* =================================
+   ERİŞİLEBİLİRLİK
+   ================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =================================
+   HAREKETLİ PATİLİ ARKA PLAN
+   ================================= */
+
+body {
+    position: relative;
+    isolation: isolate;
+
+    background: linear-gradient(
+        135deg,
+        #f8e0cd,
+        #fff5e8,
+        #f1dff2,
+        #f8e5ce
+    );
+
+    background-size: 300% 300%;
+    animation: background-flow 18s ease infinite;
+}
+
+header,
+main,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+.paw-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.paw-background span {
+    position: absolute;
+
+    bottom: -120px;
+
+    font-size: 45px;
+    opacity: 0;
+
+    filter: sepia(1) saturate(0.8);
+
+    animation: floating-paws 20s linear infinite;
+}
+
+/* Her patinin konumu, boyutu ve hızı farklı */
+
+.paw-background span:nth-child(1) {
+    left: 3%;
+    font-size: 55px;
+    animation-duration: 18s;
+    animation-delay: -2s;
+}
+
+.paw-background span:nth-child(2) {
+    left: 10%;
+    font-size: 30px;
+    animation-duration: 24s;
+    animation-delay: -8s;
+}
+
+.paw-background span:nth-child(3) {
+    left: 17%;
+    font-size: 65px;
+    animation-duration: 22s;
+    animation-delay: -12s;
+}
+
+.paw-background span:nth-child(4) {
+    left: 24%;
+    font-size: 40px;
+    animation-duration: 16s;
+    animation-delay: -5s;
+}
+
+.paw-background span:nth-child(5) {
+    left: 31%;
+    font-size: 50px;
+    animation-duration: 28s;
+    animation-delay: -18s;
+}
+
+.paw-background span:nth-child(6) {
+    left: 38%;
+    font-size: 35px;
+    animation-duration: 20s;
+    animation-delay: -10s;
+}
+
+.paw-background span:nth-child(7) {
+    left: 45%;
+    font-size: 70px;
+    animation-duration: 25s;
+    animation-delay: -16s;
+}
+
+.paw-background span:nth-child(8) {
+    left: 52%;
+    font-size: 45px;
+    animation-duration: 19s;
+    animation-delay: -7s;
+}
+
+.paw-background span:nth-child(9) {
+    left: 59%;
+    font-size: 30px;
+    animation-duration: 23s;
+    animation-delay: -20s;
+}
+
+.paw-background span:nth-child(10) {
+    left: 66%;
+    font-size: 60px;
+    animation-duration: 26s;
+    animation-delay: -13s;
+}
+
+.paw-background span:nth-child(11) {
+    left: 73%;
+    font-size: 40px;
+    animation-duration: 18s;
+    animation-delay: -4s;
+}
+
+.paw-background span:nth-child(12) {
+    left: 80%;
+    font-size: 55px;
+    animation-duration: 24s;
+    animation-delay: -15s;
+}
+
+.paw-background span:nth-child(13) {
+    left: 87%;
+    font-size: 35px;
+    animation-duration: 21s;
+    animation-delay: -9s;
+}
+
+.paw-background span:nth-child(14) {
+    left: 93%;
+    font-size: 70px;
+    animation-duration: 27s;
+    animation-delay: -21s;
+}
+
+.paw-background span:nth-child(15) {
+    left: 96%;
+    font-size: 45px;
+    animation-duration: 19s;
+    animation-delay: -11s;
+}
+
+
+/* Patilerin hareketi */
+
+@keyframes floating-paws {
+
+    0% {
+        transform: translateY(0) rotate(-25deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.24;
+    }
+
+    50% {
+        transform:
+            translateY(-55vh)
+            translateX(25px)
+            rotate(15deg);
+
+        opacity: 0.28;
+    }
+
+    85% {
+        opacity: 0.20;
+    }
+
+    100% {
+        transform:
+            translateY(calc(-100vh - 180px))
+            translateX(-15px)
+            rotate(-20deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* Arka plan renk geçişi */
+
+@keyframes background-flow {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* Mobil cihazlarda daha az pati */
+
+@media (max-width: 600px) {
+
+    .paw-background span:nth-child(n+9) {
+        display: none;
+    }
+
+}
+
+
+/* Hareket hassasiyeti olan kullanıcılar */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .paw-background {
+        display: none;
+    }
+
+    body {
+        animation: none;
+    }
+}
+
+/* =====================================
+   CATDECODER - GÖRSEL EFEKTLER
+   ===================================== */
+
+
+/* ÜST MENÜ VE TEMA BUTONU */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+#themeToggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 11px 17px;
+
+    border: 1px solid #dfcbe9;
+    border-radius: 30px;
+
+    background: #f2e6fa;
+    color: #79578e;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#themeToggle:hover {
+    background: #e9d7f5;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px #9570ae22;
+}
+
+#themeIcon {
+    font-size: 17px;
+}
+
+
+/* =====================================
+   FAREYİ TAKİP EDEN PATİLER
+   ===================================== */
+
+.cursor-paw {
+    position: fixed;
+
+    z-index: 9999;
+    pointer-events: none;
+    user-select: none;
+
+    font-size: 23px;
+
+    animation: cursor-paw-fade 1s ease-out forwards;
+}
+
+@keyframes cursor-paw-fade {
+
+    0% {
+        opacity: 0.85;
+        transform:
+            translate(-50%, -50%)
+            rotate(var(--paw-angle))
+            scale(0.7);
+    }
+
+    25% {
+        opacity: 0.75;
+        transform:
+            translate(-50%, -50%)
+            rotate(var(--paw-angle))
+            scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(-50%, 25px)
+            rotate(var(--paw-angle))
+            scale(0.3);
+    }
+
+}
+
+
+/* =====================================
+   ŞANSLI KEDİ - SİHİRLİ EFEKTLER
+   ===================================== */
+
+.lucky-cat-card {
+    position: relative;
+    isolation: isolate;
+}
+
+.lucky-cat-emoji {
+    position: relative;
+    transition: filter 0.3s;
+}
+
+.lucky-cat-emoji.magic-glow {
+    animation: crystal-magic 0.9s ease !important;
+}
+
+@keyframes crystal-magic {
+
+    0% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    40% {
+        transform: scale(1.35) rotate(-10deg);
+        filter:
+            brightness(1.3)
+            drop-shadow(0 0 18px #c28aff)
+            drop-shadow(0 0 30px #efb7ff);
+    }
+
+    75% {
+        transform: scale(1.15) rotate(8deg);
+        filter: drop-shadow(0 0 15px #c28aff);
+    }
+
+    100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+}
+
+.magic-star {
+    position: absolute;
+    z-index: 5;
+
+    pointer-events: none;
+    user-select: none;
+
+    font-size: 25px;
+    color: #b779df;
+
+    text-shadow: 0 0 10px #d9a8ff;
+
+    animation: magic-burst 1s ease-out forwards;
+}
+
+@keyframes magic-burst {
+
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.3);
+    }
+
+    40% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(var(--star-x), var(--star-y))
+            rotate(180deg)
+            scale(1.3);
+    }
+
+}
+
+.fortune-message.magic-message {
+    animation: fortune-reveal-magic 0.7s ease;
+}
+
+@keyframes fortune-reveal-magic {
+
+    0% {
+        opacity: 0.5;
+        transform: scale(0.96);
+    }
+
+    50% {
+        box-shadow:
+            0 0 25px #c28aff66,
+            inset 0 0 18px #e8c6ff55;
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: none;
+    }
+
+}
+
+
+/* =====================================
+   GECE MİYAVI - KARANLIK MOD
+   ===================================== */
+
+body.night-mode {
+
+    --background: #211a30;
+    --card: #30263f;
+    --primary: #a585c8;
+    --primary-dark: #795a9e;
+    --text: #f0e4fa;
+    --muted: #c2aecf;
+    --border: #4d3b60;
+    --soft: #40324f;
+
+    --purple: #a984cb;
+    --purple-dark: #f1dfff;
+    --purple-light: #443057;
+
+    --shadow: 0 8px 30px #00000022;
+
+    background: linear-gradient(
+        135deg,
+        #181324,
+        #30213f,
+        #24223f,
+        #3a2548
+    );
+
+    background-size: 300% 300%;
+}
+
+
+/* Yumuşak tema geçişleri */
+
+header,
+.player-card,
+.result-card,
+.examples,
+.discover-card,
+.lucky-cat-card,
+.metric,
+footer,
+#questionInput {
+    transition:
+        background-color 0.4s,
+        color 0.4s,
+        border-color 0.4s,
+        box-shadow 0.4s;
+}
+
+
+/* ÜST MENÜ */
+
+.night-mode header {
+    background: #292034;
+    border-color: #4d3b60;
+}
+
+.night-mode .logo {
+    background: #483657;
+}
+
+.night-mode .status {
+    background: #254537;
+    color: #a9ebc0;
+}
+
+.night-mode #themeToggle {
+    background: #473454;
+    border-color: #765a90;
+    color: #f5ddff;
+}
+
+.night-mode #themeToggle:hover {
+    background: #59416c;
+}
+
+
+/* ANA BAŞLIK */
+
+.night-mode .welcome-label {
+    background: #473454;
+    color: #e3c1ff;
+}
+
+.night-mode .intro h2 {
+    color: #f3e5ff;
+    text-shadow: 0 0 22px #b77aff33;
+}
+
+
+/* ANA SORU-CEVAP ALANI */
+
+.night-mode .player-card,
+.night-mode .result-card,
+.night-mode .examples {
+    background: #30263f;
+    border-color: #4d3b60;
+}
+
+.night-mode #questionInput {
+    background: #251d32;
+    color: #f0e4fa;
+    border-color: #5b476f;
+}
+
+.night-mode #questionInput::placeholder {
+    color: #a08bb2;
+}
+
+.night-mode #askButton {
+    background: #9873bd;
+}
+
+.night-mode #askButton:hover {
+    background: #b18bd3;
+}
+
+.night-mode .video-container,
+.night-mode video {
+    background: #120e1c;
+}
+
+.night-mode .metric {
+    background: #40324f;
+    border-color: #584269;
+}
+
+.night-mode .explanation {
+    border-color: #4d3b60;
+}
+
+.night-mode .example {
+    background: #392c49;
+    border-color: #59436c;
+    color: #e5d3f4;
+}
+
+.night-mode .example:hover {
+    background: #4e3865;
+}
+
+.night-mode #fallbackNotice {
+    background: #493725;
+    color: #f3cd9d;
+}
+
+
+/* DAVRANIŞ KEŞİF PANELİ */
+
+.night-mode .discover-card {
+
+    background: linear-gradient(
+        155deg,
+        #392d48,
+        #48334f
+    );
+
+    border-color: #644c75;
+    color: #f0dcff;
+}
+
+.night-mode .extra-emoji {
+    background: #554063;
+    border-color: #755886;
+}
+
+.night-mode .discover-card p {
+    color: #cbb4d9;
+}
+
+.night-mode #discoverBtn {
+    background: #9270b0;
+}
+
+.night-mode #discoverBtn:hover {
+    background: #ad88cc;
+}
+
+.night-mode #discoveryResult {
+    background: #2d233d;
+    border-color: #614a75;
+}
+
+.night-mode #discoveryCategory {
+    background: #584168;
+    color: #e4c7f7;
+}
+
+.night-mode .discovery-stats {
+    border-color: #725581;
+}
+
+.night-mode .discovery-stats div {
+    background: #ffffff09;
+}
+
+.night-mode .discovery-stats strong {
+    color: #ddbbf7;
+}
+
+.night-mode .discovery-stats span {
+    color: #cbb4d9;
+}
+
+
+/* ŞANSLI KEDİ */
+
+.night-mode .lucky-cat-card {
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            #8656b333,
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #352347,
+            #4d3167
+        );
+
+    border-color: #725090;
+    color: #f1dfff;
+}
+
+.night-mode .fortune-identity {
+    border-color: #795794;
+}
+
+.night-mode .fortune-identity .extra-label,
+.night-mode .fortune-intro,
+.night-mode .fortune-note {
+    color: #c8a9df;
+}
+
+.night-mode .fortune-message {
+    background: #24182f99;
+    border-color: #805ca1;
+}
+
+.night-mode #catFortune {
+    color: #f1deff;
+}
+
+.night-mode #fortuneBtn {
+    background: #9466bd;
+}
+
+.night-mode #fortuneBtn:hover {
+    background: #ac80d1;
+}
+
+.night-mode .magic-star {
+    color: #f1d6ff;
+    text-shadow: 0 0 15px #cd94ff;
+}
+
+
+/* GECE MODUNDA ARKA PLAN PATİLERİ */
+
+.night-mode .paw-background span {
+    filter:
+        grayscale(1)
+        brightness(1.8)
+        drop-shadow(0 0 5px #b381ff);
+}
+
+
+/* GECE MODUNDA YILDIZLAR */
+
+.night-star {
+    position: fixed;
+    z-index: 0;
+    pointer-events: none;
+
+    color: #e6cdff;
+    font-size: 18px;
+
+    opacity: 0.35;
+
+    animation: night-twinkle 3s ease-in-out infinite;
+}
+
+@keyframes night-twinkle {
+
+    0%, 100% {
+        opacity: 0.15;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 0.75;
+        transform: scale(1.2);
+        text-shadow: 0 0 12px #d6a8ff;
+    }
+
+}
+
+
+/* FOOTER */
+
+.night-mode footer {
+    background: #251c33;
+    border-color: #4d3b60;
+}
+
+
+/* MOBİL UYUM */
+
+@media (max-width: 600px) {
+
+    .header-actions {
+        gap: 7px;
+    }
+
+    #themeToggle {
+        padding: 9px 12px;
+    }
+
+    #themeLabel {
+        display: none;
+    }
+
+    .cursor-paw {
+        display: none;
+    }
+}
+
+
+/* HAREKET HASSASİYETİ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cursor-paw,
+    .magic-star,
+    .night-star {
+        display: none !important;
+    }
+
+    .magic-glow,
+    .magic-message {
+        animation: none !important;
+    }
+
+}

@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CatDecoder</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="paw-background" aria-hidden="true">
+
+    <span>🐾</span>
+    <span>🐾</span>
+    <span>🐾</span>
+    <span>🐾</span>
+    <span>🐾</span>
+    <span>🐾</span>
+    <span>🐾</span>
+    <span>🐾</span>
+    <span>🐾</span>
+    <span>🐾</span>
+    <span>🐾</span>
+    <span>🐾</span>
+    <span>🐾</span>
+    <span>🐾</span>
+    <span>🐾</span>
+
+</div>
+
+    <!-- ÜST MENÜ -->
+
+    <header>
+
+        <div class="brand">
+
+            <span class="logo">🐾</span>
+
+            <div>
+                <h1>CatDecoder</h1>
+                <p>Miyavların ardındaki anlamı keşfet.</p>
+            </div>
+
+        </div>
+
+        
+<div class="header-actions">
+
+    <button type="button"
+            id="themeToggle"
+            aria-label="Gece moduna geç"
+            aria-pressed="false">
+
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Gece Miyavı</span>
+
+    </button>
+
+    <span class="status">● Çevrimiçi</span>
+
+</div>
+
+
+    </header>
+
+
+    <main class="dashboard">
+
+        <!-- ANA BAŞLIK -->
+
+        <section class="intro">
+
+            <span class="welcome-label">
+                🐾 MİYAVSAL KEŞİF REHBERİ
+            </span>
+
+            <h2>Kedin sana ne anlatıyor?</h2>
+
+            <p>
+                Kedinin davranışını anlat,
+                birlikte ne anlama geldiğini keşfedelim.
+            </p>
+
+        </section>
+
+
+        <div class="dashboard-grid">
+
+
+            <!-- SOL PANEL: DAVRANIŞ KEŞFİ -->
+
+            <aside class="discover-sidebar">
+
+                <article class="discover-card">
+
+                    <span class="extra-label">
+                        PATİLİ KEŞİFLER
+                    </span>
+
+                    <div class="extra-emoji">🐾</div>
+
+                    <h2>Yeni davranış keşfet</h2>
+
+                    <p>
+                        Kedilerin gizemli dünyasından
+                        bugün yeni bir şey öğrenmeye
+                        ne dersin?
+                    </p>
+
+                    <button type="button"
+                            id="discoverBtn">
+
+                        🔀 Sürpriz davranış keşfet
+
+                    </button>
+
+                    <div id="discoveryResult" hidden>
+
+                        <video id="discoveryVideo"
+                               controls
+                               muted
+                               playsinline
+                               preload="none">
+                        </video>
+
+                        <span id="discoveryCategory"></span>
+
+                        <h3 id="discoveryTitle"></h3>
+
+                        <p id="discoveryTranscript"></p>
+
+                    </div>
+
+                    <div class="discovery-info">
+
+                        <span>🐈</span>
+
+                        <p>
+                            Her keşifte yeni bir
+                            kedi davranışı seni bekliyor.
+                        </p>
+
+                    </div>
+
+                    <div class="discovery-stats">
+
+                        <div>
+                            <strong>12</strong>
+                            <span>Davranış</span>
+                        </div>
+
+                        <div>
+                            <strong>3</strong>
+                            <span>Kategori</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </aside>
+
+
+            <!-- ANA CATDECODER ALANI -->
+
+            <div class="main-decoder">
+
+                <section class="player-card">
+
+                    <div class="video-container">
+
+                        <video id="catVideo"
+                               autoplay
+                               muted
+                               loop
+                               controls
+                               playsinline
+                               src="{{ url_for('static', filename='clips/waiting.mp4') }}">
+                        </video>
+
+                        <span id="videoStatus"
+                              class="video-status">
+
+                            Seni dinliyorum 🐾
+
+                        </span>
+
+                    </div>
+
+
+                    <form id="questionForm">
+
+                        <input
+                            id="questionInput"
+                            type="text"
+                            placeholder="Kedin bugün ne yaptı?"
+                            maxlength="500"
+                            autocomplete="off"
+                            aria-label="Kedi davranışı hakkında soru"
+                            required
+                        >
+
+                        <button id="askButton"
+                                type="submit">
+
+                            Sor ↗
+
+                        </button>
+
+                    </form>
+
+                    <p id="message"
+                       role="status"
+                       aria-live="polite">
+                    </p>
+
+                </section>
+
+
+                <!-- ANALİZ SONUCU -->
+
+                <section class="result-card"
+                         id="resultCard"
+                         hidden>
+
+                    <h2 id="clipTitle">Sonuç</h2>
+
+                    <div class="metrics">
+
+                        <div class="metric">
+
+                            <span>Kategori</span>
+
+                            <strong id="category">
+                                -
+                            </strong>
+
+                        </div>
+
+                        <div class="metric">
+
+                            <span>Güven skoru</span>
+
+                            <strong id="confidence">
+                                -
+                            </strong>
+
+                        </div>
+
+                        <div class="metric">
+
+                            <span>Gecikme</span>
+
+                            <strong id="latency">
+                                -
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="explanation">
+
+                        <h3>Kedin ne anlatıyor?</h3>
+
+                        <p id="transcript"></p>
+
+                    </div>
+
+                    <div class="explanation">
+
+                        <h3>Neden bu klip seçildi?</h3>
+
+                        <p id="reason"></p>
+
+                    </div>
+
+                    <div id="fallbackNotice" hidden>
+
+                        Uygun bir davranış eşleşmesi
+                        bulunamadı. Sorunu daha
+                        ayrıntılı ifade edebilirsin.
+
+                    </div>
+
+                </section>
+
+
+                <!-- ÖRNEK SORULAR -->
+
+                <section class="examples">
+
+                    <h3>💬 Bunları da sorabilirsin</h3>
+
+                    <div class="example-buttons">
+
+                        <button type="button"
+                                class="example">
+                            Kedim neden masaj yapıyor?
+                        </button>
+
+                        <button type="button"
+                                class="example">
+                            Kedim neden mırlıyor?
+                        </button>
+
+                        <button type="button"
+                                class="example">
+                            Kedim neden kuyruğunu sallıyor?
+                        </button>
+
+                        <button type="button"
+                                class="example">
+                            Kedim neden sırtüstü yatıyor?
+                        </button>
+
+                        <button type="button"
+                                class="example">
+                            Kedim geceleri neden deli gibi koşuyor?
+                        </button>
+
+                        <button type="button"
+                                class="example">
+                            Kedim neden göz kırpıyor?
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+
+        <!-- ALT PANEL: ŞANSLI KEDİ -->
+
+        <section class="fortune-section">
+
+            <article class="lucky-cat-card">
+
+                <div class="fortune-identity">
+
+                    <span class="extra-label">
+                        GÜNÜN KEDİ FALI
+                    </span>
+
+                    <div class="lucky-cat-decoration">
+
+                        <span>✦</span>
+
+                        <span class="lucky-cat-emoji">
+                            🔮🐱
+                        </span>
+
+                        <span>✧</span>
+
+                    </div>
+
+                    <h2>Şanslı Kedi</h2>
+
+                    <p class="fortune-intro">
+                        Kediler diyor ki...
+                    </p>
+
+                </div>
+
+
+                <div class="fortune-content">
+
+                    <div class="fortune-message"
+                         aria-live="polite">
+
+                        <p id="catFortune">
+                            Kediler yıldızlara danışıyor...
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            id="fortuneBtn">
+
+                        ✨ Tekrar miyavla!
+
+                    </button>
+
+                    <small class="fortune-note">
+                        Bilimsel değil, tamamen miyavsal.
+                    </small>
+
+                </div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>🐾 CatDecoder — YZM301</p>
+
+        <p>
+            Eğitim amaçlıdır. Veteriner hekim
+            değerlendirmesinin yerine geçmez.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT DOSYALARI -->
+
+    <script src="{{ url_for('static', filename='script.js') }}"
+            defer></script>
+
+    <script src="{{ url_for('static', filename='extras.js') }}"
+            defer></script>
+
+    <script src="{{ url_for('static', filename='effects.js') }}"
+        defer></script>
+
+</body>
+
+</html>
