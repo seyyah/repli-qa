@@ -1,0 +1,268 @@
+[
+  {
+    "clip_id": "kneading",
+    "source_url": "https://www.pexels.com/video/calico-cat-kneading-blanket-on-cozy-sofa-29376375/",
+    "start_s": 0,
+    "end_s": 20.3,
+    "title": "Patili Masaj",
+    "transcript": "Kedilerin yoğurma hareketi yavruluk döneminden gelen doğal bir davranıştır. Genellikle rahatlama ve güven hissiyle ilişkilidir.",
+    "tags": [
+      "masaj",
+      "yoğurma",
+      "hamur",
+      "patileriyle bastırma"
+    ],
+    "category": "behavior",
+    "file": "static/clips/kneading.mp4",
+    "source_range_verified": false,
+    "license_verified": false,
+    "transcript_type": "educational_description"
+  },
+  {
+    "clip_id": "slow_blink",
+    "source_url": "https://pin.it/F2Ikv86iC",
+    "start_s": 0,
+    "end_s": 13.44,
+    "title": "Yavaş Göz Kırpma",
+    "transcript": "Yavaş göz kırpma, kedilerin rahatlık ve güven ifade etme biçimlerinden biri olabilir.",
+    "tags": [
+      "göz kırpma",
+      "gözlerini kısma",
+      "yavaşça göz"
+    ],
+    "category": "body_language",
+    "file": "static/clips/slow_blink.mp4",
+    "source_range_verified": false,
+    "license_verified": false,
+    "transcript_type": "educational_description"
+  },
+  {
+    "clip_id": "tail_swishing",
+    "source_url": "https://pin.it/5ZoLzUzQW",
+    "start_s": 0,
+    "end_s": 15.23,
+    "title": "Kuyruk Sallama",
+    "transcript": "Kuyruk sallama hareketi, hareketin hızına ve bağlama göre heyecan, odaklanma veya rahatsızlık göstergesi olabilir.",
+    "tags": [
+      "kuyruk sallama",
+      "kuyruğunu sallıyor",
+      "kuyruk vurma"
+    ],
+    "category": "body_language",
+    "file": "static/clips/tail_swishing.mp4",
+    "source_range_verified": false,
+    "license_verified": false,
+    "transcript_type": "educational_description"
+  },
+  {
+    "clip_id": "purring",
+    "source_url": "https://pin.it/7xSKvW78S",
+    "start_s": 0,
+    "end_s": 5.96,
+    "title": "Mırlama",
+    "transcript": "Kediler rahatladıklarında mırlayabilirler. Ancak mırlama bazen stres veya rahatsızlık sırasında da görülebilir.",
+    "tags": [
+      "mırlama",
+      "mırlıyor",
+      "motor sesi",
+      "guruldama"
+    ],
+    "category": "vocalization",
+    "file": "static/clips/purring.mp4",
+    "source_range_verified": false,
+    "license_verified": false,
+    "transcript_type": "educational_description"
+  },
+  {
+    "clip_id": "belly_showing",
+    "source_url": "https://pin.it/6kGTpsNnS",
+    "start_s": 0,
+    "end_s": 16.3,
+    "title": "Karnını Gösterme",
+    "transcript": "Karnını göstermek rahatlık ve güven belirtisi olabilir. Ancak bu hareket her zaman sevilmek istediği anlamına gelmez.",
+    "tags": [
+      "karın",
+      "göbek",
+      "sırtüstü",
+      "karnını açıyor"
+    ],
+    "category": "body_language",
+    "file": "static/clips/belly_showing.mp4",
+    "source_range_verified": false,
+    "license_verified": false,
+    "transcript_type": "educational_description"
+  },
+  {
+    "clip_id": "zoomies",
+    "source_url": "https://pin.it/6O2FxA1cX",
+    "start_s": 0,
+    "end_s": 6.43,
+    "title": "Ani Koşuşturma",
+    "transcript": "Kedilerin aniden hızla koşması, biriken enerjilerini harcamaları veya oyun davranışıyla ilişkili olabilir.",
+    "tags": [
+      "koşuşturma",
+      "deli gibi koşuyor",
+      "gece koşuyor",
+      "zoomies"
+    ],
+    "category": "behavior",
+    "file": "static/clips/zoomies.mp4",
+    "source_range_verified": false,
+    "license_verified": false,
+    "transcript_type": "educational_description"
+  },
+  {
+    "clip_id": "licking",
+    "source_url": "https://pin.it/2SbDL4OAn",
+    "start_s": 0,
+    "end_s": 15.85,
+    "title": "Yalama",
+    "transcript": "Kedilerin insanları yalaması sosyal bakım, yakınlık veya farklı kokulara duyulan ilgiyle ilişkili olabilir.",
+    "tags": [
+      "elimi yalıyor",
+      "kolumu yalıyor",
+      "beni yalıyor",
+      "yüzümü yalıyor",
+      "insanı yalıyor",
+      "saçımı yalıyor"
+    ],
+    "category": "behavior",
+    "file": "static/clips/licking.mp4",
+    "source_range_verified": false,
+    "license_verified": false,
+    "transcript_type": "educational_description"
+  },
+  {
+    "clip_id": "flattened_ears",
+    "source_url": null,
+    "start_s": 0,
+    "end_s": 9.16,
+    "title": "Kulakları Geriye Yatırma",
+    "transcript": "Kulakların geriye yatırılması korku, stres veya rahatsızlık belirtisi olabilir. Diğer beden dili işaretleriyle birlikte değerlendirilmelidir.",
+    "tags": [
+      "kulak",
+      "kulakları geride",
+      "kulaklarını yatırıyor"
+    ],
+    "category": "body_language",
+    "file": "static/clips/flattened_ears.mp4",
+    "source_range_verified": false,
+    "license_verified": false,
+    "transcript_type": "educational_description"
+  },
+  {
+    "clip_id": "self_grooming",
+    "source_url": "https://pin.it/7HvaeygTH",
+    "start_s": 0,
+    "end_s": 32.99,
+    "title": "Kendini Temizleme",
+    "transcript": "Kediler tüylerini ve patilerini temizlemek, kişisel bakımlarını yapmak ve rahatlamak için kendilerini yalarlar. Bu doğal bir davranıştır. Ancak aşırı yalanma stres veya sağlık sorunlarının belirtisi olabilir.",
+    "tags": [
+      "kendini yalıyor",
+      "patisini yalıyor",
+      "patilerini yalıyor",
+      "kendini temizliyor",
+      "tüylerini yalıyor",
+      "kişisel bakım",
+      "grooming"
+    ],
+    "category": "behavior",
+    "file": "static/clips/self_grooming.mp4",
+    "source_range_verified": false,
+    "license_verified": false,
+    "transcript_type": "educational_description"
+  },
+  {
+    "clip_id": "rubbing",
+    "source_url": "https://pin.it/3isgQwKDN",
+    "start_s": 0,
+    "end_s": 13.88,
+    "title": "Sürtünme",
+    "transcript": "Kediler insanlara ve eşyalara sürtünerek kokularını bırakabilirler. Bu davranış sosyal bağ kurma, yakınlık gösterme ve çevrelerini işaretleme amacı taşıyabilir.",
+    "tags": [
+      "sürtünme",
+      "sürtünüyor",
+      "kafasını sürtüyor",
+      "bacağıma sürtünüyor",
+      "yüzünü sürtüyor",
+      "eşyalara sürtünüyor",
+      "rubbing"
+    ],
+    "category": "behavior",
+    "file": "static/clips/rubbing.mp4",
+    "source_range_verified": false,
+    "license_verified": false,
+    "transcript_type": "educational_description"
+  },
+  {
+    "clip_id": "box_hiding",
+    "source_url": "https://pin.it/1Towrxa7J",
+    "start_s": 0,
+    "end_s": 6.5,
+    "title": "Kutulara Girme",
+    "transcript": "Kediler kutular ve kapalı alanlarda kendilerini güvende hissedebilirler. Kutular kedilere saklanabilecekleri, dinlenebilecekleri ve çevrelerini gözlemleyebilecekleri rahat bir ortam sağlar.",
+    "tags": [
+      "kutu",
+      "karton",
+      "kutuya giriyor",
+      "kutuda saklanıyor",
+      "dar alan",
+      "kutunun içine giriyor",
+      "box hiding"
+    ],
+    "category": "behavior",
+    "file": "static/clips/box_hiding.mp4",
+    "source_range_verified": false,
+    "license_verified": false,
+    "transcript_type": "educational_description"
+  },
+  {
+    "clip_id": "yawning",
+    "source_url": "https://pin.it/4fYQ0zOb2",
+    "start_s": 0,
+    "end_s": 10.43,
+    "title": "Esneme",
+    "transcript": "Kediler genellikle uykudan uyandıklarında, yorulduklarında veya rahatladıklarında esnerler. Esneme doğal bir davranıştır ve bazen stresle de ilişkili olabilir.",
+    "tags": [
+      "esneme",
+      "esniyor",
+      "sürekli esniyor",
+      "ağzını açarak esniyor",
+      "uyanınca esniyor",
+      "yawning"
+    ],
+    "category": "behavior",
+    "file": "static/clips/yawning.mp4",
+    "source_range_verified": false,
+    "license_verified": false,
+    "transcript_type": "educational_description"
+  },
+  {
+    "clip_id": "fallback",
+    "source_url": "https://pin.it/6Y3IH8dI7",
+    "start_s": 0,
+    "end_s": 14.23,
+    "title": "Miyav? Anlayamadım!",
+    "transcript": "Bu davranışı güvenli biçimde yorumlayamadım. Biraz daha ayrıntılı anlatabilir misin? Sağlık sorunları için veteriner hekime danışmalısın.",
+    "tags": [],
+    "category": "fallback",
+    "file": "static/clips/fallback.mp4",
+    "source_range_verified": false,
+    "license_verified": false,
+    "transcript_type": "educational_description"
+  },
+  {
+    "clip_id": "waiting",
+    "source_url": "https://pin.it/59g85whMc",
+    "start_s": 0,
+    "end_s": 8.03,
+    "title": "Miyavca Tercüme Ediliyor",
+    "transcript": "Kedinin sana ne anlatmak istediğini anlamaya çalışıyorum.",
+    "tags": [],
+    "category": null,
+    "file": "static/clips/waiting.mp4",
+    "source_range_verified": false,
+    "license_verified": false,
+    "transcript_type": "educational_description"
+  }
+]

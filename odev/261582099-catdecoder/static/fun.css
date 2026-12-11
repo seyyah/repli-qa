@@ -1,0 +1,379 @@
+
+/* CATDECODER V2 - FUN ZONE */
+
+.fun-zone {
+    margin-top: 36px;
+    margin-bottom: 32px;
+}
+
+.fun-zone [hidden],
+#hiddenPaw[hidden],
+#secretToast[hidden] {
+    display: none !important;
+}
+
+.fun-zone-heading {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.fun-zone-heading h2 {
+    margin: 12px 0;
+    font-size: 28px;
+}
+
+.fun-zone-heading p {
+    opacity: 0.8;
+}
+
+.fun-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px;
+}
+
+.fun-card {
+    border-radius: 26px;
+    padding: 24px;
+    box-sizing: border-box;
+    border: 1px solid rgba(155, 110, 190, 0.22);
+    box-shadow: 0 12px 30px rgba(100, 65, 140, 0.10);
+    transition: transform 0.25s ease;
+    color: #493653;
+}
+
+.fun-card:hover {
+    transform: translateY(-4px);
+}
+
+.identity-card {
+    background: linear-gradient(145deg, #f1e6ff, #fff8fc);
+}
+
+.secret-card {
+    background: linear-gradient(145deg, #e0f4ed, #f7fffa);
+}
+
+.crime-card {
+    background: linear-gradient(145deg, #ffe7e7, #fff6e8);
+}
+
+.fun-icon {
+    font-size: 42px;
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+.fun-card h2 {
+    margin: 12px 0;
+    font-size: 21px;
+}
+
+.fun-card p {
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.fun-button {
+    width: 100%;
+    margin-top: 18px;
+    border: none;
+    padding: 13px 12px;
+    border-radius: 14px;
+    cursor: pointer;
+    background: #9871bd;
+    color: white;
+    font-family: inherit;
+    font-weight: 600;
+    transition: transform 0.2s;
+}
+
+.fun-button:hover {
+    transform: scale(1.025);
+}
+
+.identity-question {
+    border: none;
+    padding: 0;
+    margin: 20px 0;
+    min-width: 0;
+}
+
+.identity-question legend {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.identity-question label,
+.crime-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    padding: 9px;
+    margin-bottom: 6px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.48);
+}
+
+.identity-question input,
+.crime-option input {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    accent-color: #9c70c1;
+    margin: 0;
+}
+
+.fun-result {
+    margin-top: 20px;
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 2px dashed #c8a5df;
+    border-radius: 18px;
+    text-align: center;
+    animation: funReveal 0.4s ease;
+}
+
+.result-emoji {
+    font-size: 42px;
+}
+
+.paw-counter {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    margin: 25px 0 18px;
+}
+
+.paw-counter strong {
+    font-size: 38px;
+    color: #418d72;
+}
+
+.paw-counter span {
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+.secret-progress {
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(65, 141, 114, 0.15);
+}
+
+#secretProgressBar {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #79b99c, #b2ddca);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.paw-collection {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin: 24px 0;
+    text-align: center;
+    font-size: 24px;
+}
+
+.uncollected {
+    opacity: 0.18;
+    filter: grayscale(1);
+}
+
+.collected {
+    opacity: 1;
+    animation: funReveal 0.4s ease;
+}
+
+#secretAchievement {
+    text-align: center;
+    font-weight: 600;
+    color: #418d72;
+}
+
+.crime-document {
+    position: relative;
+    overflow: hidden;
+    margin-top: 20px;
+    padding: 20px;
+    border: 2px dashed #d79494;
+    border-radius: 14px;
+    background: #fff9ef;
+    text-align: center;
+    animation: funReveal 0.4s ease;
+}
+
+.crime-stamp {
+    display: inline-block;
+    border: 2px solid #d16a6a;
+    color: #c34e4e;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 10px;
+    transform: rotate(-8deg);
+    letter-spacing: 2px;
+}
+
+.criminal-photo {
+    font-size: 65px;
+    margin: 15px 0;
+}
+
+#crimeRank {
+    color: #bf6262;
+}
+
+#hiddenPaw {
+    position: fixed;
+    z-index: 9998;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border: 2px solid #cf9de5;
+    background: #fff4ff;
+    border-radius: 50%;
+    font-size: 27px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #d6a5ef;
+    animation: secretPulse 1.3s infinite alternate;
+}
+
+#secretToast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+    max-width: calc(100vw - 32px);
+    background: #9368b8;
+    color: white;
+    padding: 16px 24px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(90, 50, 120, 0.25);
+    font-size: 14px;
+    text-align: center;
+}
+
+.fun-particle {
+    position: fixed;
+    z-index: 10001;
+    font-size: 20px;
+    pointer-events: none;
+    animation: funParticle 1s ease-out forwards;
+}
+
+.fun-disclaimer {
+    text-align: center;
+    font-size: 12px;
+    opacity: 0.7;
+    margin-top: 24px;
+}
+
+@keyframes funReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.93);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes secretPulse {
+    from {
+        transform: scale(0.95);
+    }
+    to {
+        transform: scale(1.10);
+    }
+}
+
+@keyframes funParticle {
+    from {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg);
+    }
+    to {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy))
+                   rotate(120deg);
+    }
+}
+
+/* Gece modu uyumlulugu */
+
+body.dark-mode .fun-card,
+body.dark .fun-card,
+body.night-mode .fun-card,
+[data-theme="dark"] .fun-card {
+
+    background: linear-gradient(145deg, #322541, #443353);
+    color: #f0e5ff;
+    border-color: #634e7c;
+}
+
+body.dark-mode .fun-result,
+body.dark .fun-result,
+body.night-mode .fun-result,
+[data-theme="dark"] .fun-result,
+body.dark-mode .crime-document,
+body.dark .crime-document,
+body.night-mode .crime-document,
+[data-theme="dark"] .crime-document {
+    background: #49345b;
+    color: #f0e5ff;
+}
+
+body.dark-mode .identity-question label,
+body.dark .identity-question label,
+body.night-mode .identity-question label,
+[data-theme="dark"] .identity-question label,
+body.dark-mode .crime-option,
+body.dark .crime-option,
+body.night-mode .crime-option,
+[data-theme="dark"] .crime-option {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Mobil uyumluluk */
+
+@media (max-width: 1000px) {
+    .fun-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .fun-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fun-card {
+        padding: 20px;
+    }
+
+    .fun-zone-heading h2 {
+        font-size: 23px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fun-card,
+    .fun-result,
+    .crime-document,
+    .collected,
+    #hiddenPaw,
+    .fun-particle {
+        animation: none !important;
+        transition: none !important;
+    }
+}
