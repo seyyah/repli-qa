@@ -2,7 +2,7 @@
 // LLM cevap yazmaz: JSON şemasındaki enum yüzünden yalnızca katalogdaki bir kimliği (ya da NONE) seçebilir.
 
 export const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
-export const DEFAULT_MODEL = 'qwen/qwen3.5-flash-02-23';
+export const DEFAULT_MODEL = 'qwen/qwen4-35b-a3b';
 
 export function buildRequest(query, clips, model) {
   const list = clips.map(c => `${c.clip_id} | ${c.title} | ${c.tags.join(', ')}`).join('\n');
