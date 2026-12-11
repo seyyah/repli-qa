@@ -7,7 +7,7 @@
   "engines": { "node": ">=20.12" },
   "scripts": {
     "hooks": "git config core.hooksPath odev/221118072-ilk-yardim/tools/hooks",
-    "test": "node --test",
+    "test": "node --test --test-timeout=5000",
     "start": "node server.js",
     "eval": "node eval.js"
   }

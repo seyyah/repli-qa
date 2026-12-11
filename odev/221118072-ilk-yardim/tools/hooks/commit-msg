@@ -4,7 +4,7 @@
 # yeni yazılmış ve henüz kodu olmayan testleri içerdiği için kırmızı takımla atılabilir.
 DIR="$(git rev-parse --show-toplevel)/odev/221118072-ilk-yardim"
 FIRST_LINE=$(head -n 1 "$1")
-if (cd "$DIR" && node --test --test-reporter=dot >/tmp/ilk-yardim-test.log 2>&1); then
+if (cd "$DIR" && node --test --test-timeout=5000 --test-reporter=dot >/tmp/ilk-yardim-test.log 2>&1); then
   echo "[hook] test takımı yeşil"
   exit 0
 fi
