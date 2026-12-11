@@ -47,3 +47,35 @@ test('davranış 3 (üretim yasağı): cevapta katalog dışı içerik alanı yo
     assert.ok(!JSON.stringify(result).includes(generated), 'üretilmiş metin cevaba sızmamalı');
   }
 });
+
+test('LLM zaman aşımına uğrarsa fallback (sistem çökmez)', async () => {
+  const llm = fakeLlm(() => new Promise(() => {}));
+  const result = await decide(VAGUE, { catalog, llm, timeoutMs: 30 });
+  assert.equal(result.clip_id, FALLBACK);
+  assert.equal(result.layer, 'fallback');
+  assert.match(result.reason, /zaman aşımı/);
+});
+
+test('LLM NONE ya da düşük güven döndürürse fallback', async () => {
+  for (const answer of [{ clip_id: 'NONE', confidence: 0.9, reason: 'alan dışı' }, { clip_id: 'YANIK', confidence: 0.2, reason: 'emin değil' }]) {
+    const result = await decide(VAGUE, { catalog, llm: fakeLlm(answer) });
+    assert.equal(result.clip_id, FALLBACK, JSON.stringify(answer));
+  }
+});
+
+test('geçerli LLM seçimi llm katmanıyla döner ve kullanım bilgisi taşınır', async () => {
+  const usage = { prompt_tokens: 900, completion_tokens: 20, cost_usd: 0.00007 };
+  const result = await decide(VAGUE, { catalog, llm: fakeLlm({ clip_id: 'BAYILMA', confidence: 0.8, reason: 'tuhaflaşma → bayılma', usage }) });
+  assert.equal(result.clip_id, 'BAYILMA');
+  assert.equal(result.layer, 'llm');
+  assert.equal(result.fallback, false);
+  assert.deepEqual(result.usage, usage);
+});
+
+test('LLM yoksa (çevrimdışı) en iyi anahtar kelime tahmini, eşleşme yoksa fallback', async () => {
+  const guess = await decide('elimi ocakta yaktım', { catalog });
+  assert.equal(guess.clip_id, 'YANIK');
+  assert.equal(guess.layer, 'keyword');
+  const none = await decide('yarın hava nasıl olacak', { catalog });
+  assert.equal(none.clip_id, FALLBACK);
+});
