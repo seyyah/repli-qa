@@ -1,0 +1,405 @@
+{
+  "fallback_clip_id": "GENEL_112",
+  "clips": [
+    {
+      "clip_id": "GENEL_112",
+      "title": "İlk yardımın ilk adımı: güvenliği sağla, bilinci kontrol et, 112'yi arat",
+      "source_url": "https://www.youtube.com/watch?v=pXt_Rc7HOAg",
+      "video_id": "pXt_Rc7HOAg",
+      "channel": "Türk Kızılay",
+      "video_title": "YETİŞKİNLERDE TEMEL YAŞAM DESTEĞİ 8 YAŞ ÜSTÜ KİŞİLER",
+      "start_s": 3,
+      "end_s": 25,
+      "transcript": "İlk yardımcı kendisinin ve hasta yaralının güvenliğinden emin olur. Hasta yaralının omzuna dokunup iyi misiniz diye sorularak bilinci kontrol edilir. Eğer bilinci yok ise çevreden yüksek sesle yardım çağrılır. 112 aratılır. Hasta yaralı sert bir zemin üzerine sırt üstü yatırılır.",
+      "tags": [
+        "112",
+        "genel",
+        "ilk adım",
+        "güvenlik",
+        "bilinç kontrolü"
+      ]
+    },
+    {
+      "clip_id": "CPR_YETISKIN",
+      "title": "Yetişkinde kalp masajı: 30 göğüs basısı, 5 cm, dakikada 100",
+      "source_url": "https://www.youtube.com/watch?v=pXt_Rc7HOAg",
+      "video_id": "pXt_Rc7HOAg",
+      "channel": "Türk Kızılay",
+      "video_title": "YETİŞKİNLERDE TEMEL YAŞAM DESTEĞİ 8 YAŞ ÜSTÜ KİŞİLER",
+      "start_s": 57,
+      "end_s": 100,
+      "transcript": "solunumu yok ise kendisi 112'yi arar. Göğüs basısı uygulamak için göğüs kemiğinin alt ve üst ucu tespit edilerek alt yarısına bir elin topuğu yerleştirilir. Diğer el bu elin üzerine yerleştirilir. Her iki elin parmakları birbirine kenetlenir. Ellerin parmakları göğüs kafesine temas ettirilmeden, dirsekler bükülmeden göğüs kemiği üzerine vücuda dik olacak şekilde tutulur. Göğüs kemiği 5 cm aşağıya inecek şekilde 30 göğüs basısı yapılır. Bu işlemin hızı dakikada 100 bası olacak şekilde ayarlanır. Baş geri, çene yukarı pozisyonu tekrar verilerek hava yolu açıklığı sağlanır.",
+      "tags": [
+        "kalp masajı",
+        "cpr",
+        "göğüs basısı",
+        "temel yaşam desteği",
+        "kalp durması",
+        "nefes almıyor",
+        "yetişkin"
+      ]
+    },
+    {
+      "clip_id": "SUNI_SOLUNUM",
+      "title": "Ağızdan ağıza suni solunum: baş geri çene yukarı, 2 nefes",
+      "source_url": "https://www.youtube.com/watch?v=pXt_Rc7HOAg",
+      "video_id": "pXt_Rc7HOAg",
+      "channel": "Türk Kızılay",
+      "video_title": "YETİŞKİNLERDE TEMEL YAŞAM DESTEĞİ 8 YAŞ ÜSTÜ KİŞİLER",
+      "start_s": 94,
+      "end_s": 121,
+      "transcript": "şekilde ayarlanır. Baş geri, çene yukarı pozisyonu tekrar verilerek hava yolu açıklığı sağlanır. Hasta yaralının alnının üzerine konulan elin baş ve işaret parmağı kullanılarak hasta yaralının burnu kapatılır. Baş geri, çene yukarı pozisyonunda hasta yaralının ağzını içine alacak şekilde ağız yerleştirilir. Hasta yaralının göğsünü yükseltmeye yarayacak kadar her biri 1 saniye iki nefes verilir.",
+      "tags": [
+        "suni solunum",
+        "ağızdan ağıza",
+        "nefes verme",
+        "kurtarıcı nefes",
+        "baş geri çene yukarı"
+      ]
+    },
+    {
+      "clip_id": "CPR_COCUK",
+      "title": "1-8 yaş çocukta kalp masajı: tek el topuğu, 30 bası 2 nefes",
+      "source_url": "https://www.youtube.com/watch?v=558JOfXFuF4",
+      "video_id": "558JOfXFuF4",
+      "channel": "Türk Kızılay",
+      "video_title": "1 - 8 YAŞ ÇOCUKLARDA TEMEL YAŞAM DESTEĞİ",
+      "start_s": 74,
+      "end_s": 115,
+      "transcript": "nefes verilir. Göğüs basısı uygulamak için göğüs kemiğinin alt ve üst ucu tespit edilerek alt yarısına bir elin topuğu yerleştirilir. Elin parmakları göğüs kafesine temas ettirilmeden dirsek bükülmeden göğüs kemiği üzerine vücuda dik olacak şekilde tutulur. Göğüs kemiği 5 cm aşağıya inecek şekilde 30 göğüs basısı uygulanır. Bu işlemin hızı dakikada 100 bası olacak şekilde ayarlanır. Çocuğa 30 göğüs basısından sonra iki solunum yaptırılır. İlk yardımcı yalnız ise 30 göğüs basısı",
+      "tags": [
+        "çocuk",
+        "kalp masajı",
+        "cpr",
+        "temel yaşam desteği",
+        "çocuğum nefes almıyor"
+      ]
+    },
+    {
+      "clip_id": "CPR_BEBEK",
+      "title": "0-1 yaş bebekte kalp masajı: iki parmak, 4 cm, 30 bası",
+      "source_url": "https://www.youtube.com/watch?v=MJ1gSTyOwZU",
+      "video_id": "MJ1gSTyOwZU",
+      "channel": "Türk Kızılay",
+      "video_title": "0 - 1 YAŞ BEBEKLERDE TEMEL YAŞAM DESTEĞİ",
+      "start_s": 72,
+      "end_s": 114,
+      "transcript": "Göğüs basısı uygulamak için bebeğin iki meme başının altındaki hattın ortası göğüs merkezini oluşturur ve göğüs merkezi belirlenir. Bir elin orta ve yüzük parmağı bebeğin göğüs merkezine yerleştirilir. Göğüs kemiği 4 cm aşağı inecek şekilde 30 göğüs basısı uygulanır. Bu işlemin hızı dakikada 100 bası olacak şekilde ayarlanır. Bebeğe 30 göğüs basısından sonra iki solunum yaptırılır. İlk yardımcı yalnız ise 30 göğüs basısı, iki suni solunumu beş",
+      "tags": [
+        "bebek",
+        "kalp masajı",
+        "cpr",
+        "iki parmak",
+        "bebek nefes almıyor",
+        "temel yaşam desteği"
+      ]
+    },
+    {
+      "clip_id": "HEIMLICH_YETISKIN",
+      "title": "Yetişkinde boğulma: Heimlich manevrası nasıl yapılır",
+      "source_url": "https://www.youtube.com/watch?v=vBrPN2gnOv4",
+      "video_id": "vBrPN2gnOv4",
+      "channel": "İSG Akademi",
+      "video_title": "1-Heimlich Manevrası Yetişkin ve Çocuk",
+      "start_s": 60,
+      "end_s": 120,
+      "transcript": "bulunan hava yardımıyla dışarı atılması ilkesine dayanır. Soluk borusuna yabancı cisim kaçan kişi panik halindedir. İki elini boğazına götürür. Konuşamaz ve morarmaya başlar. Böyle bir durumla karşılaştığımızda öncelikle etraftaki birisinden 112'yi araması istenir. Bir taraftan kişi konuşarak sakinleştirilmeye çalışılırken bir taraftan da hemlik manevrası uygulamak için pozisyon alınır. Kişinin arkasında durun ve her iki kolunuzu da karnının üst kısmına yerleştirin. Daha sonra kişiyi öne doğru eğerek bir elinizi yumruk yapın ve yumruğunuzun baş parmak tarafını göbek deliği ile iman tahtasının ucu arasına yerleştirin. Bu eli diğer elinizle kavrayın ve yumruğunuzu sıkıca içeri kendinize doğru ve yukarı doğru keskin bir şekilde çekin. Bu işlemi beş defa tekrarladıktan sonra tıkanıklık hala",
+      "tags": [
+        "heimlich",
+        "heimlich manevrası",
+        "boğazına bir şey kaçtı",
+        "boğulma",
+        "yabancı cisim",
+        "soluk borusu",
+        "lokma kaçtı",
+        "yetişkin"
+      ]
+    },
+    {
+      "clip_id": "HEIMLICH_BEBEK",
+      "title": "Bebekte tam tıkanma: kol üzerinde 5 sırt vuruşu",
+      "source_url": "https://www.youtube.com/watch?v=xg3NfXVpFI4",
+      "video_id": "xg3NfXVpFI4",
+      "channel": "Türk Kızılay",
+      "video_title": "0 - 1 YAŞ BEBEKLERDE TAM TIKANMADA İLKYARDIM",
+      "start_s": 3,
+      "end_s": 45,
+      "transcript": "Bebek, ilk yardımcının bir kolu üzerine ters olarak yatırılır. Baş parmak ve diğer parmakların yardımıyla bebeğin çenesi kavranılarak boynundan tutulur ve yüz üstü pozisyonda öne doğru eğilir. Baş gergin ve gövdesinden aşağıda bir pozisyonda tutulur. Beş kez el bileğinin iç kısmı ile bebeğin sırtına, kürek kemiklerinin arasına hafifçe vurulur. Diğer kolun üzerine başı elle kavranılarak sırt üstü çevrilir. Yabancı cismin çıkıp çıkmadığına bakılır. Çıkmadıysa",
+      "tags": [
+        "bebek",
+        "boğulma",
+        "tıkanma",
+        "sırt vuruşu",
+        "yabancı cisim",
+        "bebek boğuluyor"
+      ]
+    },
+    {
+      "clip_id": "BURUN_KANAMASI",
+      "title": "Burun kanaması: baş öne, burnu 10 dakika sık",
+      "source_url": "https://www.youtube.com/watch?v=XVPa9bXSV08",
+      "video_id": "XVPa9bXSV08",
+      "channel": "Doktoramcam",
+      "video_title": "Burun Kanaması  - Epistaksis Nasıl Durdurulur?",
+      "start_s": 17,
+      "end_s": 60,
+      "transcript": "endişeyle birleşince Eee çok huzursuz bir ortam yaratır Öncelikle ebeveynlerin sakin olması ve çocuğu sakinleştirmesi gerekir Ondan sonra burnu hemen Eee mandallama dediğimiz yöntemle iki parmak baş ve işaret parmakları arasında sıkıştırmak mümkün Bu şekilde sıkıştırarak bir 10 dakika en az beklemek gerekli Bu sırada baş hafifçe öne eğilir ki kanama arkadan e boğaz yoluyla mideye inmesin bu daha sonra kusmaya yol açabilir e kusma sırasında da basınç artışı nedeniyle kanama tekrar tetiklenebilir o yüzden e baş öne iği",
+      "tags": [
+        "burun kanaması",
+        "burun",
+        "kanama",
+        "epistaksis",
+        "baş öne"
+      ]
+    },
+    {
+      "clip_id": "YANIK",
+      "title": "Yanıkta ilk yardım: 15-20 dakika soğuk su, temiz nemli bez",
+      "source_url": "https://www.youtube.com/watch?v=eQ7grXlPnm8",
+      "video_id": "eQ7grXlPnm8",
+      "channel": "Sağlık",
+      "video_title": "How should first aid be given for burns?",
+      "start_s": 45,
+      "end_s": 92,
+      "transcript": "yapılmalı direkt musluktan akan su yani çok tazyikli olmadan tazyiksiz bir suyla 20 dakika kadar en az 15-20 dakika kadar su altında tutmak gerekiyor ki soğutma işlemi olsun Diğer türlü ısıdan uzaklaştırdığını ama hala Dere içeriye doğru yanmaya devam ettiği için derece Daha da artacaktır yanık derecesi genişliği derinliği artacaktır O nedenle hemen soğutma işlemini yapın soğutma işlemini yaptıktan sonra üstüne temiz nemli bez örterek mutlaka hastaneye götürmek gerekiyor tabii ki İkinci derece yanıklarda içi su dolu kabarcıklar oluşur birinci dereceler çok hafiftir kızarıklık oluşur ama ik derecede vea yuvarlak kabarcık dolu su dolu kabarcıkları görürsünüz Bunu asla patlatmamak gerekir Çünkü patlatırsak",
+      "tags": [
+        "yanık",
+        "yandı",
+        "sıcak su",
+        "ocak",
+        "su toplama",
+        "kabarcık",
+        "haşlanma"
+      ]
+    },
+    {
+      "clip_id": "KIRIK_ATEL",
+      "title": "Kırıkta atel: alt ve üst eklemi de içine alarak sabitle",
+      "source_url": "https://www.youtube.com/watch?v=rSNARrtuUFA",
+      "video_id": "rSNARrtuUFA",
+      "channel": "CESE Akademi",
+      "video_title": "FIRST AID FOR FRACTURES AND SPLINTING",
+      "start_s": 76,
+      "end_s": 116,
+      "transcript": "yüzden etrafta atel yapabileceğin bir malzeme istiyorum. Atel derken kırık kolum dahil sadece kırık kemiği içine almak yeterli değil. Kırıklarda sabitlerken alt eklemi ve üst eklemi de yani iki eklemi de içine almak zorundayım. Baktım evet bakın bu güzel ama neresi boşta şu anda? Üst eklem. Birazcık hareket ettiriyorum alt eklem. Demek ki bu atel güzel ama boyut olarak küçük. Benim kırıkları sabitlerken hem kırık kemiği hem de eklemleri içine alacak şekilde sabitlemem lazım. Biraz daha büyük boyut bakıyorum atel. Evet kırık ön koldaydı. Bakın bilek eklemini ve dirsek eklemini içine",
+      "tags": [
+        "kırık",
+        "atel",
+        "kemik",
+        "sabitleme",
+        "kol kırıldı",
+        "bacak kırıldı"
+      ]
+    },
+    {
+      "clip_id": "CIKIK",
+      "title": "Çıkıkta ilk yardım: eklemi tespit et, yerine oturtma",
+      "source_url": "https://www.youtube.com/watch?v=hbALE9Cx6jc",
+      "video_id": "hbALE9Cx6jc",
+      "channel": "Türk Kızılay",
+      "video_title": "Arı sokması durumunda ilk yardım",
+      "start_s": 30,
+      "end_s": 44,
+      "transcript": "izlenir. 112 aranır. Çıkık durumunda ne yapılır? Eklem tespit edilir. Çıkık yerine oturtulmaz. Yaralıya yiyecek ve içecek verilmez. Çıkık olan bölgede nabız, deri rengi ve ısısı kontrol edilir. 112",
+      "tags": [
+        "çıkık",
+        "omuz çıktı",
+        "eklem",
+        "yerinden çıktı"
+      ]
+    },
+    {
+      "clip_id": "BAYILMA",
+      "title": "Bayılmada ilk yardım: kalabalığı dağıt, giysileri gevşet, bacakları kaldır",
+      "source_url": "https://www.youtube.com/watch?v=b2gTe1X543I",
+      "video_id": "b2gTe1X543I",
+      "channel": "Sağlık",
+      "video_title": "How should first aid be given in case of fainting?",
+      "start_s": 55,
+      "end_s": 95,
+      "transcript": "yukarıya kaldırın beyine Kan akışı gittiği takdirde kendinize Kısa bir süre içinde irsin ama etrafta birileri var siz bayıldın ya da işte bayılan birisi var hemen müdahale edeceksiniz etrafın kalabalığını mutlaka dağıtın kalabalık Zaten oradaki oksijeni yok eder kalabalığı dağıtın kişinin Eğer sık Han isileri varsa kravatı olabilir düğmesi olabilir kemeri olabilir mutlaka onları gevşetin rahat etsin ve de ayaklarını 30 sim kadar yukarıya Yani bu pozisyon şok pozisyonu da dediğimiz pozisyondur yukarıya kald aldırırsak bacaklardaki kan yukarıya doğru yani",
+      "tags": [
+        "bayılma",
+        "bayıldı",
+        "baygın",
+        "fenalaştı",
+        "şok pozisyonu",
+        "senkop"
+      ]
+    },
+    {
+      "clip_id": "DIS_KANAMA",
+      "title": "Dış kanamada ilk yardım: temiz bezle bastır, bölgeyi yukarı kaldır",
+      "source_url": "https://www.youtube.com/watch?v=pwgkzOFRZlk",
+      "video_id": "pwgkzOFRZlk",
+      "channel": "Türk Kızılay",
+      "video_title": "DIŞ KANAMADA İLKYARDIM VE TURNİKE UYGULAMASI",
+      "start_s": 15,
+      "end_s": 50,
+      "transcript": "Tıbbi yardım istenir. Yara ya da kanama değerlendirilir. Kanayan yer üzerine temiz bir bezle bastırılır. Kanama durmazsa ikinci bir bez konularak basıncı artırılır. Gerekirse bandaj ile sarılarak basınç uygulanır. Kanayan yere en yakın basınç noktasına baskı uygulanır. Kanayan bölge yukarı kaldırılır. Çok sayıda yaralının bulunduğu bir ortamda tek ilk yardımcı varsa yaralı güç koşullarda bir yere taşınacaksa, uzuv kopması varsa veya baskı noktalarına baski uygulamak",
+      "tags": [
+        "kanama",
+        "kesik",
+        "kan",
+        "yara",
+        "bastırma",
+        "basınç",
+        "derin kesik"
+      ]
+    },
+    {
+      "clip_id": "TURNIKE",
+      "title": "Turnike (boğucu sargı) nasıl uygulanır, saat neden yazılır",
+      "source_url": "https://www.youtube.com/watch?v=pwgkzOFRZlk",
+      "video_id": "pwgkzOFRZlk",
+      "channel": "Türk Kızılay",
+      "video_title": "DIŞ KANAMADA İLKYARDIM VE TURNİKE UYGULAMASI",
+      "start_s": 48,
+      "end_s": 107,
+      "transcript": "veya baskı noktalarına baski uygulamak yeterli olmuyorsa boğucu sargı ya da turnike uygulanır. Kanayan bölge dışarıda kalacak şekilde hasta yaralının üstü örtülür. İlk yardımcı eline geniş, kuvvetli ve esnemeyen bir sargı alır. Sargının içinden sert cisim geçirilir ve uzva paralel konuma getirilir. Sargının içinden sert cisim geçirilir ve uzva paralel konuma getirilir. Kanama durana kadar sert cisim döndürülür. Sert cisim uzva dik konuma getirilerek sargı çözülmeyecek şekilde tespit edilir. Çok sayıda yaralı olduğunda yaralının alnına rujla veya sabit kalemle turnike veya büyük T harfi yazılır. Hasta yaralının elbisesinin üzerine adı ve turnikenin uygulandığı saat ve dakika yazılı bir kart iğnelenir.",
+      "tags": [
+        "turnike",
+        "boğucu sargı",
+        "uzuv kopması",
+        "durmayan kanama",
+        "sargı"
+      ]
+    },
+    {
+      "clip_id": "KARIN_YARALANMASI",
+      "title": "Delici karın yaralanması: organları içeri sokma, nemli bezle ört",
+      "source_url": "https://www.youtube.com/watch?v=hbALE9Cx6jc",
+      "video_id": "hbALE9Cx6jc",
+      "channel": "Türk Kızılay",
+      "video_title": "Arı sokması durumunda ilk yardım",
+      "start_s": 3,
+      "end_s": 30,
+      "transcript": "yardımın önemini biliyor musunuz? Delici karın yaralanması durumunda ne yapılır? Yaralının bilinci ve yaşam bulguları kontrol edilir. Dışarı çıkan organlar içeri sokulmaya çalışılmaz. Üzerine geniş ve nemli temiz bir bez örtülür. Bilinç yerindeyse sırt üstü pozisyonda bacaklar bükülmüş olarak yatırılır. Isı kaybını önlemek için yaralının üzeri örtülür. Yiyecek ya da içecek bir şey verilmez. Yaşam bulguları sık sık",
+      "tags": [
+        "karın",
+        "bıçak",
+        "delici",
+        "karın yaralanması",
+        "organ dışarı çıktı",
+        "saplandı"
+      ]
+    },
+    {
+      "clip_id": "SARA_NOBETI",
+      "title": "Sara (epilepsi) nöbeti: ağza parmak sokma, yana çevir, başın altına yumuşak bir şey",
+      "source_url": "https://www.youtube.com/watch?v=c3Dj2C0J3lc",
+      "video_id": "c3Dj2C0J3lc",
+      "channel": "Sağlık Dünyası",
+      "video_title": "How to provide first aid for an epileptic seizure?",
+      "start_s": 330,
+      "end_s": 372,
+      "transcript": "uzaklaştırmış tü vücudu atılmamış bir anda yakalarsak çok küçük yumuşak bir bez parçası dişlerin arasına sıkıştırabilir dişlerine zarar verm ama zaman da yutm ucundan azıcık yani Yoksa tamamen solunum yolunu kapatırız Mümkünse ya da tahta bir kaşık da olabilir ama parmak gibi bir şey koymayacağız çünkü gerçekten çok sıkı kasılır ve parmağı daha iyi kopartabilirler kasılmış İsa açmaya çalışmayacağız vücudundaki kasılmayı durdurmak için üstüne abanmak onun hiçbir faydası yok nefesini rahatlatmak için kusmuktan kurtarmak için yana doğru çevireceğiz hafif başını geriye doğru alacağız başının altına yumuşak bir şey koyacağız bir ik dakika içerisinde zaten sonlanacak ve gerekiyorsa hemen sağlıkçılardan yardım",
+      "tags": [
+        "sara",
+        "epilepsi",
+        "nöbet",
+        "kasılma",
+        "havale",
+        "titreme",
+        "köpük"
+      ]
+    },
+    {
+      "clip_id": "KALP_KRIZI",
+      "title": "Kalp krizinin belirtileri: göğüste baskı, kola yayılan ağrı, terleme",
+      "source_url": "https://www.youtube.com/watch?v=Di6fK0b_NWQ",
+      "video_id": "Di6fK0b_NWQ",
+      "channel": "Sağlık",
+      "video_title": "Kalp krizinin belirtileri nelerdir?",
+      "start_s": 4,
+      "end_s": 44,
+      "transcript": "kalp krizinin en önemli belirtisi göğüs ağrısı göğüsün ortasında baskı tarzı bir ağrı şiddetli bir ağrı genellikle pek batıcı Ağrı olmaz kalp krizinde yanma veya baskı şeklinde ortaya çıkar bu ağrı sol kola nadiren Sağ kola yayılabilir bazen uyuşma şeklinde de kolda kendisini gösterebilir bu ağrı çoğu zaman terlemeyle birlikte ortaya çıkar Dolayısıyla şiddetli göğüs ağrısı olan birinin terlemesi de eş zamanlı olarak varsa bu bir kalp krizi belirtisi",
+      "tags": [
+        "kalp krizi",
+        "göğüs ağrısı",
+        "sol kol",
+        "terleme",
+        "enfarktüs",
+        "göğsüm sıkışıyor"
+      ]
+    },
+    {
+      "clip_id": "INME",
+      "title": "İnme (felç) belirtileri: kuvvet kaybı, konuşma bozukluğu; zaman beyindir",
+      "source_url": "https://www.youtube.com/watch?v=Kl11nvoV_YE",
+      "video_id": "Kl11nvoV_YE",
+      "channel": "Kapsül TV - Acil Servis",
+      "video_title": "Felç Geçiren Birine İlk Yardım Nasıl Yapılır?",
+      "start_s": 0,
+      "end_s": 58,
+      "transcript": "Eee felç geçiren Eee birisi halk arasında inme diye e tabir edilen Eee hastalık söz konusudur Felç geçiren birisinde Eee ilk görülecek şeylerden bir tanesi kuvvet kaybıdır Eee her iki ekstremite her iki kol e arasında veya her iki bacak arasında bir kuvvet farklılığı söz konusudur Eee bu Tabii konuşma bozukluğu olarak da e kendini gösterebilir görme bozukluğu olarak da kendini gösterebilir Eee hastada şu bulanıklığı da olabilir böyle bir durumla karşılaşıldığında ilk önce Eee bu olayı önemsemek en önemli yapacağımız şeylerden bir tanesidir Yani hasta e hafif bir koluma uyuşukluk var işte e bardağı tutamıyorum gibi bir şeyler söyleyip ha Nasıl olsa bana bir ağrı kesici ver işte bir antibiyotik ver onu içeyim de nasıl olsa geçer dersek kendimize yapacağımız en büyük",
+      "tags": [
+        "inme",
+        "felç",
+        "konuşma bozukluğu",
+        "yüz kayması",
+        "kol uyuşması",
+        "beyin kanaması"
+      ]
+    },
+    {
+      "clip_id": "ARI_SOKMASI",
+      "title": "Arı sokmasında ilk yardım: iğneyi çıkar, soğuk uygula, alerjide 112",
+      "source_url": "https://www.youtube.com/watch?v=hbALE9Cx6jc",
+      "video_id": "hbALE9Cx6jc",
+      "channel": "Türk Kızılay",
+      "video_title": "Arı sokması durumunda ilk yardım",
+      "start_s": 44,
+      "end_s": 64,
+      "transcript": "aranır. Arı sokması durumunda ne yapılır? Yaralı bölge yıkanır. Derinin üzerinden görülüyorsa arının iğnesi çıkarılır. Soğuk uygulama yapılır. Eğer ağızdan sokmuşsa ve solunumu güçleştiriyorsa kişinin buz emmesi sağlanır. Ağız içi sokmalarında ve alerji durumunda 112",
+      "tags": [
+        "arı",
+        "arı soktu",
+        "sokma",
+        "böcek",
+        "iğne",
+        "alerji"
+      ]
+    },
+    {
+      "clip_id": "ZEHIRLENME",
+      "title": "Zehirlenmede bir numara: Ulusal Zehir Danışma Merkezi 114",
+      "source_url": "https://www.youtube.com/watch?v=g1UTQy2Nntc",
+      "video_id": "g1UTQy2Nntc",
+      "channel": "Dr Tansel Turan",
+      "video_title": "Zehirlenmelerde İlk Yardım",
+      "start_s": 96,
+      "end_s": 137,
+      "transcript": "başvurmasını sağlamak. Bu arada yine ne yapacağımızı bilmiyorsak unutmamamız gereken bir numara var. Bu Türkiye'deki tüm zehirlenme olaylarına bakan Zehir Danışma Merkezinin numarasıdır. Aradığımızda ve hangi ilacın ne zaman nasıl alındığını söylediğimizde bize yardım edecek profesyonellerin 7 gün 24 saat hizmet verdiği bir numaradır. Aklımıza kazıyacağımız numara Zehir Danışma Merkezi 114'tür. Herhangi bir zehirlenme durumunda eee ne yapacağımızı bilemediğimizde veya bilgi almak için arayacağımız numara 114'tür.",
+      "tags": [
+        "zehirlenme",
+        "zehir",
+        "114",
+        "ilaç içti",
+        "çamaşır suyu",
+        "yanlışlıkla içti",
+        "deterjan"
+      ]
+    },
+    {
+      "clip_id": "BURKULMA",
+      "title": "Burkulmada ilk yardım: hareket ettirme, bandajla sar, yukarı kaldır",
+      "source_url": "https://www.youtube.com/watch?v=HSUr43_Q_LE",
+      "video_id": "HSUr43_Q_LE",
+      "channel": "Sağlık",
+      "video_title": "How to give first aid for sprains?",
+      "start_s": 0,
+      "end_s": 41,
+      "transcript": "burkulma durumunda burkulma dediğimiz eklem yüzeyinin anlık ayrılmasıdır bu durumda ne yapacağız hareket ettirmemek gerekiyor Çünkü her hareketle daha çok ağrı hissetmesine zarar vermeye sebep olabiliriz hareket ettirmeden sıkıştırıcı bir bandaj kullanacağız kesinlikle çok sıkı olmayan ama gevşek de olmayan yani dolaşımı engelleyecek şekilde değil bir Bandım sarıyoruz Bu arada kımıldatmak kalp seviyesinden yukarıya kaldırmak da önemli çünkü şişlik olacak şişliğe engel",
+      "tags": [
+        "burkulma",
+        "burktum",
+        "bilek",
+        "ayak bileği",
+        "incinme",
+        "bandaj",
+        "şişlik"
+      ]
+    }
+  ]
+}

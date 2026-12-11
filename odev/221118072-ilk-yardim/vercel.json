@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": ".",
+  "functions": {
+    "api/decide.js": { "includeFiles": "catalog.json", "maxDuration": 10 }
+  }
+}

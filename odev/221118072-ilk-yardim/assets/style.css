@@ -1,0 +1,114 @@
+:root {
+  --bg: #f7f5f2;
+  --panel: #ffffff;
+  --ink: #1d1d1f;
+  --muted: #62605c;
+  --line: #e3dfd8;
+  --red: #c8102e;
+  --red-soft: #fbe9ec;
+  --green: #1f7a4d;
+  --amber: #a45a00;
+  --radius: 14px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141414;
+    --panel: #1e1e1e;
+    --ink: #f1efec;
+    --muted: #a7a39d;
+    --line: #333;
+    --red: #ff4d5e;
+    --red-soft: #3a1a1e;
+    --green: #4cc38a;
+    --amber: #f0a43a;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.top {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  max-width: 960px; margin: 0 auto; padding: 20px 16px 8px;
+}
+.brand { display: flex; gap: 12px; align-items: center; }
+.logo { width: 40px; height: 40px; fill: var(--red); flex: none; }
+h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.01em; }
+.sub { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.emergency {
+  background: var(--red); color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 999px; font-size: 0.9rem;
+}
+
+main { max-width: 960px; margin: 0 auto; padding: 8px 16px 32px; }
+.ask { display: flex; gap: 8px; margin-top: 12px; }
+.ask input {
+  flex: 1; min-width: 0; font: inherit; padding: 14px 16px; border-radius: var(--radius);
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+}
+.ask input:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+.ask button {
+  font: inherit; font-weight: 600; padding: 0 20px; border: 0; border-radius: var(--radius);
+  background: var(--ink); color: var(--bg); cursor: pointer;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; }
+.chips button {
+  font: inherit; font-size: 0.85rem; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+}
+.chips button:hover { color: var(--ink); border-color: var(--muted); }
+
+.stage {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  min-height: 220px; overflow: hidden;
+}
+.idle { padding: 32px 24px; color: var(--muted); max-width: 60ch; }
+
+.waiting { display: grid; place-items: center; gap: 8px; padding: 48px 16px; }
+.waiting p { margin: 0; color: var(--muted); }
+.ecg { width: min(420px, 100%); height: 70px; }
+.ecg polyline {
+  fill: none; stroke: var(--red); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round;
+  stroke-dasharray: 420; stroke-dashoffset: 420; animation: ecg 1.4s linear infinite;
+}
+@keyframes ecg { to { stroke-dashoffset: -420; } }
+@media (prefers-reduced-motion: reduce) { .ecg polyline { animation: none; stroke-dashoffset: 0; } }
+
+.player { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.meta { padding: 16px 20px 20px; }
+.meta h2 { margin: 0 0 4px; font-size: 1.15rem; }
+.source { margin: 0 0 10px; color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.source a { color: inherit; }
+.why { margin: 0 0 12px; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.badge {
+  font-size: 0.8rem; padding: 4px 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.badge[data-layer="keyword"] { color: var(--green); border-color: currentColor; }
+.badge[data-layer="llm"] { color: var(--amber); border-color: currentColor; }
+.badge[data-layer="fallback"] { color: var(--red); border-color: currentColor; background: var(--red-soft); }
+details { margin-top: 8px; }
+summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; }
+.transcript { font-size: 0.92rem; color: var(--muted); }
+pre { background: var(--bg); padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.8rem; }
+
+.catalog { margin-top: 20px; }
+.catalog ol { padding-left: 20px; font-size: 0.9rem; }
+.catalog li { margin: 4px 0; }
+.catalog code { font-size: 0.78rem; color: var(--muted); }
+.catalog small { color: var(--muted); }
+
+footer { max-width: 960px; margin: 0 auto; padding: 16px; color: var(--muted); font-size: 0.8rem; }
+
+@media (max-width: 520px) {
+  .ask { flex-direction: column; }
+  .ask button { padding: 12px; }
+}
