@@ -1,0 +1,18 @@
+#!/bin/sh
+# Regresyon kapısı: her commit'ten önce tüm test takımı koşar.
+# Tek istisna TDD'nin "kırmızı" adımıdır: mesajı "test(red)" ile başlayan commit, yalnızca
+# yeni yazılmış ve henüz kodu olmayan testleri içerdiği için kırmızı takımla atılabilir.
+DIR="$(git rev-parse --show-toplevel)/odev/221118072-ilk-yardim"
+FIRST_LINE=$(head -n 1 "$1")
+if (cd "$DIR" && node --test --test-reporter=dot >/tmp/ilk-yardim-test.log 2>&1); then
+  echo "[hook] test takımı yeşil"
+  exit 0
+fi
+case "$FIRST_LINE" in
+  "test(red)"*)
+    echo "[hook] TDD kırmızı adım: test takımı bilerek kırmızı, commit'e izin verildi"
+    exit 0 ;;
+esac
+cat /tmp/ilk-yardim-test.log
+echo "[hook] test takımı KIRMIZI, commit reddedildi"
+exit 1
