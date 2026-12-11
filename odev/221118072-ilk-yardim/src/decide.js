@@ -16,8 +16,18 @@ function contract(clipId, { confidence, reason, layer, catalog, usage, t0, now }
     fallback: clipId === catalog.fallback_clip_id,
     layer,
     latency_ms: round(now() - t0),
-    usage: { ...ZERO_USAGE, ...usage },
+    usage: cleanUsage(usage),
   };
+}
+
+// Sözleşme dışı hiçbir alan cevaba taşınmaz; usage'tan bile yalnızca sayılar alınır.
+function cleanUsage(usage) {
+  const out = { ...ZERO_USAGE };
+  for (const key of Object.keys(ZERO_USAGE)) {
+    const value = Number(usage?.[key]);
+    if (Number.isFinite(value) && value >= 0) out[key] = value;
+  }
+  return out;
 }
 
 /**
@@ -34,7 +44,12 @@ export async function decide(query, options) {
   const pre = prefilter(query);
   if (pre.verdict === 'fallback') return fallback(pre.reason);
 
-  const answer = await llm(String(query), catalog.clips);
+  let answer;
+  try {
+    answer = await llm(String(query), catalog.clips);
+  } catch (error) {
+    return fallback(`LLM kullanılamadı (${String(error?.message ?? error).slice(0, 60)}).`, error?.usage);
+  }
   const clipId = String(answer?.clip_id ?? '');
   if (!ids.has(clipId)) return fallback(`LLM katalog dışı kimlik döndürdü (${clipId.slice(0, 30)}).`, answer?.usage);
   return contract(clipId, { confidence: answer.confidence, reason: answer.reason, layer: 'llm', catalog, usage: answer.usage, t0, now });
