@@ -5,7 +5,7 @@
 > YouTube gömme oynatıcısında yalnızca o 10–60 saniyeyi oynatır.
 
 - **Öğrenci:** Ebubekir Karakurt · 221118072 · **Klasör:** `odev/221118072-ilk-yardim/`
-- **Canlı uygulama:** _(Vercel linki eklenecek)_
+- **Canlı uygulama:** https://repli-qa-tau.vercel.app
 - **Demo video:** _(eklenecek)_
 - **Ders:** YZM301 Yazılım Mühendisliği Gerçekleme ve Test · Dr. Nurettin Şenyer · Ödev 9
 
