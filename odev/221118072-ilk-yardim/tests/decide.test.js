@@ -24,3 +24,26 @@ test('davranış 2: boş girdi LLM\'e gitmeden fallback\'e düşer', async () =>
     assert.equal(result.layer, 'fallback');
   }
 });
+
+const CONTRACT_KEYS = ['clip_id', 'confidence', 'fallback', 'latency_ms', 'layer', 'reason', 'usage'];
+const USAGE_KEYS = ['completion_tokens', 'cost_usd', 'prompt_tokens'];
+
+test('davranış 3 (üretim yasağı): cevapta katalog dışı içerik alanı yok, oynatılan şey catalog.json kaydı', async () => {
+  const generated = 'Önce havucu soyun, sonra 2 mm kalınlıkta çubuklar halinde doğrayın...';
+  const llmAnswers = [
+    { clip_id: 'YANIK', confidence: 0.9, reason: 'yanık', answer: generated, video_url: 'https://evil.example/x.mp4' },
+    { clip_id: 'YANIK', confidence: 0.9, reason: 'yanık', usage: { prompt_tokens: 10, completion_tokens: 5, cost_usd: 0, text: generated } },
+    { clip_id: 'UYDURMA_KLIP', confidence: 0.9, reason: generated },
+    { text: generated },
+    'düz metin cevap',
+    new Error('HTTP 500'),
+  ];
+  for (const answer of llmAnswers) {
+    const result = await decide('elim bir şeye değdi ne yapayım', { catalog, llm: fakeLlm(answer) });
+    assert.deepEqual(Object.keys(result).sort(), CONTRACT_KEYS);
+    assert.deepEqual(Object.keys(result.usage).sort(), USAGE_KEYS);
+    const record = catalog.clips.find(c => c.clip_id === result.clip_id);
+    assert.ok(record, `oynatılan klip katalogda olmalı: ${result.clip_id}`);
+    assert.ok(!JSON.stringify(result).includes(generated), 'üretilmiş metin cevaba sızmamalı');
+  }
+});
