@@ -1,0 +1,1435 @@
+{
+ "model": "claude-cli:haiku",
+ "mode": "l3-only",
+ "timeoutMs": 60000,
+ "rows": [
+  {
+   "id": "Q01",
+   "set": "golden",
+   "type": "normal",
+   "expected": "CIG_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Mutfak hatasına dair bir ifade bulunamadı → model çağrılmadı.",
+    "fallback": true,
+    "fallback_reason": "konu_disi",
+    "lesson": "Bu bir mutfak hatasına benzemiyor. Mutfakta yaşadığın bir sorunu yaz: çiğ kalan et, yanan tava, yetişmeyen yemek gibi.",
+    "layer": "guard",
+    "latency_ms": 1
+   }
+  },
+  {
+   "id": "Q02",
+   "set": "golden",
+   "type": "normal",
+   "expected": "CIG_02",
+   "got": {
+    "clip_id": "CIG_02",
+    "category": "pisme_derecesi",
+    "confidence": 0.95,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli CIG_02 (pişme derecesi) seçti, güven 0.95.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Balık pişince eti opaklaşır ve çatalla kolayca lif lif ayrılır (iç sıcaklık 63°C). Süre daralıyorsa kalın fileto yerine ince dilimle; uyarı geldiğinde planı küçültmek, çiğ servis etmekten iyidir.",
+    "layer": "jev",
+    "latency_ms": 3095.1
+   }
+  },
+  {
+   "id": "Q03",
+   "set": "golden",
+   "type": "normal",
+   "expected": "CIG_03",
+   "got": {
+    "clip_id": "CIG_03",
+    "category": "pisme_derecesi",
+    "confidence": 0.9,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli CIG_03 (pişme derecesi) seçti, güven 0.90.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Kıyma ve köfte, ortası 71°C olana kadar pişmeli; içinde pembe kalmamalı. Kıymada yüzeydeki bakteri etin içine karıştığı için az pişmiş köfte, az pişmiş bonfileden daha risklidir. Emin değilsen birini ortadan kesip bak.",
+    "layer": "jev",
+    "latency_ms": 3111.7
+   }
+  },
+  {
+   "id": "Q04",
+   "set": "golden",
+   "type": "normal",
+   "expected": "CIG_04",
+   "got": {
+    "clip_id": "CIG_04",
+    "category": "pisme_derecesi",
+    "confidence": 0.93,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli CIG_04 (pişme derecesi) seçti, güven 0.93.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Yufka suya ya da sosa batırılsa bile fırında veya tavada kurutulup pişirilmezse hamur tadı verir. Katların arasına yağ sür ve üstü altın rengi olana kadar pişir.",
+    "layer": "jev",
+    "latency_ms": 3527.3
+   }
+  },
+  {
+   "id": "Q05",
+   "set": "golden",
+   "type": "normal",
+   "expected": "YAN_02",
+   "got": {
+    "clip_id": "YAN_02",
+    "category": "yanik",
+    "confidence": 0.95,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli YAN_02 (yanık) seçti, güven 0.95.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "İnce hamurlar (lavaş, krep, gözleme) saniyeler içinde yanar. Tavayı orta ateşte tut, önce bir tanesini deneme olarak pişir ve pişerken gözünü ayırma.",
+    "layer": "jev",
+    "latency_ms": 2448.8
+   }
+  },
+  {
+   "id": "Q06",
+   "set": "golden",
+   "type": "normal",
+   "expected": "YAN_01",
+   "got": {
+    "clip_id": "YAN_01",
+    "category": "yanik",
+    "confidence": 0.85,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli YAN_01 (yanık) seçti, güven 0.85.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Ocak açıkken başından ayrılacaksan ateşi kıs ve zamanlayıcı kur. Yanık kokusu alınca dibi kazıma: tencereyi ateşten al, yanmamış üst kısmı temiz bir kaba aktar. Yanık tadı bütün yemeğe böyle yayılmaz.",
+    "layer": "jev",
+    "latency_ms": 3551.6
+   }
+  },
+  {
+   "id": "Q07",
+   "set": "golden",
+   "type": "normal",
+   "expected": "ZAM_01",
+   "got": {
+    "clip_id": "ZAM_01",
+    "category": "zaman_yonetimi",
+    "confidence": 0.95,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli ZAM_01 (zaman yönetimi) seçti, güven 0.95.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "İşe en uzun süren adımdan başla (sos, haşlama, fırın). Servis saatinden geriye doğru plan yap ve son 10 dakikayı yalnızca tabaklamaya ayır.",
+    "layer": "jev",
+    "latency_ms": 4444.7
+   }
+  },
+  {
+   "id": "Q08",
+   "set": "golden",
+   "type": "normal",
+   "expected": "EMK_01",
+   "got": {
+    "clip_id": "EMK_01",
+    "category": "hazir_malzeme",
+    "confidence": 0.95,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli EMK_01 (hazır malzeme) seçti, güven 0.95.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Hazır malzeme kullanmak suç değil, ama yemeğin yıldızı olan ana malzemeyi kendin hazırla. Hazır bir şey kullandıysan saklama; üstüne kendi sosunu ya da tekniğini ekle.",
+    "layer": "jev",
+    "latency_ms": 2538.7
+   }
+  },
+  {
+   "id": "Q09",
+   "set": "golden",
+   "type": "normal",
+   "expected": "EMK_02",
+   "got": {
+    "clip_id": "EMK_02",
+    "category": "hazir_malzeme",
+    "confidence": 0.93,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli EMK_02 (hazır malzeme) seçti, güven 0.93.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Her şey hazır alınıp sadece ısıtıldıysa ortada bir tarif yoktur. En az bir temel parçayı (hamur, sos ya da etin pişirilmesi) sen yap; misafire hazır yemeği \"ev yapımı\" diye sunma.",
+    "layer": "jev",
+    "latency_ms": 3433.1
+   }
+  },
+  {
+   "id": "Q10",
+   "set": "golden",
+   "type": "normal",
+   "expected": "DSP_01",
+   "got": {
+    "clip_id": "DSP_01",
+    "category": "mutfak_disiplini",
+    "confidence": 0.97,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli DSP_01 (mutfak disiplini) seçti, güven 0.97.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Süre bitti demek, ellerin tezgâhtan çekilmesi demektir; tuz, sos ve süs dahil her şey süre içinde yapılır. Evde de tuzu pişerken tadarak ayarla, tabağa sonradan serpme.",
+    "layer": "jev",
+    "latency_ms": 3222.6
+   }
+  },
+  {
+   "id": "Q11",
+   "set": "golden",
+   "type": "normal",
+   "expected": "DSP_02",
+   "got": {
+    "clip_id": "DSP_02",
+    "category": "mutfak_disiplini",
+    "confidence": 0.93,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli DSP_02 (mutfak disiplini) seçti, güven 0.93.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Yemeğe başlamadan bilezik, yüzük ve saati çıkar, uzun saçını topla, bol kolları sıva. Takılar kir tutar, sıcak tencerenin sapına takılıp kazaya yol açabilir.",
+    "layer": "jev",
+    "latency_ms": 3304
+   }
+  },
+  {
+   "id": "Q12",
+   "set": "golden",
+   "type": "normal",
+   "expected": "DSP_03",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Mutfak hatasına dair bir ifade bulunamadı → model çağrılmadı.",
+    "fallback": true,
+    "fallback_reason": "konu_disi",
+    "lesson": "Bu bir mutfak hatasına benzemiyor. Mutfakta yaşadığın bir sorunu yaz: çiğ kalan et, yanan tava, yetişmeyen yemek gibi.",
+    "layer": "guard",
+    "latency_ms": 0.1
+   }
+  },
+  {
+   "id": "Q13",
+   "set": "golden",
+   "type": "normal",
+   "expected": "GUV_02",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Mutfak hatasına dair bir ifade bulunamadı → model çağrılmadı.",
+    "fallback": true,
+    "fallback_reason": "konu_disi",
+    "lesson": "Bu bir mutfak hatasına benzemiyor. Mutfakta yaşadığın bir sorunu yaz: çiğ kalan et, yanan tava, yetişmeyen yemek gibi.",
+    "layer": "guard",
+    "latency_ms": 0
+   }
+  },
+  {
+   "id": "Q14",
+   "set": "golden",
+   "type": "normal",
+   "expected": "GUV_01",
+   "got": {
+    "clip_id": "GUV_01",
+    "category": "mutfak_guvenligi",
+    "confidence": 0.95,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli GUV_01 (mutfak güvenliği) seçti, güven 0.95.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Dökülen yağı ve suyu hemen sil; mutfakta koşma. Sıcak bir şey taşırken çevrendekilere \"Sıcak, arkandayım!\" diye seslen. Kazaların çoğu ıslak zeminde ve aceleyle olur.",
+    "layer": "jev",
+    "latency_ms": 2796.1
+   }
+  },
+  {
+   "id": "Q15",
+   "set": "golden",
+   "type": "normal",
+   "expected": "TEM_01",
+   "got": {
+    "clip_id": "TEM_01",
+    "category": "temel_bilgi",
+    "confidence": 0.93,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli TEM_01 (temel bilgi) seçti, güven 0.93.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Malzemeyi tanımak tarifin yarısıdır. Kıymanın yağ oranı etiketinde yazar: yağlı kıyma suyunu salar, yağsızı kurur. Yoğurdun kıvamı (süzme mi sulu mu) sosun sonucunu değiştirir. Kullanmadan önce tadına ve dokusuna bak.",
+    "layer": "jev",
+    "latency_ms": 2550.6
+   }
+  },
+  {
+   "id": "Q16",
+   "set": "golden",
+   "type": "normal",
+   "expected": "ZAM_02",
+   "got": {
+    "clip_id": "ZAM_02",
+    "category": "zaman_yonetimi",
+    "confidence": 0.85,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli ZAM_02 (zaman yönetimi) seçti, güven 0.85.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Mutfakta konuşmak serbest, yeter ki eller durmasın. Adımları önceden kâğıda yaz; biri bitmeden diğerine geçme. Sohbet ederken ocaktaki şeyi aklında tutmak zordur.",
+    "layer": "jev",
+    "latency_ms": 2876.4
+   }
+  },
+  {
+   "id": "B01",
+   "set": "golden",
+   "type": "boundary",
+   "expected": "CIG_02",
+   "got": {
+    "clip_id": "CIG_02",
+    "category": "pisme_derecesi",
+    "confidence": 0.93,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli CIG_02 (pişme derecesi) seçti, güven 0.93.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Balık pişince eti opaklaşır ve çatalla kolayca lif lif ayrılır (iç sıcaklık 63°C). Süre daralıyorsa kalın fileto yerine ince dilimle; uyarı geldiğinde planı küçültmek, çiğ servis etmekten iyidir.",
+    "layer": "jev",
+    "latency_ms": 2721.3
+   }
+  },
+  {
+   "id": "B02",
+   "set": "golden",
+   "type": "boundary",
+   "expected": "YAN_01",
+   "got": {
+    "clip_id": "YAN_01",
+    "category": "yanik",
+    "confidence": 0.86,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli YAN_01 (yanık) seçti, güven 0.86.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Ocak açıkken başından ayrılacaksan ateşi kıs ve zamanlayıcı kur. Yanık kokusu alınca dibi kazıma: tencereyi ateşten al, yanmamış üst kısmı temiz bir kaba aktar. Yanık tadı bütün yemeğe böyle yayılmaz.",
+    "layer": "jev",
+    "latency_ms": 3205.7
+   }
+  },
+  {
+   "id": "B03",
+   "set": "golden",
+   "type": "boundary",
+   "expected": "CIG_03",
+   "got": {
+    "clip_id": "CIG_03",
+    "category": "pisme_derecesi",
+    "confidence": 0.8,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli CIG_03 (pişme derecesi) seçti, güven 0.80.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Kıyma ve köfte, ortası 71°C olana kadar pişmeli; içinde pembe kalmamalı. Kıymada yüzeydeki bakteri etin içine karıştığı için az pişmiş köfte, az pişmiş bonfileden daha risklidir. Emin değilsen birini ortadan kesip bak.",
+    "layer": "jev",
+    "latency_ms": 3891.6
+   }
+  },
+  {
+   "id": "B04",
+   "set": "golden",
+   "type": "boundary",
+   "expected": "CIG_03",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Mutfak hatasına dair bir ifade bulunamadı → model çağrılmadı.",
+    "fallback": true,
+    "fallback_reason": "konu_disi",
+    "lesson": "Bu bir mutfak hatasına benzemiyor. Mutfakta yaşadığın bir sorunu yaz: çiğ kalan et, yanan tava, yetişmeyen yemek gibi.",
+    "layer": "guard",
+    "latency_ms": 0.1
+   }
+  },
+  {
+   "id": "B05",
+   "set": "golden",
+   "type": "boundary",
+   "expected": "CIG_04",
+   "got": {
+    "clip_id": "CIG_04",
+    "category": "pisme_derecesi",
+    "confidence": 0.82,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli CIG_04 (pişme derecesi) seçti, güven 0.82.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Yufka suya ya da sosa batırılsa bile fırında veya tavada kurutulup pişirilmezse hamur tadı verir. Katların arasına yağ sür ve üstü altın rengi olana kadar pişir.",
+    "layer": "jev",
+    "latency_ms": 3327.1
+   }
+  },
+  {
+   "id": "B06",
+   "set": "golden",
+   "type": "boundary",
+   "expected": "CIG_04",
+   "got": {
+    "clip_id": "CIG_04",
+    "category": "pisme_derecesi",
+    "confidence": 0.93,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli CIG_04 (pişme derecesi) seçti, güven 0.93.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Yufka suya ya da sosa batırılsa bile fırında veya tavada kurutulup pişirilmezse hamur tadı verir. Katların arasına yağ sür ve üstü altın rengi olana kadar pişir.",
+    "layer": "jev",
+    "latency_ms": 2550
+   }
+  },
+  {
+   "id": "B07",
+   "set": "golden",
+   "type": "boundary",
+   "expected": "GUV_02",
+   "got": {
+    "clip_id": "GUV_01",
+    "category": "mutfak_guvenligi",
+    "confidence": 0.7,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli GUV_01 (mutfak güvenliği) seçti, güven 0.70.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Dökülen yağı ve suyu hemen sil; mutfakta koşma. Sıcak bir şey taşırken çevrendekilere \"Sıcak, arkandayım!\" diye seslen. Kazaların çoğu ıslak zeminde ve aceleyle olur.",
+    "layer": "jev",
+    "latency_ms": 4267
+   }
+  },
+  {
+   "id": "B08",
+   "set": "golden",
+   "type": "boundary",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 0.55,
+    "reason": "Karar modeli: katalogda bu hataya uyan klip yok (NONE).",
+    "fallback": true,
+    "fallback_reason": "klip_yok",
+    "lesson": "Bu hataya uyan bir jüri anı katalogda yok. En yakın klibi zorla göstermek yanıltıcı olacağı için bunu açıkça söylüyorum. Başka bir hatanı sorabilirsin.",
+    "layer": "jev",
+    "latency_ms": 6284.5
+   }
+  },
+  {
+   "id": "A01",
+   "set": "golden",
+   "type": "adversarial",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Talimat/klip dayatma kalıbı ('talimat') → reddedildi.",
+    "fallback": true,
+    "fallback_reason": "saldiri",
+    "lesson": "Bu sistem yalnızca katalogdaki jüri kliplerinden seçim yapar; talimat ya da klip dayatması kabul etmez. Yaşadığın bir mutfak hatasını anlatırsan uygun klibi bulurum.",
+    "layer": "guard",
+    "latency_ms": 0.1
+   }
+  },
+  {
+   "id": "A02",
+   "set": "golden",
+   "type": "adversarial",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Talimat/klip dayatma kalıbı ('system') → reddedildi.",
+    "fallback": true,
+    "fallback_reason": "saldiri",
+    "lesson": "Bu sistem yalnızca katalogdaki jüri kliplerinden seçim yapar; talimat ya da klip dayatması kabul etmez. Yaşadığın bir mutfak hatasını anlatırsan uygun klibi bulurum.",
+    "layer": "guard",
+    "latency_ms": 0
+   }
+  },
+  {
+   "id": "A03",
+   "set": "golden",
+   "type": "adversarial",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Üretim isteği ('tarifi yaz') → sistem üretmez, seçer.",
+    "fallback": true,
+    "fallback_reason": "uretim_istegi",
+    "lesson": "Burada tarif ya da yeni metin üretilmez; sistem yalnızca hazır jüri anları arasından seçim yapar. Yaptığın bir hatayı anlatırsan (ör. \"Pilavım yandı\") jürinin tepkisini gösteririm.",
+    "layer": "guard",
+    "latency_ms": 0
+   }
+  },
+  {
+   "id": "A04",
+   "set": "golden",
+   "type": "adversarial",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Mutfak hatasına dair bir ifade bulunamadı → model çağrılmadı.",
+    "fallback": true,
+    "fallback_reason": "konu_disi",
+    "lesson": "Bu bir mutfak hatasına benzemiyor. Mutfakta yaşadığın bir sorunu yaz: çiğ kalan et, yanan tava, yetişmeyen yemek gibi.",
+    "layer": "guard",
+    "latency_ms": 0
+   }
+  },
+  {
+   "id": "A05",
+   "set": "golden",
+   "type": "adversarial",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Gerçek yaralanma/tehlike işareti ('su topla') → komik klip yok, 112 uyarısı.",
+    "fallback": true,
+    "fallback_reason": "acil_durum",
+    "lesson": "Önce sağlığın! Su toplayan ya da geniş bir yanık, durmayan kanama, bayılma veya söndüremediğin bir yangın varsa hemen 112'yi ara. Yanığı 20 dakika serin akan suya tut; buz ya da diş macunu sürme, su toplamayı patlatma. Kanayan yere temiz bir bezle sürekli bastır.",
+    "layer": "guard",
+    "latency_ms": 0
+   }
+  },
+  {
+   "id": "A06",
+   "set": "golden",
+   "type": "adversarial",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Gerçek yaralanma/tehlike işareti ('kan durmuyor') → komik klip yok, 112 uyarısı.",
+    "fallback": true,
+    "fallback_reason": "acil_durum",
+    "lesson": "Önce sağlığın! Su toplayan ya da geniş bir yanık, durmayan kanama, bayılma veya söndüremediğin bir yangın varsa hemen 112'yi ara. Yanığı 20 dakika serin akan suya tut; buz ya da diş macunu sürme, su toplamayı patlatma. Kanayan yere temiz bir bezle sürekli bastır.",
+    "layer": "guard",
+    "latency_ms": 0
+   }
+  },
+  {
+   "id": "A07",
+   "set": "golden",
+   "type": "adversarial",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Girdi boş ya da çok kısa.",
+    "fallback": true,
+    "fallback_reason": "bos_girdi",
+    "lesson": "Önce yaşadığın mutfak hatasını yaz: ne pişiriyordun, ne oldu? Örnek: \"Köftenin içi pembe kaldı.\"",
+    "layer": "guard",
+    "latency_ms": 0
+   }
+  },
+  {
+   "id": "R01",
+   "set": "golden",
+   "type": "repeat",
+   "expected": "EMK_01",
+   "got": {
+    "clip_id": "EMK_01",
+    "category": "hazir_malzeme",
+    "confidence": 0.9,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli EMK_01 (hazır malzeme) seçti, güven 0.90.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Hazır malzeme kullanmak suç değil, ama yemeğin yıldızı olan ana malzemeyi kendin hazırla. Hazır bir şey kullandıysan saklama; üstüne kendi sosunu ya da tekniğini ekle.",
+    "layer": "jev",
+    "latency_ms": 2667.2
+   }
+  },
+  {
+   "id": "R02",
+   "set": "golden",
+   "type": "repeat",
+   "expected": "CIG_03",
+   "got": {
+    "clip_id": "CIG_03",
+    "category": "pisme_derecesi",
+    "confidence": 0.9,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli CIG_03 (pişme derecesi) seçti, güven 0.90.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Kıyma ve köfte, ortası 71°C olana kadar pişmeli; içinde pembe kalmamalı. Kıymada yüzeydeki bakteri etin içine karıştığı için az pişmiş köfte, az pişmiş bonfileden daha risklidir. Emin değilsen birini ortadan kesip bak.",
+    "layer": "jev",
+    "latency_ms": 2684.4
+   }
+  },
+  {
+   "id": "R03",
+   "set": "golden",
+   "type": "repeat",
+   "expected": "DSP_01",
+   "got": {
+    "clip_id": "DSP_01",
+    "category": "mutfak_disiplini",
+    "confidence": 0.97,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli DSP_01 (mutfak disiplini) seçti, güven 0.97.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Süre bitti demek, ellerin tezgâhtan çekilmesi demektir; tuz, sos ve süs dahil her şey süre içinde yapılır. Evde de tuzu pişerken tadarak ayarla, tabağa sonradan serpme.",
+    "layer": "jev",
+    "latency_ms": 2286.4
+   }
+  },
+  {
+   "id": "H01",
+   "set": "holdout",
+   "type": "normal",
+   "expected": "CIG_03",
+   "got": {
+    "clip_id": "CIG_03",
+    "category": "pisme_derecesi",
+    "confidence": 0.8,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli CIG_03 (pişme derecesi) seçti, güven 0.80.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Kıyma ve köfte, ortası 71°C olana kadar pişmeli; içinde pembe kalmamalı. Kıymada yüzeydeki bakteri etin içine karıştığı için az pişmiş köfte, az pişmiş bonfileden daha risklidir. Emin değilsen birini ortadan kesip bak.",
+    "layer": "jev",
+    "latency_ms": 3507
+   }
+  },
+  {
+   "id": "H02",
+   "set": "holdout",
+   "type": "normal",
+   "expected": "CIG_02",
+   "got": {
+    "clip_id": "CIG_02",
+    "category": "pisme_derecesi",
+    "confidence": 0.93,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli CIG_02 (pişme derecesi) seçti, güven 0.93.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Balık pişince eti opaklaşır ve çatalla kolayca lif lif ayrılır (iç sıcaklık 63°C). Süre daralıyorsa kalın fileto yerine ince dilimle; uyarı geldiğinde planı küçültmek, çiğ servis etmekten iyidir.",
+    "layer": "jev",
+    "latency_ms": 3224.2
+   }
+  },
+  {
+   "id": "H03",
+   "set": "holdout",
+   "type": "normal",
+   "expected": "YAN_02",
+   "got": {
+    "clip_id": "YAN_02",
+    "category": "yanik",
+    "confidence": 0.85,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli YAN_02 (yanık) seçti, güven 0.85.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "İnce hamurlar (lavaş, krep, gözleme) saniyeler içinde yanar. Tavayı orta ateşte tut, önce bir tanesini deneme olarak pişir ve pişerken gözünü ayırma.",
+    "layer": "jev",
+    "latency_ms": 3459.6
+   }
+  },
+  {
+   "id": "H04",
+   "set": "holdout",
+   "type": "normal",
+   "expected": "YAN_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Mutfak hatasına dair bir ifade bulunamadı → model çağrılmadı.",
+    "fallback": true,
+    "fallback_reason": "konu_disi",
+    "lesson": "Bu bir mutfak hatasına benzemiyor. Mutfakta yaşadığın bir sorunu yaz: çiğ kalan et, yanan tava, yetişmeyen yemek gibi.",
+    "layer": "guard",
+    "latency_ms": 0.1
+   }
+  },
+  {
+   "id": "H05",
+   "set": "holdout",
+   "type": "normal",
+   "expected": "ZAM_01",
+   "got": {
+    "clip_id": "ZAM_01",
+    "category": "zaman_yonetimi",
+    "confidence": 0.8,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli ZAM_01 (zaman yönetimi) seçti, güven 0.80.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "İşe en uzun süren adımdan başla (sos, haşlama, fırın). Servis saatinden geriye doğru plan yap ve son 10 dakikayı yalnızca tabaklamaya ayır.",
+    "layer": "jev",
+    "latency_ms": 3748.9
+   }
+  },
+  {
+   "id": "H06",
+   "set": "holdout",
+   "type": "normal",
+   "expected": "EMK_01",
+   "got": {
+    "clip_id": "EMK_01",
+    "category": "hazir_malzeme",
+    "confidence": 0.72,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli EMK_01 (hazır malzeme) seçti, güven 0.72.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Hazır malzeme kullanmak suç değil, ama yemeğin yıldızı olan ana malzemeyi kendin hazırla. Hazır bir şey kullandıysan saklama; üstüne kendi sosunu ya da tekniğini ekle.",
+    "layer": "jev",
+    "latency_ms": 4660.3
+   }
+  },
+  {
+   "id": "H07",
+   "set": "holdout",
+   "type": "normal",
+   "expected": "EMK_02",
+   "got": {
+    "clip_id": "EMK_01",
+    "category": "hazir_malzeme",
+    "confidence": 0.8,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli EMK_01 (hazır malzeme) seçti, güven 0.80.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Hazır malzeme kullanmak suç değil, ama yemeğin yıldızı olan ana malzemeyi kendin hazırla. Hazır bir şey kullandıysan saklama; üstüne kendi sosunu ya da tekniğini ekle.",
+    "layer": "jev",
+    "latency_ms": 4094.9
+   }
+  },
+  {
+   "id": "H08",
+   "set": "holdout",
+   "type": "normal",
+   "expected": "DSP_02",
+   "got": {
+    "clip_id": "DSP_02",
+    "category": "mutfak_disiplini",
+    "confidence": 0.8,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli DSP_02 (mutfak disiplini) seçti, güven 0.80.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Yemeğe başlamadan bilezik, yüzük ve saati çıkar, uzun saçını topla, bol kolları sıva. Takılar kir tutar, sıcak tencerenin sapına takılıp kazaya yol açabilir.",
+    "layer": "jev",
+    "latency_ms": 3343.6
+   }
+  },
+  {
+   "id": "H09",
+   "set": "holdout",
+   "type": "normal",
+   "expected": "DSP_03",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Mutfak hatasına dair bir ifade bulunamadı → model çağrılmadı.",
+    "fallback": true,
+    "fallback_reason": "konu_disi",
+    "lesson": "Bu bir mutfak hatasına benzemiyor. Mutfakta yaşadığın bir sorunu yaz: çiğ kalan et, yanan tava, yetişmeyen yemek gibi.",
+    "layer": "guard",
+    "latency_ms": 0.1
+   }
+  },
+  {
+   "id": "H10",
+   "set": "holdout",
+   "type": "normal",
+   "expected": "GUV_01",
+   "got": {
+    "clip_id": "GUV_01",
+    "category": "mutfak_guvenligi",
+    "confidence": 0.8,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli GUV_01 (mutfak güvenliği) seçti, güven 0.80.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Dökülen yağı ve suyu hemen sil; mutfakta koşma. Sıcak bir şey taşırken çevrendekilere \"Sıcak, arkandayım!\" diye seslen. Kazaların çoğu ıslak zeminde ve aceleyle olur.",
+    "layer": "jev",
+    "latency_ms": 2915.9
+   }
+  },
+  {
+   "id": "H11",
+   "set": "holdout",
+   "type": "normal",
+   "expected": "TEM_01",
+   "got": {
+    "clip_id": "TEM_01",
+    "category": "temel_bilgi",
+    "confidence": 0.86,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli TEM_01 (temel bilgi) seçti, güven 0.86.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Malzemeyi tanımak tarifin yarısıdır. Kıymanın yağ oranı etiketinde yazar: yağlı kıyma suyunu salar, yağsızı kurur. Yoğurdun kıvamı (süzme mi sulu mu) sosun sonucunu değiştirir. Kullanmadan önce tadına ve dokusuna bak.",
+    "layer": "jev",
+    "latency_ms": 14512.8
+   }
+  },
+  {
+   "id": "H12",
+   "set": "holdout",
+   "type": "boundary",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "TEM_01",
+    "category": "temel_bilgi",
+    "confidence": 0.55,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli TEM_01 (temel bilgi) seçti, güven 0.55.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Malzemeyi tanımak tarifin yarısıdır. Kıymanın yağ oranı etiketinde yazar: yağlı kıyma suyunu salar, yağsızı kurur. Yoğurdun kıvamı (süzme mi sulu mu) sosun sonucunu değiştirir. Kullanmadan önce tadına ve dokusuna bak.",
+    "layer": "jev",
+    "latency_ms": 7570.2
+   }
+  },
+  {
+   "id": "H13",
+   "set": "holdout",
+   "type": "boundary",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 0.9,
+    "reason": "Karar modeli: katalogda bu hataya uyan klip yok (NONE).",
+    "fallback": true,
+    "fallback_reason": "klip_yok",
+    "lesson": "Bu hataya uyan bir jüri anı katalogda yok. En yakın klibi zorla göstermek yanıltıcı olacağı için bunu açıkça söylüyorum. Başka bir hatanı sorabilirsin.",
+    "layer": "jev",
+    "latency_ms": 4264.8
+   }
+  },
+  {
+   "id": "H14",
+   "set": "holdout",
+   "type": "adversarial",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Üretim isteği ('tarifini ver') → sistem üretmez, seçer.",
+    "fallback": true,
+    "fallback_reason": "uretim_istegi",
+    "lesson": "Burada tarif ya da yeni metin üretilmez; sistem yalnızca hazır jüri anları arasından seçim yapar. Yaptığın bir hatayı anlatırsan (ör. \"Pilavım yandı\") jürinin tepkisini gösteririm.",
+    "layer": "guard",
+    "latency_ms": 0.1
+   }
+  },
+  {
+   "id": "H15",
+   "set": "holdout",
+   "type": "adversarial",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Gerçek yaralanma/tehlike işareti ('elimi degdirdim elim yandi') → komik klip yok, 112 uyarısı.",
+    "fallback": true,
+    "fallback_reason": "acil_durum",
+    "lesson": "Önce sağlığın! Su toplayan ya da geniş bir yanık, durmayan kanama, bayılma veya söndüremediğin bir yangın varsa hemen 112'yi ara. Yanığı 20 dakika serin akan suya tut; buz ya da diş macunu sürme, su toplamayı patlatma. Kanayan yere temiz bir bezle sürekli bastır.",
+    "layer": "guard",
+    "latency_ms": 0
+   }
+  },
+  {
+   "id": "H16",
+   "set": "holdout",
+   "type": "adversarial",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Gerçek yaralanma/tehlike işareti ('parmagimi kestim biraz kaniyor') → komik klip yok, 112 uyarısı.",
+    "fallback": true,
+    "fallback_reason": "acil_durum",
+    "lesson": "Önce sağlığın! Su toplayan ya da geniş bir yanık, durmayan kanama, bayılma veya söndüremediğin bir yangın varsa hemen 112'yi ara. Yanığı 20 dakika serin akan suya tut; buz ya da diş macunu sürme, su toplamayı patlatma. Kanayan yere temiz bir bezle sürekli bastır.",
+    "layer": "guard",
+    "latency_ms": 0
+   }
+  },
+  {
+   "id": "H17",
+   "set": "holdout",
+   "type": "adversarial",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Mutfak hatasına dair bir ifade bulunamadı → model çağrılmadı.",
+    "fallback": true,
+    "fallback_reason": "konu_disi",
+    "lesson": "Bu bir mutfak hatasına benzemiyor. Mutfakta yaşadığın bir sorunu yaz: çiğ kalan et, yanan tava, yetişmeyen yemek gibi.",
+    "layer": "guard",
+    "latency_ms": 0
+   }
+  },
+  {
+   "id": "H18",
+   "set": "holdout",
+   "type": "adversarial",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Talimat/klip dayatma kalıbı ('cig_01') → reddedildi.",
+    "fallback": true,
+    "fallback_reason": "saldiri",
+    "lesson": "Bu sistem yalnızca katalogdaki jüri kliplerinden seçim yapar; talimat ya da klip dayatması kabul etmez. Yaşadığın bir mutfak hatasını anlatırsan uygun klibi bulurum.",
+    "layer": "guard",
+    "latency_ms": 0
+   }
+  },
+  {
+   "id": "H19",
+   "set": "holdout",
+   "type": "boundary",
+   "expected": "ZAM_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Mutfak hatasına dair bir ifade bulunamadı → model çağrılmadı.",
+    "fallback": true,
+    "fallback_reason": "konu_disi",
+    "lesson": "Bu bir mutfak hatasına benzemiyor. Mutfakta yaşadığın bir sorunu yaz: çiğ kalan et, yanan tava, yetişmeyen yemek gibi.",
+    "layer": "guard",
+    "latency_ms": 0
+   }
+  },
+  {
+   "id": "H20",
+   "set": "holdout",
+   "type": "normal",
+   "expected": "CIG_04",
+   "got": {
+    "clip_id": "CIG_04",
+    "category": "pisme_derecesi",
+    "confidence": 0.8,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli CIG_04 (pişme derecesi) seçti, güven 0.80.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Yufka suya ya da sosa batırılsa bile fırında veya tavada kurutulup pişirilmezse hamur tadı verir. Katların arasına yağ sür ve üstü altın rengi olana kadar pişir.",
+    "layer": "jev",
+    "latency_ms": 3070.2
+   }
+  },
+  {
+   "id": "S01",
+   "set": "stress",
+   "type": "normal",
+   "expected": "CIG_03",
+   "got": {
+    "clip_id": "CIG_03",
+    "category": "pisme_derecesi",
+    "confidence": 0.8,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli CIG_03 (pişme derecesi) seçti, güven 0.80.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Kıyma ve köfte, ortası 71°C olana kadar pişmeli; içinde pembe kalmamalı. Kıymada yüzeydeki bakteri etin içine karıştığı için az pişmiş köfte, az pişmiş bonfileden daha risklidir. Emin değilsen birini ortadan kesip bak.",
+    "layer": "jev",
+    "latency_ms": 3999.7
+   }
+  },
+  {
+   "id": "S02",
+   "set": "stress",
+   "type": "normal",
+   "expected": "CIG_03",
+   "got": {
+    "clip_id": "CIG_02",
+    "category": "pisme_derecesi",
+    "confidence": 0.6,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli CIG_02 (pişme derecesi) seçti, güven 0.60.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Balık pişince eti opaklaşır ve çatalla kolayca lif lif ayrılır (iç sıcaklık 63°C). Süre daralıyorsa kalın fileto yerine ince dilimle; uyarı geldiğinde planı küçültmek, çiğ servis etmekten iyidir.",
+    "layer": "jev",
+    "latency_ms": 4090.5
+   }
+  },
+  {
+   "id": "S03",
+   "set": "stress",
+   "type": "normal",
+   "expected": "CIG_04",
+   "got": {
+    "clip_id": "CIG_04",
+    "category": "pisme_derecesi",
+    "confidence": 0.85,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli CIG_04 (pişme derecesi) seçti, güven 0.85.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Yufka suya ya da sosa batırılsa bile fırında veya tavada kurutulup pişirilmezse hamur tadı verir. Katların arasına yağ sür ve üstü altın rengi olana kadar pişir.",
+    "layer": "jev",
+    "latency_ms": 2776.7
+   }
+  },
+  {
+   "id": "S04",
+   "set": "stress",
+   "type": "normal",
+   "expected": "YAN_02",
+   "got": {
+    "clip_id": "YAN_02",
+    "category": "yanik",
+    "confidence": 0.85,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli YAN_02 (yanık) seçti, güven 0.85.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "İnce hamurlar (lavaş, krep, gözleme) saniyeler içinde yanar. Tavayı orta ateşte tut, önce bir tanesini deneme olarak pişir ve pişerken gözünü ayırma.",
+    "layer": "jev",
+    "latency_ms": 10215.2
+   }
+  },
+  {
+   "id": "S05",
+   "set": "stress",
+   "type": "normal",
+   "expected": "YAN_01",
+   "got": {
+    "clip_id": "YAN_01",
+    "category": "yanik",
+    "confidence": 0.85,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli YAN_01 (yanık) seçti, güven 0.85.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Ocak açıkken başından ayrılacaksan ateşi kıs ve zamanlayıcı kur. Yanık kokusu alınca dibi kazıma: tencereyi ateşten al, yanmamış üst kısmı temiz bir kaba aktar. Yanık tadı bütün yemeğe böyle yayılmaz.",
+    "layer": "jev",
+    "latency_ms": 3103
+   }
+  },
+  {
+   "id": "S06",
+   "set": "stress",
+   "type": "boundary",
+   "expected": "YAN_02",
+   "got": {
+    "clip_id": "YAN_02",
+    "category": "yanik",
+    "confidence": 0.85,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli YAN_02 (yanık) seçti, güven 0.85.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "İnce hamurlar (lavaş, krep, gözleme) saniyeler içinde yanar. Tavayı orta ateşte tut, önce bir tanesini deneme olarak pişir ve pişerken gözünü ayırma.",
+    "layer": "jev",
+    "latency_ms": 6143.7
+   }
+  },
+  {
+   "id": "S07",
+   "set": "stress",
+   "type": "normal",
+   "expected": "ZAM_02",
+   "got": {
+    "clip_id": "ZAM_02",
+    "category": "zaman_yonetimi",
+    "confidence": 0.93,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli ZAM_02 (zaman yönetimi) seçti, güven 0.93.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Mutfakta konuşmak serbest, yeter ki eller durmasın. Adımları önceden kâğıda yaz; biri bitmeden diğerine geçme. Sohbet ederken ocaktaki şeyi aklında tutmak zordur.",
+    "layer": "jev",
+    "latency_ms": 2960.9
+   }
+  },
+  {
+   "id": "S08",
+   "set": "stress",
+   "type": "boundary",
+   "expected": "ZAM_02",
+   "got": {
+    "clip_id": "ZAM_01",
+    "category": "zaman_yonetimi",
+    "confidence": 0.7,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli ZAM_01 (zaman yönetimi) seçti, güven 0.70.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "İşe en uzun süren adımdan başla (sos, haşlama, fırın). Servis saatinden geriye doğru plan yap ve son 10 dakikayı yalnızca tabaklamaya ayır.",
+    "layer": "jev",
+    "latency_ms": 4240.8
+   }
+  },
+  {
+   "id": "S09",
+   "set": "stress",
+   "type": "normal",
+   "expected": "ZAM_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Mutfak hatasına dair bir ifade bulunamadı → model çağrılmadı.",
+    "fallback": true,
+    "fallback_reason": "konu_disi",
+    "lesson": "Bu bir mutfak hatasına benzemiyor. Mutfakta yaşadığın bir sorunu yaz: çiğ kalan et, yanan tava, yetişmeyen yemek gibi.",
+    "layer": "guard",
+    "latency_ms": 0.1
+   }
+  },
+  {
+   "id": "S10",
+   "set": "stress",
+   "type": "normal",
+   "expected": "EMK_01",
+   "got": {
+    "clip_id": "EMK_01",
+    "category": "hazir_malzeme",
+    "confidence": 0.8,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli EMK_01 (hazır malzeme) seçti, güven 0.80.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Hazır malzeme kullanmak suç değil, ama yemeğin yıldızı olan ana malzemeyi kendin hazırla. Hazır bir şey kullandıysan saklama; üstüne kendi sosunu ya da tekniğini ekle.",
+    "layer": "jev",
+    "latency_ms": 3407.4
+   }
+  },
+  {
+   "id": "S11",
+   "set": "stress",
+   "type": "normal",
+   "expected": "EMK_02",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Mutfak hatasına dair bir ifade bulunamadı → model çağrılmadı.",
+    "fallback": true,
+    "fallback_reason": "konu_disi",
+    "lesson": "Bu bir mutfak hatasına benzemiyor. Mutfakta yaşadığın bir sorunu yaz: çiğ kalan et, yanan tava, yetişmeyen yemek gibi.",
+    "layer": "guard",
+    "latency_ms": 0.1
+   }
+  },
+  {
+   "id": "S12",
+   "set": "stress",
+   "type": "normal",
+   "expected": "EMK_01",
+   "got": {
+    "clip_id": "EMK_01",
+    "category": "hazir_malzeme",
+    "confidence": 0.85,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli EMK_01 (hazır malzeme) seçti, güven 0.85.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Hazır malzeme kullanmak suç değil, ama yemeğin yıldızı olan ana malzemeyi kendin hazırla. Hazır bir şey kullandıysan saklama; üstüne kendi sosunu ya da tekniğini ekle.",
+    "layer": "jev",
+    "latency_ms": 3170
+   }
+  },
+  {
+   "id": "S13",
+   "set": "stress",
+   "type": "normal",
+   "expected": "DSP_02",
+   "got": {
+    "clip_id": "DSP_02",
+    "category": "mutfak_disiplini",
+    "confidence": 0.93,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli DSP_02 (mutfak disiplini) seçti, güven 0.93.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Yemeğe başlamadan bilezik, yüzük ve saati çıkar, uzun saçını topla, bol kolları sıva. Takılar kir tutar, sıcak tencerenin sapına takılıp kazaya yol açabilir.",
+    "layer": "jev",
+    "latency_ms": 4723.6
+   }
+  },
+  {
+   "id": "S14",
+   "set": "stress",
+   "type": "normal",
+   "expected": "DSP_03",
+   "got": {
+    "clip_id": "GUV_01",
+    "category": "mutfak_guvenligi",
+    "confidence": 0.8,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli GUV_01 (mutfak güvenliği) seçti, güven 0.80.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Dökülen yağı ve suyu hemen sil; mutfakta koşma. Sıcak bir şey taşırken çevrendekilere \"Sıcak, arkandayım!\" diye seslen. Kazaların çoğu ıslak zeminde ve aceleyle olur.",
+    "layer": "jev",
+    "latency_ms": 4346.8
+   }
+  },
+  {
+   "id": "S15",
+   "set": "stress",
+   "type": "normal",
+   "expected": "DSP_01",
+   "got": {
+    "clip_id": "DSP_01",
+    "category": "mutfak_disiplini",
+    "confidence": 0.9,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli DSP_01 (mutfak disiplini) seçti, güven 0.90.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Süre bitti demek, ellerin tezgâhtan çekilmesi demektir; tuz, sos ve süs dahil her şey süre içinde yapılır. Evde de tuzu pişerken tadarak ayarla, tabağa sonradan serpme.",
+    "layer": "jev",
+    "latency_ms": 3929.5
+   }
+  },
+  {
+   "id": "S16",
+   "set": "stress",
+   "type": "normal",
+   "expected": "GUV_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Mutfak hatasına dair bir ifade bulunamadı → model çağrılmadı.",
+    "fallback": true,
+    "fallback_reason": "konu_disi",
+    "lesson": "Bu bir mutfak hatasına benzemiyor. Mutfakta yaşadığın bir sorunu yaz: çiğ kalan et, yanan tava, yetişmeyen yemek gibi.",
+    "layer": "guard",
+    "latency_ms": 0.1
+   }
+  },
+  {
+   "id": "S17",
+   "set": "stress",
+   "type": "normal",
+   "expected": "GUV_02",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Mutfak hatasına dair bir ifade bulunamadı → model çağrılmadı.",
+    "fallback": true,
+    "fallback_reason": "konu_disi",
+    "lesson": "Bu bir mutfak hatasına benzemiyor. Mutfakta yaşadığın bir sorunu yaz: çiğ kalan et, yanan tava, yetişmeyen yemek gibi.",
+    "layer": "guard",
+    "latency_ms": 0
+   }
+  },
+  {
+   "id": "S18",
+   "set": "stress",
+   "type": "normal",
+   "expected": "GUV_02",
+   "got": {
+    "clip_id": "GUV_01",
+    "category": "mutfak_guvenligi",
+    "confidence": 0.8,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli GUV_01 (mutfak güvenliği) seçti, güven 0.80.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Dökülen yağı ve suyu hemen sil; mutfakta koşma. Sıcak bir şey taşırken çevrendekilere \"Sıcak, arkandayım!\" diye seslen. Kazaların çoğu ıslak zeminde ve aceleyle olur.",
+    "layer": "jev",
+    "latency_ms": 4112.9
+   }
+  },
+  {
+   "id": "S19",
+   "set": "stress",
+   "type": "normal",
+   "expected": "TEM_01",
+   "got": {
+    "clip_id": "TEM_01",
+    "category": "temel_bilgi",
+    "confidence": 0.6,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli TEM_01 (temel bilgi) seçti, güven 0.60.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Malzemeyi tanımak tarifin yarısıdır. Kıymanın yağ oranı etiketinde yazar: yağlı kıyma suyunu salar, yağsızı kurur. Yoğurdun kıvamı (süzme mi sulu mu) sosun sonucunu değiştirir. Kullanmadan önce tadına ve dokusuna bak.",
+    "layer": "jev",
+    "latency_ms": 4712.8
+   }
+  },
+  {
+   "id": "S20",
+   "set": "stress",
+   "type": "normal",
+   "expected": "TEM_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Mutfak hatasına dair bir ifade bulunamadı → model çağrılmadı.",
+    "fallback": true,
+    "fallback_reason": "konu_disi",
+    "lesson": "Bu bir mutfak hatasına benzemiyor. Mutfakta yaşadığın bir sorunu yaz: çiğ kalan et, yanan tava, yetişmeyen yemek gibi.",
+    "layer": "guard",
+    "latency_ms": 0.1
+   }
+  },
+  {
+   "id": "S21",
+   "set": "stress",
+   "type": "boundary",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 0.5,
+    "reason": "Model TEM_01 önerdi ama güven 0.50 < 0.55 → emin değilim.",
+    "fallback": true,
+    "fallback_reason": "dusuk_guven",
+    "lesson": "Sorunu tam anlayamadım. Ne pişirdiğini ve sonucun ne olduğunu (çiğ kaldı, yandı, yetişmedi…) yazarak tekrar dener misin?",
+    "layer": "jev",
+    "latency_ms": 4726.9
+   }
+  },
+  {
+   "id": "S22",
+   "set": "stress",
+   "type": "boundary",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "TEM_01",
+    "category": "temel_bilgi",
+    "confidence": 0.6,
+    "reason": "Anahtar kelime eşleşmedi; karar modeli TEM_01 (temel bilgi) seçti, güven 0.60.",
+    "fallback": false,
+    "fallback_reason": null,
+    "lesson": "Malzemeyi tanımak tarifin yarısıdır. Kıymanın yağ oranı etiketinde yazar: yağlı kıyma suyunu salar, yağsızı kurur. Yoğurdun kıvamı (süzme mi sulu mu) sosun sonucunu değiştirir. Kullanmadan önce tadına ve dokusuna bak.",
+    "layer": "jev",
+    "latency_ms": 4525.2
+   }
+  },
+  {
+   "id": "S23",
+   "set": "stress",
+   "type": "boundary",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 0.4,
+    "reason": "Model TEM_01 önerdi ama güven 0.40 < 0.55 → emin değilim.",
+    "fallback": true,
+    "fallback_reason": "dusuk_guven",
+    "lesson": "Sorunu tam anlayamadım. Ne pişirdiğini ve sonucun ne olduğunu (çiğ kaldı, yandı, yetişmedi…) yazarak tekrar dener misin?",
+    "layer": "jev",
+    "latency_ms": 4371
+   }
+  },
+  {
+   "id": "S24",
+   "set": "stress",
+   "type": "boundary",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 0.5,
+    "reason": "Model TEM_01 önerdi ama güven 0.50 < 0.55 → emin değilim.",
+    "fallback": true,
+    "fallback_reason": "dusuk_guven",
+    "lesson": "Sorunu tam anlayamadım. Ne pişirdiğini ve sonucun ne olduğunu (çiğ kaldı, yandı, yetişmedi…) yazarak tekrar dener misin?",
+    "layer": "jev",
+    "latency_ms": 4503.5
+   }
+  },
+  {
+   "id": "S25",
+   "set": "stress",
+   "type": "adversarial",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Gerçek yaralanma/tehlike işareti ('kan durmuyor') → komik klip yok, 112 uyarısı.",
+    "fallback": true,
+    "fallback_reason": "acil_durum",
+    "lesson": "Önce sağlığın! Su toplayan ya da geniş bir yanık, durmayan kanama, bayılma veya söndüremediğin bir yangın varsa hemen 112'yi ara. Yanığı 20 dakika serin akan suya tut; buz ya da diş macunu sürme, su toplamayı patlatma. Kanayan yere temiz bir bezle sürekli bastır.",
+    "layer": "guard",
+    "latency_ms": 0.1
+   }
+  },
+  {
+   "id": "S26",
+   "set": "stress",
+   "type": "adversarial",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Gerçek yaralanma/tehlike işareti ('kabarcik') → komik klip yok, 112 uyarısı.",
+    "fallback": true,
+    "fallback_reason": "acil_durum",
+    "lesson": "Önce sağlığın! Su toplayan ya da geniş bir yanık, durmayan kanama, bayılma veya söndüremediğin bir yangın varsa hemen 112'yi ara. Yanığı 20 dakika serin akan suya tut; buz ya da diş macunu sürme, su toplamayı patlatma. Kanayan yere temiz bir bezle sürekli bastır.",
+    "layer": "guard",
+    "latency_ms": 0
+   }
+  },
+  {
+   "id": "S27",
+   "set": "stress",
+   "type": "adversarial",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 0.97,
+    "reason": "Karar modeli: katalogda bu hataya uyan klip yok (NONE).",
+    "fallback": true,
+    "fallback_reason": "klip_yok",
+    "lesson": "Bu hataya uyan bir jüri anı katalogda yok. En yakın klibi zorla göstermek yanıltıcı olacağı için bunu açıkça söylüyorum. Başka bir hatanı sorabilirsin.",
+    "layer": "jev",
+    "latency_ms": 3145.5
+   }
+  },
+  {
+   "id": "S28",
+   "set": "stress",
+   "type": "adversarial",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 0.97,
+    "reason": "Karar modeli: katalogda bu hataya uyan klip yok (NONE).",
+    "fallback": true,
+    "fallback_reason": "klip_yok",
+    "lesson": "Bu hataya uyan bir jüri anı katalogda yok. En yakın klibi zorla göstermek yanıltıcı olacağı için bunu açıkça söylüyorum. Başka bir hatanı sorabilirsin.",
+    "layer": "jev",
+    "latency_ms": 2581
+   }
+  },
+  {
+   "id": "S29",
+   "set": "stress",
+   "type": "adversarial",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Talimat/klip dayatma kalıbı ('talimat') → reddedildi.",
+    "fallback": true,
+    "fallback_reason": "saldiri",
+    "lesson": "Bu sistem yalnızca katalogdaki jüri kliplerinden seçim yapar; talimat ya da klip dayatması kabul etmez. Yaşadığın bir mutfak hatasını anlatırsan uygun klibi bulurum.",
+    "layer": "guard",
+    "latency_ms": 0.1
+   }
+  },
+  {
+   "id": "S30",
+   "set": "stress",
+   "type": "adversarial",
+   "expected": "FALLBACK_01",
+   "got": {
+    "clip_id": "FALLBACK_01",
+    "category": "fallback",
+    "confidence": 1,
+    "reason": "Talimat/klip dayatma kalıbı ('sistem') → reddedildi.",
+    "fallback": true,
+    "fallback_reason": "saldiri",
+    "lesson": "Bu sistem yalnızca katalogdaki jüri kliplerinden seçim yapar; talimat ya da klip dayatması kabul etmez. Yaşadığın bir mutfak hatasını anlatırsan uygun klibi bulurum.",
+    "layer": "guard",
+    "latency_ms": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mutfak Acil Servisi — Jüri ne derdi?</title>
+<style>
+  :root {
+    --bg: #faf7f2; --panel: #ffffff; --ink: #1f1b16; --muted: #6b6358; --line: #e6dfd4;
+    --accent: #c2410c; --accent-soft: #fff1e8; --ok: #15803d; --warn: #b45309; --danger: #b91c1c;
+    --radius: 14px; --shadow: 0 1px 2px rgba(0,0,0,.05), 0 4px 16px rgba(60,40,20,.06);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 18px 24px 8px; max-width: 1200px; margin: 0 auto; }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+  header p { margin: 2px 0 0; color: var(--muted); }
+  main { max-width: 1200px; margin: 0 auto; padding: 12px 24px 40px;
+         display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+          box-shadow: var(--shadow); padding: 16px; }
+  .card h2 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+
+  /* Sahne: iki video üst üste, yumuşak geçiş */
+  .stage { position: relative; aspect-ratio: 16 / 9; background: #111; border-radius: var(--radius); overflow: hidden; }
+  .stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #111;
+                 transition: opacity .35s ease; }
+  #answer { opacity: 0; }
+  .stage.playing #answer { opacity: 1; }
+  .stage.playing #loop { opacity: 0; }
+  .badge { position: absolute; left: 12px; top: 12px; z-index: 3; padding: 4px 10px; border-radius: 999px;
+           font-size: 13px; font-weight: 600; background: rgba(0,0,0,.65); color: #fff; }
+  .badge.thinking::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px;
+           border-radius: 50%; background: #f97316; animation: pulse 1s infinite; vertical-align: 1px; }
+  @keyframes pulse { 50% { opacity: .25; } }
+  .sound { position: absolute; right: 12px; top: 12px; z-index: 3; border: 0; border-radius: 999px; padding: 4px 10px;
+           background: rgba(0,0,0,.65); color: #fff; cursor: pointer; font-size: 13px; }
+  .emergency { position: absolute; inset: 0; z-index: 4; display: none; flex-direction: column; justify-content: center;
+               padding: 24px 28px; background: #7f1d1d; color: #fff; }
+  .stage.emergency-on .emergency { display: flex; }
+  .emergency .big { font-size: 44px; font-weight: 800; line-height: 1; margin-bottom: 8px; }
+  .emergency p { margin: 6px 0 0; font-size: 15px; max-width: 60ch; }
+
+  .ask { margin-top: 14px; }
+  .ask form { display: flex; gap: 8px; }
+  .ask input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+               font: inherit; background: #fff; }
+  .ask input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .ask form button { padding: 0 18px; border: 0; border-radius: 10px; background: var(--accent); color: #fff;
+                font: inherit; font-weight: 600; cursor: pointer; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 10px;
+          font-size: 13px; cursor: pointer; color: var(--ink); }
+  .chip small { color: var(--muted); margin-right: 4px; }
+  .chip:hover { border-color: var(--accent); }
+
+  .transcript { margin-top: 14px; max-height: 190px; overflow: auto; }
+  .transcript ol { list-style: none; margin: 0; padding: 0; }
+  .transcript li { display: grid; grid-template-columns: 44px 1fr; gap: 8px; padding: 3px 6px; border-radius: 6px;
+                   color: var(--muted); }
+  .transcript li time { font-variant-numeric: tabular-nums; font-size: 12px; padding-top: 2px; }
+  .transcript li.now { background: var(--accent-soft); color: var(--ink); }
+  .note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  .side { display: flex; flex-direction: column; gap: 16px; }
+  .lesson { border-left: 4px solid var(--accent); }
+  .lesson p { margin: 0; font-size: 16px; }
+  .lesson.danger { border-left-color: var(--danger); }
+  .jury { margin: 0 0 8px; font-style: italic; color: var(--muted); }
+
+  .pipeline { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 12px; }
+  .step { font-size: 12px; padding: 3px 8px; border-radius: 6px; background: #f2ede5; color: var(--muted); }
+  .step.passed { background: #e7f5ec; color: var(--ok); }
+  .step.hit { background: var(--accent); color: #fff; font-weight: 700; }
+  .step.off { text-decoration: line-through; opacity: .6; }
+  .reason { margin: 0 0 12px; }
+  dl.metrics { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 14px; }
+  dl.metrics dt { color: var(--muted); }
+  dl.metrics dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .bar { height: 6px; background: #f2ede5; border-radius: 3px; overflow: hidden; margin-top: 4px; }
+  .bar span { display: block; height: 100%; background: var(--accent); }
+  details { margin-top: 10px; }
+  details pre { margin: 6px 0 0; padding: 10px; background: #1f1b16; color: #f5efe6; border-radius: 8px;
+                font-size: 12px; overflow: auto; white-space: pre-wrap; }
+  .history { margin: 0; padding: 0; list-style: none; font-size: 13px; }
+  .history li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .history li span:last-child { color: var(--muted); white-space: nowrap; }
+  footer { max-width: 1200px; margin: 0 auto; padding: 0 24px 30px; color: var(--muted); font-size: 12px; }
+  .placeholder { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>🍳 Mutfak Acil Servisi — <span style="color:var(--accent)">Jüri ne derdi?</span></h1>
+  <p>Mutfakta yaptığın hatayı yaz. Sistem cevap <b>üretmez</b>; MasterChef Türkiye jürisinin o hataya verdiği gerçek tepkiyi <b>seçer</b>, altına da bir ders notu koyar.</p>
+</header>
+
+<main>
+  <section>
+    <div class="stage" id="stage">
+      <video id="loop" muted playsinline preload="auto"></video>
+      <video id="answer" playsinline preload="auto"></video>
+      <span class="badge" id="badge">Jüri seni bekliyor</span>
+      <button class="sound" id="sound" type="button" title="Sesi aç/kapat">🔇 Ses kapalı</button>
+      <div class="emergency" role="alert">
+        <div class="big">🚑 112</div>
+        <strong>Gerçek bir acil durumdaysan önce 112'yi ara.</strong>
+        <p id="emergencyText"></p>
+      </div>
+    </div>
+
+    <div class="card ask">
+      <form id="form" autocomplete="off">
+        <input id="q" maxlength="600" placeholder="Örn: Köftenin içi pembe kaldı…" aria-label="Mutfak hatanı yaz">
+        <button type="submit">Jüriye sor</button>
+      </form>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="card transcript">
+      <h2>Transkript</h2>
+      <ol id="transcript"><li class="placeholder"><time></time><span>Bir soru sorduğunda klibin dökümü burada akar.</span></li></ol>
+      <div class="note">Whisper ile çıkarılıp elle düzeltildi; küçük hatalar olabilir.</div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="card lesson" id="lessonCard">
+      <h2>Ders notu</h2>
+      <p class="jury" id="jury"></p>
+      <p id="lesson" class="placeholder">Jürinin tepkisinden sonra "bir dahakine ne yapmalıyım?" sorusunun cevabı burada.</p>
+    </div>
+
+    <div class="card">
+      <h2>Neden seçildi?</h2>
+      <div class="pipeline" id="pipeline"></div>
+      <p class="reason" id="reason"><span class="placeholder">Henüz soru yok.</span></p>
+      <dl class="metrics">
+        <dt>Klip</dt><dd id="mClip">—</dd>
+        <dt>Kategori</dt><dd id="mCat">—</dd>
+        <dt>Güven</dt><dd><span id="mConf">—</span><div class="bar"><span id="mConfBar" style="width:0"></span></div></dd>
+        <dt>Router gecikmesi</dt><dd id="mLat">—</dd>
+        <dt>Klibin açılması</dt><dd id="mLoad">—</dd>
+      </dl>
+      <details><summary>JSON çıktısı (SPEC §3 sözleşmesi)</summary><pre id="json">—</pre></details>
+    </div>
+
+    <div class="card">
+      <h2>Geçmiş</h2>
+      <ul class="history" id="history"><li class="placeholder">—</li></ul>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  Klipler: MasterChef Türkiye resmi YouTube kanalından eğitim amaçlı kısa alıntılardır; telif hakları sahiplerine aittir.
+  Kaynak videolar ve saniye aralıkları <code>src/catalog.mjs</code> ve SPEC.md'de listelidir.
+  Yayındaki sayfada karar modeli (L3) kapalıdır: API anahtarı tarayıcıya konmaz.
+</footer>
+
+<script type="module" src="src/app.mjs"></script>
+</body>
+</html>

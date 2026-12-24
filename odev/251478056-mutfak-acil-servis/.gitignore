@@ -1,0 +1,4 @@
+# Gerçek API anahtarı içeren dosya ASLA commit edilmez
+.env
+__pycache__/
+*.pyc
