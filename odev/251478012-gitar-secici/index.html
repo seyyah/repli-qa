@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2a1a12" />
+  <title>Gitar Seçici · soruna uygun klibi seçer</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="spotlights" aria-hidden="true"><i></i><i></i><i></i></div>
+  <!-- Geniş ekran süsleri: kendi çizimimiz (marka yok), tıklamayı engellemez, dar ekranda gizlenir -->
+  <aside class="side side-left" aria-hidden="true">
+    <svg class="side-guitar acoustic" viewBox="0 0 120 340">
+      <defs>
+        <linearGradient id="acBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc066" /><stop offset="1" stop-color="#d8662c" /></linearGradient>
+      </defs>
+      <rect x="51" y="12" width="18" height="38" rx="5" fill="#3b2014" />
+      <g fill="#f3e2c4"><circle cx="47" cy="20" r="3.5" /><circle cx="47" cy="31" r="3.5" /><circle cx="47" cy="42" r="3.5" /><circle cx="73" cy="20" r="3.5" /><circle cx="73" cy="31" r="3.5" /><circle cx="73" cy="42" r="3.5" /></g>
+      <rect x="53" y="48" width="14" height="130" fill="#6b3a22" />
+      <g stroke="#e9d3b4" stroke-width="1"><line x1="53" y1="66" x2="67" y2="66" /><line x1="53" y1="86" x2="67" y2="86" /><line x1="53" y1="104" x2="67" y2="104" /><line x1="53" y1="121" x2="67" y2="121" /><line x1="53" y1="137" x2="67" y2="137" /><line x1="53" y1="152" x2="67" y2="152" /></g>
+      <path d="M60 160c-20 0-34 12-34 32 0 12 6 20 6 28s-14 18-14 44c0 32 20 58 42 58s42-26 42-58c0-26-14-36-14-44s6-16 6-28c0-20-14-32-34-32z" fill="url(#acBody)" stroke="#8a3a1a" stroke-width="2" />
+      <circle cx="60" cy="226" r="15" fill="#2a1a12" stroke="#ffe1a8" stroke-width="3" />
+      <rect x="46" y="282" width="28" height="7" rx="3" fill="#3b2014" />
+      <g stroke="#fff6e6" stroke-width=".7"><line x1="55" y1="48" x2="55" y2="285" /><line x1="57" y1="48" x2="57" y2="285" /><line x1="59" y1="48" x2="59" y2="285" /><line x1="61" y1="48" x2="61" y2="285" /><line x1="63" y1="48" x2="63" y2="285" /><line x1="65" y1="48" x2="65" y2="285" /></g>
+    </svg>
+    <span class="fl note n1">♪</span><span class="fl note n2">♫</span><span class="fl note n3">♩</span>
+    <span class="fl pick p1"></span><span class="fl pick p2"></span>
+  </aside>
+  <aside class="side side-right" aria-hidden="true">
+    <svg class="side-guitar electric" viewBox="0 0 120 340">
+      <defs>
+        <linearGradient id="elBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5e8a" /><stop offset="1" stop-color="#7a2bd6" /></linearGradient>
+      </defs>
+      <path d="M50 8h22l4 8-4 36H52z" fill="#2b2240" />
+      <g fill="#e8e2f5"><circle cx="47" cy="18" r="3.2" /><circle cx="47" cy="30" r="3.2" /><circle cx="47" cy="42" r="3.2" /><circle cx="76" cy="18" r="3.2" /><circle cx="76" cy="30" r="3.2" /><circle cx="76" cy="42" r="3.2" /></g>
+      <rect x="54" y="50" width="13" height="140" fill="#5a3a24" />
+      <g stroke="#e9d3b4" stroke-width="1"><line x1="54" y1="68" x2="67" y2="68" /><line x1="54" y1="88" x2="67" y2="88" /><line x1="54" y1="106" x2="67" y2="106" /><line x1="54" y1="123" x2="67" y2="123" /><line x1="54" y1="139" x2="67" y2="139" /><line x1="54" y1="154" x2="67" y2="154" /><line x1="54" y1="168" x2="67" y2="168" /></g>
+      <path d="M38 170c-6-14-2-26 8-26 6 0 8 14 14 26 6-12 8-26 16-26 12 0 14 14 8 30 12 10 22 30 22 54 0 40-26 62-46 62S14 268 14 228c0-26 12-46 24-58z" fill="url(#elBody)" stroke="#3a1260" stroke-width="2" />
+      <path d="M44 196h34l4 70c0 10-12 16-21 16s-21-6-21-16z" fill="#fff" opacity=".18" />
+      <rect x="48" y="206" width="26" height="9" rx="3" fill="#1d1630" /><rect x="48" y="232" width="26" height="9" rx="3" fill="#1d1630" />
+      <rect x="47" y="262" width="28" height="6" rx="2" fill="#c9c3d8" />
+      <g fill="#f5d36b"><circle cx="90" cy="262" r="4" /><circle cx="94" cy="276" r="4" /><circle cx="86" cy="288" r="3.5" /></g>
+      <g stroke="#fff6e6" stroke-width=".7"><line x1="55.5" y1="50" x2="55.5" y2="265" /><line x1="57.5" y1="50" x2="57.5" y2="265" /><line x1="59.5" y1="50" x2="59.5" y2="265" /><line x1="61.5" y1="50" x2="61.5" y2="265" /><line x1="63.5" y1="50" x2="63.5" y2="265" /><line x1="65.5" y1="50" x2="65.5" y2="265" /></g>
+    </svg>
+    <span class="fl note n1">♬</span><span class="fl note n2">♪</span><span class="fl note n3">♫</span>
+    <span class="fl pick p1"></span><span class="fl pick p2"></span>
+  </aside>
+  <header class="hero">
+    <div class="neck" id="neck" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hero-inner">
+      <p class="eyebrow">repli-qa · Üretme, Seç!</p>
+      <h1>Gitar <span>Seçici</span></h1>
+      <p class="sub">Akor ya da teknik sor. Sistem cevap <strong>üretmez</strong>; hazır kataloğundan tek bir video aralığını <strong>seçip</strong> oynatır.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="ask" class="ask" autocomplete="off">
+      <label for="q" class="ask-label">Ne öğrenmek istiyorsun?</label>
+      <div class="ask-row">
+        <input id="q" name="q" type="text" maxlength="1000" placeholder="Örn. La minör (Am) nasıl basılır?" />
+        <button type="submit" id="go">Klibi bul</button>
+      </div>
+    </form>
+
+    <section class="help" aria-labelledby="helpTitle">
+      <h2 id="helpTitle">Ne sorabilirim?</h2>
+      <p class="help-sub">Bir akora dokun:</p>
+      <div class="chords" id="chords"></div>
+      <p class="help-sub">ya da bir konu seç:</p>
+      <div class="chips" id="chips"></div>
+    </section>
+
+    <section id="wait" class="wait card" hidden aria-live="polite">
+      <div class="stage" aria-hidden="true">
+        <svg class="guitar" viewBox="0 0 220 120" role="presentation">
+          <defs>
+            <linearGradient id="gBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffb347" /><stop offset="1" stop-color="#d9582b" />
+            </linearGradient>
+          </defs>
+          <rect class="g-neck" x="92" y="52" width="118" height="16" rx="3" />
+          <g class="g-frets"><line x1="120" y1="52" x2="120" y2="68" /><line x1="145" y1="52" x2="145" y2="68" /><line x1="168" y1="52" x2="168" y2="68" /><line x1="189" y1="52" x2="189" y2="68" /></g>
+          <rect class="g-head" x="204" y="46" width="14" height="28" rx="4" />
+          <path class="g-body" d="M20 60c0-26 16-40 34-40 12 0 18 8 28 8s14-6 22-6c14 0 22 16 22 38s-8 38-22 38c-8 0-12-6-22-6s-16 8-28 8C36 100 20 86 20 60z" fill="url(#gBody)" />
+          <circle class="g-hole" cx="88" cy="60" r="13" />
+          <rect class="g-bridge" x="38" y="52" width="8" height="16" rx="2" />
+          <g class="g-strings">
+            <line x1="42" y1="54" x2="216" y2="54" /><line x1="42" y1="56.5" x2="216" y2="56.5" /><line x1="42" y1="59" x2="216" y2="59" />
+            <line x1="42" y1="61.5" x2="216" y2="61.5" /><line x1="42" y1="64" x2="216" y2="64" /><line x1="42" y1="66.5" x2="216" y2="66.5" />
+          </g>
+          <path class="g-pick" d="M0 0l9 3-3 9z" />
+        </svg>
+        <div class="notes"><span>♪</span><span>♫</span><span>♩</span><span>♬</span><span>♪</span></div>
+      </div>
+      <p id="waitMsg">Teller akort ediliyor…</p>
+    </section>
+
+    <section id="result" class="result card" hidden>
+      <div class="player"><iframe id="player" title="Seçilen klip"
+        allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <div class="result-body">
+        <div class="result-head">
+          <h2 id="clipTitle"></h2>
+          <span id="layer" class="badge"></span>
+        </div>
+        <div class="why">
+          <h3>Neden seçildi?</h3>
+          <p id="reason"></p>
+        </div>
+        <details class="transcript" open>
+          <summary>Transkript <span id="transcriptSrc" class="muted"></span></summary>
+          <p id="transcript"></p>
+        </details>
+        <dl class="meta">
+          <div><dt>Kategori</dt><dd id="category"></dd></div>
+          <div><dt>Karar katmanı</dt><dd><span id="layerText"></span> <span id="conf" class="muted"></span></dd></div>
+          <div><dt>Gecikme</dt><dd><span id="latency"></span> <span class="muted">(sunucuda karar süresi)</span></dd></div>
+          <div class="wide"><dt>Kaynak</dt><dd><a id="srcLink" target="_blank" rel="noopener"></a> <span id="range" class="muted"></span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <footer class="muted">Videolar YouTube'dan <code>start</code>/<code>end</code> ile gömülür; indirilmez, yeniden yüklenmez. Tüm haklar kanal sahiplerine aittir.</footer>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

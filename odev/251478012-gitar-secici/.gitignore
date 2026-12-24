@@ -1,0 +1,17 @@
+# Gizli anahtarlar asla commit edilmez
+.env
+.env.local
+.env.*.local
+
+# Node / Vite / Vercel
+node_modules/
+dist/
+.vercel/
+
+# Altyazı indirme çalışma klasörü (kaynak videolar commit edilmez)
+.subs/
+
+# Vercel CLI (proje bağlantısı ve OIDC token'ı)
+.vercel
+.env*
+!.env.example

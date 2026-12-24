@@ -1,0 +1,11 @@
+#!/bin/sh
+# Regresyon kapısı: test takımı kırmızıysa commit reddedilir.
+# Kurulum (bir kez, repo kökünde): git config core.hooksPath odev/<klasör>/.githooks
+# Git kancaları repo kökünden çalıştırır; bu dosya <klasör>/.githooks/ içindedir.
+DIR="$(dirname "$(dirname "$0")")"
+cd "$DIR" || exit 1
+echo "[pre-commit] npm test -> $DIR"
+if ! npm test --silent; then
+  echo "[pre-commit] Testler kırmızı: commit iptal edildi."
+  exit 1
+fi

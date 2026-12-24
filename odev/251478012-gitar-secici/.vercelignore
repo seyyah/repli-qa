@@ -1,0 +1,7 @@
+# Vercel CLI yüklemesine girmeyecekler (anahtar asla yüklenmez)
+.env
+.env.*
+!.env.example
+node_modules
+dist
+.githooks

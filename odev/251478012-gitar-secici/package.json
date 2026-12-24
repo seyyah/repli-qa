@@ -1,0 +1,17 @@
+{
+  "name": "gitar-secici",
+  "version": "0.1.0",
+  "private": true,
+  "description": "repli-qa:soruya göre hazır katalogdan bir gitar akoru/tekniği klibi seçer (üretmez).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "eval": "node scripts/eval.mjs"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
