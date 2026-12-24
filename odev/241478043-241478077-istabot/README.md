@@ -1,16 +1,40 @@
-# İstaBot × Recep Abiye Sor (`241478043-241478077-istabot`)
+# 📊 İstaBot × Recep Abiye Sor
 
-> **Ders:** YZM301 — Yazılım Mühendisliği Gerçekleme ve Test  
-> **Yol:** Yol A (`examples/akademi-lab/` arşivi korunarak hibrit İstaBot yan paneli)  
-> **Ekip:** Yasemin Artun (`241478043`) · Melike Aydemir (`241478077`)
+> **YZM301 · Yol A — Hibrit İstaBot**  
+> **Ekip** Yasemin Artun (`241478043`) · Melike Aydemir (`241478077`)  
+> **Proje klasörü** `odev/241478043-241478077-istabot/`
 
-Bu proje, `examples/akademi-lab/` içindeki **105 kliplik (13 kategori) "Recep Abiye Sor"** video arşivini ve `soru-bekleme-dongusu.mp4` bekleme döngüsünü koruyarak, **JEV System-1 (`xtatistix` Power Analysis)** hızında çalışan **hibrit bir İstaBot** ve yapılandırılmış eğitsel geri bildirim yan paneli sunar.
+İstaBot’ta istatistik ve güç analizi sorularını mevcut video arşiviyle buluşturduk. Sistem, `examples/akademi-lab/` içindeki 105 kliplik ve 13 kategorilik arşivi kullanıyor. Seçilen klip oynarken yan panelde test önerisi, varsayımlar ve sonraki adım gösteriliyor.
 
----
+[🎬 60–90 saniyelik demo videosu](https://youtu.be/n4Nsyx1Z-bQ)
 
-## Kurulum ve Çalıştırma (3 Komut)
+## 🎯 Kullanım akışı
 
-Repo kök dizininden veya klasör içinden en fazla 3 komutla çalıştırabilirsiniz:
+1. Kullanıcı doğal dilde bir soru yazar.
+2. Bekleme döngüsü oynarken deterministik yönlendirici soruyu değerlendirir.
+3. Gerekirse yapılandırılmış hafif model seçicisi kullanılır. Geçerli seçim alınamazsa katalogdaki yedek klibe dönülür.
+4. Seçilen klip, transkript, gerekçe, gecikme ve İstaBot analiz kartıyla birlikte gösterilir.
+
+```text
+Soru → JEV System-1 ön katmanı → İsteğe bağlı LLM seçimi
+     → Katalog seçimi → Video + İstaBot yan paneli
+```
+
+## 📐 Mimari
+
+| Dosya | Görev |
+| --- | --- |
+| [SPEC.md](SPEC.md) | JSON sözleşmesi ve kabul eşikleri |
+| [data/akademi_catalog.json](data/akademi_catalog.json) | Arşivden çıkarılan klip meta verisi |
+| [src/router.py](src/router.py) | Yönlendirme, seçim ve yedek davranışı |
+| [src/server.py](src/server.py) · [index.html](index.html) | Oynatma ve eğitsel yan panel |
+| [tests/golden_eval.json](tests/golden_eval.json) · [eval.py](eval.py) | Altın set ve değerlendirme |
+
+Yan panelde `recommended_test`, `assumptions`, `power_note` ve `next_step` alanları kullanılır. Ayrıntılı sözleşme SPEC dosyasındadır.
+
+## 💻 Yerelde çalıştırma
+
+Repo kökünden:
 
 ```bash
 cp odev/241478043-241478077-istabot/.env.example odev/241478043-241478077-istabot/.env
@@ -18,40 +42,30 @@ python odev/241478043-241478077-istabot/eval.py
 python odev/241478043-241478077-istabot/src/server.py
 ```
 
-Ardından tarayıcıda açın: `http://127.0.0.1:8080/odev/241478043-241478077-istabot/`
+Tarayıcıda `http://127.0.0.1:8080/odev/241478043-241478077-istabot/` adresini aç. İsteğe bağlı model seçimi için `.env` içindeki ilgili Gemini veya OpenRouter değişkenini doldur.
 
-### Test ve CI Doğrulaması
+## 🧪 Testler ve sonuçlar
+
+[eval_report.md](eval_report.md) dosyasındaki 2 Aralık tarihli **deterministik** koşum 28 soruda şu sonuçları kaydetti.
+
+| Metrik | Sonuç |
+| --- | ---: |
+| Top-1 | %92,9 (26/28) |
+| Kategori doğruluğu | %92,9 (26/28) |
+| Geçersiz kimlik | %0 |
+| Ortalama / p95 gecikme | 0,83 / 7,62 ms |
+| Fallback | %28,6 (8/28) |
+
+Sınır sorularından Q17 ve Q18 yedek klibe düştü. Bu iki örneğin gerekçeleri raporda bulunuyor. Sonuçlar deterministik koşuma aittir.
+
 ```bash
 pytest -p no:cacheprovider -v odev/241478043-241478077-istabot/tests/test_router.py
 python .github/scripts/evaluate_pr.py --dir odev/241478043-241478077-istabot
 ```
 
----
+## 🤖 AI Ajan Beyanı
 
-## Mimari Özeti
-
-- `SPEC.md`: Kesin JSON sözleşmesi (`clip_id`, `category`, `confidence`, `reason`, `fallback`, `latency_ms`, `istabot`) ve geliştirme öncesi kabul eşikleri.
-- `data/akademi_catalog.json`: `examples/akademi-lab/index.html` içinden çıkarılan 105 klip / 13 kategori meta verisi (`examples/` klasörüne dokunulmaz).
-- `src/router.py`:
-  1. **Katman 1 (Deterministik Ön-Filtre):** Boş girdi, prompt injection, küfür, konu dışı tuzaklar, Recep Abi özel konuları (`tavuk`, `turkcell`, `tarife`, `oyun`) ve istatistiksel test/güç analizi kuralları.
-  2. **Katman 2 (Opsiyonel Hafif LLM + Katalog Doğrulama):** `GEMINI_API_KEY` (Google Gemini Flash) veya `OPENROUTER_API_KEY` tanımlıysa belirsiz sorularda hafif LLM'e danışır; katalog dışı `clip_id` veya timeout durumunda çökmeden güvenli fallback döndürür.
-- `src/server.py` & `index.html`: Bekleme döngüsünden seçilen klibe kesintisiz geçiş, transkript, *"Neden seçildi?"*, gecikme (`ms`) ve **İstaBot Test/Güç Analizi Yan Paneli**.
-- `tests/golden_eval.json` & `eval.py`: 28 soruluk (`normal`, `boundary`, `adversarial`, `repeat`) altın eval seti ve tek komutluk `eval_report.md` üreticisi.
-
----
-
-## Demo Video
-
-- **60–90 sn Demo Video Linki:** https://youtu.be/n4Nsyx1Z-bQ
-
----
-
-## AI Ajan Beyanı
-
-- **Kullanılan araçlar:** Antigravity kodlama ajanı (`SPEC.md`, `src/router.py`, `src/server.py`, `index.html`, `tests/` ve `eval.py` iskeletlerinin oluşturulmasında yardımcı olarak kullanıldı).
-- **Ekip tarafından yakalanıp düzeltilen noktalar ve mühendislik kararları:**
-  1. **Altın Kapsam Kuralı & Yol A Varlık Erişimi:** `examples/akademi-lab/` klasörüne dokunmadan videoları oynatabilmek için statik katalog meta verisi kendi klasörümüzdeki `data/akademi_catalog.json` dosyasına çıkarıldı; video ve poster yolları `src/server.py` üzerinden repo köküne göre (`../../examples/akademi-lab/...`) bağlandı.
-  2. **Katalog Dışı `clip_id` ve Timeout Koruması:** LLM yanıtlarının katalogda olmayan bir `clip_id` üretmesi veya zaman aşımına uğraması ihtimaline karşı `build_response()` içinde sıkı `CATALOG["by_id"]` doğrulaması ve `tests/test_router.py` içinde mock LLM ile deterministik birim testleri eklendi.
-  3. **Sınır Değer Hatalarının Dürüst Raporlanması:** `eval.py` koşumunda 28 sorudan `Q17` ve `Q18` sınır sorularının deterministik katmanda güvenli fallback (`BB01`) ile sonuçlandığı görüldü; yapay kural şişirmesi yapmak yerine `eval_report.md` içinde açıkça hata analizi olarak raporlandı ve Katman 2 LLM gereksinimi belgelendi.
-  4. **Gizli Anahtar Hijyeni:** `.env` dosyası commit edilmedi, yalnızca boş `GEMINI_API_KEY=` ve `OPENROUTER_API_KEY=` içeren `.env.example` bırakıldı.
-
+- Antigravity, SPEC, yönlendirici, sunucu, arayüz ve test iskeletlerinin hazırlanmasında kullanıldı.
+- Ortak arşivi değiştirmeden kullanmak için klip meta verisi proje klasörüne çıkarıldı ve medya yolları ortak arşive bağlandı.
+- Katalog dışı seçim ve zaman aşımı durumları için deterministik testler eklendi.
+- Eval koşumunda Q17 ve Q18’in yedek klibe düştüğü görüldü. Bu sonuçlar hata analizi olarak rapora yazıldı.
