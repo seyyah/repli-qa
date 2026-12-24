@@ -1,0 +1,149 @@
+{
+ "wait_loop": "klipler/BEKLEME.mp4",
+ "clips": [
+  {
+   "id": "CLIP_01",
+   "category": "seviye",
+   "title": "Ses patlıyor",
+   "duration": 24.1,
+   "video": "klipler/CLIP_01.mp4",
+   "poster": "klipler/CLIP_01.jpg",
+   "transcript": "Yüksek yerlerde ses çatlıyorsa, sinyal tavana çarpıyor demektir. Kazanç fazla açık. Dalganın tepesi düz kesiliyor ve kesilen kısım sonradan geri gelmiyor. Kazancı kısın. En yüksek yerde gösterge eksi on ile eksi altı desibel arasında kalsın."
+  },
+  {
+   "id": "COMP_01",
+   "category": "seviye",
+   "title": "Bir kısık, bir yüksek",
+   "duration": 23.1,
+   "video": "klipler/COMP_01.mp4",
+   "poster": "klipler/COMP_01.jpg",
+   "transcript": "Bir kelime duyulmuyor, öteki kulağı deliyorsa, seviye dengesizdir. Söyleyen kişi mikrofona yaklaşıp uzaklaşıyor ya da sesinin gücü değişiyor. Kompresör kullanın. Üçe bir oranla başlayın, tepelerde üç ile altı desibel kıssın."
+  },
+  {
+   "id": "NOISE_01",
+   "category": "gurultu",
+   "title": "Arkada tıslama var",
+   "duration": 23.1,
+   "video": "klipler/NOISE_01.mp4",
+   "poster": "klipler/NOISE_01.jpg",
+   "transcript": "Sustuğunuzda bile bir tıslama duyuluyorsa, bu dip gürültüsüdür. Ses kısık kaydedilmiş. Sonradan yükseltince gürültü de onunla birlikte yükseliyor. Mikrofona yaklaşın ve baştan yeterli kazançla kaydedin. Kalanını gürültü kapısı temizler."
+  },
+  {
+   "id": "HUM_01",
+   "category": "gurultu",
+   "title": "Elli hertz uğultu",
+   "duration": 24.3,
+   "video": "klipler/HUM_01.mp4",
+   "poster": "klipler/HUM_01.jpg",
+   "transcript": "Kablo takılınca kalın ve sabit bir vınlama geliyorsa, şebeke uğultusudur. Cihazlar farklı prizlerden topraklanınca toprak döngüsü oluşur ve elli hertz sese karışır. Bütün cihazları aynı prize bağlayın, dengeli kablo kullanın. Topraklamayı asla iptal etmeyin."
+  },
+  {
+   "id": "POP_01",
+   "category": "mikrofon",
+   "title": "P ve B patlaması",
+   "duration": 23.1,
+   "video": "klipler/POP_01.mp4",
+   "poster": "klipler/POP_01.jpg",
+   "transcript": "P ve B harflerinde pof diye bir darbe varsa, mikrofona hava çarpıyor. Dudaktan çıkan hava doğrudan diyaframa vuruyor ve kalın bir darbe oluşturuyor. Araya pop filtresi koyun, mikrofonu hafif yana çevirin. Seksen hertz altını kesin."
+  },
+  {
+   "id": "SIB_01",
+   "category": "mikrofon",
+   "title": "S harfleri keskin",
+   "duration": 23.5,
+   "video": "klipler/SIB_01.mp4",
+   "poster": "klipler/SIB_01.jpg",
+   "transcript": "S ve Ş harfleri kulağı tırmalıyorsa, sorun ıslık sesleridir. Enerji beş ile dokuz kilohertz arasında toplanır. Parlak mikrofonlar bunu daha da büyütür. Bu aralığa de-esser uygulayın. Kayıtta mikrofonu ağız hizasından biraz kaydırın."
+  },
+  {
+   "id": "ROOM_01",
+   "category": "mikrofon",
+   "title": "Oda yankı yapıyor",
+   "duration": 21.8,
+   "video": "klipler/ROOM_01.mp4",
+   "poster": "klipler/ROOM_01.jpg",
+   "transcript": "Kayıt banyoda çekilmiş gibiyse, mikrofon sizden çok odayı duyuyor. Ses çıplak duvarlardan sekip mikrofona gecikmeli geri dönüyor. Mikrofona bir karış yaklaşın. Arkanıza yorgan, halı ya da dolu bir kitaplık alın."
+  },
+  {
+   "id": "MUD_01",
+   "category": "miks",
+   "title": "Miks boğuk",
+   "duration": 22.3,
+   "video": "klipler/MUD_01.mp4",
+   "poster": "klipler/MUD_01.jpg",
+   "transcript": "Her şey battaniyenin altından geliyor gibiyse, miks çamurludur. Bütün enstrümanlar iki yüz ile dört yüz hertz arasında üst üste biniyor. Vokal ve gitarda bu bölgeden üç desibel kısın. Bas dışındaki kanallarda kalınları kesin."
+  },
+  {
+   "id": "MASK_01",
+   "category": "miks",
+   "title": "Vokal kayboluyor",
+   "duration": 23.6,
+   "video": "klipler/MASK_01.mp4",
+   "poster": "klipler/MASK_01.jpg",
+   "transcript": "Vokali açıyorsunuz ama hâlâ altyapının altında kalıyorsa, buna maskeleme denir. Gitar ve klavye, vokalin anlaşıldığı iki ile dört kilohertz arasını dolduruyor. Vokali açmak yerine altyapıda o bölgeyi iki üç desibel kısın. Vokale yer açılır."
+  },
+  {
+   "id": "PHASE_01",
+   "category": "miks",
+   "title": "Mono dinleyince kayboluyor",
+   "duration": 23.6,
+   "video": "klipler/PHASE_01.mp4",
+   "poster": "klipler/PHASE_01.jpg",
+   "transcript": "Kulaklıkta var, telefonda yoksa, iki kanal birbirini siliyor. Sağ ve sol kanal ters fazda. Mono hoparlörde toplanınca biri ötekini yok ediyor. Miksi mono dinleyerek kontrol edin. Bir kanalın fazını çevirin ya da yapay genişletmeyi kapatın."
+  },
+  {
+   "id": "LATENCY_01",
+   "category": "dijital",
+   "title": "Ses gecikmeli geliyor",
+   "duration": 22.5,
+   "video": "klipler/LATENCY_01.mp4",
+   "poster": "klipler/LATENCY_01.jpg",
+   "transcript": "Söylediğinizi kulaklıkta geç duyuyorsanız, buna gecikme denir. Bilgisayar sesi büyük paketlerle işliyor. Tampon büyüdükçe gecikme de büyür. Kayıtta tamponu yüz yirmi sekiz örneğe indirin ya da kartın doğrudan izleme düğmesini açın."
+  },
+  {
+   "id": "CRACKLE_01",
+   "category": "dijital",
+   "title": "Çıtırtı ve kesilme",
+   "duration": 23.6,
+   "video": "klipler/CRACKLE_01.mp4",
+   "poster": "klipler/CRACKLE_01.jpg",
+   "transcript": "Proje çalarken çıtırtı ve boşluklar varsa, bilgisayar yetişemiyor. Tampon çok küçük. İşlemci sıradaki paketi zamanında hazırlayamıyor. Miks yaparken tamponu beş yüz on iki ya da bin yirmi dört örneğe çıkarın. Ağır kanalları dondurun."
+  },
+  {
+   "id": "SRATE_01",
+   "category": "dijital",
+   "title": "Kayıt hızlı çalıyor",
+   "duration": 22.9,
+   "video": "klipler/SRATE_01.mp4",
+   "poster": "klipler/SRATE_01.jpg",
+   "transcript": "Kayıt başka programda ince ve hızlı çalıyorsa, örnekleme hızı uyuşmuyor. Kırk dört bin yüz ile kaydedilen dosya, kırk sekiz bin sanılarak çalınıyor. Projeyi ve ses kartını aynı hıza getirin. Dosyayı içe alırken dönüştürmeyi açın."
+  },
+  {
+   "id": "FEEDBACK_01",
+   "category": "canli",
+   "title": "Mikrofon ötüyor",
+   "duration": 23.9,
+   "video": "klipler/FEEDBACK_01.mp4",
+   "poster": "klipler/FEEDBACK_01.jpg",
+   "transcript": "Sahnede gittikçe büyüyen bir ötme varsa, ses kendi kendini besliyor. Mikrofon hoparlörü duyuyor, hoparlör de mikrofonu. Döngü her turda büyüyor. Hoparlörü mikrofonun önüne alın, monitörü kısın. Öten frekansı dar bir filtreyle kesin."
+  },
+  {
+   "id": "FB_KONU",
+   "category": "fallback",
+   "title": "Bu serviste bakmıyoruz",
+   "duration": 9.8,
+   "video": "klipler/FB_KONU.mp4",
+   "poster": "klipler/FB_KONU.jpg",
+   "transcript": "Burası Ses Acil Servisi. Bu soru bizim alanımıza girmiyor. Kayıt, miks ya da sahnede duyduğunuz bir ses sorununu yazın, hemen bakalım."
+  },
+  {
+   "id": "FB_BELIRSIZ",
+   "category": "fallback",
+   "title": "Biraz daha anlatın",
+   "duration": 10.7,
+   "video": "klipler/FB_BELIRSIZ.mp4",
+   "poster": "klipler/FB_BELIRSIZ.jpg",
+   "transcript": "Bir ses sorunu var, bunu anladım. Ama hangisi olduğundan emin değilim. Ne duyduğunuzu ve ne zaman başladığını yazın. Ya da aşağıdaki adaylardan birini seçin."
+  }
+ ]
+}

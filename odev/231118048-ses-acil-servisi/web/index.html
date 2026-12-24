@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ses Acil Servisi</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Ses Acil Servisi</h1>
+    <p>Ne duyduğunuzu yazın; sorunu ve düzelmiş halini dinleyin.</p>
+  </header>
+
+  <section class="player" aria-label="Klip oynatıcı">
+    <div class="screen" id="screen">
+      <video id="loop" src="klipler/BEKLEME.mp4" poster="klipler/BEKLEME.jpg" loop muted autoplay playsinline></video>
+      <video id="clip" playsinline preload="auto"></video>
+    </div>
+    <div class="controls">
+      <span id="state" role="status">Sizi dinliyorum</span>
+      <button id="replay" type="button" hidden>Baştan oynat</button>
+      <button id="stop" type="button" hidden>Klibi bitir</button>
+      <button id="sound" type="button" aria-pressed="false">Sesi aç</button>
+    </div>
+  </section>
+
+  <form id="form">
+    <label for="q">Şikâyetiniz</label>
+    <div class="row">
+      <input id="q" maxlength="500" autocomplete="off" placeholder="Örneğin: gitarı takınca vınlama geliyor">
+      <button type="submit">Teşhis et</button>
+    </div>
+    <div class="chips" id="examples"></div>
+  </form>
+
+  <section id="result" hidden>
+    <h2 id="title"></h2>
+    <div id="suggest" hidden><p>Bunlardan biri mi?</p><div class="chips" id="suggestions"></div></div>
+    <h3>Transkript</h3>
+    <p id="transcript"></p>
+    <h3>Neden seçildi?</h3>
+    <p id="reason"></p>
+    <dl id="facts"></dl>
+    <details><summary>Yönlendirici yanıtı (JSON)</summary><pre id="json"></pre></details>
+  </section>
+
+  <details class="archive"><summary>Bütün klipler</summary><div class="chips" id="all"></div></details>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
